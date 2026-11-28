@@ -47,9 +47,3 @@ children:
         children:
           - type: ActionButton
             name: run
-  - type: LayoutBox
-    margin: large
-    children:
-      - type: TextBox
-        name: itemsText
-        format: string

@@ -44,6 +44,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..itemsText <- jmvcore::OptionString$new(
                 "itemsText",
                 itemsText,
+                hidden=TRUE,
                 default="")
             private$..topN <- jmvcore::OptionInteger$new(
                 "topN",

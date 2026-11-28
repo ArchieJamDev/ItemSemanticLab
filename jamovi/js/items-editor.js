@@ -110,16 +110,62 @@ document.body.appendChild(node);
 
 // Press the "Activate calculations" button of the analysis.
 // ES: Pulsar el botón «Activar cálculos» del análisis.
+// (defined below, after the option helpers)
+
+// Read and write the option that stores the text. A failure here must never
+// break the loading of the analysis' interface.
+// ES: Leer y escribir la opción que guarda el texto. Un fallo aquí nunca debe
+// impedir que cargue la interfaz del análisis.
+const readOption = function(ui) {
+    try {
+        let value = ui.itemsText.value();
+        return (value === null || value === undefined) ? '' : String(value);
+    }
+    catch (e) {
+        console.error('ItemSemanticLab editor: could not read the option', e);
+        return '';
+    }
+};
+
+const writeOption = function(ui, text) {
+    try {
+        ui.itemsText.setValue(text);
+    }
+    catch (e) {
+        console.error('ItemSemanticLab editor: could not write the option', e);
+    }
+};
+
 const runCalculations = function(ui) {
-    if (ui.run === undefined || ui.run.el === undefined)
-        return;
-    let button = ui.run.el.querySelector('button, [role=button]') || ui.run.el;
-    button.click();
+    try {
+        if (ui.run === undefined || ui.run.el === undefined)
+            return;
+        let button = ui.run.el.querySelector('button, [role=button]') || ui.run.el;
+        button.click();
+    }
+    catch (e) {
+        console.error('ItemSemanticLab editor: could not press the run button', e);
+    }
+};
+
+// Run a handler so that an error is reported in the console instead of
+// breaking the whole interface.
+// ES: Ejecutar un manejador de modo que un error se informe en la consola en
+// lugar de romper toda la interfaz.
+const safely = function(name, handler) {
+    return function(ui) {
+        try {
+            handler(ui);
+        }
+        catch (e) {
+            console.error('ItemSemanticLab editor (' + name + ')', e);
+        }
+    };
 };
 
 const events = {
 
-    creating: function(ui) {
+    creating: safely('creating', function(ui) {
 
         let $contents = ui.itemsText.el;
         $contents.style.display = 'flex';
@@ -140,12 +186,12 @@ const events = {
 
         $contents.querySelector('.isl-run').addEventListener('click', () => {
             if (editor !== null)
-                ui.itemsText.setValue(editor.getValue());
+                writeOption(ui, editor.getValue());
             runCalculations(ui);
         });
-    },
+    }),
 
-    loaded: function(ui) {
+    loaded: safely('loaded', function(ui) {
 
         let $contents = ui.itemsText.el;
         let $placeholder = $contents.querySelector('.isl-placeholder');
@@ -157,8 +203,7 @@ const events = {
         editor.setShowPrintMargin(false);
         editor.setHighlightActiveLine(false);
 
-        let value = ui.itemsText.value();
-        editor.setValue((value === null || value === undefined) ? '' : value, -1);
+        editor.setValue(readOption(ui), -1);
 
         let togglePlaceholder = () => {
             $placeholder.style.display = editor.getValue().length === 0 ? 'block' : 'none';
@@ -167,20 +212,20 @@ const events = {
         editor.on('change', togglePlaceholder);
 
         editor.on('blur', () => {
-            ui.itemsText.setValue(editor.getValue());
+            writeOption(ui, editor.getValue());
         });
 
         editor.commands.addCommand({
             name: 'runCalculations',
             bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Command-Shift-Enter' },
             exec: () => {
-                ui.itemsText.setValue(editor.getValue());
+                writeOption(ui, editor.getValue());
                 runCalculations(ui);
             }
         });
 
         editor.resize();
-    }
+    })
 };
 
 module.exports = events;

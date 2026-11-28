@@ -48,6 +48,7 @@ options:
     # The item texts, one per line as "id: text" (a line without an id gets
     # "Item n"). Written in the editor of jamovi/js/items-editor.js.
     - name: itemsText
+      hidden: true
       title: Item texts
       type: String
       default: ""
