@@ -25,6 +25,22 @@ Hubo dos obstáculos, ambos resueltos, y queda pendiente solo la verificación 1
 | 9 | Tamaño del `.jmo` | 3,16 MiB (3 311 910 bytes), con edgemodelr y Rcpp incluidos. |
 | 10 | Mac y Linux | **Pendiente.** |
 
+## Prototipo monomodelo (secciones «Modelo» y «Datos» + botón «Activar cálculos»)
+
+Diseño propuesto por Archie: una sección desplegable «Modelo» (selector de modelo, descarga) y otra «Datos»
+(cajas de variables, decisiones y el botón de ejecutar). Cada pulsación calcula con un solo modelo.
+
+Resultado de la prueba en jamovi 2.7.41:
+
+- El botón (opción de tipo `Action`) funciona como **disparador de una sola vez**: se desactiva mientras calcula
+  y vuelve a quedar disponible (sin pulsar) cuando aparece la matriz. No hace falta ninguna marca en memoria para
+  evitar cálculos repetidos: un cambio de opciones no recalcula hasta una nueva pulsación.
+- Al cambiar de modelo o de opciones, los resultados anteriores desaparecen (jamovi los borra) y hay que pulsar
+  el botón otra vez. Con los dos modelos ya en caché el cambio no vuelve a descargar nada.
+- Consecuencia de diseño: para comparar modelos hay que exportar o copiar cada matriz antes de cambiar de modelo.
+  Si se quiere conservar resultados de varios modelos, habría que añadirlos como tablas aparte (una por modelo
+  activado), lo que queda fuera de este prototipo.
+
 ## Hallazgos
 
 1. **Copia congelada de CRAN.** Para R 4.5.0 jamovi compila contra el CRAN del 25 de mayo de 2025. Un paquete
