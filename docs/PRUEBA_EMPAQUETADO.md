@@ -20,7 +20,7 @@ Es la prueba decisiva antes de construir ItemSemanticLab. No es el módulo final
 ## Paso 0: alojar el modelo de prueba (lo hace Archie, queda a su nombre)
 
 ```bash
-gh run download -R ArchieJamDev/ItemSemanticLab -n gguf-models -D gguf
+gh run download 46171717653 -R ArchieJamDev/ItemSemanticLab -n gguf-models -D gguf   # corrida que incluye e5-small (caduca ~5 dic 2026)
 gh release create models-test -R ArchieJamDev/ItemSemanticLab \
   --title "Test models" --notes "Q8_0 GGUF for the packaging test" \
   gguf/multilingual-e5-small-Q8_0.gguf gguf/manifest.csv
