@@ -317,6 +317,38 @@
 }
 
 # -----------------------------------------------------------------------------
+# .is_parse_items()
+#
+# Input: x - the text of the item editor; template - the translated template
+#   of the automatic identifier (for example "Item %d").
+# Output: a data frame (id, text), one row per non-empty line. A line is
+#   "id: text" when what comes before the first colon is a single word (no
+#   spaces); otherwise the whole line is the text and the identifier is
+#   generated ("Item 1", "Item 2"... by position). Blank lines are ignored.
+#
+# ES: Entrada: el texto del editor de ítems y la plantilla traducida del
+# identificador automático. Salida: un data frame (id, text), una fila por
+# línea no vacía. Una línea es «id: texto» cuando lo anterior al primer dos
+# puntos es una sola palabra (sin espacios); si no, toda la línea es el texto
+# y el identificador se genera por posición. Las líneas en blanco se ignoran.
+# -----------------------------------------------------------------------------
+.is_parse_items <- function(x, template = "Item %d") {
+    empty <- data.frame(id = character(), text = character(), stringsAsFactors = FALSE)
+    if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(trimws(x)))
+        return(empty)
+    lines <- trimws(strsplit(gsub("\r", "", x, fixed = TRUE), "\n", fixed = TRUE)[[1]])
+    lines <- lines[nzchar(lines)]
+    if (length(lines) == 0)
+        return(empty)
+    has_id <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines)
+    id   <- sprintf(template, seq_along(lines))
+    text <- lines
+    id[has_id]   <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[has_id])
+    text[has_id] <- sub("^[^[:space:]:]+[[:space:]]*:[[:space:]]*", "", lines[has_id])
+    data.frame(id = id, text = text, stringsAsFactors = FALSE)
+}
+
+# -----------------------------------------------------------------------------
 # .is_cosine() / .is_top_pairs()
 #
 # Cosine similarity of row-normalized embeddings (E %*% t(E)), and the n most

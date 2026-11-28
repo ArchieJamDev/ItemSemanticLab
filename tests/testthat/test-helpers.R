@@ -67,3 +67,14 @@ test_that("a cached file is used and a stale download state is reported", {
     res <- ItemSemanticLab:::.is_ensure_model(model, folder, FALSE, TRUE)
     expect_equal(res$code, "needs_allow")
 })
+
+test_that("item lines are parsed as 'id: text' or as plain text", {
+    parsed <- ItemSemanticLab:::.is_parse_items(
+        "Ho1: I feel hopeful.\n\n  Ho2 :  I feel confident.  \nI feel: unsure\r\nAm tired", "Item %d")
+    expect_equal(parsed$id, c("Ho1", "Ho2", "Item 3", "Item 4"))
+    expect_equal(parsed$text, c("I feel hopeful.", "I feel confident.",
+                                "I feel: unsure", "Am tired"))
+    expect_equal(nrow(ItemSemanticLab:::.is_parse_items("", "Item %d")), 0)
+    expect_equal(nrow(ItemSemanticLab:::.is_parse_items(NULL, "Item %d")), 0)
+    expect_equal(nrow(ItemSemanticLab:::.is_parse_items("  \n \n", "Item %d")), 0)
+})

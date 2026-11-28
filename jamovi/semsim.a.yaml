@@ -45,26 +45,12 @@ options:
       type: Bool
       default: false
 
-    - name: texts
+    # The item texts, one per line as "id: text" (a line without an id gets
+    # "Item n"). Written in the editor of jamovi/js/items-editor.js.
+    - name: itemsText
       title: Item texts
-      type: Variable
-      suggested:
-        - nominal
-        - id
-      permitted:
-        - factor
-        - id
-
-    - name: ids
-      title: Identifiers (optional)
-      type: Variable
-      default: null
-      suggested:
-        - nominal
-        - id
-      permitted:
-        - factor
-        - id
+      type: String
+      default: ""
 
     # Number of most similar pairs listed.
     - name: topN

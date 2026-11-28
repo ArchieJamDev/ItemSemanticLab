@@ -63,8 +63,7 @@ items:
       clearWith:
         - model
         - prefix
-        - texts
-        - ids
+        - itemsText
       columns:
         - name: item
           title: ""
@@ -77,8 +76,7 @@ items:
       clearWith:
         - model
         - prefix
-        - texts
-        - ids
+        - itemsText
         - topN
       columns:
         - name: rank
@@ -103,8 +101,7 @@ items:
       clearWith:
         - model
         - prefix
-        - texts
-        - ids
+        - itemsText
 
     - name: info
       title: Technical information

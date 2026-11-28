@@ -59,17 +59,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 folder = folder))
         },
 
-        # Labels of the items: identifiers if given, otherwise "Item 1...".
-        # ES: Etiquetas de los ítems: identificadores si hay, si no «Item 1…».
-        .labels = function(rows, .) {
-            ids <- self$options$ids
-            if (!is.null(ids))
-                lab <- as.character(self$data[[ids]])[rows]
-            else
-                lab <- sprintf(.("Item %d"), seq_along(rows))
-            make.unique(lab, sep = "_")
-        },
-
         # Build the matrix table: columns and rows must be built in .run()
         # because .init() receives header-only data (zero rows).
         # ES: Construir la tabla de la matriz en .run(): .init() recibe datos
@@ -126,24 +115,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 return()
             }
 
-            textsVar <- self$options$texts
-            if (is.null(textsVar))
-                jmvcore::reject(.("Select the variable that holds the item texts."),
-                                code = "no_texts")
-
-            # 3. Item texts: rows without text are ignored (the texts may sit in
-            #    the first rows of a sheet that also holds other data).
-            raw   <- as.character(self$data[[textsVar]])
-            rows  <- which(!is.na(raw) & nzchar(trimws(raw)))
-            if (length(rows) < 2)
-                jmvcore::reject(.("At least two item texts are needed to compare them."),
+            # 3. Item texts: one per line of the editor, as "id: text".
+            items <- .is_parse_items(self$options$itemsText, .("Item %d"))
+            if (nrow(items) < 2)
+                jmvcore::reject(.("Write at least two items in the editor, one per line, as \"id: text\"."),
                                 code = "few_texts")
-            texts  <- trimws(raw[rows])
-            labels <- private$.labels(rows, .)
+            texts  <- items$text
+            labels <- make.unique(items$id, sep = "_")
             prefix <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-            if (length(rows) < length(raw))
-                private$.note(sprintf(.("Rows without text ignored: %d"),
-                                      length(raw) - length(rows)))
+            if (anyDuplicated(items$id) > 0)
+                private$.note(.("Repeated identifiers were made unique."))
 
             # 4. Embeddings (kept in memory per texts, model and prefix).
             key <- digest::digest(list(texts, model$sha256, prefix))

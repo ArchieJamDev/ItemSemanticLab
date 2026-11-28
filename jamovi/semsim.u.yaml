@@ -3,6 +3,8 @@ name: semsim
 jus: '3.0'
 stage: 0
 compilerMode: tame
+events:
+  loaded: ./items-editor::loaded
 children:
   - type: CollapseBox
     label: Semantic model
@@ -26,24 +28,14 @@ children:
     collapsed: false
     stretchFactor: 1
     children:
-      - type: VariableSupplier
-        persistentItems: false
-        stretchFactor: 1
+      - type: Label
+        label: 'Item texts (one per line, as id: text)'
         children:
-          - type: TargetLayoutBox
-            label: Item texts
-            children:
-              - type: VariablesListBox
-                name: texts
-                maxItemCount: 1
-                isTarget: true
-          - type: TargetLayoutBox
-            label: Identifiers (optional)
-            children:
-              - type: VariablesListBox
-                name: ids
-                maxItemCount: 1
-                isTarget: true
+          - type: CustomControl
+            name: itemsText
+            stretchFactor: 1
+            events:
+              creating: ./items-editor::creating
       - type: LayoutBox
         margin: large
         children:
@@ -55,3 +47,9 @@ children:
         children:
           - type: ActionButton
             name: run
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: itemsText
+        format: string

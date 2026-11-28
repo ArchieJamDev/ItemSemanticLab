@@ -47,10 +47,6 @@ msgstr "Permitir descargar el modelo"
 msgid "Another run is downloading this model; waiting for it to finish."
 msgstr "Otra ejecución está descargando este modelo; se espera a que termine."
 
-#: R/semsim.b.R
-msgid "At least two item texts are needed to compare them."
-msgstr "Se necesitan al menos dos textos de ítems para compararlos."
-
 #: semsim/results/instructions.title
 msgid "Before you start"
 msgstr "Antes de empezar"
@@ -126,11 +122,6 @@ msgstr "Descarga forzada: se reemplazará el modelo en caché."
 msgid "Heat map of the similarity"
 msgstr "Mapa de calor de la similitud"
 
-#: semsim/options/ids.title
-#: semsim/ui[1][0][1].label
-msgid "Identifiers (optional)"
-msgstr "Identificadores (opcional)"
-
 #: R/texts.R
 msgid "In cache"
 msgstr "En caché"
@@ -157,10 +148,13 @@ msgstr "Ítem %d"
 msgid "Item Semantic Lab"
 msgstr "Item Semantic Lab"
 
-#: semsim/options/texts.title
-#: semsim/ui[1][0][0].label
+#: semsim/options/itemsText.title
 msgid "Item texts"
 msgstr "Textos de los ítems"
+
+#: semsim/ui[1][0].label
+msgid "Item texts (one per line, as id: text)"
+msgstr "Textos de los ítems (uno por línea, como id: texto)"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).description
 msgid ""
@@ -249,12 +243,8 @@ msgid "R:"
 msgstr "R:"
 
 #: R/semsim.b.R
-msgid "Rows without text ignored: %d"
-msgstr "Filas sin texto ignoradas: %d"
-
-#: R/semsim.b.R
-msgid "Select the variable that holds the item texts."
-msgstr "Selecciona la variable que contiene los textos de los ítems."
+msgid "Repeated identifiers were made unique."
+msgstr "Los identificadores repetidos se hicieron únicos."
 
 #: semsim/ui[0].label
 msgid "Semantic model"
@@ -328,3 +318,7 @@ msgstr "Tiempo total: %.2f s"
 #: R/texts.R
 msgid "Vector dimension:"
 msgstr "Dimensión del vector:"
+
+#: R/semsim.b.R
+msgid "Write at least two items in the editor, one per line, as \"id: text\"."
+msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «id: texto»."

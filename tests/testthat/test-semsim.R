@@ -5,13 +5,11 @@
 # archivo de modelo.
 # -----------------------------------------------------------------------------
 
-items <- data.frame(id = c("a", "b", "c"),
-                    text = c("I feel hopeful.", "I feel confident.", "I am tired."),
-                    stringsAsFactors = FALSE)
+items <- paste(c("a: I feel hopeful.", "b: I feel confident.", "c: I am tired."), collapse = "\n")
 
 test_that("a model that is not in the cache is reported and nothing is computed", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = items, texts = "text", model = "e5small",
+    res <- ItemSemanticLab::semsim(itemsText = items, model = "e5small",
                                    allowDownload = FALSE, run = TRUE)
     status <- as.data.frame(res$status)
     expect_match(status$state, "Not downloaded")
@@ -20,14 +18,14 @@ test_that("a model that is not in the cache is reported and nothing is computed"
 
 test_that("the status table names the chosen model", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = items, texts = "text", model = "labse",
+    res <- ItemSemanticLab::semsim(itemsText = items, model = "labse",
                                    allowDownload = FALSE, run = FALSE)
     expect_equal(as.data.frame(res$status)$model, "LaBSE")
 })
 
 test_that("a model that is not hosted yet says so when downloading is allowed", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = items, texts = "text", model = "bgem3",
+    res <- ItemSemanticLab::semsim(itemsText = items, model = "bgem3",
                                    allowDownload = TRUE, run = FALSE)
     expect_match(as.data.frame(res$status)$state, "not hosted")
 })

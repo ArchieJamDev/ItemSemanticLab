@@ -10,8 +10,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             allowDownload = FALSE,
             redownload = FALSE,
-            texts = NULL,
-            ids = NULL,
+            itemsText = "",
             topN = 10,
             run = FALSE, ...) {
 
@@ -42,25 +41,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "redownload",
                 redownload,
                 default=FALSE)
-            private$..texts <- jmvcore::OptionVariable$new(
-                "texts",
-                texts,
-                suggested=list(
-                    "nominal",
-                    "id"),
-                permitted=list(
-                    "factor",
-                    "id"))
-            private$..ids <- jmvcore::OptionVariable$new(
-                "ids",
-                ids,
-                default=NULL,
-                suggested=list(
-                    "nominal",
-                    "id"),
-                permitted=list(
-                    "factor",
-                    "id"))
+            private$..itemsText <- jmvcore::OptionString$new(
+                "itemsText",
+                itemsText,
+                default="")
             private$..topN <- jmvcore::OptionInteger$new(
                 "topN",
                 topN,
@@ -75,8 +59,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
             self$.addOption(private$..redownload)
-            self$.addOption(private$..texts)
-            self$.addOption(private$..ids)
+            self$.addOption(private$..itemsText)
             self$.addOption(private$..topN)
             self$.addOption(private$..run)
         }),
@@ -85,8 +68,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
         redownload = function() private$..redownload$value,
-        texts = function() private$..texts$value,
-        ids = function() private$..ids$value,
+        itemsText = function() private$..itemsText$value,
         topN = function() private$..topN$value,
         run = function() private$..run$value),
     private = list(
@@ -94,8 +76,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..prefix = NA,
         ..allowDownload = NA,
         ..redownload = NA,
-        ..texts = NA,
-        ..ids = NA,
+        ..itemsText = NA,
         ..topN = NA,
         ..run = NA)
 )
@@ -162,8 +143,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "texts",
-                    "ids"),
+                    "itemsText"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -177,8 +157,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "texts",
-                    "ids",
+                    "itemsText",
                     "topN"),
                 columns=list(
                     list(
@@ -207,8 +186,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "texts",
-                    "ids")))
+                    "itemsText")))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="info",
@@ -243,8 +221,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param prefix .
 #' @param allowDownload .
 #' @param redownload .
-#' @param texts .
-#' @param ids .
+#' @param itemsText .
 #' @param topN .
 #' @param run .
 #' @return A results object containing:
@@ -271,21 +248,16 @@ semsim <- function(
     prefix = "",
     allowDownload = FALSE,
     redownload = FALSE,
-    texts,
-    ids = NULL,
+    itemsText = "",
     topN = 10,
     run = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
-    if ( ! missing(texts)) texts <- jmvcore::resolveQuo(jmvcore::enquo(texts))
-    if ( ! missing(ids)) ids <- jmvcore::resolveQuo(jmvcore::enquo(ids))
     if (missing(data))
         data <- jmvcore::marshalData(
-            parent.frame(),
-            `if`( ! missing(texts), texts, NULL),
-            `if`( ! missing(ids), ids, NULL))
+            parent.frame())
 
 
     options <- semsimOptions$new(
@@ -293,8 +265,7 @@ semsim <- function(
         prefix = prefix,
         allowDownload = allowDownload,
         redownload = redownload,
-        texts = texts,
-        ids = ids,
+        itemsText = itemsText,
         topN = topN,
         run = run)
 

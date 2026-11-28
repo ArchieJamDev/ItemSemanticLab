@@ -26,9 +26,6 @@
             "Another run is downloading this model; waiting for it to finish.": [
                 "Otra ejecución está descargando este modelo; se espera a que termine."
             ],
-            "At least two item texts are needed to compare them.": [
-                "Se necesitan al menos dos textos de ítems para compararlos."
-            ],
             "Before you start": [
                 "Antes de empezar"
             ],
@@ -83,9 +80,6 @@
             "Heat map of the similarity": [
                 "Mapa de calor de la similitud"
             ],
-            "Identifiers (optional)": [
-                "Identificadores (opcional)"
-            ],
             "In cache": [
                 "En caché"
             ],
@@ -106,6 +100,9 @@
             ],
             "Item texts": [
                 "Textos de los ítems"
+            ],
+            "Item texts (one per line, as id: text)": [
+                "Textos de los ítems (uno por línea, como id: texto)"
             ],
             "Item texts of 70 IPIP items with their factor and keying, from psychTools - see data/README.md": [
                 "Textos de 70 ítems del IPIP con su factor y su dirección de puntuación, de psychTools - ver data/README.md"
@@ -164,11 +161,8 @@
             "R:": [
                 "R:"
             ],
-            "Rows without text ignored: %d": [
-                "Filas sin texto ignoradas: %d"
-            ],
-            "Select the variable that holds the item texts.": [
-                "Selecciona la variable que contiene los textos de los ítems."
+            "Repeated identifiers were made unique.": [
+                "Los identificadores repetidos se hicieron únicos."
             ],
             "Semantic model": [
                 "Modelo semántico"
@@ -220,6 +214,9 @@
             ],
             "Vector dimension:": [
                 "Dimensión del vector:"
+            ],
+            "Write at least two items in the editor, one per line, as \"id: text\".": [
+                "Escribe al menos dos ítems en el editor, uno por línea, como «id: texto»."
             ]
         }
     }
