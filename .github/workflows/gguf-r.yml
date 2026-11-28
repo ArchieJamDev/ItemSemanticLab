@@ -1,0 +1,101 @@
+name: R-only similarity matrices (llamaR / GGUF)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/similitudes_llamar.R"
+      - "scripts/convert_to_gguf.sh"
+      - ".github/workflows/gguf-r.yml"
+
+permissions:
+  contents: read
+
+env:
+  MODELS: >-
+    sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+    sentence-transformers/all-MiniLM-L6-v2
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Get llama.cpp converter
+        run: git clone --depth 1 https://github.com/ggml-org/llama.cpp
+      - name: Install converter dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install huggingface_hub sentence-transformers
+      - name: Convert models to GGUF
+        run: bash scripts/convert_to_gguf.sh gguf $MODELS
+      - name: Python reference matrices for the same models
+        run: |
+          python - <<'EOF'
+          import csv, os
+          from sentence_transformers import SentenceTransformer
+          os.makedirs("ref", exist_ok=True)
+          spi = list(csv.DictReader(open("items/items_spi.csv", encoding="utf-8")))
+          cpc = list(csv.DictReader(open("items/items_cpc12r.csv", encoding="utf-8")))
+          def save(m, ids_a, ids_b, f):
+              with open(f"ref/{f}", "w", newline="", encoding="utf-8") as h:
+                  w = csv.writer(h); w.writerow([""] + ids_b)
+                  for i, row in zip(ids_a, m): w.writerow([i] + [f"{x:.6f}" for x in row])
+          for hf in os.environ["MODELS"].split():
+              s = hf.split("/")[-1]; mdl = SentenceTransformer(hf)
+              enc = lambda t: mdl.encode(t, normalize_embeddings=True)
+              e = enc([r["text"] for r in spi]); ids = [r["id"] for r in spi]
+              save(e @ e.T, ids, ids, f"PY_sim_spi_en_{s}.csv")
+              en = enc([r["text_en"] for r in cpc]); de = enc([r["text_de"] for r in cpc]); ids = [r["id"] for r in cpc]
+              save(en @ en.T, ids, ids, f"PY_sim_cpc12r_en_{s}.csv")
+              save(en @ de.T, ids, ids, f"PY_sim_cpc12r_en-de_{s}.csv")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gguf-models
+          path: gguf/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-reference
+          path: ref/
+          retention-days: 7
+
+  r-embed:
+    needs: convert
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gguf-models
+          path: gguf
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-reference
+          path: output
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install llamaR (CRAN binary)
+        shell: Rscript {0}
+        run: |
+          install.packages("llamaR", type = "binary")
+          library(llamaR); print(packageVersion("llamaR"))
+      - name: Compute similarity matrices in R
+        run: Rscript scripts/similitudes_llamar.R gguf output
+      - name: Print results to the log (base64 tar.gz between markers)
+        if: always()
+        shell: bash
+        run: |
+          echo "===BEGIN_RESULTS==="
+          tar -czf - -C output . | base64 -w 76
+          echo
+          echo "===END_RESULTS==="
