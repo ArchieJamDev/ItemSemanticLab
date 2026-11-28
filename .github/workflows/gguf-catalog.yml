@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "models/candidates.tsv"
-      - "scripts/build_models.py"
-      - "scripts/convert_patched.py"
-      - "scripts/similitudes_edgemodelr.R"
+      - "data-raw/candidates.tsv"
+      - "data-raw/build_models.py"
+      - "data-raw/convert_patched.py"
+      - "data-raw/similitudes_edgemodelr.R"
       - ".github/workflows/gguf-catalog.yml"
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
           pip install huggingface_hub "sentence-transformers>=3" "transformers>=4.51"
           pip install -U "protobuf>=5.26"
       - name: Build GGUF candidates and Python references
-        run: python scripts/build_models.py gguf ref
+        run: python data-raw/build_models.py gguf ref
       - uses: actions/upload-artifact@v4
         with:
           name: gguf-models
@@ -67,7 +67,7 @@ jobs:
           install.packages("edgemodelr", type = "binary")
           print(packageVersion("edgemodelr"))
       - name: Compute similarity matrices in R
-        run: Rscript scripts/similitudes_edgemodelr.R gguf output
+        run: Rscript data-raw/similitudes_edgemodelr.R gguf output
       - name: Print results to the log (base64 tar.gz between markers)
         if: always()
         shell: bash

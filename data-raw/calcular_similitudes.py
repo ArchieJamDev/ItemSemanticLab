@@ -1,7 +1,7 @@
 """
 ItemSemanticLab prototype: sentence-embedding similarity matrices for scale items.
 
-Reads the item files in items/ and writes cosine-similarity matrices (k x k)
+reads the item files in data/ and writes cosine-similarity matrices (k x k)
 to output/, one per instrument, language and model:
 
   sim_<instrument>_<lang>_<model>.csv     within-language similarity
@@ -19,7 +19,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ITEMS = os.path.join(ROOT, "items")
+ITEMS = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "output")
 os.makedirs(OUT, exist_ok=True)
 
@@ -50,8 +50,8 @@ def embed(model, texts):
 
 
 def main():
-    spi = read_items("items_spi.csv")
-    cpc = read_items("items_cpc12r.csv")
+    spi = read_items("itemsemanticlab_spi.csv")
+    cpc = read_items("itemsemanticlab_cpc12r.csv")
     log = []
     for short, hf_id, multilingual in MODELS:
         try:

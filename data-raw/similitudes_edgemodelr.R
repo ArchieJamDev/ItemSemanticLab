@@ -1,13 +1,13 @@
 # ItemSemanticLab prototype: item similarity matrices computed in R only (edgemodelr / llama.cpp).
-# Reads <gguf_dir>/manifest.csv (file, prefix) written by scripts/build_models.py.
-# Usage: Rscript scripts/similitudes_edgemodelr.R <gguf_dir> <out_dir>
+# Reads <gguf_dir>/manifest.csv (file, prefix) written by data-raw/build_models.py.
+# Usage: Rscript data-raw/similitudes_edgemodelr.R <gguf_dir> <out_dir>
 args <- commandArgs(trailingOnly = TRUE)
 gguf_dir <- args[1]; out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 suppressPackageStartupMessages(library(edgemodelr))
 
-spi <- read.csv("items/items_spi.csv", encoding = "UTF-8")
-cpc <- read.csv("items/items_cpc12r.csv", encoding = "UTF-8")
+spi <- read.csv("data/itemsemanticlab_spi.csv", encoding = "UTF-8")
+cpc <- read.csv("data/itemsemanticlab_cpc12r.csv", encoding = "UTF-8")
 man <- read.csv(file.path(gguf_dir, "manifest.csv"), encoding = "UTF-8",
                 colClasses = "character", na.strings = character())
 man <- man[man$status == "ok", ]

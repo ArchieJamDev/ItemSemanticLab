@@ -1,0 +1,15 @@
+{
+  "title": "ItemSemanticLab: A jamovi Module for the Semantic Similarity of Scale Items",
+  "creators": [
+    {
+      "name": "Chacón Chacón, Arquímedes De León",
+      "orcid": "0000-0002-7014-7513",
+      "affiliation": "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    }
+  ],
+  "description": "An open-source jamovi module that computes the semantic similarity of scale items with sentence-embedding models that run locally, and relates it to residual correlations of a confirmatory factor analysis and to differential item functioning, pairing every result with plain-language interpretation and educational support in English and Spanish.",
+  "keywords": ["jamovi", "Semantic Similarity", "Sentence Embeddings", "Psychometrics", "Local Dependence", "Differential Item Functioning", "Open Science"],
+  "license": "gpl-3.0",
+  "upload_type": "software",
+  "version": "0.1.0"
+}

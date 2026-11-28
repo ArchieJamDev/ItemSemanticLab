@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "scripts/similitudes_llamar.R"
-      - "scripts/convert_to_gguf.sh"
+      - "data-raw/similitudes_llamar.R"
+      - "data-raw/convert_to_gguf.sh"
       - ".github/workflows/gguf-r.yml"
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           pip install huggingface_hub "sentence-transformers>=3" "transformers>=4.51"
           pip install -U "protobuf>=5.26"
       - name: Convert models to GGUF
-        run: bash scripts/convert_to_gguf.sh gguf $MODELS
+        run: bash data-raw/convert_to_gguf.sh gguf $MODELS
       - name: Download decoder-type embedding model (official GGUF)
         run: |
           python -c "from huggingface_hub import hf_hub_download as d; d('Qwen/Qwen3-Embedding-0.6B-GGUF', 'Qwen3-Embedding-0.6B-Q8_0.gguf', local_dir='gguf')"
@@ -47,8 +47,8 @@ jobs:
           import csv, os
           from sentence_transformers import SentenceTransformer
           os.makedirs("ref", exist_ok=True)
-          spi = list(csv.DictReader(open("items/items_spi.csv", encoding="utf-8")))
-          cpc = list(csv.DictReader(open("items/items_cpc12r.csv", encoding="utf-8")))
+          spi = list(csv.DictReader(open("data/itemsemanticlab_spi.csv", encoding="utf-8")))
+          cpc = list(csv.DictReader(open("data/itemsemanticlab_cpc12r.csv", encoding="utf-8")))
           def save(m, ids_a, ids_b, f):
               with open(f"ref/{f}", "w", newline="", encoding="utf-8") as h:
                   w = csv.writer(h); w.writerow([""] + ids_b)
@@ -99,7 +99,7 @@ jobs:
           f <- ls("package:edgemodelr"); print(f)
           for (fn in grep("embed|load|context", f, value = TRUE)) { cat(fn, ": "); print(names(formals(get(fn)))) }
       - name: Compute similarity matrices in R
-        run: Rscript scripts/similitudes_llamar.R gguf output
+        run: Rscript data-raw/similitudes_llamar.R gguf output
       - name: Print results to the log (base64 tar.gz between markers)
         if: always()
         shell: bash

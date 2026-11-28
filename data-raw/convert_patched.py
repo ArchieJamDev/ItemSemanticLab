@@ -8,7 +8,7 @@ stops with "BPE pre-tokenizer was not recognized". This wrapper:
   * otherwise retries the WordPiece path with the default pre-tokenizer.
 Weights are converted unchanged (no position-embedding offset, as in the original BERT model).
 
-Usage: python scripts/convert_patched.py <llama.cpp dir> <converter args...>
+Usage: python data-raw/convert_patched.py <llama.cpp dir> <converter args...>
 """
 import json, sys
 from pathlib import Path

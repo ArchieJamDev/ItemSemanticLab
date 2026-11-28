@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Converts sentence-transformers models to GGUF (f16) with llama.cpp's converter.
-# Usage: scripts/convert_to_gguf.sh <out_dir> <hf_id> [<hf_id> ...]
+# Usage: data-raw/convert_to_gguf.sh <out_dir> <hf_id> [<hf_id> ...]
 set -euo pipefail
 out="$1"; shift
 mkdir -p "$out"

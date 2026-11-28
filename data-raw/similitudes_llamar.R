@@ -1,12 +1,12 @@
 # ItemSemanticLab prototype: item similarity matrices computed in R only (llamaR / llama.cpp).
-# Usage: Rscript scripts/similitudes_llamar.R <gguf_dir> <out_dir>
+# Usage: Rscript data-raw/similitudes_llamar.R <gguf_dir> <out_dir>
 args <- commandArgs(trailingOnly = TRUE)
 gguf_dir <- args[1]; out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 suppressPackageStartupMessages(library(llamaR))
 
-spi <- read.csv("items/items_spi.csv", encoding = "UTF-8")
-cpc <- read.csv("items/items_cpc12r.csv", encoding = "UTF-8")
+spi <- read.csv("data/itemsemanticlab_spi.csv", encoding = "UTF-8")
+cpc <- read.csv("data/itemsemanticlab_cpc12r.csv", encoding = "UTF-8")
 
 desc <- function(v) sprintf("len=%d, NA=%d, zeros=%d, range=[%.4f, %.4f]", length(v),
                             sum(is.na(v)), sum(v == 0, na.rm = TRUE),

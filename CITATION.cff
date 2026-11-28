@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "ItemSemanticLab: A jamovi Module for the Semantic Similarity of Scale Items"
+message: >
+  If you use ItemSemanticLab in your research, please cite the software using
+  the metadata below, and cite the embedding models and the methods it
+  implements as listed in docs/Bibliography.md.
+type: software
+authors:
+  - family-names: "Chacón Chacón"
+    given-names: "Arquímedes De León"
+    affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    orcid: "https://orcid.org/0000-0002-7014-7513"
+repository-code: "https://github.com/ArchieJamDev/ItemSemanticLab"
+license: "GPL-3.0-or-later"
+version: "0.1.0"
+abstract: >
+  ItemSemanticLab is an open-source jamovi module that computes the semantic
+  similarity of scale items with sentence-embedding models that run locally,
+  and relates it to residual correlations of a confirmatory factor analysis
+  and to differential item functioning, pairing every result with
+  plain-language interpretation and educational support in English and
+  Spanish.
+keywords:
+  - jamovi
+  - Semantic Similarity
+  - Sentence Embeddings
+  - Psychometrics
+  - Local Dependence
+  - Differential Item Functioning
+  - Open Science
+language: en

@@ -1,12 +1,12 @@
 """Builds Q8_0 GGUF candidates and Python reference matrices for each model.
 
-For every model in models/candidates.tsv:
+For every model in data-raw/candidates.tsv:
   1. download the original (pinned to its current commit, weights + tokenizer only),
   2. convert it to GGUF Q8_0 with llama.cpp (or fetch the official GGUF),
   3. compute reference similarity matrices with sentence-transformers,
   4. record file, size, SHA-256, source commit and declared license in gguf/manifest.csv.
 
-Usage: python scripts/build_models.py <gguf_dir> <ref_dir>
+Usage: python data-raw/build_models.py <gguf_dir> <ref_dir>
 """
 import csv, hashlib, os, shutil, subprocess, sys, traceback
 from huggingface_hub import HfApi, hf_hub_download, snapshot_download
@@ -15,9 +15,9 @@ gguf_dir, ref_dir = sys.argv[1], sys.argv[2]
 os.makedirs(gguf_dir, exist_ok=True); os.makedirs(ref_dir, exist_ok=True)
 api = HfApi()
 
-spi = list(csv.DictReader(open("items/items_spi.csv", encoding="utf-8")))
-cpc = list(csv.DictReader(open("items/items_cpc12r.csv", encoding="utf-8")))
-models = list(csv.DictReader(open("models/candidates.tsv", encoding="utf-8"), delimiter="\t"))
+spi = list(csv.DictReader(open("data/itemsemanticlab_spi.csv", encoding="utf-8")))
+cpc = list(csv.DictReader(open("data/itemsemanticlab_cpc12r.csv", encoding="utf-8")))
+models = list(csv.DictReader(open("data-raw/candidates.tsv", encoding="utf-8"), delimiter="\t"))
 
 KEEP = ["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*", "sentencepiece*",
         "1_Pooling/*", "2_Dense/*", "2_Normalize/*", "3_Normalize/*"]
@@ -66,7 +66,7 @@ for m in models:
             has_st = any(f.endswith(".safetensors") and "/" not in f for f in files)
             keep = KEEP if has_st else KEEP + ["pytorch_model.bin"]
             local = snapshot_download(hf_id, revision=commit, local_dir=f"hf/{short}", allow_patterns=keep)
-            subprocess.run([sys.executable, "scripts/convert_patched.py", "llama.cpp", local,
+            subprocess.run([sys.executable, "data-raw/convert_patched.py", "llama.cpp", local,
                             "--outtype", "q8_0", "--outfile", out], check=True)
             dim = reference(local, prefix, short)
             shutil.rmtree(local, ignore_errors=True)

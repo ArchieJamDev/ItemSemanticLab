@@ -1,0 +1,23 @@
+# jamovi / R build files
+# ES: Archivos de compilación de jamovi / R
+*.jmo
+build/
+dist/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+.cache/
+Rplots.pdf
+
+# Local model files and outputs of the data-raw scripts
+# ES: Archivos de modelos locales y salidas de los scripts de data-raw
+gguf/
+output/
+__pycache__/
+
+# Operating-system files
+# ES: Archivos del sistema operativo
+.DS_Store
+Thumbs.db
