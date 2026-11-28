@@ -47,7 +47,7 @@ msgstr "Acerca del modelo elegido"
 msgid "Activate calculations"
 msgstr "Activar cálculos"
 
-#: semsim/ui[1][0][1]/factors.addButton
+#: semsim/ui[1][0][0]/factors.addButton
 msgid "Add New Factor"
 msgstr "Agregar un factor"
 
@@ -165,7 +165,7 @@ msgstr "Volver a descargar el modelo"
 msgid "Download: %.1f s"
 msgstr "Descarga: %.1f s"
 
-#: semsim/ui[1][0][1]/factors.template/blockList.ghostText
+#: semsim/ui[1][0][0]/factors.template/blockList.ghostText
 msgid "drag variables here"
 msgstr "arrastra las variables aquí"
 
@@ -193,6 +193,14 @@ msgstr "Factor 1"
 #: semsim/results/pairs.columns.title
 msgid "Factors"
 msgstr "Factores"
+
+#: semsim/options/factors.title
+msgid "Factors and items"
+msgstr "Factores e ítems"
+
+#: semsim/ui[1][0][0].label
+msgid "Factors and Items"
+msgstr "Factores e ítems"
 
 #: semsim/results/status.columns.title
 msgid "Folder"
@@ -269,8 +277,6 @@ msgid ""
 "the item id and its factor - see data/README.md"
 msgstr "Textos de los ítems de la Compound PsyCap Scale revisada, en inglés y alemán, con el id del ítem y su factor - ver data/README.md"
 
-#: semsim/options/vars.title
-#: semsim/ui[1][0][0].label
 #: semsim/results/groups.columns.title
 msgid "Items"
 msgstr "Ítems"
@@ -499,19 +505,11 @@ msgstr "El valor p sale de barajar las etiquetas de factor entre los ítems (200
 msgid "The SHA-256 does not match; the downloaded file was deleted."
 msgstr "El SHA-256 no coincide; se borró el archivo descargado."
 
-#: semsim/options/factors.title
-msgid "Theoretical structure"
-msgstr "Estructura teórica"
-
-#: semsim/ui[1][0][1].label
-msgid "Theoretical Structure"
-msgstr "Estructura teórica"
-
 #: R/shared-helpers.R
 msgid ""
 "There are %d texts without a name and no item left for them. Add the items "
-"to the \"Items\" box or give each text a name."
-msgstr "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a la caja «Ítems» o ponle nombre a cada texto."
+"to the factors or give each text a name."
+msgstr "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
 
 #: R/shared-helpers.R
 msgid "These items have more than one text: %s."
@@ -522,14 +520,12 @@ msgid "These items have no text: %s."
 msgstr "Estos ítems no tienen texto: %s."
 
 #: R/shared-helpers.R
-msgid "These names in the editor are not in the \"Items\" box: %s."
-msgstr "Estos nombres del editor no están en la caja «Ítems»: %s."
+msgid "These names in the editor are not among the items of the factors: %s."
+msgstr "Estos nombres del editor no están entre los ítems de los factores: %s."
 
 #: R/semsim.b.R
-msgid ""
-"This comparison needs at least two factors, each with items, in "
-"\"Theoretical Structure\" (and the items in \"Items\")."
-msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems, en «Estructura teórica» (y los ítems en «Ítems»)."
+msgid "This comparison needs at least two factors, each with items."
+msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems."
 
 #: R/texts.R
 msgid "This model is not hosted yet."

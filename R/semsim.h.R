@@ -10,7 +10,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             allowDownload = FALSE,
             redownload = FALSE,
-            vars = NULL,
             factors = list(
                 list(label="Factor 1", vars=list())),
             itemsText = "",
@@ -24,7 +23,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package="ItemSemanticLab",
                 name="semsim",
-                requiresData=TRUE,
+                requiresData=FALSE,
                 ...)
 
             private$..model <- jmvcore::OptionList$new(
@@ -48,16 +47,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "redownload",
                 redownload,
                 default=FALSE)
-            private$..vars <- jmvcore::OptionVariables$new(
-                "vars",
-                vars,
-                suggested=list(
-                    "continuous",
-                    "ordinal",
-                    "nominal"),
-                permitted=list(
-                    "numeric",
-                    "factor"))
             private$..factors <- jmvcore::OptionArray$new(
                 "factors",
                 factors,
@@ -121,7 +110,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
             self$.addOption(private$..redownload)
-            self$.addOption(private$..vars)
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
             self$.addOption(private$..topN)
@@ -136,7 +124,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
         redownload = function() private$..redownload$value,
-        vars = function() private$..vars$value,
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
         topN = function() private$..topN$value,
@@ -150,7 +137,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..prefix = NA,
         ..allowDownload = NA,
         ..redownload = NA,
-        ..vars = NA,
         ..factors = NA,
         ..itemsText = NA,
         ..topN = NA,
@@ -226,7 +212,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Link between the variables and the texts",
                 rows=0,
                 clearWith=list(
-                    "vars",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -268,7 +253,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "vars",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -312,7 +296,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "vars",
                     "factors",
                     "itemsText",
                     "topN",
@@ -355,7 +338,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "vars",
                     "factors",
                     "itemsText",
                     "seed"),
@@ -389,7 +371,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "vars",
+                    "factors",
                     "itemsText",
                     "cutoffType",
                     "cutoffValue"),
@@ -432,7 +414,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText",
-                    "vars")))
+                    "factors")))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="info",
@@ -456,18 +438,16 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'auto')
+                weightsSupport = 'na')
         }))
 
 #' Semantic Similarity
 #'
 #' 
-#' @param data .
 #' @param model .
 #' @param prefix .
 #' @param allowDownload .
 #' @param redownload .
-#' @param vars .
 #' @param factors .
 #' @param itemsText .
 #' @param topN .
@@ -500,12 +480,10 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' @export
 semsim <- function(
-    data,
     model = "e5small",
     prefix = "",
     allowDownload = FALSE,
     redownload = FALSE,
-    vars,
     factors = list(
                 list(label="Factor 1", vars=list())),
     itemsText = "",
@@ -519,19 +497,12 @@ semsim <- function(
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
-    if ( ! missing(vars)) vars <- jmvcore::resolveQuo(jmvcore::enquo(vars))
-    if (missing(data))
-        data <- jmvcore::marshalData(
-            parent.frame(),
-            `if`( ! missing(vars), vars, NULL))
-
 
     options <- semsimOptions$new(
         model = model,
         prefix = prefix,
         allowDownload = allowDownload,
         redownload = redownload,
-        vars = vars,
         factors = factors,
         itemsText = itemsText,
         topN = topN,

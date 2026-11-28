@@ -1,5 +1,5 @@
-PRUEBA DE LAS CAJAS DE ITEMS Y DE FACTORES  (datos SIMULADOS)
-==============================================================
+PRUEBA DE LAS CAJAS DE FACTORES E ITEMS  (datos SIMULADOS)
+===========================================================
 
 *** Estos datos son SINTETICOS: 300 personas simuladas con semilla fija. No son
     respuestas reales y no sirven para ninguna conclusion sustantiva. ***
@@ -11,6 +11,11 @@ Archivos de esta carpeta
 - cpc12r_texts_de.txt            : los mismos 12 textos en aleman.
 - (el script que los genera esta en el repositorio: data-raw/make_test_data.R)
 
+Como funciona la carga de items
+Ya no hay una caja "Items" aparte: los items se arrastran directamente a las cajas de
+FACTORES ("Factors and Items"). Si la escala no es dimensional, se usa un solo factor.
+Los items del analisis son los de las cajas, factor por factor y en el orden de cada caja.
+
 Pasos
 1. Abre jamovi y carga el archivo de respuestas:
    menu (tres rayas) > Open > This PC > cpc12r_SYNTHETIC_responses.csv.
@@ -20,24 +25,21 @@ Pasos
    En "Semantic model" debe decir "In cache" (el modelo multilingual-e5-small ya esta
    descargado en tu PC).
 
-3. Caja "Items": selecciona las 12 columnas Ho1 ... Op3 en la lista de variables
-   (clic en Ho1, Mayus + clic en Op3) y arrastralas a "Items" (o usa la flecha).
-   NO arrastres age ni sex.
-
-4. "Theoretical Structure" (factores). Cada factor es una caja:
+3. Cajas de factores (a la derecha de la lista de variables). Cada factor es una caja:
      Factor 1  ->  cambia el nombre a  Hope        y arrastra  Ho1, Ho2, Ho3
      Add New Factor -> Efficacy    : Ef1, Ef2, Ef3
      Add New Factor -> Resilience  : Re1, Re2, Re3
      Add New Factor -> Optimism    : Op1, Op2, Op3
+   (No arrastres age ni sex.)
 
-5. Textos: abre cpc12r_texts_en.txt con el Bloc de notas, selecciona todo (Ctrl+A),
+4. Textos: abre cpc12r_texts_en.txt con el Bloc de notas, selecciona todo (Ctrl+A),
    copia (Ctrl+C) y pega (Ctrl+V) en el editor de "Item texts".
    Cada linea empieza con el id del item, asi se vincula por NOMBRE:
      Ho1: If I should find myself in a jam, I could think of many ways to get out of it.
      Ho2: Right now, I see myself as being pretty successful.
      ...
 
-6. Pulsa "Activate calculations" (o Ctrl + Mayus + Enter dentro del editor).
+5. Pulsa "Activate calculations" (o Ctrl + Mayus + Enter dentro del editor).
    Tarda unos 10 a 20 segundos la primera vez.
 
 Que debe verse
@@ -51,6 +53,12 @@ Que debe verse
   la diferencia es pequena pero p (permutacion) = 0,007 con la semilla 1234.
 - Mapa de calor ordenado por grupos y dendrograma.
 
+Para probar una escala NO dimensional (un solo factor)
+- Deja un solo factor ("Factor 1") y arrastra las 12 columnas Ho1 ... Op3 en el orden en
+  que quieras. Los items se vinculan igual (por nombre).
+- Debe verse todo igual salvo "Similarity within and between factors", que explica que
+  necesita al menos dos factores, y los pares ya no se marcan como "Within" o "Between".
+
 Para probar el umbral (en las opciones, debajo del editor)
 - Cutoff = "Cosine value" y Cutoff value = 0,90: los pares listados son los de coseno >= 0,90
   y "Groups of near-redundant items" muestra tres grupos de dos items:
@@ -62,11 +70,13 @@ Para probar el umbral (en las opciones, debajo del editor)
 Para probar los errores del vinculo
 - Borra una linea del editor: sale "These items have no text: ..." en la tabla de vinculo y,
   al calcular, como error.
-- Cambia "Ho1:" por "Zz:" en una linea: sale "These names in the editor are not in the
-  "Items" box: Zz."
+- Cambia "Ho1:" por "Zz:" en una linea: sale "These names in the editor are not among the
+  items of the factors: Zz."
 - Quita los nombres de todas las lineas (deja solo el texto): se vinculan por POSICION en el
-  orden de la caja Items.
+  orden de los items en los factores (Hope primero, luego Efficacy, y asi).
 
-Modo solo textos
-- Vacia la caja "Items" (y deja los factores vacios): cada linea es un item y su nombre es solo
-  una etiqueta; no hay comparacion dentro / entre factores.
+Modo solo textos (sin base de datos)
+- Vacia todas las cajas de factores (que no quede ninguna variable): cada linea es un item y
+  su nombre es solo una etiqueta (las lineas sin nombre se llaman "Item 1", "Item 2"...). Sirve
+  para ver la similitud de unos textos sin respuestas; no hay factores, ni comparacion dentro y
+  entre factores, ni enlace psicometrico.

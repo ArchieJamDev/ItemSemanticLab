@@ -41,17 +41,20 @@ sin Python ni claves de API.
 **Sección «Datos»** (desplegable). El módulo trabaja con la **base de datos de jamovi** (columnas de ítems,
 edad, sexo, etc.); no se pega ni se reescribe nada de ella.
 - **Lista de variables** de la base (a la izquierda, como en los demás módulos de la suite).
-- **Caja «Items»** (como en EGAnetLab): el usuario arrastra aquí las columnas de respuesta de la escala. El
-  orden de esta caja es el «mismo orden» con que se vinculan los textos que no llevan nombre.
-- **Cajas de factores («Theoretical structure»)**, opcionales (decidido, como en el AFC de jamovi y en
-  EGAnetLab): el usuario crea uno o más factores y arrastra a cada caja los ítems que lo componen. Sirven para
-  comparar la similitud dentro y entre factores y para el AFC del enlace psicométrico.
+- **Cajas de factores («Factors and Items»)** (decidido por Archie: no hay una caja de ítems aparte, porque
+  los ítems se cargan después en los factores): el usuario crea uno o más factores, como en el AFC de jamovi y en
+  EGAnetLab, y arrastra a cada caja las columnas de respuesta de ese factor. **Si la escala no es dimensional, se
+  usa un solo factor.** Los ítems del análisis son los de las cajas, factor por factor y en el orden de cada
+  caja; ese es el «mismo orden» con que se vinculan los textos que no llevan nombre. Los factores sirven
+  para comparar la similitud dentro y entre factores (con dos o más) y para el AFC del enlace psicométrico.
 - **Caja «Negatively worded items»** (propuesta, como en EGAnetLab; pendiente de construir): los ítems
   invertidos, para leer bien la similitud frente a las correlaciones residuales.
+- Con **un solo factor** no hay «dentro frente a entre factores»: esa tabla lo dice y los pares no se marcan
+  como dentro o entre.
 - **Variable de agrupación** (para el DIF): una variable de la base, por ejemplo sexo, grupo de edad o idioma.
 - **Textos de los ítems** (editor, una línea por ítem). Se vinculan con las variables así:
-  1. Si la línea es `nombre: texto` y `nombre` es una de las variables de las cajas, se vincula **por nombre**
-     (no importa el orden).
+  1. Si la línea es `nombre: texto` y `nombre` es una de las variables de las cajas de factores, se vincula
+     **por nombre** (no importa el orden).
   2. Si la línea no lleva nombre, se vincula **por posición**: la n-ésima línea sin nombre corresponde a la
      n-ésima variable (en el orden de las cajas) que aún no tiene texto.
   3. El módulo comprueba el vínculo y lo muestra en una tabla («variable, texto, cómo se vinculó»). Si falta un
@@ -59,9 +62,12 @@ edad, sexo, etc.); no se pega ni se reescribe nada de ella.
      dice exactamente qué falta, sin adivinar.
   4. Un botón del editor «Rellenar con los nombres de las variables» escribe `nombre: ` en las líneas, en el
      orden de las cajas, para que el usuario solo complete los textos.
-- **Sin base de datos con respuestas** (solo se quiere la similitud de unos textos): las cajas de factores se
-  pueden dejar vacías y los textos se escriben como `id: texto`; los ids son solo etiquetas. En ese modo no hay
-  comparación dentro y entre factores ni enlace psicométrico (se avisa en el informe).
+- **Modo sin base de datos** (decidido): si ninguna caja de factores tiene variables, el módulo calcula solo
+  con los textos: cada línea es un ítem y el nombre que lleve (`id: texto`) es solo una etiqueta; las líneas sin
+  nombre se llaman «Ítem 1», «Ítem 2»… Sirve para ver la similitud de unos textos aunque no haya respuestas, pero
+  entonces no hay factores, ni comparación dentro y entre factores, ni enlace psicométrico (las tablas
+  correspondientes lo explican). En cuanto se arrastra una variable a un factor, el modo cambia a «con base de
+  datos» y todas las líneas deben vincularse a variables.
 - **Umbral para los pares** (decidido): una opción del módulo que fija el usuario, sin valor impuesto: tipo
   (valor del coseno o porcentaje superior) y valor. Mientras esté vacío no se marca ningún par; solo se listan
   los N más similares.

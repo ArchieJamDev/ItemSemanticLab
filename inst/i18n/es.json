@@ -131,6 +131,12 @@
             "Factors": [
                 "Factores"
             ],
+            "Factors and items": [
+                "Factores e ítems"
+            ],
+            "Factors and Items": [
+                "Factores e ítems"
+            ],
             "Folder": [
                 "Carpeta"
             ],
@@ -338,14 +344,8 @@
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
             ],
-            "Theoretical structure": [
-                "Estructura teórica"
-            ],
-            "Theoretical Structure": [
-                "Estructura teórica"
-            ],
-            "There are %d texts without a name and no item left for them. Add the items to the \"Items\" box or give each text a name.": [
-                "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a la caja «Ítems» o ponle nombre a cada texto."
+            "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
+                "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
             ],
             "These items have more than one text: %s.": [
                 "Estos ítems tienen más de un texto: %s."
@@ -353,11 +353,11 @@
             "These items have no text: %s.": [
                 "Estos ítems no tienen texto: %s."
             ],
-            "These names in the editor are not in the \"Items\" box: %s.": [
-                "Estos nombres del editor no están en la caja «Ítems»: %s."
+            "These names in the editor are not among the items of the factors: %s.": [
+                "Estos nombres del editor no están entre los ítems de los factores: %s."
             ],
-            "This comparison needs at least two factors, each with items, in \"Theoretical Structure\" (and the items in \"Items\").": [
-                "Esta comparación necesita al menos dos factores, cada uno con ítems, en «Estructura teórica» (y los ítems en «Ítems»)."
+            "This comparison needs at least two factors, each with items.": [
+                "Esta comparación necesita al menos dos factores, cada uno con ítems."
             ],
             "This model is not hosted yet.": [
                 "Este modelo aún no está alojado."

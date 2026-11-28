@@ -33,13 +33,7 @@ children:
         stretchFactor: 1
         children:
           - type: TargetLayoutBox
-            label: Items
-            children:
-              - type: VariablesListBox
-                name: vars
-                isTarget: true
-          - type: TargetLayoutBox
-            label: Theoretical Structure
+            label: Factors and Items
             children:
               - type: ListBox
                 name: factors

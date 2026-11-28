@@ -358,8 +358,8 @@
 # -----------------------------------------------------------------------------
 # .is_link_items()
 #
-# Input: x - the text of the item editor; vars - the variables of the "Items"
-#   box, in order; template - the translated template of the automatic
+# Input: x - the text of the item editor; vars - the items of the factor boxes,
+#   in order; template - the translated template of the automatic
 #   identifier.
 # Output: list(items, problems). `items` has one row per item (variable, text,
 #   how), in the order of the box (or of the lines when there are no
@@ -448,18 +448,34 @@
 .is_link_message <- function(problems, .) {
     msg <- character()
     if (!is.null(problems$unknown))
-        msg <- c(msg, sprintf(.("These names in the editor are not in the \"Items\" box: %s."),
+        msg <- c(msg, sprintf(.("These names in the editor are not among the items of the factors: %s."),
                               paste(problems$unknown, collapse = ", ")))
     if (!is.null(problems$repeated))
         msg <- c(msg, sprintf(.("These items have more than one text: %s."),
                               paste(problems$repeated, collapse = ", ")))
     if (!is.null(problems$extra))
-        msg <- c(msg, sprintf(.("There are %d texts without a name and no item left for them. Add the items to the \"Items\" box or give each text a name."),
+        msg <- c(msg, sprintf(.("There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name."),
                               problems$extra))
     if (!is.null(problems$missing))
         msg <- c(msg, sprintf(.("These items have no text: %s."),
                               paste(problems$missing, collapse = ", ")))
     paste(msg, collapse = " ")
+}
+
+# -----------------------------------------------------------------------------
+# .is_factor_variables()
+# The items of the analysis: the variables of the factor boxes, factor by factor
+# and in the order of each box, each one once (a variable that is in two boxes
+# stays with the first). This is the order in which texts without a name are
+# linked.
+# ES: Los ítems del análisis: las variables de las cajas de factores, factor
+# por factor y en el orden de cada caja, cada una una vez (una variable que
+# está en dos cajas se queda en la primera). Es el orden en que se vinculan los
+# textos sin nombre.
+# -----------------------------------------------------------------------------
+.is_factor_variables <- function(factors) {
+    vars <- as.character(unlist(lapply(factors, function(f) as.character(f$vars))))
+    unique(vars[nzchar(vars)])
 }
 
 # -----------------------------------------------------------------------------

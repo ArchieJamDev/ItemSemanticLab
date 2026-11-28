@@ -107,3 +107,13 @@ test_that("the factor of every variable is the first box that holds it", {
     expect_equal(ItemSemanticLab:::.is_factor_of(c("Ho1", "Ef1", "Op1"), factors, "(none)"),
                  c("Hope", "Efficacy", "(none)"))
 })
+
+test_that("the items are the variables of the factor boxes, factor by factor, each once", {
+    factors <- list(list(label = "Hope", vars = c("Ho1", "Ho2")),
+                    list(label = "Efficacy", vars = c("Ef1", "Ho2", "Ef2")),
+                    list(label = "Empty", vars = character()))
+    expect_equal(ItemSemanticLab:::.is_factor_variables(factors), c("Ho1", "Ho2", "Ef1", "Ef2"))
+    expect_equal(ItemSemanticLab:::.is_factor_variables(list()), character())
+    expect_equal(ItemSemanticLab:::.is_factor_variables(
+        list(list(label = "Factor 1", vars = c("b", "a")))), c("b", "a"))
+})

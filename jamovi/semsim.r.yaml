@@ -61,7 +61,6 @@ items:
       type: Table
       rows: 0
       clearWith:
-        - vars
         - factors
         - itemsText
       columns:
@@ -98,7 +97,6 @@ items:
       clearWith:
         - model
         - prefix
-        - vars
         - factors
         - itemsText
       columns:
@@ -134,7 +132,6 @@ items:
       clearWith:
         - model
         - prefix
-        - vars
         - factors
         - itemsText
         - topN
@@ -170,7 +167,6 @@ items:
       clearWith:
         - model
         - prefix
-        - vars
         - factors
         - itemsText
         - seed
@@ -199,7 +195,7 @@ items:
       clearWith:
         - model
         - prefix
-        - vars
+        - factors
         - itemsText
         - cutoffType
         - cutoffValue
@@ -238,7 +234,7 @@ items:
         - model
         - prefix
         - itemsText
-        - vars
+        - factors
 
     - name: info
       title: Technical information

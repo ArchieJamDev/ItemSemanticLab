@@ -120,7 +120,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             #    editor. It is shown even before the model is ready.
             # ES: Vínculo entre las variables de la caja «Items» y los textos del
             # editor. Se muestra incluso antes de que el modelo esté listo.
-            linked  <- .is_link_items(self$options$itemsText, self$options$vars, .("Item %d"))
+            vars    <- .is_factor_variables(self$options$factors)
+            linked  <- .is_link_items(self$options$itemsText, vars, .("Item %d"))
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
             private$.fillLink(linked, problem, .)
 
@@ -185,15 +186,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
 
             # What else the matrix says (docs/DESIGN.md, additional results).
-            factor <- if (length(self$options$vars) > 0)
+            factor <- if (length(vars) > 0)
                 .is_factor_of(items$variable, self$options$factors, NA_character_)
             else rep(NA_character_, length(labels))
+            # With a single factor (a scale that is not dimensional) there is no
+            # within / between to compare.
+            # ES: Con un solo factor (escala no dimensional) no hay dentro / entre
+            # que comparar.
+            factor_cmp <- if (length(unique(stats::na.omit(factor))) >= 2) factor
+                          else rep(NA_character_, length(labels))
             cutoff <- .is_cutoff_value(S, self$options$cutoffType, self$options$cutoffValue)
             hc <- .is_cluster(S)
 
             private$.fillSummary(S, labels, factor, texts, .)
-            private$.fillPairs(S, labels, factor, texts, cutoff, .)
-            private$.fillWithinBetween(S, factor, .)
+            private$.fillPairs(S, labels, factor_cmp, texts, cutoff, .)
+            private$.fillWithinBetween(S, factor_cmp, .)
             private$.fillGroups(S, labels, cutoff, .)
 
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
@@ -251,7 +258,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             tbl <- self$results$withinBetween
             wb <- .is_within_between(S, factor, seed = self$options$seed)
             if (is.null(wb)) {
-                tbl$setNote("factors", .("This comparison needs at least two factors, each with items, in \"Theoretical Structure\" (and the items in \"Items\")."))
+                tbl$setNote("factors", .("This comparison needs at least two factors, each with items."))
                 return(invisible(NULL))
             }
             tbl$addRow(rowKey = 1, values = list(

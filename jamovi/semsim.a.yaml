@@ -5,9 +5,13 @@ menuGroup: Item Semantic Lab
 version: '0.1.0'
 jas: '1.2'
 
+# No `data` option: the module needs the names of the variables of the factor boxes,
+# never the values, and with no variable chosen (the texts-only mode) jmvcore
+# fails to read a data set without columns.
+# ES: Sin opción `data`: el módulo necesita los nombres de las variables de las
+# cajas de factores, nunca los valores, y sin ninguna variable (modo solo textos)
+# jmvcore falla al leer un conjunto de datos sin columnas.
 options:
-    - name: data
-      type: Data
 
     # Which embedding model computes the similarity. One model per
     # calculation: changing it clears the results and recalculates nothing
@@ -45,25 +49,13 @@ options:
       type: Bool
       default: false
 
-    # The items of the scale: the columns of the data set that hold the
-    # responses. The order of this box is the order in which the texts without a
-    # name are linked to the variables.
-    - name: vars
-      title: Items
-      type: Variables
-      suggested:
-        - continuous
-        - ordinal
-        - nominal
-      permitted:
-        - numeric
-        - factor
-
-    # Optional factors: every box holds the items of one factor, as in the CFA of
-    # jamovi and in EGAnetLab. Used to compare the similarity within and between
-    # factors.
+    # The factors and their items: every box holds the items (the response
+    # columns of the data set) of one factor, as in the CFA of jamovi and in
+    # EGAnetLab. A scale that is not dimensional is one factor. The items of the
+    # analysis are the items of the boxes, factor by factor, and that is the
+    # order in which the texts without a name are linked to the variables.
     - name: factors
-      title: Theoretical structure
+      title: Factors and items
       type: Array
       default:
         - label: Factor 1

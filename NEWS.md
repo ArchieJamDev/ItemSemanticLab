@@ -8,8 +8,8 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
 
 * First analysis: **Semantic Similarity** with a local embedding model, with items compared with the
   rest of the scale, a cutoff set by the user, pairs within and between factors (permutation test),
-  groups of near-redundant items, atypical items, shared words, and a dendrogram: "Items" and "Theoretical
-  Structure" boxes linked to the texts of an editor for the item
+  groups of near-redundant items, atypical items, shared words, and a dendrogram: factor boxes with the items ("Factors and Items") and
+  linked to the texts of an editor for the item
   texts (one per line, as `id: text`), model section
   (list, description, download), item by item matrix, most similar pairs and heat map
   (the psychometric link is still to come; see `docs/DESIGN.md`).
