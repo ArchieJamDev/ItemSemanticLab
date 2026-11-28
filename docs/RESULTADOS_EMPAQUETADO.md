@@ -8,7 +8,7 @@ Modelo: multilingual-e5-small Q8_0 (126,3 MB, SHA-256 `c7ee8051…b29425`), aloj
 
 El módulo mínimo funciona en jamovi: edgemodelr carga dentro de jamovi, el modelo se descarga una sola vez
 a la caché del usuario, se verifica con SHA-256 y la matriz coincide con la referencia (r = 0,99986).
-Hubo dos obstáculos, ambos resueltos, y quedan dos verificaciones pendientes (6 y 10).
+Hubo dos obstáculos, ambos resueltos, y queda pendiente solo la verificación 10 (Mac y Linux).
 
 ## Verificaciones
 
@@ -19,7 +19,7 @@ Hubo dos obstáculos, ambos resueltos, y quedan dos verificaciones pendientes (6
 | 3 | Ruta de `tools::R_user_dir()` dentro de jamovi | **Problema, resuelto.** El motor de jamovi no recibe `LOCALAPPDATA` y la función devuelve `/R/cache/R/ItemSemanticLab`, que Windows interpreta como `C:\R\cache\R\ItemSemanticLab`. Con la corrección (reconstruir `LOCALAPPDATA` desde `USERPROFILE`) la ruta es `C:/Users/Archie/AppData/Local/R/cache/R/ItemSemanticLab`, igual que en R normal. |
 | 4 | Casilla desmarcada | **Correcto.** Muestra "No descargado. Marque «Permitir descargar el modelo si no está en esta PC»." y no descarga nada. |
 | 5 | Casilla marcada | **Correcto.** Descargó 126,3 MB en 47,5 s, verificó el SHA-256 (coincide con `manifest.csv`) y renombró el `.part`. El mensaje "Descargando modelo (1.ª vez)…" y el hash quedan en "Información técnica". |
-| 6 | Cambiar una opción durante la descarga | **Pendiente de probar.** El código borra un `.part` previo al empezar y avisa de que lo encontró. |
+| 6 | Cambiar una opción durante la descarga | **Correcto, con una salvedad.** Se borró el modelo, se marcó la casilla y se cambió el prefijo (`query: ` a `query`) durante la descarga. jamovi lanzó una segunda ejecución que informó "Se encontró un .part de una descarga anterior incompleta (126,3 MB)", lo borró y descargó de nuevo (42,9 s); el SHA-256 coincidió y el archivo se renombró. Tiempo total 50,4 s. La matriz cambió ligeramente con el nuevo prefijo (por ejemplo H1–H2: 0,829 frente a 0,826). Salvedad: el `.part` ya tenía el tamaño completo, es decir, la primera ejecución seguía escribiendo cuando empezó la segunda (`download.file()` es bloqueante y jamovi solo interrumpe en los `checkpoint`). Ver hallazgo 5. |
 | 7 | Segunda ejecución | **Correcto.** No descarga. La primera carga tardó 3,5 a 4,5 s; las siguientes reutilizan el contexto ("contexto reutilizado", carga 0,00 s). Ejecución completa de 12 ítems: 4,3 s con contexto reutilizado y 7,7 s con carga nueva. |
 | 8 | Matriz frente a `R_sim_cpc12r_en_multilingual-e5-small.csv` | **Coincide.** r = 0,99986, diferencia máxima 0,00098 (diferencias en el tercer decimal; la referencia es la del workflow, calculada con edgemodelr en Linux). Los valores de jamovi (12 × 12) se compararon fila a fila con la referencia. |
 | 9 | Tamaño del `.jmo` | 3,16 MiB (3 311 910 bytes), con edgemodelr y Rcpp incluidos. |
@@ -37,3 +37,8 @@ Hubo dos obstáculos, ambos resueltos, y quedan dos verificaciones pendientes (6
    en `.run`, no en `.init`.
 4. **El contexto del modelo se conserva** entre ejecuciones mientras el motor R de jamovi siga vivo, así que
    solo la primera ejecución paga la carga. Reinstalar el módulo reinicia el motor.
+5. **Descargas solapadas.** Al cambiar una opción durante la descarga, la ejecución anterior puede seguir
+   escribiendo el mismo `.part` mientras la nueva lo borra y empieza otra descarga. En esta prueba terminó bien
+   (hash verificado), pero en Windows ambos procesos escriben el mismo archivo. Para el módulo final conviene
+   descargar a un nombre único (por ejemplo con el PID o una marca de tiempo), o usar un archivo de bloqueo,
+   y descargar en trozos con `checkpoint` entre ellos para que jamovi pueda cancelar de verdad.
