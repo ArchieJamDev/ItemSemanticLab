@@ -49,7 +49,22 @@ sin Python ni claves de API.
 4. Con segunda versión: matriz entre versiones y similitud de cada ítem con su traducción.
 5. Información técnica (colapsada): versiones, rutas, tiempos.
 
-Fase 2 (por decidir): enlazar la matriz de similitud con correlaciones residuales de un AFC y con DIF.
+## Alcance de la primera versión (decidido por Archie, 28 nov 2026)
+
+Similitud (matriz, mapa de calor, pares más similares) **y** el enlace psicométrico con correlaciones
+residuales del AFC y con DIF. El enlace psicométrico ya no es una fase 2.
+
+### Enlace psicométrico (boceto, por detallar)
+
+- **Residuales del AFC:** el módulo ajusta el AFC con las respuestas (factores definidos por el usuario),
+  obtiene la matriz de correlaciones residuales y la compara con la matriz de similitud sobre los pares de
+  ítems: correlación (Spearman) entre similitud y residual, con una prueba de permutación tipo Mantel porque los
+  pares comparten ítems y no son independientes; gráfico de dispersión y lista de pares con alta similitud y
+  residual grande (candidatos a dependencia local).
+- **DIF entre idiomas o grupos:** relacionar la magnitud del DIF de cada ítem con su similitud con la traducción
+  (segunda versión) o con el resto de ítems. El método de DIF está por decidir.
+- **Dato clave de diseño:** los textos de los ítems (una fila por ítem) y las respuestas (una fila por persona)
+  tienen forma distinta. Hay que decidir cómo entra el texto de cada ítem cuando también hay respuestas.
 
 ## Catálogo de modelos
 
@@ -82,8 +97,9 @@ modelo (idiomas y para qué sirve) está por redactar y verificar con la ficha d
 
 ## Por decidir
 
-1. Alcance de la primera versión: solo similitud (con segunda versión y mapa de calor) o ya el enlace psicométrico.
-2. Cómo se obtienen las correlaciones residuales en la fase 2: las calcula el módulo (lavaan) o se importan de
-   otro análisis.
+1. ~~Alcance de la primera versión~~: decidido, incluye similitud y enlace psicométrico (residuales y DIF).
+2. Cómo se obtienen las correlaciones residuales: las calcula el módulo (lavaan, que hay que empaquetar porque
+   no viene en la base de jamovi) o se importan de otro análisis.
+2b. Cómo entran los textos de los ítems junto a las respuestas, y qué método de DIF se usa.
 3. Alojamiento de los modelos: release del repo (≈ 1,4 GB en total) y avisos de licencia (MIT y Apache-2.0).
 4. Verificación 10: construir y probar el `.jmo` en Mac y Linux.
