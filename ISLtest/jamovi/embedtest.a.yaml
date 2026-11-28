@@ -39,4 +39,9 @@ options:
       title: Permitir descargar el modelo si no está en esta PC
       type: Bool
       default: false
+
+    - name: redownload
+      title: Volver a descargar el modelo (reemplaza el archivo en caché)
+      type: Bool
+      default: false
 ...

@@ -9,7 +9,8 @@ embedtestOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             items = NULL,
             ids = NULL,
             prefix = "query: ",
-            allowDownload = FALSE, ...) {
+            allowDownload = FALSE,
+            redownload = FALSE, ...) {
 
             super$initialize(
                 package="ISLtest",
@@ -44,22 +45,29 @@ embedtestOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "allowDownload",
                 allowDownload,
                 default=FALSE)
+            private$..redownload <- jmvcore::OptionBool$new(
+                "redownload",
+                redownload,
+                default=FALSE)
 
             self$.addOption(private$..items)
             self$.addOption(private$..ids)
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
+            self$.addOption(private$..redownload)
         }),
     active = list(
         items = function() private$..items$value,
         ids = function() private$..ids$value,
         prefix = function() private$..prefix$value,
-        allowDownload = function() private$..allowDownload$value),
+        allowDownload = function() private$..allowDownload$value,
+        redownload = function() private$..redownload$value),
     private = list(
         ..items = NA,
         ..ids = NA,
         ..prefix = NA,
-        ..allowDownload = NA)
+        ..allowDownload = NA,
+        ..redownload = NA)
 )
 
 embedtestResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -149,6 +157,7 @@ embedtestBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param ids .
 #' @param prefix .
 #' @param allowDownload .
+#' @param redownload .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
@@ -168,7 +177,8 @@ embedtest <- function(
     items,
     ids = NULL,
     prefix = "query: ",
-    allowDownload = FALSE) {
+    allowDownload = FALSE,
+    redownload = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("embedtest requires jmvcore to be installed (restart may be required)")
@@ -186,7 +196,8 @@ embedtest <- function(
         items = items,
         ids = ids,
         prefix = prefix,
-        allowDownload = allowDownload)
+        allowDownload = allowDownload,
+        redownload = redownload)
 
     analysis <- embedtestClass$new(
         options = options,

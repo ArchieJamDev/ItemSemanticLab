@@ -33,3 +33,5 @@ children:
     children:
       - type: CheckBox
         name: allowDownload
+      - type: CheckBox
+        name: redownload

@@ -111,6 +111,46 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               .isl_fmt_size(file.size(part)), ").")
 
             # 1. Asegurar el modelo en la caché
+            lock <- paste0(path, ".lock")
+
+            # Descarga forzada (casilla "Volver a descargar"): se hace UNA sola vez por
+            # marcado, aunque la casilla siga marcada en ejecuciones posteriores.
+            # Al desmarcarla se reinicia el aviso.
+            if (!isTRUE(self$options$redownload)) {
+                .isl_env$forced <- FALSE
+            } else if (!isTRUE(.isl_env$forced) && file.exists(path)) {
+                if (!isTRUE(self$options$allowDownload)) {
+                    private$.setStatus(
+                        "Para volver a descargar marque también «Permitir descargar el modelo».",
+                        path, folder)
+                    return()
+                }
+                private$.note("Descarga forzada: se reemplazará el modelo en caché.")
+                if (!is.null(.isl_env$ctx)) {
+                    try(edgemodelr::edge_free_model(.isl_env$ctx), silent = TRUE)
+                    .isl_env$ctx <- NULL
+                    gc()
+                }
+                unlink(path)
+                if (file.exists(path)) {
+                    private$.setStatus("No se pudo borrar el modelo en caché (¿en uso?).", path, folder)
+                    return()
+                }
+                .isl_env$forced <- TRUE
+            }
+
+            # Si otra ejecución está descargando (p. ej. el usuario cambió una opción),
+            # esperar a que termine en lugar de borrar su .part o descargar en paralelo.
+            if (!file.exists(path) && file.exists(lock)) {
+                private$.note("Hay una descarga en curso de otra ejecución; se espera a que termine.")
+                while (file.exists(lock) &&
+                       as.numeric(difftime(Sys.time(), file.mtime(lock), units = "secs")) < 7200) {
+                    private$.setStatus("Esperando a que termine la descarga en curso…", part, folder)
+                    private$.checkpoint()
+                    Sys.sleep(1)
+                }
+            }
+
             if (!file.exists(path)) {
                 if (!isTRUE(self$options$allowDownload)) {
                     private$.setStatus(
@@ -123,6 +163,9 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.checkpoint()
 
                 if (file.exists(part)) unlink(part)
+                # Candado: una sola descarga a la vez; se libera al terminar o fallar.
+                writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
+                on.exit(unlink(lock), add = TRUE)
                 old <- options(timeout = 3600)
                 on.exit(options(old), add = TRUE)
                 td <- proc.time()[["elapsed"]]
