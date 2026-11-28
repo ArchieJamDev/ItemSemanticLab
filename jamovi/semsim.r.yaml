@@ -238,5 +238,5 @@ items:
 
     - name: info
       title: Technical information
-      type: Preformatted
+      type: Html
 ...

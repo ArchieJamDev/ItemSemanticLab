@@ -415,7 +415,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "itemsText",
                     "factors")))
-            self$add(jmvcore::Preformatted$new(
+            self$add(jmvcore::Html$new(
                 options=options,
                 name="info",
                 title="Technical information"))}))
@@ -469,7 +469,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$info} \tab \tab \tab \tab \tab a preformatted \cr
+#'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:

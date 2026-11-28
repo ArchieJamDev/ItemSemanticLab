@@ -103,6 +103,11 @@ test_that("the dendrogram has one leaf per item and the clustering joins the clo
     expect_null(ItemSemanticLab:::.is_cluster(matrix(1, 1, 1)))
 })
 
+test_that("very common function words are left out of the shared words", {
+    expect_equal(ItemSemanticLab:::.is_words("I think about myself and many things"),
+                 c("think", "things"))
+})
+
 test_that("words are letters only, lower case and longer than three letters", {
     expect_equal(ItemSemanticLab:::.is_words("I FEEL hopeful, really!"), c("feel", "hopeful", "really"))
     shared <- ItemSemanticLab:::.is_shared_words("I solve difficult problems", "I solve hard problems well")
@@ -110,4 +115,3 @@ test_that("words are letters only, lower case and longer than three letters", {
     expect_equal(shared$overlap, 2 / 5)
     expect_equal(ItemSemanticLab:::.is_shared_words("a b", "c d")$overlap, 0)
 })
-

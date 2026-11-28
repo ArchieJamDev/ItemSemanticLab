@@ -67,7 +67,8 @@
 # -----------------------------------------------------------------------------
 # .is_words() / .is_shared_words()
 #
-# The words of a text (letters only, lower case, more than three letters) and
+# The words of a text (letters only, lower case, more than three letters, without
+# very common function words of English, Spanish and German) and
 # the words that two texts share, with the Jaccard overlap of their sets. This
 # is a clue about the surface of the texts, not an explanation of what the
 # model did; it separates a similarity due to repeated words from one due to
@@ -78,9 +79,31 @@
 # una pista sobre la superficie de los textos, no una explicación de lo que
 # hizo el modelo.
 # -----------------------------------------------------------------------------
+.is_stopwords <- c(
+    # English
+    "about", "after", "again", "also", "always", "because", "been", "before", "being", "both",
+    "could", "does", "doing", "each", "even", "ever", "every", "from", "have", "having", "here",
+    "into", "just", "like", "many", "more", "most", "much", "must", "myself", "never", "only",
+    "other", "over", "same", "should", "some", "such", "than", "that", "their", "them", "then",
+    "there", "these", "they", "this", "those", "through", "under", "very", "were", "what", "when",
+    "where", "which", "while", "will", "with", "would", "your",
+    # Spanish
+    "para", "como", "pero", "porque", "cuando", "donde", "desde", "entre", "hacia", "hasta",
+    "sobre", "tengo", "tiene", "tienen", "estoy", "estar", "esto", "esta", "este", "estos",
+    "estas", "ellos", "ellas", "mucho", "mucha", "muchos", "muchas", "nunca", "siempre",
+    "tambien", "también", "cada", "cuando", "otro", "otra", "otros", "otras", "todo", "toda",
+    "todos", "todas", "ante", "bajo", "puedo", "puede", "pueden", "solo", "sólo",
+    # German
+    "dass", "eine", "einen", "einer", "eines", "einem", "nicht", "noch", "nur", "oder", "sich",
+    "sind", "über", "unter", "auch", "aber", "wenn", "werden", "wird", "wurde", "diese",
+    "dieser", "dieses", "diesen", "mein", "meine", "meinen", "meiner", "mich", "mir", "immer",
+    "nie", "bin", "habe", "haben", "kann", "können", "wie", "viele", "vielen", "mehr", "sehr",
+    "wenn", "dann", "weil", "alle", "alles", "jeden", "jede", "jedes")
+
 .is_words <- function(x) {
     w <- strsplit(gsub("[^[:alpha:]]+", " ", tolower(x)), " ", fixed = TRUE)[[1]]
-    unique(w[nchar(w) > 3])
+    w <- unique(w[nchar(w) > 3])
+    w[!w %in% .is_stopwords]
 }
 
 .is_shared_words <- function(a, b) {

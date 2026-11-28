@@ -47,7 +47,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Registrar una línea de información técnica.
         .note = function(...) {
             private$.log <- c(private$.log, paste0(...))
-            self$results$info$setContent(paste(private$.log, collapse = "\n"))
+            # HTML with the line breaks kept and long lines wrapped, so that the
+            # PDF export of the results shows one line per entry.
+            # ES: HTML que conserva los saltos de línea y parte las líneas largas, para
+            # que la exportación a PDF muestre una línea por entrada.
+            self$results$info$setContent(paste0(
+                "<div style=\"font-family: monospace; font-size: 85%; white-space: pre-wrap;\">",
+                .is_html_escape(paste(private$.log, collapse = "\n")), "</div>"))
         },
 
         .setStatus = function(model, text, path, folder) {
@@ -64,7 +70,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .fillLink = function(linked, problem, .) {
             tbl <- self$results$link
             if (nzchar(problem)) {
-                tbl$setNote("problem", problem)
+                # The note of a table with no rows is not shown: the explanation
+                # goes in a row.
+                # ES: La nota de una tabla sin filas no se muestra: la explicación va
+                # en una fila.
+                tbl$addRow(rowKey = 1, values = list(variable = "-", text = problem))
                 return(invisible(NULL))
             }
             items <- linked$items
@@ -258,7 +268,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             tbl <- self$results$withinBetween
             wb <- .is_within_between(S, factor, seed = self$options$seed)
             if (is.null(wb)) {
-                tbl$setNote("factors", .("This comparison needs at least two factors, each with items."))
+                tbl$addRow(rowKey = 1, values = list(
+                    pairs = .("This comparison needs at least two factors, each with items.")))
                 return(invisible(NULL))
             }
             tbl$addRow(rowKey = 1, values = list(
@@ -272,7 +283,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .fillGroups = function(S, labels, cutoff, .) {
             tbl <- self$results$groups
             if (is.na(cutoff)) {
-                tbl$setNote("cutoff", .("Set a cutoff in the options to find groups of near-redundant items."))
+                tbl$addRow(rowKey = 1, values = list(
+                    members = .("Set a cutoff in the options to find groups of near-redundant items.")))
                 return(invisible(NULL))
             }
             groups <- .is_redundant_groups(S, labels, cutoff)
@@ -282,7 +294,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     members = paste(groups[[g]]$items, collapse = ", "),
                     mean = groups[[g]]$mean))
             if (length(groups) == 0)
-                tbl$setNote("none", .("No items are linked at this cutoff."))
+                tbl$addRow(rowKey = 1, values = list(
+                    members = .("No items are linked at this cutoff.")))
             else
                 tbl$setNote("how", .("Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff."))
         },
