@@ -2,12 +2,37 @@
 name:  embedtest
 title: Prueba de embeddings
 menuGroup: ISLtest
-version: '0.0.1'
+version: '0.0.2'
 jas: '1.2'
 
 options:
     - name: data
       type: Data
+
+    - name: model
+      title: Modelo
+      type: List
+      options:
+        - title: multilingual-e5-small (Q8_0, 126 MB)
+          name:  e5small
+        - title: paraphrase-multilingual-MiniLM-L12-v2 (Q8_0, 126 MB)
+          name:  minilm
+      default: e5small
+
+    - name: prefix
+      title: Prefijo del texto (vacío = el del modelo)
+      type: String
+      default: ""
+
+    - name: allowDownload
+      title: Permitir descargar el modelo si no está en esta PC
+      type: Bool
+      default: false
+
+    - name: redownload
+      title: Volver a descargar el modelo (reemplaza el archivo en caché)
+      type: Bool
+      default: false
 
     - name: items
       title: Ítems (texto)
@@ -30,18 +55,7 @@ options:
         - factor
         - id
 
-    - name: prefix
-      title: Prefijo del texto
-      type: String
-      default: "query: "
-
-    - name: allowDownload
-      title: Permitir descargar el modelo si no está en esta PC
-      type: Bool
-      default: false
-
-    - name: redownload
-      title: Volver a descargar el modelo (reemplaza el archivo en caché)
-      type: Bool
-      default: false
+    - name: run
+      title: Activar cálculos
+      type: Action
 ...

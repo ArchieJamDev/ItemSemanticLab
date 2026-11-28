@@ -6,11 +6,13 @@ embedtestOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Options,
     public = list(
         initialize = function(
+            model = "e5small",
+            prefix = "",
+            allowDownload = FALSE,
+            redownload = FALSE,
             items = NULL,
             ids = NULL,
-            prefix = "query: ",
-            allowDownload = FALSE,
-            redownload = FALSE, ...) {
+            run = FALSE, ...) {
 
             super$initialize(
                 package="ISLtest",
@@ -18,6 +20,25 @@ embedtestOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 requiresData=TRUE,
                 ...)
 
+            private$..model <- jmvcore::OptionList$new(
+                "model",
+                model,
+                options=list(
+                    "e5small",
+                    "minilm"),
+                default="e5small")
+            private$..prefix <- jmvcore::OptionString$new(
+                "prefix",
+                prefix,
+                default="")
+            private$..allowDownload <- jmvcore::OptionBool$new(
+                "allowDownload",
+                allowDownload,
+                default=FALSE)
+            private$..redownload <- jmvcore::OptionBool$new(
+                "redownload",
+                redownload,
+                default=FALSE)
             private$..items <- jmvcore::OptionVariable$new(
                 "items",
                 items,
@@ -37,37 +58,34 @@ embedtestOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 permitted=list(
                     "factor",
                     "id"))
-            private$..prefix <- jmvcore::OptionString$new(
-                "prefix",
-                prefix,
-                default="query: ")
-            private$..allowDownload <- jmvcore::OptionBool$new(
-                "allowDownload",
-                allowDownload,
-                default=FALSE)
-            private$..redownload <- jmvcore::OptionBool$new(
-                "redownload",
-                redownload,
-                default=FALSE)
+            private$..run <- jmvcore::OptionAction$new(
+                "run",
+                run)
 
-            self$.addOption(private$..items)
-            self$.addOption(private$..ids)
+            self$.addOption(private$..model)
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
             self$.addOption(private$..redownload)
+            self$.addOption(private$..items)
+            self$.addOption(private$..ids)
+            self$.addOption(private$..run)
         }),
     active = list(
-        items = function() private$..items$value,
-        ids = function() private$..ids$value,
+        model = function() private$..model$value,
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
-        redownload = function() private$..redownload$value),
+        redownload = function() private$..redownload$value,
+        items = function() private$..items$value,
+        ids = function() private$..ids$value,
+        run = function() private$..run$value),
     private = list(
-        ..items = NA,
-        ..ids = NA,
+        ..model = NA,
         ..prefix = NA,
         ..allowDownload = NA,
-        ..redownload = NA)
+        ..redownload = NA,
+        ..items = NA,
+        ..ids = NA,
+        ..run = NA)
 )
 
 embedtestResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -90,6 +108,7 @@ embedtestResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Modelo",
                 rows=1,
                 clearWith=list(
+                    "model",
                     "allowDownload"),
                 columns=list(
                     list(
@@ -136,7 +155,7 @@ embedtestBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ISLtest",
                 name = "embedtest",
-                version = c(0,0,1),
+                version = c(0,0,2),
                 options = options,
                 results = embedtestResults$new(options=options),
                 data = data,
@@ -153,11 +172,13 @@ embedtestBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' 
 #' @param data .
-#' @param items .
-#' @param ids .
+#' @param model .
 #' @param prefix .
 #' @param allowDownload .
 #' @param redownload .
+#' @param items .
+#' @param ids .
+#' @param run .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
@@ -174,11 +195,13 @@ embedtestBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @export
 embedtest <- function(
     data,
+    model = "e5small",
+    prefix = "",
+    allowDownload = FALSE,
+    redownload = FALSE,
     items,
     ids = NULL,
-    prefix = "query: ",
-    allowDownload = FALSE,
-    redownload = FALSE) {
+    run = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("embedtest requires jmvcore to be installed (restart may be required)")
@@ -193,11 +216,13 @@ embedtest <- function(
 
 
     options <- embedtestOptions$new(
-        items = items,
-        ids = ids,
+        model = model,
         prefix = prefix,
         allowDownload = allowDownload,
-        redownload = redownload)
+        redownload = redownload,
+        items = items,
+        ids = ids,
+        run = run)
 
     analysis <- embedtestClass$new(
         options = options,

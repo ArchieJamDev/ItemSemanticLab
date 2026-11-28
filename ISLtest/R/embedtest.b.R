@@ -1,10 +1,20 @@
 
 # Modelo de la prueba de empaquetado (release models-test del repo).
-.ISL_MODEL <- list(
-    file   = "multilingual-e5-small-Q8_0.gguf",
-    name   = "multilingual-e5-small Q8_0",
-    url    = "https://github.com/ArchieJamDev/ItemSemanticLab/releases/download/models-test/multilingual-e5-small-Q8_0.gguf",
-    sha256 = "c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425"
+.ISL_MODELS <- list(
+    e5small = list(
+        file   = "multilingual-e5-small-Q8_0.gguf",
+        name   = "multilingual-e5-small Q8_0",
+        url    = "https://github.com/ArchieJamDev/ItemSemanticLab/releases/download/models-test/multilingual-e5-small-Q8_0.gguf",
+        sha256 = "c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425",
+        prefix = "query: "
+    ),
+    minilm = list(
+        file   = "paraphrase-multilingual-MiniLM-L12-v2-Q8_0.gguf",
+        name   = "paraphrase-multilingual-MiniLM-L12-v2 Q8_0",
+        url    = NA_character_,   # aún no alojado en la release de prueba
+        sha256 = "21b4f925a0feddfab2245df81b801df6082efde572c084c30f6d5d8cdccda61f",
+        prefix = ""
+    )
 )
 
 # Estado que sobrevive entre ejecuciones mientras el proceso R de jamovi siga vivo.
@@ -45,10 +55,14 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$info$setContent(paste(private$.log, collapse = "\n"))
         },
 
+        .mod = function() {
+            .ISL_MODELS[[self$options$model]]
+        },
+
         .setStatus = function(state, path, folder) {
             size <- if (file.exists(path)) file.size(path) else NA
             self$results$status$setRow(rowNo = 1, values = list(
-                model  = .ISL_MODEL$name,
+                model  = private$.mod()$name,
                 size   = .isl_fmt_size(size),
                 state  = state,
                 folder = folder))
@@ -99,9 +113,13 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.note("LOCALAPPDATA al iniciar: '", Sys.getenv("LOCALAPPDATA"), "'")
             folder <- .isl_cache_dir()
             dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-            path <- file.path(folder, .ISL_MODEL$file)
+            mod <- private$.mod()
+            path <- file.path(folder, mod$file)
             part <- paste0(path, ".part")
 
+            .isl_env$nRuns <- (if (is.null(.isl_env$nRuns)) 0 else .isl_env$nRuns) + 1
+            private$.note("Ejecución n.º ", .isl_env$nRuns, " en este proceso | modelo: ", self$options$model,
+                          " | botón «Activar cálculos» = ", self$options$run)
             private$.note("R: ", R.version.string)
             private$.note("edgemodelr: ", as.character(utils::packageVersion("edgemodelr")))
             private$.note("Caché (R_user_dir): ", folder)
@@ -158,6 +176,12 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         path, folder)
                     return()
                 }
+                if (is.na(mod$url)) {
+                    private$.setStatus(
+                        "Este modelo aún no está alojado en la release de prueba (copie el .gguf a la carpeta).",
+                        path, folder)
+                    return()
+                }
 
                 private$.setStatus("Descargando modelo (1.ª vez)…", part, folder)
                 private$.checkpoint()
@@ -170,7 +194,7 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 on.exit(options(old), add = TRUE)
                 td <- proc.time()[["elapsed"]]
                 ok <- tryCatch({
-                    utils::download.file(.ISL_MODEL$url, part, mode = "wb", quiet = TRUE)
+                    utils::download.file(mod$url, part, mode = "wb", quiet = TRUE)
                     TRUE
                 }, error = function(e) {
                     private$.note("Error de descarga: ", conditionMessage(e))
@@ -186,7 +210,7 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.checkpoint()
                 hash <- .isl_sha256(part)
                 private$.note("SHA-256 obtenido: ", hash)
-                if (!identical(tolower(hash), tolower(.ISL_MODEL$sha256))) {
+                if (!identical(tolower(hash), tolower(mod$sha256))) {
                     unlink(part)
                     private$.setStatus("El SHA-256 no coincide; se borró el archivo.", path, folder)
                     return()
@@ -200,11 +224,20 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             private$.setStatus("En caché", path, folder)
 
+            # Los cálculos solo se hacen al pulsar «Activar cálculos».
+            if (!isTRUE(self$options$run)) {
+                private$.note("Modelo listo. Pulse «Activar cálculos» (sección Datos) para calcular.")
+                return()
+            }
+            .isl_env$nCalc <- (if (is.null(.isl_env$nCalc)) 0 else .isl_env$nCalc) + 1
+            private$.note("Cálculo n.º ", .isl_env$nCalc, " en este proceso")
+
             items <- self$options$items
             if (is.null(items)) {
                 private$.note("Seleccione la variable de ítems.")
                 return()
             }
+            prefix <- if (nzchar(self$options$prefix)) self$options$prefix else mod$prefix
             texts <- as.character(self$data[[items]])
             texts[is.na(texts)] <- ""
 
@@ -218,6 +251,11 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!reused) {
                 private$.setStatus("Cargando modelo…", path, folder)
                 private$.checkpoint()
+                if (!is.null(ctx)) {   # otro modelo en memoria: liberarlo antes de cargar este
+                    try(edgemodelr::edge_free_model(ctx), silent = TRUE)
+                    .isl_env$ctx <- NULL
+                    gc()
+                }
                 ctx <- edgemodelr::edge_load_model(path, embeddings = TRUE)
                 .isl_env$ctx <- ctx
                 .isl_env$path <- path
@@ -232,7 +270,7 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # 3. Embeddings, un ítem por llamada
             te <- proc.time()[["elapsed"]]
             E <- do.call(rbind, lapply(texts, function(x) {
-                as.numeric(edgemodelr::edge_embeddings(ctx, paste0(self$options$prefix, x),
+                as.numeric(edgemodelr::edge_embeddings(ctx, paste0(prefix, x),
                                                        normalize = TRUE))
             }))
             private$.note(sprintf("Embeddings: %d ítems × %d dimensiones en %.2f s",

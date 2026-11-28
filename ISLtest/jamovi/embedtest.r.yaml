@@ -9,6 +9,7 @@ items:
       type:  Table
       rows:  1
       clearWith:
+        - model
         - allowDownload
       columns:
         - name: model
