@@ -132,6 +132,9 @@ similitud. Esa advertencia debe ir en el bloque «Cómo leer» de cada tabla.
 - Un coseno alto con un modelo no es alto con otro; no se comparan valores absolutos entre modelos.
 - «Atípico» y «redundante» son etiquetas descriptivas, no pruebas de hipótesis.
 - Las palabras compartidas son una pista de la superficie del texto, no una explicación de lo que hizo el modelo.
+- Los grupos de ítems casi redundantes son componentes conexos: con un umbral bajo los ítems se unen en cadena
+  y sale un grupo grande (con el percentil 10 de los 12 ítems de la CPC-12R salió un grupo de 8). Conviene subir
+  el umbral y mirar el dendrograma.
 
 ### Decidido por Archie (28 nov 2026)
 

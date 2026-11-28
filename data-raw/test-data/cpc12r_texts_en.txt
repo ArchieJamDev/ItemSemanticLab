@@ -1,0 +1,12 @@
+Ho1: If I should find myself in a jam, I could think of many ways to get out of it.
+Ho2: Right now, I see myself as being pretty successful.
+Ho3: I can think of many ways to reach my current goals.
+Ef1: I am confident that I could deal efficiently with unexpected events.
+Ef2: I can solve most problems if I invest the necessary effort.
+Ef3: I can remain calm when facing difficulties because I can rely on my coping abilities.
+Re1: I consider myself to be able to stand a lot, I am not easily discouraged by failure.
+Re2: After serious life difficulties, I tend to quickly bounce back.
+Re3: I believe that coping with stress can strengthen me.
+Op1: I am looking forward to the life ahead of me.
+Op2: The future holds a lot of good in store for me.
+Op3: Overall, I expect more good things to happen to me than bad.

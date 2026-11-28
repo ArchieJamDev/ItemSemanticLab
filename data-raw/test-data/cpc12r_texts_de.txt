@@ -1,0 +1,12 @@
+Ho1: Sollte ich mich in einer Zwickmühle befinden, würden mir viele Auswege einfallen.
+Ho2: Im Moment betrachte ich mich als recht erfolgreich.
+Ho3: Mir fallen viele Strategien ein, um meine derzeitigen Ziele zu erreichen.
+Ef1: In unerwarteten Situationen weiß ich immer, wie ich mich verhalten soll.
+Ef2: Wenn ein Problem auftaucht, kann ich es aus eigener Kraft meistern.
+Ef3: Schwierigkeiten sehe ich gelassen entgegen, weil ich mich immer auf meine Fähigkeiten verlassen kann.
+Re1: Ich glaube, dass ich sehr viel aushalte, ich lasse mich durch Misserfolge nicht leicht entmutigen.
+Re2: Ich neige dazu, mich von ernsthaften Lebensschwierigkeiten schnell wieder zu erholen.
+Re3: Ich glaube, dass die Bewältigung von Stress mich stärken kann.
+Op1: Ich freue mich auf das Leben, das noch vor mir liegt.
+Op2: Die Zukunft wird für mich viel Gutes mit sich bringen.
+Op3: Alles in allem erwarte ich, dass mir mehr gute als schlechte Dinge widerfahren.

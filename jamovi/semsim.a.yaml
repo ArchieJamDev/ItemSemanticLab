@@ -100,6 +100,38 @@ options:
       max: 200
       default: 10
 
+    # Cutoff above which a pair is flagged and near-redundant groups are formed.
+    # The module imposes none: the value 0 means that the user has not set one.
+    - name: cutoffType
+      title: Cutoff
+      type: List
+      options:
+        - title: Cosine value
+          name:  cosine
+        - title: Top percent of the pairs
+          name:  top
+      default: cosine
+
+    - name: cutoffValue
+      title: Cutoff value (0 = no cutoff)
+      type: Number
+      min: 0
+      max: 100
+      default: 0
+
+    # Orders the heat map like the dendrogram, so similar items sit together.
+    - name: orderByClusters
+      title: Order the heat map by clusters
+      type: Bool
+      default: true
+
+    # Seed of the permutation test within and between factors.
+    - name: seed
+      title: Seed
+      type: Integer
+      min: 1
+      default: 1234
+
     # Fires one calculation; available again when it ends.
     - name: run
       title: Activate calculations

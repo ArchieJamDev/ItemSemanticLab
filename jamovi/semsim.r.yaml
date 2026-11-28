@@ -91,6 +91,42 @@ items:
           title: ""
           type: text
 
+    - name: summary
+      title: Items compared with the rest of the scale
+      type: Table
+      rows: 0
+      clearWith:
+        - model
+        - prefix
+        - vars
+        - factors
+        - itemsText
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: mean
+          title: Mean similarity
+          type: number
+        - name: max
+          title: Highest similarity
+          type: number
+        - name: partner
+          title: Most similar item
+          type: text
+        - name: z
+          title: z of the mean
+          type: number
+        - name: words
+          title: Words
+          type: integer
+        - name: atypical
+          title: Atypical
+          type: text
+
     - name: pairs
       title: Most similar pairs
       type: Table
@@ -98,8 +134,12 @@ items:
       clearWith:
         - model
         - prefix
+        - vars
+        - factors
         - itemsText
         - topN
+        - cutoffType
+        - cutoffValue
       columns:
         - name: rank
           title: "#"
@@ -113,6 +153,69 @@ items:
         - name: similarity
           title: Similarity
           type: number
+        - name: relation
+          title: Factors
+          type: text
+        - name: overlap
+          title: Word overlap
+          type: number
+        - name: shared
+          title: Shared words
+          type: text
+
+    - name: withinBetween
+      title: Similarity within and between factors
+      type: Table
+      rows: 0
+      clearWith:
+        - model
+        - prefix
+        - vars
+        - factors
+        - itemsText
+        - seed
+      columns:
+        - name: within
+          title: Within factors
+          type: number
+        - name: between
+          title: Between factors
+          type: number
+        - name: difference
+          title: Difference
+          type: number
+        - name: p
+          title: p (permutation)
+          type: number
+          format: zto,pvalue
+        - name: pairs
+          title: Pairs (within / between)
+          type: text
+
+    - name: groups
+      title: Groups of near-redundant items
+      type: Table
+      rows: 0
+      clearWith:
+        - model
+        - prefix
+        - vars
+        - itemsText
+        - cutoffType
+        - cutoffValue
+      columns:
+        - name: group
+          title: Group
+          type: integer
+        - name: size
+          title: Items
+          type: integer
+        - name: members
+          title: Members
+          type: text
+        - name: mean
+          title: Mean similarity
+          type: number
 
     - name: heatmap
       title: Heat map of the similarity
@@ -124,6 +227,18 @@ items:
         - model
         - prefix
         - itemsText
+
+    - name: dendrogram
+      title: Hierarchical clustering of the items
+      type: Image
+      width: 560
+      height: 420
+      renderFun: .dendrogram
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - vars
 
     - name: info
       title: Technical information

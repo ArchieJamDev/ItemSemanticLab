@@ -34,18 +34,6 @@ test_that("cosine similarity of normalized embeddings is symmetric with unit dia
     expect_true(all(S <= 1 & S >= -1))
 })
 
-test_that("the most similar pairs are ranked and limited", {
-    S <- matrix(c(1, .9, .2,
-                  .9, 1, .5,
-                  .2, .5, 1), 3, 3)
-    pairs <- ItemSemanticLab:::.is_top_pairs(S, c("a", "b", "c"), 2)
-    expect_equal(nrow(pairs), 2)
-    expect_equal(pairs$similarity, c(.9, .5))
-    expect_equal(pairs$item1[1], "a")
-    expect_equal(pairs$item2[1], "b")
-    expect_equal(nrow(ItemSemanticLab:::.is_top_pairs(S, c("a", "b", "c"), 50)), 3)
-})
-
 test_that("a model that is not cached and not allowed to download reports it", {
     folder <- withr::local_tempdir()
     model <- ItemSemanticLab:::.is_model("e5small")

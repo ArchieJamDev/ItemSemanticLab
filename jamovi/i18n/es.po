@@ -11,6 +11,10 @@ msgstr ""
 msgid "(none)"
 msgstr "(ninguno)"
 
+#: R/semsim.b.R
+msgid "%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed."
+msgstr "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como máximo %d."
+
 #: semsim/results/instructions.content
 msgid ""
 "<p><b>The models run on your own computer.</b> The model you choose is "
@@ -55,9 +59,28 @@ msgstr "Permitir descargar el modelo"
 msgid "Another run is downloading this model; waiting for it to finish."
 msgstr "Otra ejecución está descargando este modelo; se espera a que termine."
 
+#: semsim/results/summary.columns.title
+msgid "Atypical"
+msgstr "Atípico"
+
+#: R/semsim.b.R
+msgid ""
+"Atypical: the mean similarity with the rest of the scale is more than two "
+"standard deviations below the average of the items. It is a description, not "
+"a test."
+msgstr "Atípico: la similitud media con el resto de la escala está a más de dos desviaciones estándar por debajo del promedio de los ítems. Es una descripción, no una prueba."
+
 #: semsim/results/instructions.title
 msgid "Before you start"
 msgstr "Antes de empezar"
+
+#: R/semsim.b.R
+msgid "Between"
+msgstr "Entre"
+
+#: semsim/results/withinBetween.columns.title
+msgid "Between factors"
+msgstr "Entre factores"
 
 #: semsim/options/model/bgem3.title
 msgid "bge-m3 (605 MB)"
@@ -94,13 +117,33 @@ msgid ""
 "pairs, with the model's description and plain-language interpretation."
 msgstr "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz ítem por ítem, mapa de calor y pares más similares, con la descripción del modelo y una interpretación en lenguaje claro."
 
+#: semsim/options/cutoffType/cosine.title
+msgid "Cosine value"
+msgstr "Valor del coseno"
+
 #: package/datasets/CPC-12Ritems,EnglishandGerman(12items).name
 msgid "CPC-12R items, English and German (12 items)"
 msgstr "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
 
+#: semsim/options/cutoffType.title
+msgid "Cutoff"
+msgstr "Umbral"
+
+#: semsim/options/cutoffValue.title
+msgid "Cutoff value (0 = no cutoff)"
+msgstr "Valor del umbral (0 = sin umbral)"
+
 #: semsim/ui[1].label
 msgid "Data"
 msgstr "Datos"
+
+#: semsim/results/withinBetween.columns.title
+msgid "Difference"
+msgstr "Diferencia"
+
+#: R/semsim.b.R
+msgid "Distance (1 - cosine)"
+msgstr "Distancia (1 - coseno)"
 
 #: R/shared-helpers.R
 msgid "Download error:"
@@ -135,6 +178,7 @@ msgid "Embeddings: %d items x %d dimensions in %.2f s"
 msgstr "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
 
 #: semsim/results/link.columns.title
+#: semsim/results/summary.columns.title
 msgid "Factor"
 msgstr "Factor"
 
@@ -146,6 +190,10 @@ msgstr "Factor {0}"
 msgid "Factor 1"
 msgstr "Factor 1"
 
+#: semsim/results/pairs.columns.title
+msgid "Factors"
+msgstr "Factores"
+
 #: semsim/results/status.columns.title
 msgid "Folder"
 msgstr "Carpeta"
@@ -154,9 +202,25 @@ msgstr "Carpeta"
 msgid "Forced download: the cached model will be replaced."
 msgstr "Descarga forzada: se reemplazará el modelo en caché."
 
+#: semsim/results/groups.columns.title
+msgid "Group"
+msgstr "Grupo"
+
+#: semsim/results/groups.title
+msgid "Groups of near-redundant items"
+msgstr "Grupos de ítems casi redundantes"
+
 #: semsim/results/heatmap.title
 msgid "Heat map of the similarity"
 msgstr "Mapa de calor de la similitud"
+
+#: semsim/results/dendrogram.title
+msgid "Hierarchical clustering of the items"
+msgstr "Agrupamiento jerárquico de los ítems"
+
+#: semsim/results/summary.columns.title
+msgid "Highest similarity"
+msgstr "Similitud más alta"
 
 #: R/texts.R
 msgid "In cache"
@@ -170,6 +234,7 @@ msgstr "En caché (descargado ahora)"
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
 msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 
+#: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
 msgid "Item"
 msgstr "Ítem"
@@ -206,8 +271,19 @@ msgstr "Textos de los ítems de la Compound PsyCap Scale revisada, en inglés y 
 
 #: semsim/options/vars.title
 #: semsim/ui[1][0][0].label
+#: semsim/results/groups.columns.title
 msgid "Items"
 msgstr "Ítems"
+
+#: semsim/results/summary.title
+msgid "Items compared with the rest of the scale"
+msgstr "Ítems comparados con el resto de la escala"
+
+#: R/semsim.b.R
+msgid ""
+"Items that resemble the same other items end up in one group: each group is "
+"a set of items linked by pairs at or above the cutoff."
+msgstr "Los ítems que se parecen a los mismos otros quedan en un solo grupo: cada grupo es un conjunto de ítems unidos por pares iguales o por encima del umbral."
 
 #: package.description
 msgid ""
@@ -234,6 +310,15 @@ msgstr "Vínculo entre las variables y los textos"
 msgid "Linked"
 msgstr "Vinculado"
 
+#: semsim/results/summary.columns.title
+#: semsim/results/groups.columns.title
+msgid "Mean similarity"
+msgstr "Similitud media"
+
+#: semsim/results/groups.columns.title
+msgid "Members"
+msgstr "Miembros"
+
 #: semsim/options/model.title
 #: semsim/results/status.columns.title
 msgid "Model"
@@ -251,6 +336,10 @@ msgstr "Estado del modelo"
 msgid "Model:"
 msgstr "Modelo:"
 
+#: semsim/results/summary.columns.title
+msgid "Most similar item"
+msgstr "Ítem más parecido"
+
 #: semsim/results/pairs.title
 msgid "Most similar pairs"
 msgstr "Pares más similares"
@@ -267,6 +356,20 @@ msgstr "multilingual-MiniLM-L12 (126 MB)"
 msgid "new load"
 msgstr "carga nueva"
 
+#: R/semsim.b.R
+msgid "No"
+msgstr "No"
+
+#: R/semsim.b.R
+msgid ""
+"No cutoff is set: the most similar pairs are listed. Set a cutoff in the "
+"options to flag pairs."
+msgstr "No hay umbral: se listan los pares más similares. Fija un umbral en las opciones para marcar pares."
+
+#: R/semsim.b.R
+msgid "No items are linked at this cutoff."
+msgstr "Con este umbral no hay ítems unidos."
+
 #: R/texts.R
 msgid "none"
 msgstr "ninguno"
@@ -279,9 +382,21 @@ msgstr "No descargado. Marca «Permitir descargar el modelo»."
 msgid "Number of pairs to list"
 msgstr "Número de pares a listar"
 
+#: semsim/options/orderByClusters.title
+msgid "Order the heat map by clusters"
+msgstr "Ordenar el mapa de calor por grupos"
+
 #: R/texts.R
 msgid "Origin:"
 msgstr "Origen:"
+
+#: semsim/results/withinBetween.columns.title
+msgid "p (permutation)"
+msgstr "p (permutación)"
+
+#: semsim/results/withinBetween.columns.title
+msgid "Pairs (within / between)"
+msgstr "Pares (dentro / entre)"
 
 #: semsim/options/prefix.title
 msgid "Prefix (empty = the model's)"
@@ -295,6 +410,10 @@ msgstr "R:"
 msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
+#: semsim/options/seed.title
+msgid "Seed"
+msgstr "Semilla"
+
 #: semsim/ui[0].label
 msgid "Semantic model"
 msgstr "Modelo semántico"
@@ -307,6 +426,10 @@ msgstr "Modelo semántico"
 msgid "Semantic Similarity"
 msgstr "Similitud semántica"
 
+#: R/semsim.b.R
+msgid "Set a cutoff in the options to find groups of near-redundant items."
+msgstr "Fija un umbral en las opciones para encontrar grupos de ítems casi redundantes."
+
 #: R/shared-helpers.R
 msgid "SHA-256 obtained:"
 msgstr "SHA-256 obtenido:"
@@ -315,10 +438,24 @@ msgstr "SHA-256 obtenido:"
 msgid "SHA-256 verified and file renamed."
 msgstr "SHA-256 verificado y archivo renombrado."
 
+#: semsim/results/pairs.columns.title
+msgid "Shared words"
+msgstr "Palabras compartidas"
+
+#: R/semsim.b.R
+msgid ""
+"Shared words are a clue about the wording, not an explanation of what the "
+"model did: similar meaning with few shared words suggests a paraphrase."
+msgstr "Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo: un significado parecido con pocas palabras compartidas sugiere una paráfrasis."
+
 #: package/analyses/semsim.menuSubgroup
 #: semsim/results/pairs.columns.title
 msgid "Similarity"
 msgstr "Similitud"
+
+#: semsim/results/withinBetween.title
+msgid "Similarity within and between factors"
+msgstr "Similitud dentro y entre factores"
 
 #: semsim/results/status.columns.title
 msgid "Size"
@@ -352,6 +489,12 @@ msgstr "No se pudo renombrar el archivo descargado."
 msgid "The model is ready. Press \"Activate calculations\" to calculate."
 msgstr "El modelo está listo. Pulsa «Activar cálculos» para calcular."
 
+#: R/semsim.b.R
+msgid ""
+"The p value comes from shuffling the factor labels among the items (2000 "
+"permutations); the pairs share items, so an ordinary test would not be valid."
+msgstr "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
+
 #: R/texts.R
 msgid "The SHA-256 does not match; the downloaded file was deleted."
 msgstr "El SHA-256 no coincide; se borró el archivo descargado."
@@ -382,6 +525,12 @@ msgstr "Estos ítems no tienen texto: %s."
 msgid "These names in the editor are not in the \"Items\" box: %s."
 msgstr "Estos nombres del editor no están en la caja «Ítems»: %s."
 
+#: R/semsim.b.R
+msgid ""
+"This comparison needs at least two factors, each with items, in "
+"\"Theoretical Structure\" (and the items in \"Items\")."
+msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems, en «Estructura teórica» (y los ítems en «Ítems»)."
+
 #: R/texts.R
 msgid "This model is not hosted yet."
 msgstr "Este modelo aún no está alojado."
@@ -389,6 +538,10 @@ msgstr "Este modelo aún no está alojado."
 #: R/texts.R
 msgid "To download again, also tick \"Allow downloading the model\"."
 msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»."
+
+#: semsim/options/cutoffType/top.title
+msgid "Top percent of the pairs"
+msgstr "Porcentaje superior de los pares"
 
 #: R/semsim.b.R
 msgid "Total time: %.2f s"
@@ -403,5 +556,35 @@ msgid "Vector dimension:"
 msgstr "Dimensión del vector:"
 
 #: R/semsim.b.R
+msgid ""
+"With fewer than 10 items the atypical flag is not applied: the z of the mean "
+"is unstable. It is a description, not a test."
+msgstr "Con menos de 10 ítems no se aplica la marca de atípico: la z de la media es inestable. Es una descripción, no una prueba."
+
+#: R/semsim.b.R
+msgid "Within"
+msgstr "Dentro"
+
+#: semsim/results/withinBetween.columns.title
+msgid "Within factors"
+msgstr "Dentro de los factores"
+
+#: semsim/results/pairs.columns.title
+msgid "Word overlap"
+msgstr "Solapamiento de palabras"
+
+#: semsim/results/summary.columns.title
+msgid "Words"
+msgstr "Palabras"
+
+#: R/semsim.b.R
 msgid "Write at least two items in the editor, one per line, as \"name: text\"."
 msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."
+
+#: R/semsim.b.R
+msgid "Yes"
+msgstr "Sí"
+
+#: semsim/results/summary.columns.title
+msgid "z of the mean"
+msgstr "z de la media"

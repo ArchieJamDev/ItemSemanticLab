@@ -184,16 +184,100 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 sim$setRow(rowKey = i, values = vals)
             }
 
-            pairs <- .is_top_pairs(S, labels, self$options$topN)
+            # What else the matrix says (docs/DESIGN.md, additional results).
+            factor <- if (length(self$options$vars) > 0)
+                .is_factor_of(items$variable, self$options$factors, NA_character_)
+            else rep(NA_character_, length(labels))
+            cutoff <- .is_cutoff_value(S, self$options$cutoffType, self$options$cutoffValue)
+            hc <- .is_cluster(S)
+
+            private$.fillSummary(S, labels, factor, texts, .)
+            private$.fillPairs(S, labels, factor, texts, cutoff, .)
+            private$.fillWithinBetween(S, factor, .)
+            private$.fillGroups(S, labels, cutoff, .)
+
+            order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
+                     else seq_along(labels)
+            self$results$heatmap$setState(list(S = S, labels = labels, order = order))
+            if (!is.null(hc))
+                self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
+
+            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
+        },
+
+        # Items compared with the rest of the scale.
+        # ES: Ítems comparados con el resto de la escala.
+        .fillSummary = function(S, labels, factor, texts, .) {
+            tbl <- self$results$summary
+            sm <- .is_item_summary(S, labels, factor, texts)
+            yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
+            for (i in seq_len(nrow(sm)))
+                tbl$addRow(rowKey = i, values = list(
+                    item = sm$item[i], factor = if (is.na(sm$factor[i])) "" else sm$factor[i],
+                    mean = sm$mean[i], max = sm$max[i], partner = sm$partner[i],
+                    z = sm$z[i], words = sm$words[i],
+                    atypical = if (nrow(sm) >= 10) unname(yes_no[as.character(sm$atypical[i])]) else "-"))
+            if (nrow(sm) < 10)
+                tbl$setNote("atypical", .("With fewer than 10 items the atypical flag is not applied: the z of the mean is unstable. It is a description, not a test."))
+            else
+                tbl$setNote("atypical", .("Atypical: the mean similarity with the rest of the scale is more than two standard deviations below the average of the items. It is a description, not a test."))
+        },
+
+        # The most similar pairs, or the pairs at or above the user's cutoff.
+        # ES: Los pares más similares, o los iguales o por encima del umbral.
+        .fillPairs = function(S, labels, factor, texts, cutoff, .) {
             tbl <- self$results$pairs
+            pairs <- .is_pair_table(S, labels, factor, texts, self$options$topN, cutoff)
+            relation <- c(within = .("Within"), between = .("Between"))
             for (i in seq_len(nrow(pairs)))
                 tbl$addRow(rowKey = i, values = list(
                     rank = i, item1 = pairs$item1[i], item2 = pairs$item2[i],
-                    similarity = pairs$similarity[i]))
+                    similarity = pairs$similarity[i],
+                    relation = if (is.na(pairs$relation[i])) "" else unname(relation[pairs$relation[i]]),
+                    overlap = pairs$overlap[i], shared = pairs$shared[i]))
+            if (is.na(cutoff)) {
+                tbl$setNote("cutoff", .("No cutoff is set: the most similar pairs are listed. Set a cutoff in the options to flag pairs."))
+            } else {
+                above <- sum(S[lower.tri(S)] >= cutoff)
+                tbl$setNote("cutoff", sprintf(.("%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed."),
+                                              above, cutoff, self$options$topN))
+            }
+            tbl$setNote("shared", .("Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase."))
+        },
 
-            self$results$heatmap$setState(list(S = S, labels = labels))
+        # Mean similarity within and between factors, with a permutation test.
+        # ES: Similitud media dentro y entre factores, con una prueba de permutación.
+        .fillWithinBetween = function(S, factor, .) {
+            tbl <- self$results$withinBetween
+            wb <- .is_within_between(S, factor, seed = self$options$seed)
+            if (is.null(wb)) {
+                tbl$setNote("factors", .("This comparison needs at least two factors, each with items, in \"Theoretical Structure\" (and the items in \"Items\")."))
+                return(invisible(NULL))
+            }
+            tbl$addRow(rowKey = 1, values = list(
+                within = wb$within, between = wb$between, difference = wb$difference,
+                p = wb$p, pairs = sprintf("%d / %d", wb$n_within, wb$n_between)))
+            tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
+        },
 
-            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
+        # Groups of near-redundant items at the user's cutoff.
+        # ES: Grupos de ítems casi redundantes con el umbral del usuario.
+        .fillGroups = function(S, labels, cutoff, .) {
+            tbl <- self$results$groups
+            if (is.na(cutoff)) {
+                tbl$setNote("cutoff", .("Set a cutoff in the options to find groups of near-redundant items."))
+                return(invisible(NULL))
+            }
+            groups <- .is_redundant_groups(S, labels, cutoff)
+            for (g in seq_along(groups))
+                tbl$addRow(rowKey = g, values = list(
+                    group = g, size = groups[[g]]$size,
+                    members = paste(groups[[g]]$items, collapse = ", "),
+                    mean = groups[[g]]$mean))
+            if (length(groups) == 0)
+                tbl$setNote("none", .("No items are linked at this cutoff."))
+            else
+                tbl$setNote("how", .("Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff."))
         },
 
         # Heat map of the similarity matrix; reads only the saved state.
@@ -202,6 +286,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             state <- image$state
             if (is.null(state))
                 return(FALSE)
+            ord <- if (is.null(state$order)) seq_along(state$labels) else state$order
+            state$S <- state$S[ord, ord, drop = FALSE]
+            state$labels <- state$labels[ord]
             n <- length(state$labels)
             df <- expand.grid(row = seq_len(n), col = seq_len(n))
             df$sim <- as.vector(state$S[cbind(df$row, df$col)])
@@ -220,6 +307,27 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::labs(x = NULL, y = NULL) +
                 ggtheme +
                 ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+            print(plot)
+            TRUE
+        },
+
+        # Dendrogram of the hierarchical clustering; reads only the saved state.
+        # ES: Dendrograma del agrupamiento jerárquico; lee solo el estado.
+        .dendrogram = function(image, ggtheme, theme, ...) {
+            state <- image$state
+            if (is.null(state))
+                return(FALSE)
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            plot <- ggplot2::ggplot() +
+                ggplot2::geom_segment(
+                    data = state$segments,
+                    ggplot2::aes(x = x, y = y, xend = xend, yend = yend)) +
+                ggplot2::scale_x_continuous(breaks = state$labels$x, labels = state$labels$label,
+                                            expand = c(0.04, 0.04)) +
+                ggplot2::labs(x = NULL, y = .("Distance (1 - cosine)")) +
+                ggtheme +
                 ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
             print(plot)
             TRUE

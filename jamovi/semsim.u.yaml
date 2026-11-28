@@ -84,6 +84,16 @@ children:
           - type: TextBox
             name: topN
             format: number
+          - type: ComboBox
+            name: cutoffType
+          - type: TextBox
+            name: cutoffValue
+            format: number
+          - type: CheckBox
+            name: orderByClusters
+          - type: TextBox
+            name: seed
+            format: number
       - type: LayoutBox
         margin: large
         children:

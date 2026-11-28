@@ -479,13 +479,13 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_cosine() / .is_top_pairs()
+# .is_cosine()
 #
-# Cosine similarity of row-normalized embeddings (E %*% t(E)), and the n most
-# similar pairs of items (lower triangle, without the diagonal).
+# Cosine similarity of row-normalized embeddings (E %*% t(E)). The pairs and the
+# other summaries of the matrix are in R/similarity.R.
 #
-# ES: Similitud coseno de incrustaciones normalizadas por fila, y los n pares
-# de ítems más similares (triángulo inferior, sin la diagonal).
+# ES: Similitud coseno de incrustaciones normalizadas por fila. Los pares y los
+# demás resúmenes de la matriz están en R/similarity.R.
 # -----------------------------------------------------------------------------
 .is_cosine <- function(E) {
     E <- E / sqrt(rowSums(E^2))
@@ -494,17 +494,6 @@
     S
 }
 
-.is_top_pairs <- function(S, labels, n) {
-    idx <- which(lower.tri(S), arr.ind = TRUE)
-    if (nrow(idx) == 0)
-        return(data.frame(item1 = character(), item2 = character(),
-                          similarity = numeric(), stringsAsFactors = FALSE))
-    sims <- S[idx]
-    ord <- order(sims, decreasing = TRUE)
-    ord <- ord[seq_len(min(n, length(ord)))]
-    data.frame(item1 = labels[idx[ord, 2]], item2 = labels[idx[ord, 1]],
-               similarity = sims[ord], stringsAsFactors = FALSE)
-}
 
 # -----------------------------------------------------------------------------
 # .is_global_palette()

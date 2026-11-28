@@ -15,6 +15,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 list(label="Factor 1", vars=list())),
             itemsText = "",
             topN = 10,
+            cutoffType = "cosine",
+            cutoffValue = 0,
+            orderByClusters = TRUE,
+            seed = 1234,
             run = FALSE, ...) {
 
             super$initialize(
@@ -87,6 +91,28 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=1,
                 max=200,
                 default=10)
+            private$..cutoffType <- jmvcore::OptionList$new(
+                "cutoffType",
+                cutoffType,
+                options=list(
+                    "cosine",
+                    "top"),
+                default="cosine")
+            private$..cutoffValue <- jmvcore::OptionNumber$new(
+                "cutoffValue",
+                cutoffValue,
+                min=0,
+                max=100,
+                default=0)
+            private$..orderByClusters <- jmvcore::OptionBool$new(
+                "orderByClusters",
+                orderByClusters,
+                default=TRUE)
+            private$..seed <- jmvcore::OptionInteger$new(
+                "seed",
+                seed,
+                min=1,
+                default=1234)
             private$..run <- jmvcore::OptionAction$new(
                 "run",
                 run)
@@ -99,6 +125,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
             self$.addOption(private$..topN)
+            self$.addOption(private$..cutoffType)
+            self$.addOption(private$..cutoffValue)
+            self$.addOption(private$..orderByClusters)
+            self$.addOption(private$..seed)
             self$.addOption(private$..run)
         }),
     active = list(
@@ -110,6 +140,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
         topN = function() private$..topN$value,
+        cutoffType = function() private$..cutoffType$value,
+        cutoffValue = function() private$..cutoffValue$value,
+        orderByClusters = function() private$..orderByClusters$value,
+        seed = function() private$..seed$value,
         run = function() private$..run$value),
     private = list(
         ..model = NA,
@@ -120,6 +154,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..factors = NA,
         ..itemsText = NA,
         ..topN = NA,
+        ..cutoffType = NA,
+        ..cutoffValue = NA,
+        ..orderByClusters = NA,
+        ..seed = NA,
         ..run = NA)
 )
 
@@ -132,8 +170,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         status = function() private$.items[["status"]],
         link = function() private$.items[["link"]],
         sim = function() private$.items[["sim"]],
+        summary = function() private$.items[["summary"]],
         pairs = function() private$.items[["pairs"]],
+        withinBetween = function() private$.items[["withinBetween"]],
+        groups = function() private$.items[["groups"]],
         heatmap = function() private$.items[["heatmap"]],
+        dendrogram = function() private$.items[["dendrogram"]],
         info = function() private$.items[["info"]]),
     private = list(),
     public=list(
@@ -220,14 +262,62 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
+                name="summary",
+                title="Items compared with the rest of the scale",
+                rows=0,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "vars",
+                    "factors",
+                    "itemsText"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean similarity", 
+                        `type`="number"),
+                    list(
+                        `name`="max", 
+                        `title`="Highest similarity", 
+                        `type`="number"),
+                    list(
+                        `name`="partner", 
+                        `title`="Most similar item", 
+                        `type`="text"),
+                    list(
+                        `name`="z", 
+                        `title`="z of the mean", 
+                        `type`="number"),
+                    list(
+                        `name`="words", 
+                        `title`="Words", 
+                        `type`="integer"),
+                    list(
+                        `name`="atypical", 
+                        `title`="Atypical", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
                 name="pairs",
                 title="Most similar pairs",
                 rows=0,
                 clearWith=list(
                     "model",
                     "prefix",
+                    "vars",
+                    "factors",
                     "itemsText",
-                    "topN"),
+                    "topN",
+                    "cutoffType",
+                    "cutoffValue"),
                 columns=list(
                     list(
                         `name`="rank", 
@@ -244,6 +334,81 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="similarity", 
                         `title`="Similarity", 
+                        `type`="number"),
+                    list(
+                        `name`="relation", 
+                        `title`="Factors", 
+                        `type`="text"),
+                    list(
+                        `name`="overlap", 
+                        `title`="Word overlap", 
+                        `type`="number"),
+                    list(
+                        `name`="shared", 
+                        `title`="Shared words", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="withinBetween",
+                title="Similarity within and between factors",
+                rows=0,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "vars",
+                    "factors",
+                    "itemsText",
+                    "seed"),
+                columns=list(
+                    list(
+                        `name`="within", 
+                        `title`="Within factors", 
+                        `type`="number"),
+                    list(
+                        `name`="between", 
+                        `title`="Between factors", 
+                        `type`="number"),
+                    list(
+                        `name`="difference", 
+                        `title`="Difference", 
+                        `type`="number"),
+                    list(
+                        `name`="p", 
+                        `title`="p (permutation)", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="pairs", 
+                        `title`="Pairs (within / between)", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="groups",
+                title="Groups of near-redundant items",
+                rows=0,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "vars",
+                    "itemsText",
+                    "cutoffType",
+                    "cutoffValue"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Group", 
+                        `type`="integer"),
+                    list(
+                        `name`="size", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="members", 
+                        `title`="Members", 
+                        `type`="text"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean similarity", 
                         `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
@@ -256,6 +421,18 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText")))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="dendrogram",
+                title="Hierarchical clustering of the items",
+                width=560,
+                height=420,
+                renderFun=".dendrogram",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "itemsText",
+                    "vars")))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="info",
@@ -294,6 +471,10 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param factors .
 #' @param itemsText .
 #' @param topN .
+#' @param cutoffType .
+#' @param cutoffValue .
+#' @param orderByClusters .
+#' @param seed .
 #' @param run .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -302,8 +483,12 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$withinBetween} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
@@ -325,6 +510,10 @@ semsim <- function(
                 list(label="Factor 1", vars=list())),
     itemsText = "",
     topN = 10,
+    cutoffType = "cosine",
+    cutoffValue = 0,
+    orderByClusters = TRUE,
+    seed = 1234,
     run = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -346,6 +535,10 @@ semsim <- function(
         factors = factors,
         itemsText = itemsText,
         topN = topN,
+        cutoffType = cutoffType,
+        cutoffValue = cutoffValue,
+        orderByClusters = orderByClusters,
+        seed = seed,
         run = run)
 
     analysis <- semsimClass$new(
