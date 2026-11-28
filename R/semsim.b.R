@@ -47,13 +47,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Registrar una línea de información técnica.
         .note = function(...) {
             private$.log <- c(private$.log, paste0(...))
-            # HTML with the line breaks kept and long lines wrapped, so that the
-            # PDF export of the results shows one line per entry.
-            # ES: HTML que conserva los saltos de línea y parte las líneas largas, para
-            # que la exportación a PDF muestre una línea por entrada.
+            # One line per entry with explicit <br>: the PDF export of the results
+            # ignores the CSS that keeps line breaks.
+            # ES: Una línea por entrada con <br> explícito: la exportación a PDF de los
+            # resultados ignora el CSS que conserva los saltos de línea.
             self$results$info$setContent(paste0(
-                "<div style=\"font-family: monospace; font-size: 85%; white-space: pre-wrap;\">",
-                .is_html_escape(paste(private$.log, collapse = "\n")), "</div>"))
+                "<div style=\"font-family: monospace; font-size: 85%;\">",
+                paste(.is_html_escape(private$.log), collapse = "<br>"), "</div>"))
         },
 
         .setStatus = function(model, text, path, folder) {
