@@ -1,0 +1,11 @@
+Package: ISLtest
+Type: Package
+Title: Packaging Test for ItemSemanticLab
+Version: 0.0.1
+Author: Arquímedes De León Chacón
+Maintainer: Arquímedes De León Chacón <304847229+ArchieJamDev@users.noreply.github.com>
+Description: Minimal jamovi module that computes item embeddings with
+    edgemodelr and a GGUF model cached in the user's R cache directory.
+License: MIT
+Encoding: UTF-8
+Imports: jmvcore (>= 0.8.5), R6, edgemodelr, digest

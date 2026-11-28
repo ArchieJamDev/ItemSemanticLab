@@ -1,0 +1,42 @@
+---
+name:  embedtest
+title: Prueba de embeddings
+menuGroup: ISLtest
+version: '0.0.1'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    - name: items
+      title: Ítems (texto)
+      type: Variable
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: ids
+      title: Identificadores (opcional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: prefix
+      title: Prefijo del texto
+      type: String
+      default: "query: "
+
+    - name: allowDownload
+      title: Permitir descargar el modelo si no está en esta PC
+      type: Bool
+      default: false
+...

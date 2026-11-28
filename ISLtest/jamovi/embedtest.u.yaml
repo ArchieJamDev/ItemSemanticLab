@@ -1,0 +1,35 @@
+title: Prueba de embeddings
+name: embedtest
+jus: '3.0'
+stage: 0
+compilerMode: aggressive
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Ítems (texto)
+        children:
+          - type: VariablesListBox
+            name: items
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Identificadores (opcional)
+        children:
+          - type: VariablesListBox
+            name: ids
+            maxItemCount: 1
+            isTarget: true
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: prefix
+        format: string
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: CheckBox
+        name: allowDownload

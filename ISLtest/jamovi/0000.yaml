@@ -1,0 +1,23 @@
+---
+name: ISLtest
+title: ISLtest
+version: 0.0.1
+jms: '1.0'
+authors:
+  - Arquímedes De León Chacón
+maintainer: Arquímedes De León Chacón <304847229+ArchieJamDev@users.noreply.github.com>
+description: >
+  Minimal packaging test for ItemSemanticLab: item embeddings computed in R with
+  edgemodelr and a GGUF model cached once per user.
+analyses:
+  - title: Prueba de embeddings
+    name: embedtest
+    ns: ISLtest
+    menuGroup: ISLtest
+    menuTitle: Prueba de embeddings
+    description: Similitud semántica ítem × ítem con edgemodelr (prueba de empaquetado).
+    category: analyses
+usesNative: false
+minApp: 2.0.0
+
+...

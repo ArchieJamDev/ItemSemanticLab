@@ -1,0 +1,44 @@
+---
+name:  embedtest
+title: Prueba de embeddings
+jrs:   '1.1'
+
+items:
+    - name:  status
+      title: Modelo
+      type:  Table
+      rows:  1
+      clearWith:
+        - allowDownload
+      columns:
+        - name: model
+          title: Modelo
+          type: text
+        - name: size
+          title: Tamaño
+          type: text
+        - name: state
+          title: Estado
+          type: text
+        - name: folder
+          title: Carpeta
+          type: text
+
+    - name:  sim
+      title: Similitud coseno ítem × ítem
+      type:  Table
+      rows:  0
+      visible: true
+      clearWith:
+        - items
+        - ids
+        - prefix
+      columns:
+        - name: item
+          title: ""
+          type: text
+
+    - name:  info
+      title: Información técnica
+      type:  Preformatted
+...
