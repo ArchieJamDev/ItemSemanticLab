@@ -33,6 +33,7 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt --extra-index-url https://download.pytorch.org/whl/cpu
           pip install huggingface_hub sentence-transformers
+          pip install -U "protobuf>=5.26"
       - name: Convert models to GGUF
         run: bash scripts/convert_to_gguf.sh gguf $MODELS
       - name: Python reference matrices for the same models
