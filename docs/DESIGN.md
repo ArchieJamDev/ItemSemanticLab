@@ -6,8 +6,10 @@ cuyos hallazgos están en DEVELOPER_GUIDE.md §19.
 
 ## Propósito
 
-Relacionar la similitud semántica de los ítems de una escala con resultados psicométricos: correlaciones
-residuales de un AFC (dependencia local) y funcionamiento diferencial entre versiones en distintos idiomas.
+Ver cuánto se parecen entre sí los ítems de una misma escala, hasta el punto de afectar aspectos
+psicométricos de esa escala: correlaciones residuales de un AFC (dependencia local) y funcionamiento
+diferencial de los ítems (DIF). La similitud dentro de la escala es el análisis principal; comparar dos
+versiones en distintos idiomas es un uso secundario de la misma similitud.
 El módulo calcula la matriz de similitud con modelos de embeddings que corren solo con R (edgemodelr + GGUF),
 sin Python ni claves de API.
 
@@ -41,8 +43,8 @@ sin Python ni claves de API.
 - **Textos de los ítems (decidido):** una caja de texto del módulo, un ítem por línea y en el mismo orden que las
   variables de respuesta. Sin respuestas (solo similitud), los textos bastan.
 - Identificadores (opcional): si faltan, se usan los nombres de las variables o «Ítem 1…».
-- Segunda versión del texto (opcional, otro idioma): activa la matriz entre versiones y la similitud de cada
-  ítem con su propia traducción.
+- Segunda versión del texto (opcional, uso secundario: otro idioma): activa la matriz entre versiones y la
+  similitud de cada ítem con su propia traducción.
 - Botón **Activar cálculos**: calcula una vez con un solo modelo. Para otro modelo, se cambia y se pulsa de nuevo.
 
 ## Resultados
@@ -50,7 +52,7 @@ sin Python ni claves de API.
 1. Estado del modelo.
 2. Matriz de similitud coseno ítem × ítem (tabla) y mapa de calor.
 3. Pares más similares (N configurable, umbral opcional).
-4. Con segunda versión: matriz entre versiones y similitud de cada ítem con su traducción.
+4. Uso secundario, con segunda versión: matriz entre versiones y similitud de cada ítem con su traducción.
 5. Información técnica (colapsada): versiones, rutas, tiempos.
 
 ## Alcance de la primera versión (decidido por Archie, 28 nov 2026)
@@ -66,8 +68,9 @@ residuales del AFC y con DIF. El enlace psicométrico ya no es una fase 2.
   ítems: correlación (Spearman) entre similitud y residual, con una prueba de permutación tipo Mantel porque los
   pares comparten ítems y no son independientes; gráfico de dispersión y lista de pares con alta similitud y
   residual grande (candidatos a dependencia local).
-- **DIF entre idiomas o grupos:** relacionar la magnitud del DIF de cada ítem con su similitud con la traducción
-  (segunda versión) o con el resto de ítems. El método de DIF está por decidir.
+- **DIF entre grupos (incluidos idiomas):** relacionar la magnitud del DIF de cada ítem con cuánto se parece al
+  resto de ítems de la escala (análisis principal); con una segunda versión, también con la similitud con su
+  traducción (uso secundario). El método de DIF está por decidir.
 - **Dato clave de diseño (resuelto):** los textos (una fila por ítem) y las respuestas (una fila por persona)
   tienen forma distinta; por eso los textos entran por una caja de texto del módulo y no por la hoja de datos.
 

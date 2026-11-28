@@ -374,7 +374,7 @@ by tables, plots and interpretation
 
 ↓
 
-Optional second text version (other language): similarity between versions
+Optional second text version (secondary use, other language): similarity between versions
 
 ↓
 
@@ -568,7 +568,7 @@ Most similar pairs (ranked bars with the chosen cut-off)
 
 ↓
 
-Cross-version similarity (each item with its translation)
+Cross-version similarity (secondary use: each item with its translation)
 
 ↓
 

@@ -30,18 +30,23 @@ differential item functioning (DIF).
 
 ## Why ItemSemanticLab?
 
-Two items that say almost the same thing tend to share variance that the factor
-model does not explain, and the wording of an item can behave differently in two
-languages. ItemSemanticLab puts the wording and the numbers side by side: the
-similarity of every pair of items next to the residual correlations of the CFA,
-and the DIF of every item next to the similarity with its translation.
+Items of the same scale that say almost the same thing tend to share variance
+that the factor model does not explain, and a similar wording can make an item
+behave differently across groups. ItemSemanticLab measures how much the items of
+one scale resemble each other and puts that next to the psychometric numbers: the
+similarity of every pair of items next to the residual correlations of the CFA
+(local dependence), and the DIF of every item next to how much it resembles the
+other items of the scale. Comparing two language versions of a scale is a
+secondary use of the same similarity.
 
 ## Planned analyses
 
-- **Semantic similarity:** item × item matrix, heat map, most similar pairs, and
-  similarity between two language versions of the same items.
+- **Semantic similarity within a scale (the main analysis):** item × item matrix,
+  heat map and most similar pairs.
 - **Psychometric link:** residual correlations of a CFA (lavaan) and DIF compared
-  with the semantic similarity.
+  with the semantic similarity between the items of the scale.
+- **Between language versions (secondary):** similarity between two versions of the
+  same items, and of each item with its translation.
 
 Every result comes with a plain-language interpretation, in the language of
 jamovi's interface (English and Spanish).

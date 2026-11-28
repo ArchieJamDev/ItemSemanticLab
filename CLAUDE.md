@@ -7,9 +7,10 @@ repository root is the module, laid out like the other suite repositories.
 
 ## Goal of v1
 
-Relate the wording of scale items to their psychometric behaviour. Semantic
-similarity (matrix, heat map, most similar pairs, cross-language similarity)
-plus the psychometric link: residual correlations of a CFA computed with lavaan
+Relate the wording of scale items to their psychometric behaviour: how much the
+items of one scale resemble each other, to the point of affecting its psychometrics.
+Semantic similarity within the scale (matrix, heat map, most similar pairs) is the
+main analysis; cross-language similarity is a secondary use. Plus the psychometric link: residual correlations of a CFA computed with lavaan
 (local dependence) and DIF (method still to be decided). Design and open
 decisions: `docs/DESIGN.md`. Suite rules: `ARCHITECTURE.md`,
 `DEVELOPER_GUIDE.md`, `CODE_STYLE.md` (adopted from MokkenLab; helper prefix
