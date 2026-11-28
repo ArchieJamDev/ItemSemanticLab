@@ -308,6 +308,9 @@
             "Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase.": [
                 "Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo: un significado parecido con pocas palabras compartidas sugiere una paráfrasis."
             ],
+            "Show the link table": [
+                "Mostrar la tabla de vínculo"
+            ],
             "Similarity": [
                 "Similitud"
             ],

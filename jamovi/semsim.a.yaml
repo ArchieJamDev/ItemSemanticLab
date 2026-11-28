@@ -84,6 +84,13 @@ options:
       type: String
       default: ""
 
+    # Shows the table that says which text went with which variable. It is shown
+    # anyway when the link has a problem.
+    - name: showLink
+      title: Show the link table
+      type: Bool
+      default: true
+
     # Number of most similar pairs listed.
     - name: topN
       title: Number of pairs to list

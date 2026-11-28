@@ -13,6 +13,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             factors = list(
                 list(label="Factor 1", vars=list())),
             itemsText = "",
+            showLink = TRUE,
             topN = 10,
             cutoffType = "cosine",
             cutoffValue = 0,
@@ -74,6 +75,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 itemsText,
                 hidden=TRUE,
                 default="")
+            private$..showLink <- jmvcore::OptionBool$new(
+                "showLink",
+                showLink,
+                default=TRUE)
             private$..topN <- jmvcore::OptionInteger$new(
                 "topN",
                 topN,
@@ -112,6 +117,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..redownload)
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
+            self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
             self$.addOption(private$..cutoffType)
             self$.addOption(private$..cutoffValue)
@@ -126,6 +132,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         redownload = function() private$..redownload$value,
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
+        showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
         cutoffType = function() private$..cutoffType$value,
         cutoffValue = function() private$..cutoffValue$value,
@@ -139,6 +146,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..redownload = NA,
         ..factors = NA,
         ..itemsText = NA,
+        ..showLink = NA,
         ..topN = NA,
         ..cutoffType = NA,
         ..cutoffValue = NA,
@@ -211,6 +219,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="link",
                 title="Link between the variables and the texts",
                 rows=0,
+                visible="(showLink)",
                 clearWith=list(
                     "factors",
                     "itemsText"),
@@ -450,6 +459,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param redownload .
 #' @param factors .
 #' @param itemsText .
+#' @param showLink .
 #' @param topN .
 #' @param cutoffType .
 #' @param cutoffValue .
@@ -487,6 +497,7 @@ semsim <- function(
     factors = list(
                 list(label="Factor 1", vars=list())),
     itemsText = "",
+    showLink = TRUE,
     topN = 10,
     cutoffType = "cosine",
     cutoffValue = 0,
@@ -505,6 +516,7 @@ semsim <- function(
         redownload = redownload,
         factors = factors,
         itemsText = itemsText,
+        showLink = showLink,
         topN = topN,
         cutoffType = cutoffType,
         cutoffValue = cutoffValue,

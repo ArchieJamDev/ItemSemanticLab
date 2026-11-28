@@ -78,6 +78,8 @@ children:
           - type: TextBox
             name: topN
             format: number
+          - type: CheckBox
+            name: showLink
           - type: ComboBox
             name: cutoffType
           - type: TextBox

@@ -74,6 +74,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 # goes in a row.
                 # ES: La nota de una tabla sin filas no se muestra: la explicación va
                 # en una fila.
+                tbl$setVisible(TRUE)   # a problem is always shown
                 tbl$addRow(rowKey = 1, values = list(variable = "-", text = problem))
                 return(invisible(NULL))
             }

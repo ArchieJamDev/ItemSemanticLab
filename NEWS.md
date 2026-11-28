@@ -6,7 +6,7 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
 
 ## Changes visible to users
 
-* First analysis: **Semantic Similarity** with a local embedding model, with items compared with the
+* First analysis: **Semantic Similarity** with a local embedding model (the link table can be hidden), with items compared with the
   rest of the scale, a cutoff set by the user, pairs within and between factors (permutation test),
   groups of near-redundant items, atypical items, shared words, and a dendrogram: factor boxes with the items ("Factors and Items") and
   linked to the texts of an editor for the item

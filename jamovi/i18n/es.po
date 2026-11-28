@@ -454,6 +454,10 @@ msgid ""
 "model did: similar meaning with few shared words suggests a paraphrase."
 msgstr "Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo: un significado parecido con pocas palabras compartidas sugiere una paráfrasis."
 
+#: semsim/options/showLink.title
+msgid "Show the link table"
+msgstr "Mostrar la tabla de vínculo"
+
 #: package/analyses/semsim.menuSubgroup
 #: semsim/results/pairs.columns.title
 msgid "Similarity"

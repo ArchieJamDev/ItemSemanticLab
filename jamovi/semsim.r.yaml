@@ -60,6 +60,7 @@ items:
       title: Link between the variables and the texts
       type: Table
       rows: 0
+      visible: (showLink)
       clearWith:
         - factors
         - itemsText
