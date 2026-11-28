@@ -53,6 +53,7 @@ const css = `
     display: flex;
     flex-direction: column;
     position: relative;
+    width: 100%;
     height: 300px;
 }
 .isl-editor {
@@ -174,7 +175,7 @@ const events = {
 
         let $contents = ui.itemsEditor.el;
         $contents.style.width = '100%';
-        $contents.style.minWidth = '320px';
+        $contents.style.minWidth = '520px';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
         $contents.insertAdjacentHTML('beforeend', `
@@ -201,8 +202,6 @@ const events = {
     loaded: safely('loaded', function(ui) {
 
         let $contents = ui.itemsEditor.el;
-        $contents.style.width = '100%';
-        $contents.style.minWidth = '320px';
         let $placeholder = $contents.querySelector('.isl-placeholder');
 
         editor = ace.edit($contents.querySelector('.isl-editor'));
