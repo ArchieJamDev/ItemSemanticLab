@@ -74,6 +74,50 @@ residuales del AFC y con DIF. El enlace psicométrico ya no es una fase 2.
 - **Dato clave de diseño (resuelto):** los textos (una fila por ítem) y las respuestas (una fila por persona)
   tienen forma distinta; por eso los textos entran por una caja de texto del módulo y no por la hoja de datos.
 
+## Resultados adicionales propuestos (por decidir, nada construido aún)
+
+Pregunta de Archie (28 nov 2026): además de la matriz, ¿qué más se puede decir sobre en qué se basa la
+similitud y sobre las similitudes que se repiten?
+
+**Lo que se puede y lo que no.** El modelo entrega un vector por ítem; la similitud es el coseno entre vectores.
+Todo lo que sale de esa matriz (promedios, umbrales, agrupamientos, valores atípicos) es **descriptivo y barato**:
+no vuelve a llamar al modelo. En cambio, **el vector en sí no es interpretable**: sus dimensiones no tienen
+nombre, y el modelo no devuelve qué palabras pesaron. Por eso el módulo puede mostrar *cuánto* y *entre quiénes*
+se parecen los ítems, y dar pistas sobre *por qué* (palabras compartidas), pero no puede afirmar la base de la
+similitud. Esa advertencia debe ir en el bloque «Cómo leer» de cada tabla.
+
+### Evaluación
+
+| Resultado | Qué aporta | Viabilidad | Primera versión |
+|---|---|---|---|
+| **Tabla por ítem**: similitud media con el resto de la escala, similitud máxima y con qué ítem, puntuación z, número de palabras | Qué ítems se parecen más al conjunto y cuáles menos; la longitud del ítem influye en los modelos de oraciones | Viable (sale de la matriz) | Sí |
+| **Pares por encima de un umbral**, con el umbral dado como percentil (por defecto el 5 % superior) y también como valor del coseno | Lista corta de candidatos a redundancia o dependencia local | Viable. Los valores absolutos no son comparables entre modelos (con e5 casi todo cae entre 0,80 y 0,96); por eso el umbral por defecto es relativo y siempre se muestra el modelo | Sí |
+| **Dentro frente a entre factores**: marcar cada par como del mismo factor o de factores distintos, similitud media dentro y entre, y una prueba de permutación de la diferencia | Responde si los ítems de un mismo factor se parecen más entre sí; es la conexión más directa con la psicometría | Viable si se indica a qué factor pertenece cada ítem (etiqueta opcional en el editor, p. ej. `Ho1 [Hope]: texto`, o cajas por factor como en el AFC) | Sí, con etiqueta opcional |
+| **Agrupamiento jerárquico** de los ítems (1 − coseno, enlace promedio), ordenar el mapa de calor según el árbol y dendrograma | Muestra bloques de ítems parecidos y deja ver sub-factores | Viable (`stats::hclust`); el dendrograma se dibuja con ggplot a partir del resultado | Sí el orden del mapa de calor; dendrograma a decidir |
+| **Grupos de ítems casi redundantes**: componentes conectados del grafo de pares sobre el umbral | Responde a «similitudes que se repiten»: ítems que se parecen a los mismos otros, no solo pares sueltos | Viable | Sí |
+| **Ítems atípicos**: ítems cuya similitud media con el resto es baja (z menor que −2) | Posibles ítems fuera del constructo o mal redactados | Viable pero solo descriptivo; con pocos ítems (menos de unos 10) la z es inestable y no es una prueba | Sí, con aviso |
+| **Palabras compartidas** en los pares listados y solapamiento léxico (Jaccard de palabras, sin palabras vacías) | Distingue parecidos por palabras repetidas de parecidos por significado (sinónimos o paráfrasis: alta similitud y poco solapamiento) | Viable sobre los textos, no sobre el modelo. Hacen falta listas de palabras vacías por idioma (inglés, español, alemán al menos) | Versión simple (palabras de más de 3 letras); listas por idioma después |
+| **Mapa en red** de los ítems con aristas sobre el umbral | Vista alternativa de los grupos; la suite ya usa redes (EGAnetLab) | Viable, más trabajo gráfico | Después |
+| **Explicar un par por oclusión**: recalcular la similitud del par quitando una palabra cada vez y ver cuánto baja | Única forma de acercarse a «qué palabras sostienen la similitud» con este motor | Viable pero lento (decenas de llamadas al modelo por par) y aproximado (depende del contexto); solo para unos pocos pares elegidos | Después, opcional |
+| **Comparar dos modelos**: correlación entre las matrices de dos modelos | Comprueba que las conclusiones no dependen del modelo | Viable, pero con el diseño de un modelo por cálculo hay que guardar un resultado antes de cambiar | Después |
+| **Interpretar las dimensiones del embedding** (componentes principales con nombre) | — | **No viable**: las dimensiones no son interpretables y cualquier nombre sería inventado | No |
+| **Atribución por palabra con atención o gradientes** | — | **No viable** con edgemodelr: devuelve solo el vector del ítem, no los vectores por palabra ni la atención | No |
+
+### Advertencias que deben ir en el informe
+
+- La similitud mide cercanía de significado, **no acuerdo ni dirección**: un ítem y su negación suelen salir muy
+  parecidos. Para comparar con correlaciones residuales hay que tenerlo presente (ítems invertidos).
+- Un coseno alto con un modelo no es alto con otro; no se comparan valores absolutos entre modelos.
+- «Atípico» y «redundante» son etiquetas descriptivas, no pruebas de hipótesis.
+- Las palabras compartidas son una pista de la superficie del texto, no una explicación de lo que hizo el modelo.
+
+### Para decidir
+
+1. Cómo se da el factor de cada ítem cuando solo se analiza la similitud: etiqueta opcional en la línea del
+   editor (`Ho1 [Hope]: texto`) o cajas por factor (como en el AFC).
+2. Umbral por defecto: percentil superior (propuesto, 5 %) o un valor fijo del coseno por modelo.
+3. Si el dendrograma entra en la primera versión.
+
 ## Catálogo de modelos
 
 Archivo `models.csv` dentro del módulo (modelo, repositorio de origen, commit, archivo, tamaño, SHA-256,
