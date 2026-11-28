@@ -9,8 +9,9 @@ spi <- read.csv("items/items_spi.csv", encoding = "UTF-8")
 cpc <- read.csv("items/items_cpc12r.csv", encoding = "UTF-8")
 
 embed <- function(ctx, texts) {
-  m <- llama_embed_batch(ctx, texts)
-  if (nrow(m) != length(texts)) m <- t(m)
+  # One text at a time: the default context holds a single sequence.
+  m <- t(vapply(texts, function(s) as.numeric(llama_embeddings(ctx, s)),
+                numeric(llama_embeddings(ctx, texts[1]) |> length())))
   m / sqrt(rowSums(m^2))
 }
 save_sim <- function(A, B, ids_a, ids_b, file) {
