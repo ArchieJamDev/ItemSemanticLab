@@ -62,8 +62,11 @@ for m in models:
         commit = info.sha
         lic = (info.card_data or {}).get("license", "") if info.card_data else ""
         if source == "convert":
-            local = snapshot_download(hf_id, revision=commit, local_dir=f"hf/{short}", allow_patterns=KEEP)
-            subprocess.run([sys.executable, "llama.cpp/convert_hf_to_gguf.py", local,
+            files = api.list_repo_files(hf_id, revision=commit)
+            has_st = any(f.endswith(".safetensors") and "/" not in f for f in files)
+            keep = KEEP if has_st else KEEP + ["pytorch_model.bin"]
+            local = snapshot_download(hf_id, revision=commit, local_dir=f"hf/{short}", allow_patterns=keep)
+            subprocess.run([sys.executable, "scripts/convert_patched.py", "llama.cpp", local,
                             "--outtype", "q8_0", "--outfile", out], check=True)
             dim = reference(local, prefix, short)
             shutil.rmtree(local, ignore_errors=True)

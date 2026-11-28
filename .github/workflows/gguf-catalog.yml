@@ -6,6 +6,7 @@ on:
     paths:
       - "models/candidates.tsv"
       - "scripts/build_models.py"
+      - "scripts/convert_patched.py"
       - "scripts/similitudes_edgemodelr.R"
       - ".github/workflows/gguf-catalog.yml"
 
