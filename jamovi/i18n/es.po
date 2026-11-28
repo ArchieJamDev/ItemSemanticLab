@@ -106,6 +106,22 @@ msgstr "Activar cálculos"
 msgid "Add New Factor"
 msgstr "Agregar un factor"
 
+#: semsim/results/compareItems.columns.title
+msgid "Agreement (Spearman)"
+msgstr "Acuerdo (Spearman)"
+
+#: semsim/results/modelCompare.title
+msgid "Agreement between the two models"
+msgstr "Acuerdo entre los dos modelos"
+
+#: semsim/results/compareItems.title
+msgid "Agreement between the two models, item by item"
+msgstr "Acuerdo entre los dos modelos, ítem por ítem"
+
+#: R/semsim.b.R
+msgid "Agreement by item needs at least four items."
+msgstr "El acuerdo por ítem necesita al menos cuatro ítems."
+
 #: semsim/options/allowDownload.title
 msgid "Allow downloading the model"
 msgstr "Permitir descargar el modelo"
@@ -162,6 +178,7 @@ msgid "Between factors"
 msgstr "Entre factores"
 
 #: semsim/options/model/bgem3.title
+#: semsim/options/compareModel/bgem3.title
 msgid "bge-m3 (605 MB)"
 msgstr "bge-m3 (605 MB)"
 
@@ -215,6 +232,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Common misreading: agreement between models is not a proof that the "
+"similarity is right, since models trained on similar data can share the same "
+"biases. It only shows that the result does not depend on one particular "
+"model."
+msgstr "Error de lectura frecuente: el acuerdo entre modelos no prueba que la similitud sea correcta, pues modelos entrenados con datos parecidos pueden compartir los mismos sesgos. Solo muestra que el resultado no depende de un modelo en particular."
+
+#: R/texts.R
+msgid ""
 "Common misreading: reading the matrix as if it were a correlation matrix of "
 "responses. It describes the wording only; the answers of the respondents are "
 "not involved."
@@ -263,6 +288,10 @@ msgstr ""
 "ser significativa, así que mira el tamaño de la diferencia y recuerda que "
 "depende del modelo: con otro modelo los mismos ítems pueden dar otro "
 "resultado."
+
+#: semsim/options/compareModel.title
+msgid "Compare with a second model"
+msgstr "Comparar con un segundo modelo"
 
 #: R/semsim.b.R
 msgid "context reused"
@@ -361,8 +390,8 @@ msgstr ""
 "importa."
 
 #: R/semsim.b.R
-msgid "Embeddings reused from this session."
-msgstr "Incrustaciones reutilizadas de esta sesión."
+msgid "Embeddings reused from this session (%s)."
+msgstr "Incrustaciones reutilizadas de esta sesión (%s)."
 
 #: R/semsim.b.R
 msgid "Embeddings: %d items x %d dimensions in %.2f s"
@@ -471,6 +500,16 @@ msgstr "Cómo leer cada tabla"
 
 #: R/texts.R
 msgid ""
+"How to read it: a high correlation, for example above .80, means that the "
+"two models order the pairs in nearly the same way and the conclusions are "
+"likely to hold with either. A low one means that the result depends on the "
+"model; look at the items with the lowest agreement before trusting anything "
+"about them. There is no universal threshold: it depends on the number of "
+"items and on how different the models are."
+msgstr "Cómo leerlo: una correlación alta, por ejemplo superior a .80, significa que los dos modelos ordenan los pares casi igual y que las conclusiones probablemente se mantienen con cualquiera de ellos. Una correlación baja significa que el resultado depende del modelo; mira los ítems con menor acuerdo antes de confiar en lo que se diga de ellos. No hay un umbral universal: depende del número de ítems y de cuánto difieran los modelos."
+
+#: R/texts.R
+msgid ""
 "How to read it: higher means closer in meaning, but the scale depends on the "
 "model, so read each value against the rest of the matrix and not against a "
 "fixed benchmark. A value of .85 does not mean 85% agreement or 85% shared "
@@ -480,6 +519,11 @@ msgstr ""
 "depende del modelo, así que lee cada valor frente al resto de la matriz y no "
 "frente a un valor de referencia fijo. Un valor de .85 no significa 85 % de "
 "acuerdo ni 85 % de significado compartido."
+
+#: R/texts.R
+#: semsim/results/guideCompare.title
+msgid "How to read the comparison between models"
+msgstr "Cómo leer la comparación entre modelos"
 
 #: R/texts.R
 #: semsim/results/guideWithin.title
@@ -557,6 +601,7 @@ msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 
 #: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
+#: semsim/results/compareItems.columns.title
 msgid "Item"
 msgstr "Ítem"
 
@@ -671,6 +716,7 @@ msgid "Key findings"
 msgstr "Hallazgos clave"
 
 #: semsim/options/model/labse.title
+#: semsim/options/compareModel/labse.title
 msgid "LaBSE (489 MB)"
 msgstr "LaBSE (489 MB)"
 
@@ -709,6 +755,10 @@ msgstr "Vinculado"
 msgid "Mean similarity"
 msgstr "Similitud media"
 
+#: semsim/results/modelCompare.columns.title
+msgid "Measure"
+msgstr "Medida"
+
 #: semsim/results/groups.columns.title
 msgid "Members"
 msgstr "Miembros"
@@ -738,15 +788,25 @@ msgstr "Modelo: %s."
 msgid "Most similar item"
 msgstr "Ítem más parecido"
 
+#: semsim/results/compareItems.columns.title
+msgid "Most similar item, first model"
+msgstr "Ítem más similar, primer modelo"
+
+#: semsim/results/compareItems.columns.title
+msgid "Most similar item, second model"
+msgstr "Ítem más similar, segundo modelo"
+
 #: semsim/results/pairs.title
 msgid "Most similar pairs"
 msgstr "Pares más similares"
 
 #: semsim/options/model/e5small.title
+#: semsim/options/compareModel/e5small.title
 msgid "multilingual-e5-small (126 MB)"
 msgstr "multilingual-e5-small (126 MB)"
 
 #: semsim/options/model/minilm.title
+#: semsim/options/compareModel/minilm.title
 msgid "multilingual-MiniLM-L12 (126 MB)"
 msgstr "multilingual-MiniLM-L12 (126 MB)"
 
@@ -824,9 +884,17 @@ msgstr "Sin advertencias."
 msgid "none"
 msgstr "ninguno"
 
+#: semsim/options/compareModel/none.title
+msgid "None"
+msgstr "Ninguno"
+
 #: R/semsim.b.R
 msgid "none set"
 msgstr "sin definir"
+
+#: R/semsim.b.R
+msgid "not computable"
+msgstr "no calculable"
 
 #: R/texts.R
 msgid "Not downloaded. Tick \"Allow downloading the model\"."
@@ -855,6 +923,10 @@ msgstr "p (permutación)"
 #: semsim/results/withinBetween.columns.title
 msgid "Pairs (within / between)"
 msgstr "Pares (dentro / entre)"
+
+#: R/semsim.b.R
+msgid "Pairs among the %d most similar of both models"
+msgstr "Pares entre los %d más similares de ambos modelos"
 
 #: R/texts.R
 msgid ""
@@ -960,6 +1032,10 @@ msgstr "Similitud dentro y entre factores"
 msgid "Size"
 msgstr "Tamaño"
 
+#: R/semsim.b.R
+msgid "Spearman correlation between the similarities of the %d pairs (%s and %s)"
+msgstr "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+
 #: semsim/results/status.columns.title
 msgid "Status"
 msgstr "Estado"
@@ -983,6 +1059,17 @@ msgstr "Prefijo del texto: %s."
 #: R/texts.R
 msgid "The cached model could not be deleted (is it in use?)."
 msgstr "No se pudo borrar el modelo en caché (¿está en uso?)."
+
+#: R/semsim.b.R
+msgid "The comparison model %s is not available: %s"
+msgstr "El modelo de comparación %s no está disponible: %s"
+
+#: R/semsim.b.R
+#: R/texts.R
+msgid ""
+"The comparison model is the same as the main model, so there is nothing to "
+"compare."
+msgstr "El modelo de comparación es el mismo que el principal, así que no hay nada que comparar."
 
 #: R/texts.R
 msgid ""
@@ -1108,7 +1195,11 @@ msgid ""
 "(for the multilingual-e5 models it is 'query: ' (Wang et al., 2024; see "
 "references); the other models need none). Leave the box empty unless you "
 "know that another prefix suits your texts."
-msgstr "El módulo añade antes de cada ítem el prefijo con el que se entrenó este modelo (en los modelos multilingual-e5 es 'query: ' (Wang et al., 2024; ver referencias); los demás modelos no lo necesitan). Deja la caja vacía salvo que sepas que otro prefijo conviene a tus textos."
+msgstr ""
+"El módulo añade antes de cada ítem el prefijo con el que se entrenó este "
+"modelo (en los modelos multilingual-e5 es 'query: ' (Wang et al., 2024; ver "
+"referencias); los demás modelos no lo necesitan). Deja la caja vacía salvo "
+"que sepas que otro prefijo conviene a tus textos."
 
 #: R/texts.R
 msgid "The most similar pair is %s and %s (cosine %.2f)."
@@ -1149,6 +1240,19 @@ msgstr ""
 #: R/texts.R
 msgid "The SHA-256 does not match; the downloaded file was deleted."
 msgstr "El SHA-256 no coincide; se borró el archivo descargado."
+
+#: R/texts.R
+msgid ""
+"The two models (%s and %s) order the pairs differently (Spearman %.2f), and "
+"only %d of the %d most similar pairs are the same, so conclusions about "
+"specific pairs depend on the model."
+msgstr "Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman %.2f), y solo %d de los %d pares más similares son los mismos, de modo que las conclusiones sobre pares concretos dependen del modelo."
+
+#: R/texts.R
+msgid ""
+"The two models (%s and %s) order the pairs in nearly the same way (Spearman "
+"%.2f), and %d of the %d most similar pairs are the same."
+msgstr "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d de los %d pares más similares son los mismos."
 
 #: R/shared-helpers.R
 msgid ""
@@ -1201,6 +1305,10 @@ msgstr "porcentaje superior de los pares"
 #: R/semsim.b.R
 msgid "Total time: %.2f s"
 msgstr "Tiempo total: %.2f s"
+
+#: semsim/results/modelCompare.columns.title
+msgid "Value"
+msgstr "Valor"
 
 #: semsim/results/link.columns.title
 msgid "Variable"
@@ -1345,6 +1453,16 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"What the table shows: how much the two models agree about the same items. "
+"The first row is the Spearman correlation between the similarities of all "
+"the pairs in the two models; the second row counts how many of the most "
+"similar pairs of one model are also among the most similar of the other. The "
+"second table gives, for each item, the agreement of its similarities with "
+"all the other items and its most similar item in each model."
+msgstr "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera fila es la correlación de Spearman entre las similitudes de todos los pares en los dos modelos; la segunda cuenta cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
+
+#: R/texts.R
+msgid ""
 "What the table shows: the mean similarity of the pairs of items that are in "
 "the same factor and of the pairs from different factors, their difference, "
 "and a permutation p value. The last column counts the pairs."
@@ -1426,6 +1544,15 @@ msgstr ""
 "uno con una media muy baja puede estar fuera de tema o redactado de forma "
 "muy distinta al resto de la escala. Un conjunto de ítems debe cubrir el "
 "constructo sin ítems redundantes (Clark y Watson, 1995; ver referencias)."
+
+#: R/texts.R
+msgid ""
+"Why it helps: every model has its own scale and its own training, so a "
+"conclusion about a specific pair or item is safer when two models agree "
+"(Reimers & Gurevych, 2019; see references). What the models can be compared "
+"on is the order of the pairs, not the values of the cosine, which is why a "
+"rank correlation is used (Ethayarajh, 2019; see references)."
+msgstr "Por qué ayuda: cada modelo tiene su propia escala y su propio entrenamiento, así que una conclusión sobre un par o un ítem concreto es más segura cuando dos modelos coinciden (Reimers y Gurevych, 2019; ver referencias). Lo que se puede comparar entre modelos es el orden de los pares, no los valores del coseno, por eso se usa una correlación de rangos (Ethayarajh, 2019; ver referencias)."
 
 #: R/texts.R
 msgid ""

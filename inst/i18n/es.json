@@ -44,6 +44,18 @@
             "Add New Factor": [
                 "Agregar un factor"
             ],
+            "Agreement (Spearman)": [
+                "Acuerdo (Spearman)"
+            ],
+            "Agreement between the two models": [
+                "Acuerdo entre los dos modelos"
+            ],
+            "Agreement between the two models, item by item": [
+                "Acuerdo entre los dos modelos, ítem por ítem"
+            ],
+            "Agreement by item needs at least four items.": [
+                "El acuerdo por ítem necesita al menos cuatro ítems."
+            ],
             "Allow downloading the model": [
                 "Permitir descargar el modelo"
             ],
@@ -104,6 +116,9 @@
             "Common misreading: a similar pair of items is not proof that their answers correlate. Check it against your data, for example with the residual correlations of the factor model.": [
                 "Error de lectura frecuente: un par de ítems similares no es una prueba de que sus respuestas se correlacionen. Compruébalo con tus datos, por ejemplo con las correlaciones residuales del modelo factorial."
             ],
+            "Common misreading: agreement between models is not a proof that the similarity is right, since models trained on similar data can share the same biases. It only shows that the result does not depend on one particular model.": [
+                "Error de lectura frecuente: el acuerdo entre modelos no prueba que la similitud sea correcta, pues modelos entrenados con datos parecidos pueden compartir los mismos sesgos. Solo muestra que el resultado no depende de un modelo en particular."
+            ],
             "Common misreading: reading the matrix as if it were a correlation matrix of responses. It describes the wording only; the answers of the respondents are not involved.": [
                 "Error de lectura frecuente: leer la matriz como si fuera una matriz de correlaciones de respuestas. Describe solo la redacción; las respuestas de los participantes no intervienen."
             ],
@@ -118,6 +133,9 @@
             ],
             "Common misreading: with many items a tiny difference can be significant, so look at the size of the difference, and remember that it depends on the model: with another model the same items can give another result.": [
                 "Error de lectura frecuente: con muchos ítems una diferencia diminuta puede ser significativa, así que mira el tamaño de la diferencia y recuerda que depende del modelo: con otro modelo los mismos ítems pueden dar otro resultado."
+            ],
+            "Compare with a second model": [
+                "Comparar con un segundo modelo"
             ],
             "context reused": [
                 "contexto reutilizado"
@@ -179,8 +197,8 @@
             "Each line that starts with the name of a variable is linked to that variable, whatever its position, so the order of the lines does not matter.": [
                 "Cada línea que empieza con el nombre de una variable queda unida a esa variable, sea cual sea su posición, así que el orden de las líneas no importa."
             ],
-            "Embeddings reused from this session.": [
-                "Incrustaciones reutilizadas de esta sesión."
+            "Embeddings reused from this session (%s).": [
+                "Incrustaciones reutilizadas de esta sesión (%s)."
             ],
             "Embeddings: %d items x %d dimensions in %.2f s": [
                 "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
@@ -239,8 +257,14 @@
             "How to read each table": [
                 "Cómo leer cada tabla"
             ],
+            "How to read it: a high correlation, for example above .80, means that the two models order the pairs in nearly the same way and the conclusions are likely to hold with either. A low one means that the result depends on the model; look at the items with the lowest agreement before trusting anything about them. There is no universal threshold: it depends on the number of items and on how different the models are.": [
+                "Cómo leerlo: una correlación alta, por ejemplo superior a .80, significa que los dos modelos ordenan los pares casi igual y que las conclusiones probablemente se mantienen con cualquiera de ellos. Una correlación baja significa que el resultado depende del modelo; mira los ítems con menor acuerdo antes de confiar en lo que se diga de ellos. No hay un umbral universal: depende del número de ítems y de cuánto difieran los modelos."
+            ],
             "How to read it: higher means closer in meaning, but the scale depends on the model, so read each value against the rest of the matrix and not against a fixed benchmark. A value of .85 does not mean 85% agreement or 85% shared meaning.": [
                 "Cómo leerla: más alto significa más cerca en significado, pero la escala depende del modelo, así que lee cada valor frente al resto de la matriz y no frente a un valor de referencia fijo. Un valor de .85 no significa 85 % de acuerdo ni 85 % de significado compartido."
+            ],
+            "How to read the comparison between models": [
+                "Cómo leer la comparación entre modelos"
             ],
             "How to read the comparison within and between factors": [
                 "Cómo leer la comparación dentro y entre factores"
@@ -350,6 +374,9 @@
             "Mean similarity": [
                 "Similitud media"
             ],
+            "Measure": [
+                "Medida"
+            ],
             "Members": [
                 "Miembros"
             ],
@@ -370,6 +397,12 @@
             ],
             "Most similar item": [
                 "Ítem más parecido"
+            ],
+            "Most similar item, first model": [
+                "Ítem más similar, primer modelo"
+            ],
+            "Most similar item, second model": [
+                "Ítem más similar, segundo modelo"
             ],
             "Most similar pairs": [
                 "Pares más similares"
@@ -419,8 +452,14 @@
             "none": [
                 "ninguno"
             ],
+            "None": [
+                "Ninguno"
+            ],
             "none set": [
                 "sin definir"
+            ],
+            "not computable": [
+                "no calculable"
             ],
             "Not downloaded. Tick \"Allow downloading the model\".": [
                 "No descargado. Marca «Permitir descargar el modelo»."
@@ -442,6 +481,9 @@
             ],
             "Pairs (within / between)": [
                 "Pares (dentro / entre)"
+            ],
+            "Pairs among the %d most similar of both models": [
+                "Pares entre los %d más similares de ambos modelos"
             ],
             "Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another.": [
                 "Se listan los pares iguales o superiores al valor que fijaste y se unen en grupos. Como la escala del coseno depende del modelo, un valor que funciona con un modelo puede resultar demasiado bajo o demasiado alto con otro."
@@ -503,6 +545,9 @@
             "Size": [
                 "Tamaño"
             ],
+            "Spearman correlation between the similarities of the %d pairs (%s and %s)": [
+                "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+            ],
             "Status": [
                 "Estado"
             ],
@@ -520,6 +565,12 @@
             ],
             "The cached model could not be deleted (is it in use?).": [
                 "No se pudo borrar el modelo en caché (¿está en uso?)."
+            ],
+            "The comparison model %s is not available: %s": [
+                "El modelo de comparación %s no está disponible: %s"
+            ],
+            "The comparison model is the same as the main model, so there is nothing to compare.": [
+                "El modelo de comparación es el mismo que el principal, así que no hay nada que comparar."
             ],
             "The comparison needs at least two factors, each with items. With one factor, as for a scale that is not dimensional, there is nothing to compare.": [
                 "La comparación necesita al menos dos factores, cada uno con ítems. Con un solo factor, como en una escala no dimensional, no hay nada que comparar."
@@ -578,6 +629,12 @@
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
             ],
+            "The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model.": [
+                "Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman %.2f), y solo %d de los %d pares más similares son los mismos, de modo que las conclusiones sobre pares concretos dependen del modelo."
+            ],
+            "The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.": [
+                "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d de los %d pares más similares son los mismos."
+            ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
             ],
@@ -610,6 +667,9 @@
             ],
             "Total time: %.2f s": [
                 "Tiempo total: %.2f s"
+            ],
+            "Value": [
+                "Valor"
             ],
             "Variable": [
                 "Variable"
@@ -650,6 +710,9 @@
             "What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs.": [
                 "Qué muestra la tabla: grupos de ítems casi redundantes. Dos ítems se unen cuando su similitud es igual o superior a tu umbral, y un grupo es un conjunto de ítems conectados por esos vínculos, de modo que los ítems que se parecen a los mismos otros terminan juntos y no solo los pares sueltos."
             ],
+            "What the table shows: how much the two models agree about the same items. The first row is the Spearman correlation between the similarities of all the pairs in the two models; the second row counts how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model.": [
+                "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera fila es la correlación de Spearman entre las similitudes de todos los pares en los dos modelos; la segunda cuenta cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
+            ],
             "What the table shows: the mean similarity of the pairs of items that are in the same factor and of the pairs from different factors, their difference, and a permutation p value. The last column counts the pairs.": [
                 "Qué muestra la tabla: la similitud media de los pares de ítems del mismo factor y de los pares de factores distintos, su diferencia y un valor p de permutación. La última columna cuenta los pares."
             ],
@@ -670,6 +733,9 @@
             ],
             "Why it helps: an item with a very high mean may duplicate the others, and one with a very low mean may be off topic or worded very differently from the rest of the scale. An item pool should cover the construct without redundant items (Clark & Watson, 1995; see references).": [
                 "Por qué ayuda: un ítem con una media muy alta puede duplicar a los demás, y uno con una media muy baja puede estar fuera de tema o redactado de forma muy distinta al resto de la escala. Un conjunto de ítems debe cubrir el constructo sin ítems redundantes (Clark y Watson, 1995; ver referencias)."
+            ],
+            "Why it helps: every model has its own scale and its own training, so a conclusion about a specific pair or item is safer when two models agree (Reimers & Gurevych, 2019; see references). What the models can be compared on is the order of the pairs, not the values of the cosine, which is why a rank correlation is used (Ethayarajh, 2019; see references).": [
+                "Por qué ayuda: cada modelo tiene su propia escala y su propio entrenamiento, así que una conclusión sobre un par o un ítem concreto es más segura cuando dos modelos coinciden (Reimers y Gurevych, 2019; ver referencias). Lo que se puede comparar entre modelos es el orden de los pares, no los valores del coseno, por eso se usa una correlación de rangos (Ethayarajh, 2019; ver referencias)."
             ],
             "Why it helps: if the factors are defined by content, the items of one factor should be somewhat closer in meaning than items of different factors. If they are not, the wording does not reflect the proposed structure, or the factors are close in content.": [
                 "Por qué ayuda: si los factores se definen por contenido, los ítems de un factor deberían estar algo más cerca en significado que los ítems de factores distintos. Si no es así, la redacción no refleja la estructura propuesta, o los factores son cercanos en contenido."

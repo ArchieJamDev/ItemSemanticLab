@@ -16,6 +16,8 @@ children:
         children:
           - type: ComboBox
             name: model
+          - type: ComboBox
+            name: compareModel
           - type: TextBox
             name: prefix
             format: string

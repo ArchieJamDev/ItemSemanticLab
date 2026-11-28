@@ -115,3 +115,23 @@ test_that("words are letters only, lower case and longer than three letters", {
     expect_equal(shared$overlap, 2 / 5)
     expect_equal(ItemSemanticLab:::.is_shared_words("a b", "c d")$overlap, 0)
 })
+
+test_that("the comparison of two models gives the rank agreement of the pairs", {
+    set.seed(3)
+    E <- matrix(rnorm(8 * 5), 8, 5)
+    E <- E / sqrt(rowSums(E^2))
+    S <- E %*% t(E)
+    labels <- paste0("i", 1:8)
+    same <- ItemSemanticLab:::.is_compare_models(S, S, labels)
+    expect_equal(same$rho, 1)
+    expect_equal(same$top_shared, same$top_k)
+    expect_equal(same$n_pairs, 28)
+    expect_true(all(abs(same$items$rho - 1) < 1e-12))
+    expect_equal(same$items$partner1, same$items$partner2)
+    # a monotone transformation keeps the order: rho is still 1
+    mono <- ItemSemanticLab:::.is_compare_models(S, 0.5 + 0.4 * S, labels)
+    expect_equal(mono$rho, 1)
+    # the reversed order gives -1
+    rev <- ItemSemanticLab:::.is_compare_models(S, -S, labels)
+    expect_equal(rev$rho, -1)
+})

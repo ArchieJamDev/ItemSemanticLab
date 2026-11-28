@@ -18,6 +18,10 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   "Applied interpretation" in four questions (what happened, why, what it means,
   what to do now); citations in prose with the native references under the tables.
   Complete list in `docs/Bibliography.md`.
+* Comparison with a second model: the option "Compare with a second model" computes
+  both matrices in the same run and reports the Spearman correlation between the
+  similarities of the pairs, how many of the most similar pairs coincide and the
+  agreement of each item.
 
 ## Internal changes
 

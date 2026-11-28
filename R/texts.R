@@ -104,6 +104,7 @@
         pairs   = .("How to read the pairs"),
         within  = .("How to read the comparison within and between factors"),
         groups  = .("How to read the groups of near-redundant items"),
+        compare = .("How to read the comparison between models"),
         heat    = .("How to read the heat map"),
         dendro  = .("How to read the dendrogram")
     ),
@@ -152,6 +153,12 @@
             .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
+        ),
+        compare = c(
+            .("What the table shows: how much the two models agree about the same items. The first row is the Spearman correlation between the similarities of all the pairs in the two models; the second row counts how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model."),
+            .("Why it helps: every model has its own scale and its own training, so a conclusion about a specific pair or item is safer when two models agree (Reimers & Gurevych, 2019; see references). What the models can be compared on is the order of the pairs, not the values of the cosine, which is why a rank correlation is used (Ethayarajh, 2019; see references)."),
+            .("How to read it: a high correlation, for example above .80, means that the two models order the pairs in nearly the same way and the conclusions are likely to hold with either. A low one means that the result depends on the model; look at the items with the lowest agreement before trusting anything about them. There is no universal threshold: it depends on the number of items and on how different the models are."),
+            .("Common misreading: agreement between models is not a proof that the similarity is right, since models trained on similar data can share the same biases. It only shows that the result does not depend on one particular model.")
         ),
         heat = c(
             .("What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi."),
@@ -204,6 +211,9 @@
         f_atypical = .("Atypical items (low similarity with the rest of the scale): %s."),
         f_groups = .("%d groups of near-redundant items at the cutoff you set: %s."),
         f_nogroups = .("No items are linked at the cutoff you set."),
+        f_compare_high = .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same."),
+        f_compare_low = .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),
+        f_compare_same = .("The comparison model is the same as the main model, so there is nothing to compare."),
         u_model = .("These numbers belong to this model. Repeat the analysis with another model before drawing conclusions about specific items."),
         u_small = .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."),
         u_notest = .("The comparison within and between factors was not possible: it needs at least two factors, each with items."),

@@ -315,3 +315,44 @@
          labels = data.frame(x = seq_len(n), label = labels[hc$order],
                              stringsAsFactors = FALSE))
 }
+
+# -----------------------------------------------------------------------------
+# .is_compare_models()
+#
+# How much two models agree about the same items.
+# Input: S1, S2 - cosine matrices of the same items (same order); labels;
+#   top - share of the pairs that counts as "the most similar".
+# Output: list(rho, n_pairs, top_k, top_shared, items) where `items` has, for
+#   each item, the Spearman correlation of its row in both models and its most
+#   similar partner in each (NA for the correlation when fewer than 3 partners).
+#
+# ES: Cuánto coinciden dos modelos sobre los mismos ítems. Entrada: S1 y S2,
+# matrices coseno de los mismos ítems (mismo orden); labels; top, la proporción
+# de pares que cuenta como «los más similares». Salida: rho (Spearman entre las
+# similitudes de todos los pares), pares, k de los más similares, cuántos
+# coinciden, y por ítem la correlación de su fila en ambos modelos y su pareja
+# más similar en cada uno.
+# -----------------------------------------------------------------------------
+.is_compare_models <- function(S1, S2, labels, top = 0.10) {
+    n <- nrow(S1)
+    lo <- lower.tri(S1)
+    v1 <- S1[lo]; v2 <- S2[lo]
+    rho <- if (length(v1) >= 3 && stats::sd(v1) > 0 && stats::sd(v2) > 0)
+        suppressWarnings(stats::cor(v1, v2, method = "spearman")) else NA_real_
+    k <- max(1L, as.integer(ceiling(top * length(v1))))
+    top1 <- order(v1, decreasing = TRUE)[seq_len(k)]
+    top2 <- order(v2, decreasing = TRUE)[seq_len(k)]
+    partner <- function(S, i) { s <- S[i, ]; s[i] <- -Inf; labels[which.max(s)] }
+    items <- data.frame(
+        item = labels,
+        rho = vapply(seq_len(n), function(i) {
+            a <- S1[i, -i]; b <- S2[i, -i]
+            if (length(a) >= 3 && stats::sd(a) > 0 && stats::sd(b) > 0)
+                suppressWarnings(stats::cor(a, b, method = "spearman")) else NA_real_
+        }, numeric(1)),
+        partner1 = vapply(seq_len(n), function(i) partner(S1, i), ""),
+        partner2 = vapply(seq_len(n), function(i) partner(S2, i), ""),
+        stringsAsFactors = FALSE)
+    list(rho = rho, n_pairs = length(v1), top_k = k,
+         top_shared = length(intersect(top1, top2)), items = items)
+}

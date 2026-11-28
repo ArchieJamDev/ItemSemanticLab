@@ -30,6 +30,24 @@ options:
           name:  bgem3
       default: e5small
 
+    # Optional second model: both are computed in the same run and compared.
+    # ES: Segundo modelo opcional: ambos se calculan en la misma corrida y se comparan.
+    - name: compareModel
+      title: Compare with a second model
+      type: List
+      options:
+        - title: None
+          name:  none
+        - title: multilingual-e5-small (126 MB)
+          name:  e5small
+        - title: multilingual-MiniLM-L12 (126 MB)
+          name:  minilm
+        - title: LaBSE (489 MB)
+          name:  labse
+        - title: bge-m3 (605 MB)
+          name:  bgem3
+      default: none
+
     # Text added before every item. Empty uses the model's own prefix
     # (inst/models.csv); e5 models need "query: ".
     - name: prefix

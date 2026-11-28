@@ -250,6 +250,58 @@ items:
           title: Pairs (within / between)
           type: text
 
+    - name: guideCompare
+      title: How to read the comparison between models
+      type: Html
+      visible: (showGuides && !(compareModel:none))
+
+    - name: modelCompare
+      title: Agreement between the two models
+      type: Table
+      rows: 0
+      visible: (!(compareModel:none))
+      refs:
+        - reimers_2019
+        - ethayarajh_2019
+      clearWith:
+        - model
+        - compareModel
+        - prefix
+        - factors
+        - itemsText
+      columns:
+        - name: what
+          title: Measure
+          type: text
+        - name: value
+          title: Value
+          type: text
+
+    - name: compareItems
+      title: Agreement between the two models, item by item
+      type: Table
+      rows: 0
+      visible: (!(compareModel:none))
+      clearWith:
+        - model
+        - compareModel
+        - prefix
+        - factors
+        - itemsText
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: rho
+          title: Agreement (Spearman)
+          type: number
+        - name: partner1
+          title: Most similar item, first model
+          type: text
+        - name: partner2
+          title: Most similar item, second model
+          type: text
+
     - name: guideGroups
       title: How to read the groups of near-redundant items
       type: Html

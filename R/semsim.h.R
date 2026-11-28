@@ -7,6 +7,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             model = "e5small",
+            compareModel = "none",
             prefix = "",
             allowDownload = FALSE,
             redownload = FALSE,
@@ -39,6 +40,16 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "labse",
                     "bgem3"),
                 default="e5small")
+            private$..compareModel <- jmvcore::OptionList$new(
+                "compareModel",
+                compareModel,
+                options=list(
+                    "none",
+                    "e5small",
+                    "minilm",
+                    "labse",
+                    "bgem3"),
+                default="none")
             private$..prefix <- jmvcore::OptionString$new(
                 "prefix",
                 prefix,
@@ -127,6 +138,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 run)
 
             self$.addOption(private$..model)
+            self$.addOption(private$..compareModel)
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
             self$.addOption(private$..redownload)
@@ -145,6 +157,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         model = function() private$..model$value,
+        compareModel = function() private$..compareModel$value,
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
         redownload = function() private$..redownload$value,
@@ -162,6 +175,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         run = function() private$..run$value),
     private = list(
         ..model = NA,
+        ..compareModel = NA,
         ..prefix = NA,
         ..allowDownload = NA,
         ..redownload = NA,
@@ -199,6 +213,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         pairs = function() private$.items[["pairs"]],
         guideWithin = function() private$.items[["guideWithin"]],
         withinBetween = function() private$.items[["withinBetween"]],
+        guideCompare = function() private$.items[["guideCompare"]],
+        modelCompare = function() private$.items[["modelCompare"]],
+        compareItems = function() private$.items[["compareItems"]],
         guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
         guideHeat = function() private$.items[["guideHeat"]],
@@ -471,6 +488,64 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideCompare",
+                title="How to read the comparison between models",
+                visible="(showGuides && !(compareModel:none))"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="modelCompare",
+                title="Agreement between the two models",
+                rows=0,
+                visible="(!(compareModel:none))",
+                refs=list(
+                    "reimers_2019",
+                    "ethayarajh_2019"),
+                clearWith=list(
+                    "model",
+                    "compareModel",
+                    "prefix",
+                    "factors",
+                    "itemsText"),
+                columns=list(
+                    list(
+                        `name`="what", 
+                        `title`="Measure", 
+                        `type`="text"),
+                    list(
+                        `name`="value", 
+                        `title`="Value", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="compareItems",
+                title="Agreement between the two models, item by item",
+                rows=0,
+                visible="(!(compareModel:none))",
+                clearWith=list(
+                    "model",
+                    "compareModel",
+                    "prefix",
+                    "factors",
+                    "itemsText"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="rho", 
+                        `title`="Agreement (Spearman)", 
+                        `type`="number"),
+                    list(
+                        `name`="partner1", 
+                        `title`="Most similar item, first model", 
+                        `type`="text"),
+                    list(
+                        `name`="partner2", 
+                        `title`="Most similar item, second model", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="guideGroups",
                 title="How to read the groups of near-redundant items",
                 visible="(showGuides)"))
@@ -573,6 +648,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' 
 #' @param model .
+#' @param compareModel .
 #' @param prefix .
 #' @param allowDownload .
 #' @param redownload .
@@ -606,6 +682,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideWithin} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$withinBetween} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideCompare} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
@@ -625,6 +704,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @export
 semsim <- function(
     model = "e5small",
+    compareModel = "none",
     prefix = "",
     allowDownload = FALSE,
     redownload = FALSE,
@@ -648,6 +728,7 @@ semsim <- function(
 
     options <- semsimOptions$new(
         model = model,
+        compareModel = compareModel,
         prefix = prefix,
         allowDownload = allowDownload,
         redownload = redownload,

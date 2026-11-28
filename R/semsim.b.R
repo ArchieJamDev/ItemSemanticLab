@@ -76,7 +76,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               c("guideMatrix", "matrix"), c("guideSummary", "summary"),
                               c("guidePairs", "pairs"), c("guideWithin", "within"),
                               c("guideGroups", "groups"), c("guideHeat", "heat"),
-                              c("guideDendro", "dendro")))
+                              c("guideDendro", "dendro"), c("guideCompare", "compare")))
                 res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
             res$choicesGuide$setContent(.is_choices_block(lang, private$.choices(lang)))
         },
@@ -86,7 +86,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Los hallazgos clave y la interpretación aplicada (cuatro preguntas: qué
         # ocurrió, por qué, qué significa, qué hacer ahora), escritos desde los
         # resultados.
-        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb) {
+        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL) {
             txt <- function(section, k) .is_text(lang, section, k)
             n <- length(labels)
             idx <- which(lower.tri(S), arr.ind = TRUE)
@@ -111,7 +111,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 findings <- c(findings, if (length(groups) > 0)
                     sprintf(txt("key", "f_groups"), length(groups), paste(group_text(groups), collapse = "; "))
                     else txt("key", "f_nogroups"))
-            uncertain <- c(txt("key", "u_model"),
+            if (!is.null(cmp) && !is.na(cmp$rho))
+                findings <- c(findings, sprintf(
+                    txt("key", if (cmp$rho >= 0.8) "f_compare_high" else "f_compare_low"),
+                    model$name, model2$name, cmp$rho, cmp$top_shared, cmp$top_k))
+            uncertain <- c(if (is.null(cmp)) txt("key", "u_model"),
                            if (n < 10) txt("key", "u_small"),
                            if (is.null(wb)) txt("key", "u_notest"))
             self$results$keySummary$setContent(.is_key_block(
@@ -281,22 +285,30 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.note(.("Repeated identifiers were made unique."))
 
             # 4. Embeddings (kept in memory per texts, model and prefix).
-            key <- digest::digest(list(texts, model$sha256, prefix))
-            cached <- .is_state$cache[[key]]
-            if (is.null(cached)) {
-                emb <- .is_embed(ensured$path, texts, prefix,
-                                 checkpoint = function() private$.checkpoint())
-                private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
-                                      if (emb$loaded) .("new load") else .("context reused")))
-                private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
-                                      nrow(emb$E), ncol(emb$E), emb$seconds_embed))
-                S <- .is_cosine(emb$E)
-                fresh <- list()
-                fresh[[key]] <- S
-                .is_state$cache <- c(fresh, utils::head(.is_state$cache, 3))
-            } else {
-                S <- cached
-                private$.note(.("Embeddings reused from this session."))
+            S <- private$.similarity(model, ensured$path, texts, prefix, .)
+
+            # 4b. Optional second model: the same texts, compared with the first.
+            # ES: Segundo modelo opcional: los mismos textos, comparados con el primero.
+            S2 <- NULL; model2 <- NULL
+            if (!identical(self$options$compareModel, "none")) {
+                model2 <- .is_model(self$options$compareModel)
+                if (identical(model2$id, model$id)) {
+                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
+                    model2 <- NULL
+                } else {
+                    ensured2 <- .is_ensure_model(
+                        model2, folder,
+                        allow_download = self$options$allowDownload,
+                        redownload     = FALSE,
+                        checkpoint     = function() private$.checkpoint(),
+                        note           = function(text) private$.note(text),
+                        . = .)
+                    if (!ensured2$code %in% c("cached", "downloaded"))
+                        jmvcore::reject(sprintf(.("The comparison model %s is not available: %s"),
+                                                model2$name, .is_status_text(ensured2$code, .)),
+                                        code = "compare_model")
+                    S2 <- private$.similarity(model2, ensured2$path, texts, model2$prefix, .)
+                }
             }
 
             # 5. Tables and plot.
@@ -332,9 +344,55 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
 
-            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb)
+            cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
+            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2)
 
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
+        },
+
+        # Cosine matrix of the texts with one model; kept in memory per texts, model
+        # and prefix.
+        # ES: Matriz coseno de los textos con un modelo; se guarda en memoria por
+        # textos, modelo y prefijo.
+        .similarity = function(model, path, texts, prefix, .) {
+            key <- digest::digest(list(texts, model$sha256, prefix))
+            cached <- .is_state$cache[[key]]
+            if (!is.null(cached)) {
+                private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
+                return(cached)
+            }
+            emb <- .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
+            private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
+                                  if (emb$loaded) .("new load") else .("context reused")))
+            private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
+                                  nrow(emb$E), ncol(emb$E), emb$seconds_embed))
+            S <- .is_cosine(emb$E)
+            fresh <- list()
+            fresh[[key]] <- S
+            .is_state$cache <- c(fresh, utils::head(.is_state$cache, 3))
+            S
+        },
+
+        # Agreement between the two models: a short table and one row per item.
+        # ES: Acuerdo entre los dos modelos: una tabla corta y una fila por ítem.
+        .fillCompare = function(S1, S2, labels, model1, model2, .) {
+            cmp <- .is_compare_models(S1, S2, labels)
+            tbl <- self$results$modelCompare
+            tbl$addRow(rowKey = 1, values = list(
+                what = sprintf(.("Spearman correlation between the similarities of the %d pairs (%s and %s)"),
+                               cmp$n_pairs, model1$name, model2$name),
+                value = if (is.na(cmp$rho)) .("not computable") else sprintf("%.2f", cmp$rho)))
+            tbl$addRow(rowKey = 2, values = list(
+                what = sprintf(.("Pairs among the %d most similar of both models"), cmp$top_k),
+                value = sprintf("%d / %d", cmp$top_shared, cmp$top_k)))
+            if (any(is.na(cmp$items$rho)))
+                tbl$setNote("na", .("Agreement by item needs at least four items."), init = FALSE)
+            it <- self$results$compareItems
+            for (i in seq_len(nrow(cmp$items)))
+                it$addRow(rowKey = i, values = list(
+                    item = cmp$items$item[i], rho = cmp$items$rho[i],
+                    partner1 = cmp$items$partner1[i], partner2 = cmp$items$partner2[i]))
+            cmp
         },
 
         # Items compared with the rest of the scale.
