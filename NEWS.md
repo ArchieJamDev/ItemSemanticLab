@@ -10,6 +10,15 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
 
 ## Internal changes
 
+* Module icon and logo, in the visual line of the suite (MokkenLab,
+  EGAnetLab, PLSsemLab): two similar items (amber) linked by a thick
+  connector, and two distant items (blue) linked by dotted ones.
+  `jamovi/assets/itemsemanticlab-icon.png` (256 x 256) is the module icon;
+  `jamovi/icons/itemsemanticlab.svg` (74 x 44) is the ribbon menu icon;
+  `docs/logo/` holds the SVG sources and the light and dark README logos.
+  `jamovi/0000.yaml` is not in the repository yet: the `icon` and
+  `menuIcons` fields to add are in `docs/logo/0000.yaml-fragment.txt`.
+
 * Item texts moved to `data/`, and the model conversion and similarity
   scripts to `data-raw/`.
 * The packaging test of edgemodelr inside a jamovi module is kept on the

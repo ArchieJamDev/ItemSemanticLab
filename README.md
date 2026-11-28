@@ -1,4 +1,14 @@
-# ItemSemanticLab
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/itemsemanticlab-logo-dark.svg">
+    <img src="docs/logo/itemsemanticlab-logo.svg" alt="ItemSemanticLab" width="560">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+  <img src="https://img.shields.io/badge/status-in%20development-E6AC40" alt="Status: in development">
+</p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
 with sentence-embedding models that run on your own computer, and relates it to
