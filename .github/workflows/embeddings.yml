@@ -34,7 +34,7 @@ jobs:
       - name: Print results to the log (base64 tar.gz between markers)
         run: |
           echo "===BEGIN_RESULTS==="
-          tar -czf - -C output . | base64 -w 0
+          tar -czf - -C output . | base64 -w 76
           echo
           echo "===END_RESULTS==="
 
