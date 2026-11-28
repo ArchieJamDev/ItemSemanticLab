@@ -13,24 +13,24 @@ options:
       title: Modelo
       type: List
       options:
-        - title: multilingual-e5-small (Q8_0, 126 MB)
+        - title: multilingual-e5-small (126 MB)
           name:  e5small
-        - title: paraphrase-multilingual-MiniLM-L12-v2 (Q8_0, 126 MB)
+        - title: multilingual-MiniLM-L12 (126 MB)
           name:  minilm
       default: e5small
 
     - name: prefix
-      title: Prefijo del texto (vacío = el del modelo)
+      title: Prefijo (vacío = el del modelo)
       type: String
       default: ""
 
     - name: allowDownload
-      title: Permitir descargar el modelo si no está en esta PC
+      title: Permitir descargar el modelo
       type: Bool
       default: false
 
     - name: redownload
-      title: Volver a descargar el modelo (reemplaza el archivo en caché)
+      title: Volver a descargar el modelo
       type: Bool
       default: false
 

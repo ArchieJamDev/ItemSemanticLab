@@ -172,7 +172,7 @@ embedtestClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!file.exists(path)) {
                 if (!isTRUE(self$options$allowDownload)) {
                     private$.setStatus(
-                        "No descargado. Marque «Permitir descargar el modelo si no está en esta PC».",
+                        "No descargado. Marque «Permitir descargar el modelo».",
                         path, folder)
                     return()
                 }
