@@ -13,6 +13,11 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   texts (one per line, as `id: text`), model section
   (list, description, download), item by item matrix, most similar pairs and heat map
   (the psychometric link is still to come; see `docs/DESIGN.md`).
+* Teaching layer: a "Report content" section with "Key findings" (on by default),
+  "About your choices" and "How to read each table" (off by default); an
+  "Applied interpretation" in four questions (what happened, why, what it means,
+  what to do now); citations in prose with the native references under the tables.
+  Complete list in `docs/Bibliography.md`.
 
 ## Internal changes
 

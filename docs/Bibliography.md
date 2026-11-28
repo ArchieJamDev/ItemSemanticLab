@@ -1,29 +1,88 @@
 # Bibliography
 
-Draft. Every entry must be checked against the original source before a release
-(DEVELOPER_GUIDE.md §16); `edgemodelr` must be cited from `citation("edgemodelr")`.
+References cited in the teaching texts of ItemSemanticLab (APA 7th edition).
+In the module the texts cite in prose, as "Author, year; see references", and
+the native jamovi citations (`refs:` in `jamovi/semsim.r.yaml`, defined in
+`jamovi/00refs.yaml`) appear under the tables. Every entry was checked against
+Crossref, the ACL Anthology, arXiv or CRAN; check it again before a release
+(DEVELOPER_GUIDE.md §16). `edgemodelr` must be cited from `citation("edgemodelr")`.
 
 ## Embedding models in the catalog
 
-- Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., & Wei, F. (2024).
-  *Multilingual E5 text embeddings: A technical report*. arXiv:2402.05672.
-  (multilingual-e5-small)
+- Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024).
+  M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text
+  embeddings through self-knowledge distillation. *Findings of the Association for
+  Computational Linguistics: ACL 2024*, 2318-2335.
+  https://doi.org/10.18653/v1/2024.findings-acl.137 (bge-m3)
+- Feng, F., Yang, Y., Cer, D., Arivazhagan, N., & Wang, W. (2022). Language-agnostic
+  BERT sentence embedding. *Proceedings of the 60th Annual Meeting of the
+  Association for Computational Linguistics (Volume 1: Long Papers)*, 878-891.
+  https://doi.org/10.18653/v1/2022.acl-long.62 (LaBSE)
 - Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using
   Siamese BERT-networks. *Proceedings of the 2019 Conference on Empirical Methods
   in Natural Language Processing and the 9th International Joint Conference on
-  Natural Language Processing*, 3982-3992. https://doi.org/10.18653/v1/D19-1410
+  Natural Language Processing (EMNLP-IJCNLP)*, 3982-3992.
+  https://doi.org/10.18653/v1/D19-1410
 - Reimers, N., & Gurevych, I. (2020). Making monolingual sentence embeddings
   multilingual using knowledge distillation. *Proceedings of the 2020 Conference
-  on Empirical Methods in Natural Language Processing*, 4512-4525.
+  on Empirical Methods in Natural Language Processing (EMNLP)*, 4512-4525.
   https://doi.org/10.18653/v1/2020.emnlp-main.365
   (paraphrase-multilingual-MiniLM-L12-v2)
-- Feng, F., Yang, Y., Cer, D., Arivazhagan, N., & Wang, W. (2022). Language-agnostic
-  BERT sentence embedding. *Proceedings of the 60th Annual Meeting of the
-  Association for Computational Linguistics*, 878-891.
-  https://doi.org/10.18653/v1/2022.acl-long.62 (LaBSE)
-- Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024). *BGE M3-Embedding:
-  Multi-lingual, multi-functionality, multi-granularity text embeddings through
-  self-knowledge distillation*. arXiv:2402.03216. (bge-m3)
+- Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., & Wei, F. (2024).
+  *Multilingual E5 text embeddings: A technical report* (arXiv:2402.05672).
+  arXiv. https://arxiv.org/abs/2402.05672 (multilingual-e5-small)
+
+## Software
+
+- Mali, P. R. (2026). *edgemodelr: Local large language model inference engine*
+  (Version 0.7.0) [R package]. https://CRAN.R-project.org/package=edgemodelr
+
+## Semantics of items and psychometrics
+
+- Arnulf, J. K., Larsen, K. R., Martinsen, Ø. L., & Bong, C. H. (2014). Predicting
+  survey responses: How and why semantics shape survey statistics on
+  organizational behaviour. *PLoS ONE, 9*(9), e106361.
+  https://doi.org/10.1371/journal.pone.0106361
+- Chen, W.-H., & Thissen, D. (1997). Local dependence indexes for item pairs using
+  item response theory. *Journal of Educational and Behavioral Statistics, 22*(3),
+  265-289. https://doi.org/10.3102/10769986022003265
+- Clark, L. A., & Watson, D. (1995). Constructing validity: Basic issues in
+  objective scale development. *Psychological Assessment, 7*(3), 309-319.
+  https://doi.org/10.1037/1040-3590.7.3.309
+- Ethayarajh, K. (2019). How contextual are contextualized word representations?
+  Comparing the geometry of BERT, ELMo, and GPT-2 embeddings. *Proceedings of the
+  2019 Conference on Empirical Methods in Natural Language Processing and the 9th
+  International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*,
+  55-65. https://doi.org/10.18653/v1/D19-1006
+- Gefen, D., & Larsen, K. R. (2017). Controlling for lexical closeness in survey
+  research: A demonstration on the technology acceptance model. *Journal of the
+  Association for Information Systems, 18*(10), 727-757.
+  https://doi.org/10.17705/1jais.00469
+- Guenole, N., D'Urso, E. D., Samo, A., & Sun, T. (2024). *Pseudo factor analysis of
+  language embedding similarity matrices: New ways to model latent constructs*
+  [Preprint]. PsyArXiv. https://doi.org/10.31234/osf.io/vf3se
+- Hommel, B. E., & Arslan, R. C. (2024). *Language models accurately infer
+  correlations between psychological items and scales from text alone* [Preprint].
+  PsyArXiv. https://doi.org/10.31234/osf.io/kjuce
+- Weijters, B., & Baumgartner, H. (2012). Misresponse to reversed and negated items
+  in surveys: A review. *Journal of Marketing Research, 49*(5), 737-747.
+  https://doi.org/10.1509/jmr.11.0368
+- Wulff, D. U., & Mata, R. (2025). Semantic embeddings reveal and address taxonomic
+  incommensurability in psychological measurement. *Nature Human Behaviour, 9*(5),
+  944-954. https://doi.org/10.1038/s41562-024-02089-y
+- Yen, W. M. (1993). Scaling performance assessments: Strategies for managing local
+  item dependence. *Journal of Educational Measurement, 30*(3), 187-213.
+  https://doi.org/10.1111/j.1745-3984.1993.tb00423.x
+
+## Statistical methods
+
+- Good, P. (2005). *Permutation, parametric and bootstrap tests of hypotheses*
+  (3rd ed.). Springer. https://doi.org/10.1007/b138696
+- Kaufman, L., & Rousseeuw, P. J. (1990). *Finding groups in data: An introduction to
+  cluster analysis*. Wiley. https://doi.org/10.1002/9780470316801
+- Murtagh, F., & Contreras, P. (2012). Algorithms for hierarchical clustering: An
+  overview. *WIREs Data Mining and Knowledge Discovery, 2*(1), 86-97.
+  https://doi.org/10.1002/widm.53
 
 ## Example data
 

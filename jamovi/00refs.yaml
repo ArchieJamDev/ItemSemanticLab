@@ -1,0 +1,208 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab; see the GNU General Public License
+# v3.0 or later in the LICENSE file.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Native jamovi citations (refs:). Rendered only under Table results, in
+# jamovi's own numbered format (CODE_STYLE.md section 21). The complete APA 7th
+# edition list lives in docs/Bibliography.md.
+# ES: Citas nativas de jamovi (refs:). Solo se muestran bajo resultados Table, en
+# el formato numerado propio de jamovi. La lista completa en APA 7.ª edición vive
+# en docs/Bibliography.md.
+#
+# Every entry was checked against Crossref, the ACL Anthology, arXiv or CRAN
+# before it was written here.
+# ES: Cada entrada se comprobó contra Crossref, la ACL Anthology, arXiv o CRAN
+# antes de escribirla aquí.
+# -----------------------------------------------------------------------------
+---
+refs:
+    edgemodelr_pkg:
+        type: 'software'
+        author: 'Mali, P. R.'
+        year: 2026
+        title: 'edgemodelr: Local large language model inference engine (Version 0.7.0)'
+        publisher: '[R package]. Retrieved from https://CRAN.R-project.org/package=edgemodelr'
+        url: https://CRAN.R-project.org/package=edgemodelr
+
+    reimers_2019:
+        type: 'chapter'
+        author: 'Reimers, N., & Gurevych, I.'
+        year: 2019
+        title: 'Sentence-BERT: Sentence embeddings using Siamese BERT-networks'
+        publisher: 'Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)'
+        pages: '3982-3992'
+        url: https://doi.org/10.18653/v1/D19-1410
+
+    reimers_2020:
+        type: 'chapter'
+        author: 'Reimers, N., & Gurevych, I.'
+        year: 2020
+        title: 'Making monolingual sentence embeddings multilingual using knowledge distillation'
+        publisher: 'Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)'
+        pages: '4512-4525'
+        url: https://doi.org/10.18653/v1/2020.emnlp-main.365
+
+    feng_2022:
+        type: 'chapter'
+        author: 'Feng, F., Yang, Y., Cer, D., Arivazhagan, N., & Wang, W.'
+        year: 2022
+        title: 'Language-agnostic BERT sentence embedding'
+        publisher: 'Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)'
+        pages: '878-891'
+        url: https://doi.org/10.18653/v1/2022.acl-long.62
+
+    wang_2024:
+        type: 'article'
+        author: 'Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., & Wei, F.'
+        year: 2024
+        title: 'Multilingual E5 text embeddings: A technical report'
+        publisher: 'arXiv'
+        volume: '2402.05672'
+        url: https://arxiv.org/abs/2402.05672
+
+    chen_2024:
+        type: 'chapter'
+        author: 'Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z.'
+        year: 2024
+        title: 'M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation'
+        publisher: 'Findings of the Association for Computational Linguistics: ACL 2024'
+        pages: '2318-2335'
+        url: https://doi.org/10.18653/v1/2024.findings-acl.137
+
+    ethayarajh_2019:
+        type: 'chapter'
+        author: 'Ethayarajh, K.'
+        year: 2019
+        title: 'How contextual are contextualized word representations? Comparing the geometry of BERT, ELMo, and GPT-2 embeddings'
+        publisher: 'Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)'
+        pages: '55-65'
+        url: https://doi.org/10.18653/v1/D19-1006
+
+    arnulf_2014:
+        type: 'article'
+        author: 'Arnulf, J. K., Larsen, K. R., Martinsen, Ø. L., & Bong, C. H.'
+        year: 2014
+        title: 'Predicting survey responses: How and why semantics shape survey statistics on organizational behaviour'
+        publisher: 'PLoS ONE'
+        volume: '9'
+        issue: '9'
+        pages: 'e106361'
+        url: https://doi.org/10.1371/journal.pone.0106361
+
+    hommel_2024:
+        type: 'article'
+        author: 'Hommel, B. E., & Arslan, R. C.'
+        year: 2024
+        title: 'Language models accurately infer correlations between psychological items and scales from text alone'
+        publisher: 'PsyArXiv [Preprint]'
+        url: https://doi.org/10.31234/osf.io/kjuce
+
+    gefen_2017:
+        type: 'article'
+        author: 'Gefen, D., & Larsen, K. R.'
+        year: 2017
+        title: 'Controlling for lexical closeness in survey research: A demonstration on the technology acceptance model'
+        publisher: 'Journal of the Association for Information Systems'
+        volume: '18'
+        issue: '10'
+        pages: '727-757'
+        url: https://doi.org/10.17705/1jais.00469
+
+    yen_1993:
+        type: 'article'
+        author: 'Yen, W. M.'
+        year: 1993
+        title: 'Scaling performance assessments: Strategies for managing local item dependence'
+        publisher: 'Journal of Educational Measurement'
+        volume: '30'
+        issue: '3'
+        pages: '187-213'
+        url: https://doi.org/10.1111/j.1745-3984.1993.tb00423.x
+
+    chen_1997:
+        type: 'article'
+        author: 'Chen, W.-H., & Thissen, D.'
+        year: 1997
+        title: 'Local dependence indexes for item pairs using item response theory'
+        publisher: 'Journal of Educational and Behavioral Statistics'
+        volume: '22'
+        issue: '3'
+        pages: '265-289'
+        url: https://doi.org/10.3102/10769986022003265
+
+    weijters_2012:
+        type: 'article'
+        author: 'Weijters, B., & Baumgartner, H.'
+        year: 2012
+        title: 'Misresponse to reversed and negated items in surveys: A review'
+        publisher: 'Journal of Marketing Research'
+        volume: '49'
+        issue: '5'
+        pages: '737-747'
+        url: https://doi.org/10.1509/jmr.11.0368
+
+    clark_1995:
+        type: 'article'
+        author: 'Clark, L. A., & Watson, D.'
+        year: 1995
+        title: 'Constructing validity: Basic issues in objective scale development'
+        publisher: 'Psychological Assessment'
+        volume: '7'
+        issue: '3'
+        pages: '309-319'
+        url: https://doi.org/10.1037/1040-3590.7.3.309
+
+    good_2005:
+        type: 'book'
+        author: 'Good, P.'
+        year: 2005
+        title: 'Permutation, parametric and bootstrap tests of hypotheses (3rd ed.)'
+        publisher: 'Springer'
+        url: https://doi.org/10.1007/b138696
+
+    wulff_2025:
+        type: 'article'
+        author: 'Wulff, D. U., & Mata, R.'
+        year: 2025
+        title: 'Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement'
+        publisher: 'Nature Human Behaviour'
+        volume: '9'
+        issue: '5'
+        pages: '944-954'
+        url: https://doi.org/10.1038/s41562-024-02089-y
+
+    kaufman_1990:
+        type: 'book'
+        author: 'Kaufman, L., & Rousseeuw, P. J.'
+        year: 1990
+        title: 'Finding groups in data: An introduction to cluster analysis'
+        publisher: 'Wiley'
+        url: https://doi.org/10.1002/9780470316801
+
+    murtagh_2012:
+        type: 'article'
+        author: 'Murtagh, F., & Contreras, P.'
+        year: 2012
+        title: 'Algorithms for hierarchical clustering: An overview'
+        publisher: 'WIREs Data Mining and Knowledge Discovery'
+        volume: '2'
+        issue: '1'
+        pages: '86-97'
+        url: https://doi.org/10.1002/widm.53
+
+    guenole_2024:
+        type: 'article'
+        author: 'Guenole, N., D''Urso, E. D., Samo, A., & Sun, T.'
+        year: 2024
+        title: 'Pseudo factor analysis of language embedding similarity matrices: New ways to model latent constructs'
+        publisher: 'PsyArXiv [Preprint]'
+        url: https://doi.org/10.31234/osf.io/vf3se
+...

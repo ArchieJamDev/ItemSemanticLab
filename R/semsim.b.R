@@ -65,6 +65,117 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 folder = folder))
         },
 
+        # The teaching blocks that do not depend on the results: the guides before each
+        # table and "About your choices". They are shown only if the user ticks them.
+        # ES: Los bloques didácticos que no dependen de los resultados: las guías
+        # antes de cada tabla y «Acerca de tus elecciones». Se muestran solo si el
+        # usuario los marca.
+        .setGuides = function(lang) {
+            res <- self$results
+            for (pair in list(c("guideIntro", "intro"), c("guideLink", "link"),
+                              c("guideMatrix", "matrix"), c("guideSummary", "summary"),
+                              c("guidePairs", "pairs"), c("guideWithin", "within"),
+                              c("guideGroups", "groups"), c("guideHeat", "heat"),
+                              c("guideDendro", "dendro")))
+                res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
+            res$choicesGuide$setContent(.is_choices_block(lang, private$.choices(lang)))
+        },
+
+        # The key findings and the applied interpretation (four questions: what
+        # happened, why, what it means, what to do now), written from the results.
+        # ES: Los hallazgos clave y la interpretación aplicada (cuatro preguntas: qué
+        # ocurrió, por qué, qué significa, qué hacer ahora), escritos desde los
+        # resultados.
+        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb) {
+            txt <- function(section, k) .is_text(lang, section, k)
+            n <- length(labels)
+            idx <- which(lower.tri(S), arr.ind = TRUE)
+            sims <- S[idx]
+            hi <- which.max(sims); lo <- which.min(sims)
+            pair_of <- function(k) c(labels[idx[k, 2]], labels[idx[k, 1]])
+            sm <- .is_item_summary(S, labels, factor, texts)
+            atypical <- sm$item[sm$atypical]
+            groups <- .is_redundant_groups(S, labels, cutoff)
+            group_text <- function(g) vapply(g, function(x) paste(x$items, collapse = " + "), "")
+            within_yes <- !is.null(wb) && wb$difference > 0 && wb$p < 0.05
+
+            findings <- c(
+                sprintf(txt("key", "f_overview"), n, model$name, mean(sims), min(sims), max(sims)),
+                sprintf(txt("key", "f_top"), pair_of(hi)[1], pair_of(hi)[2], sims[hi]))
+            if (!is.null(wb))
+                findings <- c(findings, sprintf(txt("key", if (within_yes) "f_within_yes" else "f_within_no"),
+                                                wb$within, wb$between, .is_fmt_p(wb$p)))
+            if (length(atypical) > 0)
+                findings <- c(findings, sprintf(txt("key", "f_atypical"), paste(atypical, collapse = ", ")))
+            if (!is.na(cutoff))
+                findings <- c(findings, if (length(groups) > 0)
+                    sprintf(txt("key", "f_groups"), length(groups), paste(group_text(groups), collapse = "; "))
+                    else txt("key", "f_nogroups"))
+            uncertain <- c(txt("key", "u_model"),
+                           if (n < 10) txt("key", "u_small"),
+                           if (is.null(wb)) txt("key", "u_notest"))
+            self$results$keySummary$setContent(.is_key_block(
+                lang, list(findings = findings, uncertain = uncertain,
+                           warnings = txt("key", "w_reversed"))))
+
+            parts <- c(
+                sprintf(txt("interp", "what"), n, model$name, mean(sims),
+                        pair_of(hi)[1], pair_of(hi)[2], sims[hi],
+                        pair_of(lo)[1], pair_of(lo)[2], sims[lo]),
+                txt("interp", "why"))
+            if (!is.null(wb))
+                parts <- c(parts, sprintf(txt("interp", if (within_yes) "why_within_yes" else "why_within_no"),
+                                          wb$within, wb$between, .is_fmt_p(wb$p)))
+            parts <- c(parts, txt("interp", "means"))
+            if (length(atypical) > 0)
+                parts <- c(parts, sprintf(txt("interp", "means_atypical"), paste(atypical, collapse = ", ")))
+            if (length(groups) > 0)
+                parts <- c(parts, sprintf(txt("interp", "means_groups"), paste(group_text(groups), collapse = "; ")))
+            parts <- c(parts, txt("interp", "next_"))
+            self$results$interpretation$setContent(.is_interpretation_block(lang, parts))
+        },
+
+        # One paragraph (c(heading, body)) for each decision currently selected.
+        # ES: Un párrafo (c(encabezado, cuerpo)) por cada decisión seleccionada.
+        .choices = function(lang) {
+            txt <- function(k) .is_text(lang, "choices", k)
+            . <- lang$tr
+            opt <- self$options
+            model <- .is_model(opt$model)
+            out <- list(
+                c(sprintf(txt("h_model"), model$name), txt("model_body")),
+                c(sprintf(txt("h_prefix"),
+                          if (nzchar(opt$prefix)) paste0("'", opt$prefix, "'")
+                          else if (nzchar(model$prefix)) paste0("'", model$prefix, "'") else .("none")),
+                  txt(if (nzchar(opt$prefix)) "prefix_custom" else "prefix_model")))
+            cut_name <- c(none = .("none set"), cosine = .("cosine value"), top = .("top percent of the pairs"))
+            kind <- if (is.na(.is_cutoff_value(matrix(c(1, 0, 0, 1), 2), opt$cutoffType, opt$cutoffValue))) "none"
+                    else if (identical(opt$cutoffType, "top")) "top" else "cosine"
+            out[[length(out) + 1]] <- c(sprintf(txt("h_cutoff"), cut_name[[kind]]),
+                                        txt(paste0("cutoff_", kind)))
+            vars <- .is_factor_variables(opt$factors)
+            lines <- .is_lines(opt$itemsText)
+            named <- if (length(vars) > 0 && length(lines) > 0)
+                sum(vapply(lines, function(l) any(startsWith(l, vars)), logical(1))) else 0
+            mode <- if (length(vars) == 0) "texts"
+                    else if (named == length(lines)) "name"
+                    else if (named == 0) "position" else "mixed"
+            mode_name <- c(name = .("by name"), position = .("by position"),
+                           mixed = .("by name and by position"), texts = .("no variables (texts only)"))
+            out[[length(out) + 1]] <- c(sprintf(txt("h_link"), mode_name[[mode]]),
+                                        txt(paste0("link_", mode)))
+            n_factors <- sum(vapply(opt$factors, function(f) length(f$vars) > 0, logical(1)))
+            if (n_factors >= 2)
+                out[[length(out) + 1]] <- c(sprintf(txt("h_factors"), sprintf("%d", n_factors)),
+                                            sprintf(txt("factors_many"), n_factors))
+            else if (length(vars) > 0)
+                out[[length(out) + 1]] <- c(sprintf(txt("h_factors"), .("one")), txt("factors_one"))
+            if (n_factors >= 2)
+                out[[length(out) + 1]] <- c(sprintf(txt("h_seed"), sprintf("%d", as.integer(opt$seed))),
+                                            txt("seed_body"))
+            out
+        },
+
         # Fill the link table, or explain what is wrong with the link.
         # ES: Llenar la tabla de vínculo, o explicar qué falla en el vínculo.
         .fillLink = function(linked, problem, .) {
@@ -121,6 +232,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             model <- .is_model(self$options$model)
             self$results$modelInfo$setContent(.is_model_info_html(model, .))
+            private$.setGuides(lang)
 
             folder <- .is_cache_dir()
             private$.note(.("R:"), " ", R.version.string)
@@ -211,7 +323,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             private$.fillSummary(S, labels, factor, texts, .)
             private$.fillPairs(S, labels, factor_cmp, texts, cutoff, .)
-            private$.fillWithinBetween(S, factor_cmp, .)
+            wb <- private$.fillWithinBetween(S, factor_cmp, .)
             private$.fillGroups(S, labels, cutoff, .)
 
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
@@ -219,6 +331,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$heatmap$setState(list(S = S, labels = labels, order = order))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
+
+            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb)
 
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
@@ -277,6 +391,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 within = wb$within, between = wb$between, difference = wb$difference,
                 p = wb$p, pairs = sprintf("%d / %d", wb$n_within, wb$n_between)))
             tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
+            invisible(wb)
         },
 
         # Groups of near-redundant items at the user's cutoff.

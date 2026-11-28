@@ -95,3 +95,17 @@ children:
         children:
           - type: ActionButton
             name: run
+  - type: CollapseBox
+    label: Report content
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showChoicesGuide
+          - type: CheckBox
+            name: showGuides

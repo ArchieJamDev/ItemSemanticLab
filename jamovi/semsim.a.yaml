@@ -131,6 +131,27 @@ options:
       min: 1
       default: 1234
 
+    # Report content. The key findings are on by default; the teaching blocks
+    # are off, to keep the output short, and the user ticks them to read the
+    # methodology.
+    # ES: Contenido del informe. Los hallazgos clave están activados por defecto;
+    # los bloques didácticos, no, para que la salida sea breve; el usuario los
+    # marca para leer la metodología.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showChoicesGuide
+      title: About your choices
+      type: Bool
+      default: false
+
+    - name: showGuides
+      title: How to read each table
+      type: Bool
+      default: false
+
     # Fires one calculation; available again when it ends.
     - name: run
       title: Activate calculations

@@ -117,3 +117,31 @@ test_that("the items are the variables of the factor boxes, factor by factor, ea
     expect_equal(ItemSemanticLab:::.is_factor_variables(
         list(list(label = "Factor 1", vars = c("b", "a")))), c("b", "a"))
 })
+
+# ---- teaching texts ----------------------------------------------------------
+# ES: Textos didácticos.
+
+test_that("teaching texts cite authors in prose and never with bracket numbers", {
+    lang <- new.env(parent = emptyenv())
+    lang$tr <- function(text) text
+    tab <- ItemSemanticLab:::.is_text_table(lang$tr)
+    strings <- unlist(tab, use.names = FALSE)
+    expect_true(length(strings) > 60)
+    expect_false(any(grepl(r"(\[[0-9]+\])", strings)))
+    # every author-year citation is followed by "see references"
+    cited <- strings[grepl(r"(\([^()]*[A-Z][a-z]+[^()]*(19|20)[0-9]{2}[^()]*\))", strings, perl = TRUE)]
+    expect_true(all(grepl("see references", cited)))
+    # the sections of the table are all reachable through .is_text()
+    expect_true(nzchar(ItemSemanticLab:::.is_text(lang, "guide", "matrix")[1]))
+    expect_true(nzchar(ItemSemanticLab:::.is_text(lang, "key", "u_model")))
+})
+
+test_that("blocks of teaching text are escaped HTML with a heading", {
+    lang <- new.env(parent = emptyenv())
+    lang$tr <- function(text) text
+    html <- ItemSemanticLab:::.is_guide_block(lang, "matrix")
+    expect_match(html, "<h3")
+    expect_match(html, "<ul")
+    expect_equal(ItemSemanticLab:::.is_fmt_p(0.0004), "< .001")
+    expect_equal(ItemSemanticLab:::.is_fmt_p(0.0071), "= .007")
+})

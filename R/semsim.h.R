@@ -19,6 +19,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             cutoffValue = 0,
             orderByClusters = TRUE,
             seed = 1234,
+            showKeySummary = TRUE,
+            showChoicesGuide = FALSE,
+            showGuides = FALSE,
             run = FALSE, ...) {
 
             super$initialize(
@@ -107,6 +110,18 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 seed,
                 min=1,
                 default=1234)
+            private$..showKeySummary <- jmvcore::OptionBool$new(
+                "showKeySummary",
+                showKeySummary,
+                default=TRUE)
+            private$..showChoicesGuide <- jmvcore::OptionBool$new(
+                "showChoicesGuide",
+                showChoicesGuide,
+                default=FALSE)
+            private$..showGuides <- jmvcore::OptionBool$new(
+                "showGuides",
+                showGuides,
+                default=FALSE)
             private$..run <- jmvcore::OptionAction$new(
                 "run",
                 run)
@@ -123,6 +138,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..cutoffValue)
             self$.addOption(private$..orderByClusters)
             self$.addOption(private$..seed)
+            self$.addOption(private$..showKeySummary)
+            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showGuides)
             self$.addOption(private$..run)
         }),
     active = list(
@@ -138,6 +156,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         cutoffValue = function() private$..cutoffValue$value,
         orderByClusters = function() private$..orderByClusters$value,
         seed = function() private$..seed$value,
+        showKeySummary = function() private$..showKeySummary$value,
+        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showGuides = function() private$..showGuides$value,
         run = function() private$..run$value),
     private = list(
         ..model = NA,
@@ -152,6 +173,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..cutoffValue = NA,
         ..orderByClusters = NA,
         ..seed = NA,
+        ..showKeySummary = NA,
+        ..showChoicesGuide = NA,
+        ..showGuides = NA,
         ..run = NA)
 )
 
@@ -161,15 +185,27 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         instructions = function() private$.items[["instructions"]],
         modelInfo = function() private$.items[["modelInfo"]],
+        keySummary = function() private$.items[["keySummary"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
+        guideIntro = function() private$.items[["guideIntro"]],
         status = function() private$.items[["status"]],
+        guideLink = function() private$.items[["guideLink"]],
         link = function() private$.items[["link"]],
+        guideMatrix = function() private$.items[["guideMatrix"]],
         sim = function() private$.items[["sim"]],
+        guideSummary = function() private$.items[["guideSummary"]],
         summary = function() private$.items[["summary"]],
+        guidePairs = function() private$.items[["guidePairs"]],
         pairs = function() private$.items[["pairs"]],
+        guideWithin = function() private$.items[["guideWithin"]],
         withinBetween = function() private$.items[["withinBetween"]],
+        guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
+        guideHeat = function() private$.items[["guideHeat"]],
         heatmap = function() private$.items[["heatmap"]],
+        guideDendro = function() private$.items[["guideDendro"]],
         dendrogram = function() private$.items[["dendrogram"]],
+        interpretation = function() private$.items[["interpretation"]],
         info = function() private$.items[["info"]]),
     private = list(),
     public=list(
@@ -189,11 +225,32 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="About the chosen model",
                 clearWith=list(
                     "model")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="keySummary",
+                title="Key findings",
+                visible="(showKeySummary)"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="choicesGuide",
+                title="About your choices",
+                visible="(showChoicesGuide)"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideIntro",
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="status",
                 title="Model status",
                 rows=1,
+                refs=list(
+                    "wang_2024",
+                    "reimers_2020",
+                    "feng_2022",
+                    "chen_2024",
+                    "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
                     "allowDownload"),
@@ -214,6 +271,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="folder", 
                         `title`="Folder", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideLink",
+                title="How to read the link between variables and texts",
+                visible="(showGuides && showLink)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="link",
@@ -240,11 +302,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="text", 
                         `title`="Text", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideMatrix",
+                title="How to read the similarity matrix",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sim",
                 title="Cosine similarity between items",
                 rows=0,
+                refs=list(
+                    "reimers_2019",
+                    "ethayarajh_2019",
+                    "arnulf_2014",
+                    "hommel_2024"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -254,11 +326,18 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="item", 
                         `title`="", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideSummary",
+                title="How to read the item summary",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Items compared with the rest of the scale",
                 rows=0,
+                refs=list(
+                    "clark_1995"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -297,11 +376,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="atypical", 
                         `title`="Atypical", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guidePairs",
+                title="How to read the pairs",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="pairs",
                 title="Most similar pairs",
                 rows=0,
+                refs=list(
+                    "yen_1993",
+                    "chen_1997",
+                    "gefen_2017",
+                    "weijters_2012"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -339,11 +428,19 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="shared", 
                         `title`="Shared words", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideWithin",
+                title="How to read the comparison within and between factors",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="withinBetween",
                 title="Similarity within and between factors",
                 rows=0,
+                refs=list(
+                    "good_2005",
+                    "wulff_2025"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -372,11 +469,19 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="pairs", 
                         `title`="Pairs (within / between)", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideGroups",
+                title="How to read the groups of near-redundant items",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
                 title="Groups of near-redundant items",
                 rows=0,
+                refs=list(
+                    "kaufman_1990",
+                    "guenole_2024"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -401,6 +506,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="mean", 
                         `title`="Mean similarity", 
                         `type`="number"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideHeat",
+                title="How to read the heat map",
+                visible="(showGuides)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="heatmap",
@@ -412,6 +522,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideDendro",
+                title="How to read the dendrogram",
+                visible="(showGuides)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="dendrogram",
@@ -424,6 +539,10 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "itemsText",
                     "factors")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="interpretation",
+                title="Applied interpretation"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="info",
@@ -465,20 +584,35 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param cutoffValue .
 #' @param orderByClusters .
 #' @param seed .
+#' @param showKeySummary .
+#' @param showChoicesGuide .
+#' @param showGuides .
 #' @param run .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$instructions} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$modelInfo} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$guideIntro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideLink} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideMatrix} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideSummary} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guidePairs} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideWithin} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$withinBetween} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideDendro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
@@ -503,6 +637,9 @@ semsim <- function(
     cutoffValue = 0,
     orderByClusters = TRUE,
     seed = 1234,
+    showKeySummary = TRUE,
+    showChoicesGuide = FALSE,
+    showGuides = FALSE,
     run = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -522,6 +659,9 @@ semsim <- function(
         cutoffValue = cutoffValue,
         orderByClusters = orderByClusters,
         seed = seed,
+        showKeySummary = showKeySummary,
+        showChoicesGuide = showChoicesGuide,
+        showGuides = showGuides,
         run = run)
 
     analysis <- semsimClass$new(

@@ -68,3 +68,165 @@
         sprintf("<li><b>%s</b> %s</li>", .("Text prefix:"), prefix))
     paste0("<ul>", paste(rows, collapse = ""), "</ul>")
 }
+
+# -----------------------------------------------------------------------------
+# Text repository of the teaching blocks.
+# ES: Repositorio de textos de los bloques didácticos.
+#
+# Every user-facing paragraph that is assembled at run time lives here, keyed
+# by (section, key), written in English inside jamovi's `.()` so that the
+# jamovi compiler extracts it into jamovi/i18n/es.po. .is_text_table() takes
+# the translator of the current run and returns the translated table; it is
+# built once per run (see .is_text()).
+#
+# Writing rules (CODE_STYLE.md sections 21 and 24): every interpretation answers
+# four questions (what happened, why, what it means, what the researcher should
+# do now); a source is named as "Author, year; see references", never with a
+# bracketed number; the complete list is in docs/Bibliography.md.
+#
+# ES: Reglas de redacción: cada interpretación responde cuatro preguntas (qué
+# ocurrió, por qué, qué significa, qué debe hacer ahora el investigador); una
+# fuente se nombra como «Autor, año; see references», nunca con un número entre
+# corchetes; la lista completa está en docs/Bibliography.md.
+# -----------------------------------------------------------------------------
+.is_text_table <- function(.) list(
+
+    common = list(
+        interp_title = .("Applied interpretation"),
+        key_title = .("Key findings")
+    ),
+
+    guide_titles = list(
+        intro   = .("What this analysis does"),
+        link    = .("How to read the link between variables and texts"),
+        matrix  = .("How to read the similarity matrix"),
+        summary = .("How to read the item summary"),
+        pairs   = .("How to read the pairs"),
+        within  = .("How to read the comparison within and between factors"),
+        groups  = .("How to read the groups of near-redundant items"),
+        heat    = .("How to read the heat map"),
+        dendro  = .("How to read the dendrogram")
+    ),
+
+    guide = list(
+        intro = c(
+            .("What it does: a language model reads the wording of each item and turns it into a list of numbers (an embedding) that places the item in a space where texts with a similar meaning lie close together (Reimers & Gurevych, 2019; see references). The module compares two items with the cosine of their lists: the closer the cosine is to 1, the more alike the meaning of the two wordings."),
+            .("Why it matters for psychometrics: when two items say almost the same thing, respondents tend to answer them alike because of the wording, and not only because of the trait. That can inflate the correlations between items, produce factors that only reflect wording, and leave correlated residuals after a factor model is fitted, a form of local dependence (Yen, 1993; Chen & Thissen, 1997; see references)."),
+            .("What the literature shows: in survey data, the semantic overlap of items predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item texts can be factor analysed or used to detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025; see references)."),
+            .("What it does not tell you: the cosine measures closeness of meaning, not agreement or direction. An item and its negation are very close in meaning even though respondents answer them in opposite ways (Weijters & Baumgartner, 2012; see references). The similarity is not a psychometric result either: it describes the wording, and whether the wording affects the answers is what the residual correlations and the differential item functioning of your data can show."),
+            .("How far to trust the numbers: every model has its own scale. Embedding spaces are not centred, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.")
+        ),
+        link = c(
+            .("What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable; by position means that the line had no name and took the next variable in the order of the factor boxes."),
+            .("Why it matters: if one line is shifted, every item gets the wording of another item and the whole analysis describes the wrong items, with nothing else in the output to warn you. Read this table once for every new analysis."),
+            .("If something does not fit, the module does not guess: it says which names are not among the items, which items have more than one text, which have none, or how many texts are left over.")
+        ),
+        matrix = c(
+            .("What each cell is: the cosine similarity between the wording of the item in the row and that of the item in the column. It is 1 on the diagonal (an item with itself) and the matrix is symmetric."),
+            .("How to read it: higher means closer in meaning, but the scale depends on the model, so read each value against the rest of the matrix and not against a fixed benchmark. A value of .85 does not mean 85% agreement or 85% shared meaning."),
+            .("Items of one scale are usually about the same topic, so most cosines are high; what is informative is which pairs stand out above or below the others. The heat map and the dendrogram give a view of the whole matrix."),
+            .("Common misreading: reading the matrix as if it were a correlation matrix of responses. It describes the wording only; the answers of the respondents are not involved.")
+        ),
+        summary = c(
+            .("What each column is: the mean similarity of the item with all the others, the highest similarity it reaches and with which item, the z score of its mean (how far it lies from the average of the items, in standard deviations), the number of words, and a flag for atypical items."),
+            .("Why it helps: an item with a very high mean may duplicate the others, and one with a very low mean may be off topic or worded very differently from the rest of the scale. An item pool should cover the construct without redundant items (Clark & Watson, 1995; see references)."),
+            .("Atypical means a z below -2 and it is only applied from 10 items on: with fewer items the z is unstable. It is a description and not a test, and a low similarity is not a defect by itself, because a broad construct needs items about different aspects."),
+            .("Common misreading: the length of the item matters. Very short or very long items can differ from the rest partly because of their length, which is why the number of words is shown.")
+        ),
+        pairs = c(
+            .("What the table shows: the most similar pairs or, if you set a cutoff, the pairs at or above it (at most the number you chose). Factors says whether the two items are in the same factor (within) or in different factors (between). Word overlap is the share of words that the two items have in common, and Shared words lists them."),
+            .("Why it helps: pairs of very similar items are candidates for local dependence and redundancy, because they may share variance that the factor does not explain (Yen, 1993; Chen & Thissen, 1997; see references). A very similar pair from different factors is a candidate for cross-loadings or for correlated errors between factors."),
+            .("The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. You can give a value of the cosine or the top percent of all the pairs."),
+            .("Lexical closeness is a known source of inflated correlations (Gefen & Larsen, 2017; see references): a high similarity with a high word overlap points to repeated words, whereas a high similarity with little overlap points to a paraphrase. Shared words are a clue about the wording, not an explanation of what the model did."),
+            .("Common misreading: a similar pair of items is not proof that their answers correlate. Check it against your data, for example with the residual correlations of the factor model.")
+        ),
+        within = c(
+            .("What the table shows: the mean similarity of the pairs of items that are in the same factor and of the pairs from different factors, their difference, and a permutation p value. The last column counts the pairs."),
+            .("Why it helps: if the factors are defined by content, the items of one factor should be somewhat closer in meaning than items of different factors. If they are not, the wording does not reflect the proposed structure, or the factors are close in content."),
+            .("How the p value is obtained: the factor labels are shuffled among the items many times and the difference is recomputed each time; the p value is the share of shuffles that give a difference at least as large as the observed one (Good, 2005; see references). A permutation test is used because the pairs share items and are not independent, so an ordinary test would not be valid. The seed in the options makes the result reproducible."),
+            .("Common misreading: with many items a tiny difference can be significant, so look at the size of the difference, and remember that it depends on the model: with another model the same items can give another result."),
+            .("The comparison needs at least two factors, each with items. With one factor, as for a scale that is not dimensional, there is nothing to compare.")
+        ),
+        groups = c(
+            .("What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs."),
+            .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
+            .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
+            .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
+        ),
+        heat = c(
+            .("What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi."),
+            .("The items are ordered like the dendrogram (if you left that option on), so blocks of similar items appear along the diagonal. A dark block is a set of items that resemble each other; a pale row is an item that resembles the others little."),
+            .("Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.")
+        ),
+        dendro = c(
+            .("What the plot shows: a hierarchical clustering of the items (average linkage on the distance 1 minus the cosine; Kaufman & Rousseeuw, 1990; see references). Items that join low are close in meaning, and the height at which two branches join is the distance between the two groups."),
+            .("How to use it: cut the tree at a height to obtain groups. There is no single right height; a gap between joins suggests a natural number of groups. Compare the groups with the factors you proposed (Murtagh & Contreras, 2012; see references, for an overview of the methods)."),
+            .("Common misreading: the order of the leaves inside a branch is arbitrary, since a branch can be flipped without changing the tree, so only the heights and the branches carry information.")
+        )
+    ),
+
+    choices = list(
+        title = .("About your choices"),
+        intro = .("Each decision below is explained for the option currently selected, with guidance on when an alternative would fit better."),
+        h_model = .("Model: %s."),
+        model_body = .("The model decides what 'similar' means. The models of the list read many languages, but they were trained with different data and objectives, so they give different cosines and can rank pairs differently. A smaller model is faster; a larger one usually captures finer differences of meaning. Repeat the analysis with a second model: conclusions that hold with both are safer."),
+        h_prefix = .("Text prefix: %s."),
+        prefix_model = .("The module adds before each item the prefix that this model was trained with (for the multilingual-e5 models it is 'query: ' (Wang et al., 2024; see references); the other models need none). Leave the box empty unless you know that another prefix suits your texts."),
+        prefix_custom = .("You set your own prefix, which the module adds before each item instead of the one of the model. A model trained with a prefix, such as the e5 models, gives worse results without it."),
+        h_cutoff = .("Cutoff: %s."),
+        cutoff_none = .("No cutoff is set, so the module lists the most similar pairs and forms no groups. There is no universal cutoff, because the cosine depends on the model: choose one after looking at the matrix."),
+        cutoff_cosine = .("Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another."),
+        cutoff_top = .("The cutoff is the cosine that leaves above it the top percent of all the pairs that you set. A relative cutoff is easier to compare across models, because it depends on the order of the pairs and not on the scale of the cosine."),
+        h_link = .("Link of the texts to the variables: %s."),
+        link_name = .("Each line that starts with the name of a variable is linked to that variable, whatever its position, so the order of the lines does not matter."),
+        link_position = .("The lines without a name take the variables in the order of the factor boxes, factor by factor, so the lines must follow that same order."),
+        link_mixed = .("The lines with a name are linked by name; the others take, in order, the variables that are still without a text, in the order of the factor boxes."),
+        link_texts = .("No variable was placed in the factors, so each line is an item and its name is only a label. There are no factors and no comparison within and between factors."),
+        h_factors = .("Factors: %s."),
+        factors_one = .("A single factor is used, as for a scale that is not dimensional. No comparison within and between factors is possible, and the pairs are not marked as within or between."),
+        factors_many = .("The items are grouped into %d factors, as you placed them. The factors only classify the pairs as within or between; they do not change the similarity."),
+        h_seed = .("Seed: %s."),
+        seed_body = .("The seed starts the random generator of the permutation test of the comparison within and between factors, so that the same data and the same seed always give the same p value. The module restores the random state of jamovi afterwards.")
+    ),
+
+    key = list(
+        intro = .("A summary of the results below, each line naming what it comes from. Read the sections for the details and the reasons."),
+        h_findings = .("Findings"),
+        h_uncertain = .("Points of uncertainty"),
+        h_warnings = .("Warnings"),
+        none_findings = .("No findings to report."),
+        none_uncertain = .("No points of uncertainty were detected."),
+        none_warnings = .("No warnings."),
+        f_overview = .("%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f."),
+        f_top = .("The most similar pair is %s and %s (cosine %.2f)."),
+        f_within_yes = .("Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
+        f_within_no = .("No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
+        f_atypical = .("Atypical items (low similarity with the rest of the scale): %s."),
+        f_groups = .("%d groups of near-redundant items at the cutoff you set: %s."),
+        f_nogroups = .("No items are linked at the cutoff you set."),
+        u_model = .("These numbers belong to this model. Repeat the analysis with another model before drawing conclusions about specific items."),
+        u_small = .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."),
+        u_notest = .("The comparison within and between factors was not possible: it needs at least two factors, each with items."),
+        w_reversed = .("Similarity is not agreement: an item and its negation are very close in meaning, so reversed items need special care when the similarity is compared with correlations.")
+    ),
+
+    interp = list(
+        what = .("What happened. %d items were compared with the model %s. The mean similarity between items is %.2f. The pair with the most similar wording is %s and %s (%.2f), and the pair with the least similar wording is %s and %s (%.2f)."),
+        why = .("Why. The model measures closeness of meaning from the wording alone. Pairs that score high usually share the topic, the situation they describe or the same words; pairs that score low differ in content."),
+        why_within_yes = .("Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording of the items reflects, to some extent, the proposed factors."),
+        why_within_no = .("Items of the same factor are not clearly closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording alone does not separate the proposed factors with this model."),
+        means = .("What it means. A high similarity between two items raises the possibility that their answers are correlated because of the wording, which is a form of local dependence (Yen, 1993; see references); it does not show that they are. Similarity is not agreement: an item and its negation are very close in meaning (Weijters & Baumgartner, 2012; see references)."),
+        means_atypical = .("The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them."),
+        means_groups = .("The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
+        next_ = .("What to do now. Compare the pairs and groups above with your data: the residual correlations of the factor model and the item-rest correlations show whether the similarity of the wording matters for the answers. If two items are near-redundant and ask about the same aspect, consider keeping the clearer one, and decide with the content of the items. Repeat the analysis with a second model and trust the conclusions that hold with both.")
+    )
+)
+
+# The text of a section and key, from the table of the current run (built once).
+# ES: El texto de una sección y clave, de la tabla de la ejecución actual (se
+# arma una sola vez).
+.is_text <- function(lang, section, key) {
+    if (is.null(lang$texts))
+        lang$texts <- .is_text_table(lang$tr)
+    lang$texts[[section]][[key]]
+}

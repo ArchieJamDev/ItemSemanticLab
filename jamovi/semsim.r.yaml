@@ -35,10 +35,31 @@ items:
       clearWith:
         - model
 
+    - name: keySummary
+      title: Key findings
+      type: Html
+      visible: (showKeySummary)
+
+    - name: choicesGuide
+      title: About your choices
+      type: Html
+      visible: (showChoicesGuide)
+
+    - name: guideIntro
+      title: What this analysis does
+      type: Html
+      visible: (showGuides)
+
     - name: status
       title: Model status
       type: Table
       rows: 1
+      refs:
+        - wang_2024
+        - reimers_2020
+        - feng_2022
+        - chen_2024
+        - edgemodelr_pkg
       clearWith:
         - model
         - allowDownload
@@ -55,6 +76,11 @@ items:
         - name: folder
           title: Folder
           type: text
+
+    - name: guideLink
+      title: How to read the link between variables and texts
+      type: Html
+      visible: (showGuides && showLink)
 
     - name: link
       title: Link between the variables and the texts
@@ -78,10 +104,20 @@ items:
           title: Text
           type: text
 
+    - name: guideMatrix
+      title: How to read the similarity matrix
+      type: Html
+      visible: (showGuides)
+
     - name: sim
       title: Cosine similarity between items
       type: Table
       rows: 0
+      refs:
+        - reimers_2019
+        - ethayarajh_2019
+        - arnulf_2014
+        - hommel_2024
       clearWith:
         - model
         - prefix
@@ -91,10 +127,17 @@ items:
           title: ""
           type: text
 
+    - name: guideSummary
+      title: How to read the item summary
+      type: Html
+      visible: (showGuides)
+
     - name: summary
       title: Items compared with the rest of the scale
       type: Table
       rows: 0
+      refs:
+        - clark_1995
       clearWith:
         - model
         - prefix
@@ -126,10 +169,20 @@ items:
           title: Atypical
           type: text
 
+    - name: guidePairs
+      title: How to read the pairs
+      type: Html
+      visible: (showGuides)
+
     - name: pairs
       title: Most similar pairs
       type: Table
       rows: 0
+      refs:
+        - yen_1993
+        - chen_1997
+        - gefen_2017
+        - weijters_2012
       clearWith:
         - model
         - prefix
@@ -161,10 +214,18 @@ items:
           title: Shared words
           type: text
 
+    - name: guideWithin
+      title: How to read the comparison within and between factors
+      type: Html
+      visible: (showGuides)
+
     - name: withinBetween
       title: Similarity within and between factors
       type: Table
       rows: 0
+      refs:
+        - good_2005
+        - wulff_2025
       clearWith:
         - model
         - prefix
@@ -189,10 +250,18 @@ items:
           title: Pairs (within / between)
           type: text
 
+    - name: guideGroups
+      title: How to read the groups of near-redundant items
+      type: Html
+      visible: (showGuides)
+
     - name: groups
       title: Groups of near-redundant items
       type: Table
       rows: 0
+      refs:
+        - kaufman_1990
+        - guenole_2024
       clearWith:
         - model
         - prefix
@@ -214,6 +283,11 @@ items:
           title: Mean similarity
           type: number
 
+    - name: guideHeat
+      title: How to read the heat map
+      type: Html
+      visible: (showGuides)
+
     - name: heatmap
       title: Heat map of the similarity
       type: Image
@@ -224,6 +298,11 @@ items:
         - model
         - prefix
         - itemsText
+
+    - name: guideDendro
+      title: How to read the dendrogram
+      type: Html
+      visible: (showGuides)
 
     - name: dendrogram
       title: Hierarchical clustering of the items
@@ -236,6 +315,10 @@ items:
         - prefix
         - itemsText
         - factors
+
+    - name: interpretation
+      title: Applied interpretation
+      type: Html
 
     - name: info
       title: Technical information
