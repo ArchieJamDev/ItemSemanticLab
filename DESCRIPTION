@@ -14,13 +14,10 @@ Depends:
 Imports:
     jmvcore,
     R6,
-    rlang,
     edgemodelr (>= 0.7.0),
     digest,
-    lavaan,
     ggplot2,
     grDevices,
-    grid,
     stats,
     utils
 Suggests:

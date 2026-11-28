@@ -1,0 +1,44 @@
+---
+name: ItemSemanticLab
+title: Item Semantic Lab
+version: 0.1.0
+jms: '1.0'
+authors:
+  - Arquímedes De León Chacón Chacón
+maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
+description: >
+  ItemSemanticLab computes the semantic similarity of the items of a scale with
+  sentence-embedding models that run on your own computer (edgemodelr and GGUF
+  models downloaded once), and pairs every result with plain-language
+  interpretation. It needs the desktop version of jamovi and cannot be used in
+  the cloud.
+usesNative: false
+minApp: 2.7.0
+icon: assets/itemsemanticlab-icon.png
+menuIcons:
+  Item Semantic Lab: icons/itemsemanticlab.svg
+analyses:
+  - title: Semantic Similarity
+    name: semsim
+    ns: ItemSemanticLab
+    menuGroup: Item Semantic Lab
+    menuSubgroup: Similarity
+    menuTitle: Semantic Similarity
+    description: >
+      Cosine similarity between the items of a scale computed with a local
+      sentence-embedding model: item by item matrix, heat map and most similar
+      pairs, with the model's description and plain-language interpretation.
+    category: analyses
+datasets:
+  - name: CPC-12R items, English and German (12 items)
+    path: itemsemanticlab_cpc12r.csv
+    description: >-
+      Item texts of the revised Compound PsyCap Scale, in English and German,
+      with the item id and its factor - see data/README.md
+  - name: IPIP Big Five items from the SAPA Personality Inventory (70 items)
+    path: itemsemanticlab_spi.csv
+    description: >-
+      Item texts of 70 IPIP items with their factor and keying, from psychTools
+      - see data/README.md
+
+...

@@ -237,14 +237,15 @@ not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
 
-Defines analysis options and user interfaces. Also holds `jamovi/assets/`,
-the module's own icon, and `jamovi/models.csv`, the catalog of embedding
-models (origin, commit, file, size, SHA-256, licence, prefix, dimension,
-download URL) that feeds the model list and its description panel.
+Defines analysis options and user interfaces. Also holds `jamovi/assets/`
+(the module's own icon) and `jamovi/icons/` (the menu icon).
 
 ### inst/
 
-Package-installed resources: icons/logos and the plain-text `CITATION` file.
+Package-installed resources: the plain-text `CITATION` file and `inst/models.csv`,
+the catalog of embedding models (origin, commit, file, size, SHA-256, licence,
+prefix, dimension, download URL) that feeds the model list and the description
+of the chosen model.
 
 ### data/ and data-raw/
 
@@ -757,7 +758,7 @@ The design, scope and open decisions of the module live in
 | Semantic Similarity (`semsim`) | edgemodelr (`edge_load_model`, `edge_embeddings`), cosine similarity, most similar pairs, cross-version similarity |
 | Psychometric Link (`semlink`) | lavaan (`cfa`, residual correlations), DIF, Spearman with a permutation test over item pairs |
 
-A new embedding model is added as one row of `jamovi/models.csv` (and, if it
+A new embedding model is added as one row of `inst/models.csv` (and, if it
 is not yet hosted, to the model repository), without structural changes. A
 new comparison with psychometric results is added as options and results of
 the analysis it belongs to, or as a new analysis.
@@ -768,7 +769,7 @@ the analysis it belongs to, or as a new analysis.
 
 El diseño, el alcance y las decisiones abiertas del módulo viven en
 `docs/DESIGN.md`. Un modelo de incrustación nuevo se agrega como una fila de
-`jamovi/models.csv`, sin cambios estructurales. Una comparación nueva con
+`inst/models.csv`, sin cambios estructurales. Una comparación nueva con
 resultados psicométricos se agrega como opciones y resultados del análisis al
 que pertenece, o como un análisis nuevo.
 

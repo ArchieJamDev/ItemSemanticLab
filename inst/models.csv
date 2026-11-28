@@ -1,0 +1,5 @@
+id,name,hf_id,hf_commit,file,size_mb,sha256,license,prefix,dim,url
+e5small,multilingual-e5-small,intfloat/multilingual-e5-small,614241f622f53c4eeff9890bdc4f31cfecc418b3,multilingual-e5-small-Q8_0.gguf,126.3,c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425,MIT,"query: ",384,https://github.com/ArchieJamDev/ItemSemanticLab/releases/download/models-test/multilingual-e5-small-Q8_0.gguf
+minilm,paraphrase-multilingual-MiniLM-L12-v2,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,e8f8c211226b894fcb81acc59f3b34ba3efd5f42,paraphrase-multilingual-MiniLM-L12-v2-Q8_0.gguf,125.8,21b4f925a0feddfab2245df81b801df6082efde572c084c30f6d5d8cdccda61f,Apache-2.0,,384,
+labse,LaBSE,sentence-transformers/LaBSE,836121a0533e5664b21c7aacc5d22951f2b8b25b,LaBSE-Q8_0.gguf,489.1,c381aefdde625f337d82d4b49ecb32ef532a1f205bafe9f25837aa55990cd9fe,Apache-2.0,,768,
+bgem3,bge-m3,BAAI/bge-m3,5617a9f61b028005a4858fdac845db406aefb181,bge-m3-Q8_0.gguf,605.2,ec864129e92689af43214ab64bbd4161d6733af22c0501bf7c22d41c2ea5a0df,MIT,,1024,

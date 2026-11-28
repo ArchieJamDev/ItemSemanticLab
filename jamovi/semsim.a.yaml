@@ -1,0 +1,81 @@
+---
+name:  semsim
+title: Semantic Similarity
+menuGroup: Item Semantic Lab
+version: '0.1.0'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    # Which embedding model computes the similarity. One model per
+    # calculation: changing it clears the results and recalculates nothing
+    # until the button is pressed again.
+    - name: model
+      title: Model
+      type: List
+      options:
+        - title: multilingual-e5-small (126 MB)
+          name:  e5small
+        - title: multilingual-MiniLM-L12 (126 MB)
+          name:  minilm
+        - title: LaBSE (489 MB)
+          name:  labse
+        - title: bge-m3 (605 MB)
+          name:  bgem3
+      default: e5small
+
+    # Text added before every item. Empty uses the model's own prefix
+    # (inst/models.csv); e5 models need "query: ".
+    - name: prefix
+      title: Prefix (empty = the model's)
+      type: String
+      default: ""
+
+    # Downloads a missing model once to the user's cache folder.
+    - name: allowDownload
+      title: Allow downloading the model
+      type: Bool
+      default: false
+
+    # Replaces the cached file once each time the box is ticked.
+    - name: redownload
+      title: Download the model again
+      type: Bool
+      default: false
+
+    - name: texts
+      title: Item texts
+      type: Variable
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: ids
+      title: Identifiers (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Number of most similar pairs listed.
+    - name: topN
+      title: Number of pairs to list
+      type: Integer
+      min: 1
+      max: 200
+      default: 10
+
+    # Fires one calculation; available again when it ends.
+    - name: run
+      title: Activate calculations
+      type: Action
+...

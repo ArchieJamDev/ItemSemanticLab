@@ -6,7 +6,9 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
 
 ## Changes visible to users
 
-* None yet: the analyses are under construction (see `docs/DESIGN.md`).
+* First analysis: **Semantic Similarity** with a local embedding model: model section
+  (list, description, download), item by item matrix, most similar pairs and heat map
+  (the psychometric link is still to come; see `docs/DESIGN.md`).
 
 ## Internal changes
 

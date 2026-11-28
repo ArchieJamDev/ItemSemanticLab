@@ -1,0 +1,356 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab.
+#
+# ItemSemanticLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ItemSemanticLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ItemSemanticLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Shared, purely structural helpers used across module .b.R files.
+# ES: Helpers compartidos y puramente estructurales, usados por los archivos
+# .b.R del módulo.
+#
+# Same contract as MokkenLab's shared-helpers.R: this file holds plumbing
+# (translation, HTML assembly, the model catalog, the model cache and its
+# download, embeddings, similarity, palettes). Narrative text lives in
+# texts.R; statistical decisions live in each analysis' .b.R. Every helper
+# uses the `.is_` prefix so that this module can be loaded next to the other
+# Lab modules in the same R session without name clashes.
+#
+# ES: Mismo contrato que el shared-helpers.R de MokkenLab: este archivo
+# contiene plomería (traducción, HTML, catálogo de modelos, caché de modelos
+# y su descarga, incrustaciones, similitud, paletas). El texto narrativo vive
+# en texts.R; las decisiones estadísticas viven en el .b.R de cada análisis.
+# Cada helper usa el prefijo `.is_` para que este módulo pueda cargarse junto
+# a los demás módulos Lab en la misma sesión de R sin choques de nombres.
+# -----------------------------------------------------------------------------
+
+# Package-level state that lives while jamovi's R engine lives: the loaded
+# model context, the forced re-download marks and a small in-memory cache of
+# embedding matrices.
+# ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi:
+# el contexto del modelo cargado, las marcas de descarga forzada y una caché
+# pequeña en memoria de matrices de incrustaciones.
+.is_state <- new.env(parent = emptyenv())
+.is_state$forced <- list()
+.is_state$cache  <- list()
+
+# -----------------------------------------------------------------------------
+# .is_lang()
+#
+# Input: options - self$options of the running analysis.
+# Output: an environment with `tr`, the translator of this run (jamovi's
+#   Options$translate(), which uses the language jamovi sends with every run).
+#
+# ES: Entrada: options de la ejecución. Salida: un entorno con `tr`, el
+# traductor de esta ejecución (Options$translate() de jamovi).
+# -----------------------------------------------------------------------------
+.is_lang <- function(options) {
+    lang <- new.env(parent = emptyenv())
+    lang$tr <- function(text) {
+        if (is.null(text) || length(text) != 1 || is.na(text) || !nzchar(text))
+            return(text)
+        tryCatch(options$translate(text), error = function(e) text)
+    }
+    lang
+}
+
+# -----------------------------------------------------------------------------
+# .is_html_escape()
+# Escape text that goes into an HTML result.
+# ES: Escapar texto que va a un resultado HTML.
+# -----------------------------------------------------------------------------
+.is_html_escape <- function(x) {
+    x <- as.character(x)
+    x <- gsub("&", "&amp;", x, fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub(">", "&gt;", x, fixed = TRUE)
+    x <- gsub("\"", "&quot;", x, fixed = TRUE)
+    x
+}
+
+# -----------------------------------------------------------------------------
+# .is_models_table() / .is_model()
+#
+# The model catalog: inst/models.csv (id, name, origin, commit, file, size,
+# SHA-256, licence, prefix, dimension, download URL). A model without a URL
+# is not hosted yet.
+#
+# ES: El catálogo de modelos: inst/models.csv. Un modelo sin URL aún no está
+# alojado.
+# -----------------------------------------------------------------------------
+.is_models_table <- function() {
+    path <- system.file("models.csv", package = "ItemSemanticLab")
+    if (!nzchar(path))
+        path <- file.path("inst", "models.csv")
+    utils::read.csv(path, stringsAsFactors = FALSE, na.strings = c("", "NA"),
+                    colClasses = c(prefix = "character"))
+}
+
+.is_model <- function(id) {
+    models <- .is_models_table()
+    row <- models[models$id == id, , drop = FALSE]
+    if (nrow(row) != 1)
+        stop(sprintf("Unknown model '%s'.", id), call. = FALSE)
+    model <- as.list(row)
+    if (is.na(model$prefix))
+        model$prefix <- ""
+    model
+}
+
+# -----------------------------------------------------------------------------
+# .is_fmt_size() / .is_sha256()
+# ES: Formato de tamaños y hash SHA-256 de un archivo.
+# -----------------------------------------------------------------------------
+.is_fmt_size <- function(bytes) {
+    if (is.null(bytes) || is.na(bytes))
+        return("")
+    sprintf("%.1f MB", bytes / 1024^2)
+}
+
+.is_sha256 <- function(path) {
+    digest::digest(file = path, algo = "sha256")
+}
+
+# -----------------------------------------------------------------------------
+# .is_cache_dir()
+#
+# The folder where models are kept: tools::R_user_dir("ItemSemanticLab",
+# "cache"). In jamovi's engine on Windows LOCALAPPDATA is not passed and
+# R_user_dir() would return "/R/cache/..." (the root of the drive), so the
+# variable is rebuilt from USERPROFILE first (found in the packaging test,
+# DEVELOPER_GUIDE.md section 19).
+#
+# ES: La carpeta donde se guardan los modelos. En el motor de jamovi en
+# Windows no se pasa LOCALAPPDATA y R_user_dir() devolvería "/R/cache/..."
+# (la raíz de la unidad), así que la variable se reconstruye antes desde
+# USERPROFILE.
+# -----------------------------------------------------------------------------
+.is_cache_dir <- function() {
+    if (.Platform$OS.type == "windows" && !nzchar(Sys.getenv("LOCALAPPDATA")) &&
+        !nzchar(Sys.getenv("R_USER_CACHE_DIR"))) {
+        home <- Sys.getenv("USERPROFILE")
+        if (!nzchar(home))
+            home <- paste0(Sys.getenv("HOMEDRIVE"), Sys.getenv("HOMEPATH"))
+        if (nzchar(home))
+            Sys.setenv(LOCALAPPDATA = file.path(home, "AppData", "Local"))
+    }
+    normalizePath(tools::R_user_dir("ItemSemanticLab", "cache"),
+                  winslash = "/", mustWork = FALSE)
+}
+
+# -----------------------------------------------------------------------------
+# .is_free_context()
+# Release the loaded model (a memory-mapped file cannot be deleted on Windows
+# and a second model should not stay in memory).
+# ES: Liberar el modelo cargado (un archivo mapeado en memoria no se puede
+# borrar en Windows y un segundo modelo no debe quedar en memoria).
+# -----------------------------------------------------------------------------
+.is_free_context <- function() {
+    if (!is.null(.is_state$ctx)) {
+        try(edgemodelr::edge_free_model(.is_state$ctx), silent = TRUE)
+        .is_state$ctx <- NULL
+        .is_state$path <- NULL
+        gc()
+    }
+    invisible(NULL)
+}
+
+# -----------------------------------------------------------------------------
+# .is_ensure_model()
+#
+# Input: model (an entry of the catalog), folder (cache folder),
+#   allow_download, redownload, checkpoint (a function called between slow
+#   steps), note (a function that records a line of technical information),
+#   tr (translator).
+# Output: list(code, path). `code` is one of "cached", "missing",
+#   "not_hosted", "downloaded", "bad_hash", "download_error", "delete_error",
+#   "rename_error", "needs_allow".
+#
+# The model file name only ever holds a verified model: the file is downloaded
+# to <name>.part, its SHA-256 is compared with the catalog and only then it is
+# renamed. A <name>.lock file allows one download at a time: a run started
+# while another downloads waits instead of deleting the other's .part. A
+# forced re-download happens once per ticking of its box (the mark is reset
+# when the box is cleared).
+#
+# ES: El archivo con el nombre final solo contiene un modelo verificado: se
+# descarga a <nombre>.part, se compara su SHA-256 con el catálogo y solo
+# entonces se renombra. Un archivo .lock permite una sola descarga a la vez:
+# una ejecución nueva espera en lugar de borrar el .part ajeno. La descarga
+# forzada ocurre una vez por marcado de su casilla.
+# -----------------------------------------------------------------------------
+.is_ensure_model <- function(model, folder, allow_download, redownload,
+                             checkpoint = function() NULL,
+                             note = function(...) NULL,
+                             . = identity) {
+
+    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+    path <- file.path(folder, model$file)
+    part <- paste0(path, ".part")
+    lock <- paste0(path, ".lock")
+
+    if (file.exists(part))
+        note(sprintf(.("A .part file from an earlier incomplete download was found (%s)."),
+                     .is_fmt_size(file.size(part))))
+
+    # Forced re-download: once per ticking of the box.
+    if (!isTRUE(redownload)) {
+        .is_state$forced[[model$id]] <- FALSE
+    } else if (!isTRUE(.is_state$forced[[model$id]]) && file.exists(path)) {
+        if (!isTRUE(allow_download))
+            return(list(code = "needs_allow", path = path))
+        note(.("Forced download: the cached model will be replaced."))
+        .is_free_context()
+        unlink(path)
+        if (file.exists(path))
+            return(list(code = "delete_error", path = path))
+        .is_state$forced[[model$id]] <- TRUE
+    }
+
+    # Another run is downloading this model: wait for it.
+    if (!file.exists(path) && file.exists(lock)) {
+        note(.("Another run is downloading this model; waiting for it to finish."))
+        while (file.exists(lock) &&
+               as.numeric(difftime(Sys.time(), file.mtime(lock), units = "secs")) < 7200) {
+            checkpoint()
+            Sys.sleep(1)
+        }
+    }
+
+    if (file.exists(path))
+        return(list(code = "cached", path = path))
+
+    if (!isTRUE(allow_download))
+        return(list(code = "missing", path = path))
+    if (is.na(model$url))
+        return(list(code = "not_hosted", path = path))
+
+    checkpoint()
+    if (file.exists(part))
+        unlink(part)
+    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
+    on.exit(unlink(lock), add = TRUE)
+    old <- options(timeout = 3600)
+    on.exit(options(old), add = TRUE)
+
+    started <- proc.time()[["elapsed"]]
+    ok <- tryCatch({
+        utils::download.file(model$url, part, mode = "wb", quiet = TRUE)
+        TRUE
+    }, error = function(e) {
+        note(paste(.("Download error:"), conditionMessage(e)))
+        FALSE
+    })
+    if (!ok)
+        return(list(code = "download_error", path = path))
+    note(sprintf(.("Download: %.1f s"), proc.time()[["elapsed"]] - started))
+
+    checkpoint()
+    hash <- .is_sha256(part)
+    note(paste(.("SHA-256 obtained:"), hash))
+    if (!identical(tolower(hash), tolower(model$sha256))) {
+        unlink(part)
+        return(list(code = "bad_hash", path = path))
+    }
+    if (!file.rename(part, path))
+        return(list(code = "rename_error", path = path))
+    note(.("SHA-256 verified and file renamed."))
+    list(code = "downloaded", path = path)
+}
+
+# -----------------------------------------------------------------------------
+# .is_embed()
+#
+# Input: path - the verified model file; texts - character vector; prefix.
+# Output: list(E, loaded, seconds_load, seconds_embed): E is the matrix of
+#   normalized embeddings (one row per text, one call per item). The model
+#   context is reused while jamovi's R engine lives, and freed before another
+#   model loads.
+#
+# ES: Entrada: ruta del modelo verificado, textos y prefijo. Salida: la matriz
+# E de incrustaciones normalizadas (una fila por texto, una llamada por
+# ítem). El contexto del modelo se reutiliza mientras viva el motor R de
+# jamovi y se libera antes de cargar otro modelo.
+# -----------------------------------------------------------------------------
+.is_embed <- function(path, texts, prefix = "", checkpoint = function() NULL) {
+
+    t0 <- proc.time()[["elapsed"]]
+    ctx <- .is_state$ctx
+    loaded <- FALSE
+    reusable <- !is.null(ctx) && identical(.is_state$path, path) &&
+        isTRUE(tryCatch(edgemodelr::is_valid_model(ctx), error = function(e) FALSE))
+    if (!reusable) {
+        .is_free_context()
+        checkpoint()
+        ctx <- edgemodelr::edge_load_model(path, embeddings = TRUE)
+        .is_state$ctx <- ctx
+        .is_state$path <- path
+        loaded <- TRUE
+    }
+    seconds_load <- proc.time()[["elapsed"]] - t0
+
+    t1 <- proc.time()[["elapsed"]]
+    E <- do.call(rbind, lapply(texts, function(x) {
+        checkpoint()
+        as.numeric(edgemodelr::edge_embeddings(ctx, paste0(prefix, x), normalize = TRUE))
+    }))
+    list(E = E, loaded = loaded, seconds_load = seconds_load,
+         seconds_embed = proc.time()[["elapsed"]] - t1)
+}
+
+# -----------------------------------------------------------------------------
+# .is_cosine() / .is_top_pairs()
+#
+# Cosine similarity of row-normalized embeddings (E %*% t(E)), and the n most
+# similar pairs of items (lower triangle, without the diagonal).
+#
+# ES: Similitud coseno de incrustaciones normalizadas por fila, y los n pares
+# de ítems más similares (triángulo inferior, sin la diagonal).
+# -----------------------------------------------------------------------------
+.is_cosine <- function(E) {
+    E <- E / sqrt(rowSums(E^2))
+    S <- E %*% t(E)
+    S[S > 1] <- 1
+    S
+}
+
+.is_top_pairs <- function(S, labels, n) {
+    idx <- which(lower.tri(S), arr.ind = TRUE)
+    if (nrow(idx) == 0)
+        return(data.frame(item1 = character(), item2 = character(),
+                          similarity = numeric(), stringsAsFactors = FALSE))
+    sims <- S[idx]
+    ord <- order(sims, decreasing = TRUE)
+    ord <- ord[seq_len(min(n, length(ord)))]
+    data.frame(item1 = labels[idx[ord, 2]], item2 = labels[idx[ord, 1]],
+               similarity = sims[ord], stringsAsFactors = FALSE)
+}
+
+# -----------------------------------------------------------------------------
+# .is_global_palette()
+# Colours from jamovi's own palette, so plots match every other module.
+# ES: Colores de la paleta propia de jamovi, para que los gráficos coincidan
+# con los de los demás módulos.
+# -----------------------------------------------------------------------------
+.is_global_palette <- function(n = 1, pal = "jmv") {
+    tryCatch(jmvcore::colorPalette(n, pal, "fill"),
+             error = function(e) grDevices::hcl.colors(n))
+}

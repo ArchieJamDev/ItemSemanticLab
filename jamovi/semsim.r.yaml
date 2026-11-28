@@ -1,0 +1,112 @@
+---
+name:  semsim
+title: Semantic Similarity
+jrs:   '1.1'
+
+items:
+    - name: instructions
+      title: Before you start
+      type: Html
+      content: >
+        <p><b>The models run on your own computer.</b> The model you choose is
+        downloaded once to a folder of your computer (shown below) and is
+        used offline afterwards. The texts of your items never leave your
+        computer, and no account or API key is needed.</p>
+        <ul>
+        <li>The download time depends on the size of the model (from about
+        126 MB to 605 MB) and on your connection.</li>
+        <li>The calculation time depends on the size of the model and on the
+        characteristics of your computer (processor and memory). The module
+        calculates with the processor, without a graphics card.</li>
+        <li>You need free disk space for the model. To free it, delete the
+        model file in the folder shown in the status table.</li>
+        <li><b>This module cannot be used in the cloud</b> (jamovi cloud or
+        hosted versions): it needs the desktop version of jamovi, because the
+        model is downloaded and run on the same computer.</li>
+        </ul>
+        <p>To continue: choose the model, tick &ldquo;Allow downloading the
+        model&rdquo;, wait until the status says &ldquo;In cache&rdquo;, put
+        the item texts in &ldquo;Data&rdquo; and press &ldquo;Activate
+        calculations&rdquo;.</p>
+
+    - name: modelInfo
+      title: About the chosen model
+      type: Html
+      clearWith:
+        - model
+
+    - name: status
+      title: Model status
+      type: Table
+      rows: 1
+      clearWith:
+        - model
+        - allowDownload
+      columns:
+        - name: model
+          title: Model
+          type: text
+        - name: size
+          title: Size
+          type: text
+        - name: state
+          title: Status
+          type: text
+        - name: folder
+          title: Folder
+          type: text
+
+    - name: sim
+      title: Cosine similarity between items
+      type: Table
+      rows: 0
+      clearWith:
+        - model
+        - prefix
+        - texts
+        - ids
+      columns:
+        - name: item
+          title: ""
+          type: text
+
+    - name: pairs
+      title: Most similar pairs
+      type: Table
+      rows: 0
+      clearWith:
+        - model
+        - prefix
+        - texts
+        - ids
+        - topN
+      columns:
+        - name: rank
+          title: "#"
+          type: integer
+        - name: item1
+          title: Item
+          type: text
+        - name: item2
+          title: Item
+          type: text
+        - name: similarity
+          title: Similarity
+          type: number
+
+    - name: heatmap
+      title: Heat map of the similarity
+      type: Image
+      width: 560
+      height: 480
+      renderFun: .heatmap
+      clearWith:
+        - model
+        - prefix
+        - texts
+        - ids
+
+    - name: info
+      title: Technical information
+      type: Preformatted
+...
