@@ -176,16 +176,20 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             df <- expand.grid(row = seq_len(n), col = seq_len(n))
             df$sim <- as.vector(state$S[cbind(df$row, df$col)])
             pal <- .is_global_palette(1)
+            # The continuous fill scale goes after `+ ggtheme`: ggtheme carries its
+            # own discrete fill scale and the one added last wins (CODE_STYLE.md
+            # section 18).
+            # ES: La escala de relleno continua va después de `+ ggtheme`: ggtheme
+            # trae su propia escala discreta y gana la agregada al final.
             plot <- ggplot2::ggplot(df, ggplot2::aes(x = col, y = row, fill = sim)) +
                 ggplot2::geom_tile(colour = "white") +
                 ggplot2::scale_x_continuous(breaks = seq_len(n), labels = state$labels,
                                             expand = c(0, 0)) +
                 ggplot2::scale_y_reverse(breaks = seq_len(n), labels = state$labels,
                                          expand = c(0, 0)) +
-                ggplot2::scale_fill_gradient(low = "white", high = pal[1],
-                                             name = NULL) +
                 ggplot2::labs(x = NULL, y = NULL) +
                 ggtheme +
+                ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
                 ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
             print(plot)
             TRUE

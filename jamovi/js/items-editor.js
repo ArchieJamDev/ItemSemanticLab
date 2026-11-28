@@ -13,17 +13,22 @@
 
 // -----------------------------------------------------------------------------
 // jamovi has no multi-line text control, so the editor is a custom control: an
-// empty `CustomControl` of the analysis' user interface (name `itemsText`,
-// bound to the String option of the same name) in which this script builds an
-// Ace editor with line numbers and a run button. The pattern is the one used by
-// modules with a syntax editor (SEMLj, Rj); the code is our own.
+// empty `CustomControl` of the analysis' user interface (name `itemsEditor`) in
+// which this script builds an Ace editor with line numbers and a run button.
+// The text is kept in the hidden String option `itemsText`, which has no control
+// of its own and is reached as `ui.itemsText` (a control that shares the name of
+// an option would be a duplicate and jamovi would not load the options panel).
+// The pattern is the one used by modules with a syntax editor (SEMLj, Rj); the
+// code is our own.
 //
 // ES: jamovi no tiene un control de texto de varias líneas, así que el editor
 // es un control personalizado: un `CustomControl` vacío de la interfaz del
-// análisis (nombre `itemsText`, enlazado a la opción de texto del mismo
-// nombre) en el que este script construye un editor Ace con números de línea
-// y un botón de ejecutar. El patrón es el de los módulos con editor de
-// sintaxis (SEMLj, Rj); el código es propio.
+// análisis (nombre `itemsEditor`) en el que este script construye un editor
+// Ace con números de línea y un botón de ejecutar. El texto se guarda en la
+// opción oculta de tipo texto `itemsText`, que no tiene control propio y se
+// alcanza como `ui.itemsText` (un control con el nombre de una opción sería un
+// duplicado y jamovi no cargaría el panel de opciones). El patrón es el de los
+// módulos con editor de sintaxis (SEMLj, Rj); el código es propio.
 //
 // The option is updated when the editor loses focus and with Ctrl + Shift +
 // Enter or the run button (not on every key press, because jamovi runs the
@@ -167,7 +172,9 @@ const events = {
 
     creating: safely('creating', function(ui) {
 
-        let $contents = ui.itemsText.el;
+        let $contents = ui.itemsEditor.el;
+        $contents.style.width = '100%';
+        $contents.style.minWidth = '320px';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
         $contents.insertAdjacentHTML('beforeend', `
@@ -193,7 +200,9 @@ const events = {
 
     loaded: safely('loaded', function(ui) {
 
-        let $contents = ui.itemsText.el;
+        let $contents = ui.itemsEditor.el;
+        $contents.style.width = '100%';
+        $contents.style.minWidth = '320px';
         let $placeholder = $contents.querySelector('.isl-placeholder');
 
         editor = ace.edit($contents.querySelector('.isl-editor'));

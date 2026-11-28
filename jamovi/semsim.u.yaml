@@ -32,7 +32,7 @@ children:
         label: 'Item texts (one per line, as id: text)'
         children:
           - type: CustomControl
-            name: itemsText
+            name: itemsEditor
             stretchFactor: 1
             events:
               creating: ./items-editor::creating
