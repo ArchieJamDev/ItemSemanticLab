@@ -1,0 +1,77 @@
+name: Model catalog candidates (GGUF Q8_0 + R validation)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "models/candidates.tsv"
+      - "scripts/build_models.py"
+      - "scripts/similitudes_edgemodelr.R"
+      - ".github/workflows/gguf-catalog.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Get llama.cpp converter
+        run: git clone --depth 1 https://github.com/ggml-org/llama.cpp && git -C llama.cpp log -1 --format="llama.cpp commit %H"
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install huggingface_hub "sentence-transformers>=3" "transformers>=4.51"
+          pip install -U "protobuf>=5.26"
+      - name: Build GGUF candidates and Python references
+        run: python scripts/build_models.py gguf ref
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gguf-models
+          path: gguf/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-reference
+          path: ref/
+          retention-days: 7
+
+  r-embed:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gguf-models
+          path: gguf
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-reference
+          path: output
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install edgemodelr (CRAN binary)
+        shell: Rscript {0}
+        run: |
+          install.packages("edgemodelr", type = "binary")
+          print(packageVersion("edgemodelr"))
+      - name: Compute similarity matrices in R
+        run: Rscript scripts/similitudes_edgemodelr.R gguf output
+      - name: Print results to the log (base64 tar.gz between markers)
+        if: always()
+        shell: bash
+        run: |
+          echo "===BEGIN_RESULTS==="
+          tar -czf - -C output . | base64 -w 76
+          echo
+          echo "===END_RESULTS==="

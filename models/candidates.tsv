@@ -1,0 +1,10 @@
+hf_id	prefix	source
+sentence-transformers/paraphrase-multilingual-mpnet-base-v2		convert
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2		convert
+intfloat/multilingual-e5-small	query: 	convert
+intfloat/multilingual-e5-base	query: 	convert
+intfloat/multilingual-e5-large	query: 	convert
+BAAI/bge-m3		convert
+sentence-transformers/LaBSE		convert
+ibm-granite/granite-embedding-278m-multilingual		convert
+Qwen/Qwen3-Embedding-0.6B		Qwen/Qwen3-Embedding-0.6B-GGUF:Qwen3-Embedding-0.6B-Q8_0.gguf
