@@ -26,6 +26,25 @@ strategies <- list(
                              numeric(length(llama_embeddings(ctx, texts[1]))))) }
 )
 
+# edgemodelr (same llama.cpp engine, different bindings). Its API is discovered at run time.
+if (requireNamespace("edgemodelr", quietly = TRUE)) {
+  ns <- asNamespace("edgemodelr"); ex <- getNamespaceExports("edgemodelr")
+  loaders <- intersect(c("edge_load_model", "edge_load", "load_model"), ex)
+  embedders <- grep("embed", ex, value = TRUE)
+  message("edgemodelr loaders: ", paste(loaders, collapse = ", "), " | embedders: ", paste(embedders, collapse = ", "))
+  for (em in embedders) local({
+    em_fn <- get(em, envir = ns); ld <- if (length(loaders)) get(loaders[1], envir = ns) else NULL
+    strategies[[paste0("edgemodelr_", em)]] <<- function(f) {
+      ctx <- if (!is.null(ld)) tryCatch(ld(f, embedding = TRUE), error = function(e) ld(f)) else f
+      one <- function(s) {
+        out <- tryCatch(em_fn(ctx, s), error = function(e) em_fn(s, ctx))
+        as.numeric(if (is.list(out)) out[[1]] else out)
+      }
+      function(texts) t(vapply(texts, one, numeric(length(one(texts[1])))))
+    }
+  })
+}
+
 usable <- function(m) is.matrix(m) && !anyNA(m) && all(rowSums(m^2) > 0)
 save_sim <- function(A, B, ids_a, ids_b, file) {
   A <- A / sqrt(rowSums(A^2)); B <- B / sqrt(rowSums(B^2))

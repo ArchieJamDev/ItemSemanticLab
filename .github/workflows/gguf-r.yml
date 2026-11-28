@@ -32,10 +32,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt --extra-index-url https://download.pytorch.org/whl/cpu
-          pip install huggingface_hub sentence-transformers
+          pip install huggingface_hub "sentence-transformers>=3" "transformers>=4.51"
           pip install -U "protobuf>=5.26"
       - name: Convert models to GGUF
         run: bash scripts/convert_to_gguf.sh gguf $MODELS
+      - name: Download decoder-type embedding model (official GGUF)
+        run: |
+          python -c "from huggingface_hub import hf_hub_download as d; d('Qwen/Qwen3-Embedding-0.6B-GGUF', 'Qwen3-Embedding-0.6B-Q8_0.gguf', local_dir='gguf')"
+          mv gguf/Qwen3-Embedding-0.6B-Q8_0.gguf gguf/Qwen3-Embedding-0.6B-f16.gguf
+          ls -la gguf
       - name: Python reference matrices for the same models
         run: |
           python - <<'EOF'
@@ -48,7 +53,7 @@ jobs:
               with open(f"ref/{f}", "w", newline="", encoding="utf-8") as h:
                   w = csv.writer(h); w.writerow([""] + ids_b)
                   for i, row in zip(ids_a, m): w.writerow([i] + [f"{x:.6f}" for x in row])
-          for hf in os.environ["MODELS"].split():
+          for hf in os.environ["MODELS"].split() + ["Qwen/Qwen3-Embedding-0.6B"]:
               s = hf.split("/")[-1]; mdl = SentenceTransformer(hf)
               enc = lambda t: mdl.encode(t, normalize_embeddings=True)
               e = enc([r["text"] for r in spi]); ids = [r["id"] for r in spi]
@@ -88,8 +93,11 @@ jobs:
       - name: Install llamaR (CRAN binary)
         shell: Rscript {0}
         run: |
-          install.packages("llamaR", type = "binary")
+          install.packages(c("llamaR", "edgemodelr"), type = "binary")
           library(llamaR); print(packageVersion("llamaR"))
+          library(edgemodelr); print(packageVersion("edgemodelr"))
+          f <- ls("package:edgemodelr"); print(f)
+          for (fn in grep("embed|load|context", f, value = TRUE)) { cat(fn, ": "); print(names(formals(get(fn)))) }
       - name: Compute similarity matrices in R
         run: Rscript scripts/similitudes_llamar.R gguf output
       - name: Print results to the log (base64 tar.gz between markers)
