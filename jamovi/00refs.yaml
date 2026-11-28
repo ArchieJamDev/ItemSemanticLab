@@ -198,6 +198,95 @@ refs:
         pages: '86-97'
         url: https://doi.org/10.1002/widm.53
 
+    rosseel_2012:
+        type: 'article'
+        author: 'Rosseel, Y.'
+        year: 2012
+        title: 'lavaan: An R package for structural equation modeling'
+        publisher: 'Journal of Statistical Software'
+        volume: '48'
+        issue: '2'
+        pages: '1-36'
+        url: https://doi.org/10.18637/jss.v048.i02
+
+    li_2016:
+        type: 'article'
+        author: 'Li, C.-H.'
+        year: 2016
+        title: 'Confirmatory factor analysis with ordinal data: Comparing robust maximum likelihood and diagonally weighted least squares'
+        publisher: 'Behavior Research Methods'
+        volume: '48'
+        issue: '3'
+        pages: '936-949'
+        url: https://doi.org/10.3758/s13428-015-0619-7
+
+    hu_1999:
+        type: 'article'
+        author: 'Hu, L., & Bentler, P. M.'
+        year: 1999
+        title: 'Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives'
+        publisher: 'Structural Equation Modeling'
+        volume: '6'
+        issue: '1'
+        pages: '1-55'
+        url: https://doi.org/10.1080/10705519909540118
+
+    mantel_1967:
+        type: 'article'
+        author: 'Mantel, N.'
+        year: 1967
+        title: 'The detection of disease clustering and a generalized regression approach'
+        publisher: 'Cancer Research'
+        volume: '27'
+        issue: '2'
+        pages: '209-220'
+
+    kline_2016:
+        type: 'book'
+        author: 'Kline, R. B.'
+        year: 2016
+        title: 'Principles and practice of structural equation modeling (4th ed.)'
+        publisher: 'Guilford Press'
+
+    zumbo_1999:
+        type: 'book'
+        author: 'Zumbo, B. D.'
+        year: 1999
+        title: 'A handbook on the theory and methods of differential item functioning (DIF): Logistic regression modelling as a unitary framework for binary and Likert-type (ordinal) item scores'
+        publisher: 'Directorate of Human Resources Research and Evaluation, Department of National Defense'
+
+    swaminathan_1990:
+        type: 'article'
+        author: 'Swaminathan, H., & Rogers, H. J.'
+        year: 1990
+        title: 'Detecting differential item functioning using logistic regression procedures'
+        publisher: 'Journal of Educational Measurement'
+        volume: '27'
+        issue: '4'
+        pages: '361-370'
+        url: https://doi.org/10.1111/j.1745-3984.1990.tb00754.x
+
+    jodoin_2001:
+        type: 'article'
+        author: 'Jodoin, M. G., & Gierl, M. J.'
+        year: 2001
+        title: 'Evaluating Type I error and power rates using an effect size measure with the logistic regression procedure for DIF detection'
+        publisher: 'Applied Measurement in Education'
+        volume: '14'
+        issue: '4'
+        pages: '329-349'
+        url: https://doi.org/10.1207/S15324818AME1404_2
+
+    holm_1979:
+        type: 'article'
+        author: 'Holm, S.'
+        year: 1979
+        title: 'A simple sequentially rejective multiple test procedure'
+        publisher: 'Scandinavian Journal of Statistics'
+        volume: '6'
+        issue: '2'
+        pages: '65-70'
+
     guenole_2024:
         type: 'article'
         author: 'Guenole, N., D''Urso, E. D., Samo, A., & Sun, T.'

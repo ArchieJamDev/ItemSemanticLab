@@ -74,7 +74,36 @@ Crossref, the ACL Anthology, arXiv or CRAN; check it again before a release
   item dependence. *Journal of Educational Measurement, 30*(3), 187-213.
   https://doi.org/10.1111/j.1745-3984.1993.tb00423.x
 
+## Psychometric link (factor model and differential item functioning)
+
+- Hu, L., & Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance
+  structure analysis: Conventional criteria versus new alternatives. *Structural
+  Equation Modeling, 6*(1), 1-55. https://doi.org/10.1080/10705519909540118
+- Jodoin, M. G., & Gierl, M. J. (2001). Evaluating Type I error and power rates
+  using an effect size measure with the logistic regression procedure for DIF
+  detection. *Applied Measurement in Education, 14*(4), 329-349.
+  https://doi.org/10.1207/S15324818AME1404_2
+- Kline, R. B. (2016). *Principles and practice of structural equation modeling*
+  (4th ed.). Guilford Press.
+- Li, C.-H. (2016). Confirmatory factor analysis with ordinal data: Comparing robust
+  maximum likelihood and diagonally weighted least squares. *Behavior Research
+  Methods, 48*(3), 936-949. https://doi.org/10.3758/s13428-015-0619-7
+- Rosseel, Y. (2012). lavaan: An R package for structural equation modeling.
+  *Journal of Statistical Software, 48*(2), 1-36. https://doi.org/10.18637/jss.v048.i02
+- Swaminathan, H., & Rogers, H. J. (1990). Detecting differential item functioning
+  using logistic regression procedures. *Journal of Educational Measurement,
+  27*(4), 361-370. https://doi.org/10.1111/j.1745-3984.1990.tb00754.x
+- Zumbo, B. D. (1999). *A handbook on the theory and methods of differential item
+  functioning (DIF): Logistic regression modelling as a unitary framework for
+  binary and Likert-type (ordinal) item scores*. Directorate of Human Resources
+  Research and Evaluation, Department of National Defense.
+
 ## Statistical methods
+
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure.
+  *Scandinavian Journal of Statistics, 6*(2), 65-70.
+- Mantel, N. (1967). The detection of disease clustering and a generalized
+  regression approach. *Cancer Research, 27*(2), 209-220.
 
 - Good, P. (2005). *Permutation, parametric and bootstrap tests of hypotheses*
   (3rd ed.). Springer. https://doi.org/10.1007/b138696

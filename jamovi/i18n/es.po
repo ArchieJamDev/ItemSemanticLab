@@ -29,6 +29,12 @@ msgstr ""
 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como "
 "máximo %d."
 
+#: R/texts.R
+msgid ""
+"%d pairs are both similar in wording and have a residual correlation of at "
+"least %.2f: %s."
+msgstr "%d pares son a la vez similares en redacción y tienen una correlación residual de al menos %.2f: %s."
+
 #: semsim/results/instructions.content
 msgid ""
 "<p><b>The models run on your own computer.</b> The model you choose is "
@@ -210,6 +216,38 @@ msgstr "por posición"
 msgid "Cache folder:"
 msgstr "Carpeta de caché:"
 
+#: semsim/results/residualPairs.columns.title
+msgid "Candidate for local dependence"
+msgstr "Candidato a dependencia local"
+
+#: R/semsim.b.R
+msgid "Candidates (similar wording and high residual)"
+msgstr "Candidatos (redacción similar y residuo alto)"
+
+#: R/texts.R
+msgid ""
+"Candidates are pairs that are both similar in wording (at or above your "
+"cutoff or, if you set none, among the most similar quarter of the pairs) and "
+"have a residual correlation at or above the value you chose. They are "
+"candidates for a closer look, not proof that the wording causes the "
+"dependence: there are other causes, such as a shared context or a missing "
+"factor."
+msgstr "Los candidatos son pares que a la vez se parecen en redacción (iguales o por encima de tu umbral o, si no fijaste ninguno, entre el cuarto más similar de los pares) y tienen una correlación residual igual o superior al valor que elegiste. Son candidatos a mirarlos de cerca, no una prueba de que la redacción cause la dependencia: hay otras causas, como un contexto compartido o un factor omitido."
+
+#: R/semsim.b.R
+msgid ""
+"Candidates: similarity at or above %.3f (%s) and residual correlation at or "
+"above %s."
+msgstr "Candidatos: similitud igual o superior a %.3f (%s) y correlación residual igual o superior a %s."
+
+#: semsim/results/dif.columns.title
+msgid "Change in R²"
+msgstr "Cambio en R²"
+
+#: semsim/results/dif.columns.title
+msgid "Chi-square"
+msgstr "Chi-cuadrado"
+
 #: R/texts.R
 msgid ""
 "Common misreading: a group describes the wording, it is not a recommendation "
@@ -232,11 +270,30 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Common misreading: a weak or absent association does not mean that the "
+"wording is irrelevant, and a strong one does not mean that deleting an item "
+"will fix the model. Decide with the content of the items."
+msgstr "Error de lectura frecuente: una asociación débil o ausente no significa que la redacción sea irrelevante, y una fuerte no significa que eliminar un ítem arreglará el modelo. Decide con el contenido de los ítems."
+
+#: R/texts.R
+msgid ""
 "Common misreading: agreement between models is not a proof that the "
 "similarity is right, since models trained on similar data can share the same "
 "biases. It only shows that the result does not depend on one particular "
 "model."
-msgstr "Error de lectura frecuente: el acuerdo entre modelos no prueba que la similitud sea correcta, pues modelos entrenados con datos parecidos pueden compartir los mismos sesgos. Solo muestra que el resultado no depende de un modelo en particular."
+msgstr ""
+"Error de lectura frecuente: el acuerdo entre modelos no prueba que la "
+"similitud sea correcta, pues modelos entrenados con datos parecidos pueden "
+"compartir los mismos sesgos. Solo muestra que el resultado no depende de un "
+"modelo en particular."
+
+#: R/texts.R
+msgid ""
+"Common misreading: DIF does not mean that the item is biased in itself; it "
+"means that the same level on the rest of the scale gives different answers "
+"in the groups, and the cause has to be sought in the content, the "
+"translation or the sample."
+msgstr "Error de lectura frecuente: el DIF no significa que el ítem esté sesgado en sí mismo; significa que el mismo nivel en el resto de la escala da respuestas distintas en los grupos, y la causa hay que buscarla en el contenido, la traducción o la muestra."
 
 #: R/texts.R
 msgid ""
@@ -297,6 +354,10 @@ msgstr "Comparar con un segundo modelo"
 msgid "context reused"
 msgstr "contexto reutilizado"
 
+#: semsim/options/itemScale/continuous.title
+msgid "Continuous (MLR)"
+msgstr "Continua (MLR)"
+
 #: semsim/results/sim.title
 msgid "Cosine similarity between items"
 msgstr "Similitud coseno entre ítems"
@@ -340,9 +401,18 @@ msgstr "Umbral: %s."
 msgid "Data"
 msgstr "Datos"
 
+#: semsim/results/dif.columns.title
+msgid "df"
+msgstr "gl"
+
 #: semsim/results/withinBetween.columns.title
 msgid "Difference"
 msgstr "Diferencia"
+
+#: semsim/options/showDif.title
+#: semsim/results/dif.title
+msgid "Differential item functioning by group"
+msgstr "Funcionamiento diferencial de los ítems por grupo"
 
 #: R/semsim.b.R
 msgid "Distance (1 - cosine)"
@@ -367,6 +437,10 @@ msgstr "Volver a descargar el modelo"
 #: R/shared-helpers.R
 msgid "Download: %.1f s"
 msgstr "Descarga: %.1f s"
+
+#: semsim/ui[1][0][1]/groupVar.ghostText
+msgid "drag a variable here"
+msgstr "arrastra una variable aquí"
 
 #: semsim/ui[1][0][0]/factors.template/blockList.ghostText
 msgid "drag variables here"
@@ -410,6 +484,11 @@ msgstr "Factor {0}"
 msgid "Factor 1"
 msgstr "Factor 1"
 
+#: semsim/results/residualSummary.title
+msgid "Factor model and link with the wording"
+msgstr "Modelo factorial y vínculo con la redacción"
+
+#: R/semsim.b.R
 #: semsim/results/pairs.columns.title
 msgid "Factors"
 msgstr "Factores"
@@ -441,6 +520,14 @@ msgstr "Descarga forzada: se reemplazará el modelo en caché."
 #: semsim/results/groups.columns.title
 msgid "Group"
 msgstr "Grupo"
+
+#: semsim/options/groupVar.title
+msgid "Grouping variable"
+msgstr "Variable de agrupación"
+
+#: semsim/ui[1][0][1].label
+msgid "Grouping Variable (optional)"
+msgstr "Variable de agrupación (opcional)"
 
 #: semsim/results/groups.title
 msgid "Groups of near-redundant items"
@@ -479,6 +566,16 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"How far to trust the numbers: the residuals are only meaningful if the "
+"factor model fits reasonably (for example CFI and TLI near .95 or more and "
+"RMSEA near .06 or less; Hu & Bentler, 1999; see references). With ordered "
+"categories the module uses WLSMV with polychoric correlations, the usual "
+"choice for few response categories (Li, 2016; see references); use the "
+"continuous option only for scales with many categories."
+msgstr "Hasta qué punto fiarse de los números: los residuos solo tienen sentido si el modelo factorial ajusta razonablemente (por ejemplo CFI y TLI cerca de .95 o más y RMSEA cerca de .06 o menos; Hu y Bentler, 1999; ver referencias). Con categorías ordenadas el módulo usa WLSMV con correlaciones policóricas, la opción habitual con pocas categorías de respuesta (Li, 2016; ver referencias); usa la opción continua solo para escalas con muchas categorías."
+
+#: R/texts.R
+msgid ""
 "How the p value is obtained: the factor labels are shuffled among the items "
 "many times and the difference is recomputed each time; the p value is the "
 "share of shuffles that give a difference at least as large as the observed "
@@ -494,6 +591,15 @@ msgstr ""
 "prueba ordinaria no sería válida. La semilla de las opciones hace "
 "reproducible el resultado."
 
+#: R/texts.R
+msgid ""
+"How the p value is obtained: the items are shuffled among the rows and "
+"columns of one matrix and the correlation is recomputed many times (a Mantel "
+"test; Mantel, 1967; see references). The test is one sided, because the "
+"hypothesis is that more similar wording goes with higher residuals, and the "
+"seed in the options makes it reproducible."
+msgstr "Cómo se obtiene el valor p: los ítems se barajan entre las filas y columnas de una matriz y la correlación se recalcula muchas veces (una prueba de Mantel; Mantel, 1967; ver referencias). La prueba es unilateral, porque la hipótesis es que una redacción más similar va con residuos más altos, y la semilla de las opciones la hace reproducible."
+
 #: semsim/options/showGuides.title
 msgid "How to read each table"
 msgstr "Cómo leer cada tabla"
@@ -506,7 +612,13 @@ msgid ""
 "model; look at the items with the lowest agreement before trusting anything "
 "about them. There is no universal threshold: it depends on the number of "
 "items and on how different the models are."
-msgstr "Cómo leerlo: una correlación alta, por ejemplo superior a .80, significa que los dos modelos ordenan los pares casi igual y que las conclusiones probablemente se mantienen con cualquiera de ellos. Una correlación baja significa que el resultado depende del modelo; mira los ítems con menor acuerdo antes de confiar en lo que se diga de ellos. No hay un umbral universal: depende del número de ítems y de cuánto difieran los modelos."
+msgstr ""
+"Cómo leerlo: una correlación alta, por ejemplo superior a .80, significa que "
+"los dos modelos ordenan los pares casi igual y que las conclusiones "
+"probablemente se mantienen con cualquiera de ellos. Una correlación baja "
+"significa que el resultado depende del modelo; mira los ítems con menor "
+"acuerdo antes de confiar en lo que se diga de ellos. No hay un umbral "
+"universal: depende del número de ítems y de cuánto difieran los modelos."
 
 #: R/texts.R
 msgid ""
@@ -536,6 +648,11 @@ msgid "How to read the dendrogram"
 msgstr "Cómo leer el dendrograma"
 
 #: R/texts.R
+#: semsim/results/guideDif.title
+msgid "How to read the differential item functioning"
+msgstr "Cómo leer el funcionamiento diferencial de los ítems"
+
+#: R/texts.R
 #: semsim/results/guideGroups.title
 msgid "How to read the groups of near-redundant items"
 msgstr "Cómo leer los grupos de ítems casi redundantes"
@@ -559,6 +676,11 @@ msgstr "Cómo leer el vínculo entre variables y textos"
 #: semsim/results/guidePairs.title
 msgid "How to read the pairs"
 msgstr "Cómo leer los pares"
+
+#: R/texts.R
+#: semsim/results/guideResiduals.title
+msgid "How to read the residual correlations"
+msgstr "Cómo leer las correlaciones residuales"
 
 #: R/texts.R
 #: semsim/results/guideMatrix.title
@@ -595,6 +717,12 @@ msgstr "En caché"
 msgid "In cache (downloaded now)"
 msgstr "En caché (descargado ahora)"
 
+#: R/texts.R
+msgid ""
+"In your data, pairs of items with more similar wording tend to have higher "
+"residual correlations (Spearman %.2f, permutation p %s)."
+msgstr "En tus datos, los pares de ítems con redacción más similar tienden a tener correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
+
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).name
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
 msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
@@ -602,6 +730,7 @@ msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 #: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
 #: semsim/results/compareItems.columns.title
+#: semsim/results/dif.columns.title
 msgid "Item"
 msgstr "Ítem"
 
@@ -695,6 +824,10 @@ msgstr ""
 "grupo es un conjunto de ítems unidos por pares iguales o por encima del "
 "umbral."
 
+#: R/texts.R
+msgid "Items with a moderate or large DIF effect and a significant adjusted p: %s."
+msgstr "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
+
 #: package.description
 msgid ""
 "ItemSemanticLab computes the semantic similarity of the items of a scale "
@@ -751,11 +884,13 @@ msgid "Linked"
 msgstr "Vinculado"
 
 #: semsim/results/summary.columns.title
+#: semsim/results/dif.columns.title
 #: semsim/results/groups.columns.title
 msgid "Mean similarity"
 msgstr "Similitud media"
 
 #: semsim/results/modelCompare.columns.title
+#: semsim/results/residualSummary.columns.title
 msgid "Measure"
 msgstr "Medida"
 
@@ -850,12 +985,22 @@ msgid "No findings to report."
 msgstr "No hay hallazgos que informar."
 
 #: R/texts.R
+msgid "No item shows a moderate or large DIF effect with a significant adjusted p."
+msgstr "Ningún ítem muestra un efecto DIF moderado o grande con una p ajustada significativa."
+
+#: R/texts.R
 msgid "No items are linked at the cutoff you set."
 msgstr "Con el umbral que fijaste no hay ítems unidos."
 
 #: R/semsim.b.R
 msgid "No items are linked at this cutoff."
 msgstr "Con este umbral no hay ítems unidos."
+
+#: R/texts.R
+msgid ""
+"No pair is both similar in wording and has a residual correlation of at "
+"least %.2f."
+msgstr "Ningún par es a la vez similar en redacción y tiene una correlación residual de al menos %.2f."
 
 #: R/texts.R
 msgid "No points of uncertainty were detected."
@@ -912,13 +1057,29 @@ msgstr "uno"
 msgid "Order the heat map by clusters"
 msgstr "Ordenar el mapa de calor por grupos"
 
+#: semsim/options/itemScale/ordinal.title
+msgid "Ordered categories (WLSMV)"
+msgstr "Categorías ordenadas (WLSMV)"
+
 #: R/texts.R
 msgid "Origin:"
 msgstr "Origen:"
 
+#: semsim/results/dif.columns.title
+msgid "p (Holm)"
+msgstr "p (Holm)"
+
+#: R/semsim.b.R
+msgid "p (permutation of the items, one sided)"
+msgstr "p (permutación de los ítems, unilateral)"
+
 #: semsim/results/withinBetween.columns.title
 msgid "p (permutation)"
 msgstr "p (permutación)"
+
+#: semsim/results/residualPairs.columns.title
+msgid "Pair"
+msgstr "Par"
 
 #: semsim/results/withinBetween.columns.title
 msgid "Pairs (within / between)"
@@ -938,6 +1099,14 @@ msgstr ""
 "grupos. Como la escala del coseno depende del modelo, un valor que funciona "
 "con un modelo puede resultar demasiado bajo o demasiado alto con otro."
 
+#: R/semsim.b.R
+msgid "Pairs with a residual correlation of at least %s"
+msgstr "Pares con una correlación residual de al menos %s"
+
+#: R/semsim.b.R
+msgid "Place a grouping variable in its box to compute this table."
+msgstr "Coloca una variable de agrupación en su caja para calcular esta tabla."
+
 #: R/texts.R
 msgid "Points of uncertainty"
 msgstr "Puntos de incertidumbre"
@@ -945,6 +1114,10 @@ msgstr "Puntos de incertidumbre"
 #: semsim/options/prefix.title
 msgid "Prefix (empty = the model's)"
 msgstr "Prefijo (vacío = el del modelo)"
+
+#: semsim/ui[2].label
+msgid "Psychometric link"
+msgstr "Vínculo psicométrico"
 
 #: R/semsim.b.R
 msgid "R:"
@@ -954,9 +1127,33 @@ msgstr "R:"
 msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
-#: semsim/ui[2].label
+#: semsim/ui[3].label
 msgid "Report content"
 msgstr "Contenido del informe"
+
+#: semsim/results/residualPairs.columns.title
+msgid "Residual correlation"
+msgstr "Correlación residual"
+
+#: semsim/results/residualPairs.title
+msgid "Residual correlation and similarity of the pairs"
+msgstr "Correlación residual y similitud de los pares"
+
+#: semsim/options/residualCut.title
+msgid "Residual correlation to flag"
+msgstr "Correlación residual a señalar"
+
+#: semsim/options/showResiduals.title
+msgid "Residual correlations of the factor model"
+msgstr "Correlaciones residuales del modelo factorial"
+
+#: R/semsim.b.R
+msgid "Respondents used"
+msgstr "Participantes usados"
+
+#: semsim/options/itemScale.title
+msgid "Response scale of the items"
+msgstr "Escala de respuesta de los ítems"
 
 #: semsim/options/seed.title
 msgid "Seed"
@@ -1011,6 +1208,7 @@ msgstr "Mostrar la tabla de vínculo"
 
 #: package/analyses/semsim.menuSubgroup
 #: semsim/results/pairs.columns.title
+#: semsim/results/residualPairs.columns.title
 msgid "Similarity"
 msgstr "Similitud"
 
@@ -1031,6 +1229,29 @@ msgstr "Similitud dentro y entre factores"
 #: semsim/results/status.columns.title
 msgid "Size"
 msgstr "Tamaño"
+
+#: semsim/results/dif.columns.title
+msgid "Size of the effect"
+msgstr "Tamaño del efecto"
+
+#: R/semsim.b.R
+msgid ""
+"Size of the effect (change in Nagelkerke R-squared): A negligible, B "
+"moderate, C large."
+msgstr "Tamaño del efecto (cambio en el R² de Nagelkerke): A despreciable, B moderado, C grande."
+
+#: R/texts.R
+msgid ""
+"Size of the effect: the change in Nagelkerke R-squared is classified as "
+"negligible (A, below .035), moderate (B, from .035 to .07) or large (C, "
+"above .07), because with many respondents a tiny difference can be "
+"significant (Jodoin & Gierl, 2001; see references). The p values are "
+"adjusted across the items with Holm's method (Holm, 1979; see references)."
+msgstr "Tamaño del efecto: el cambio en el R² de Nagelkerke se clasifica como despreciable (A, menos de .035), moderado (B, de .035 a .07) o grande (C, más de .07), porque con muchos participantes una diferencia diminuta puede ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
+
+#: R/semsim.b.R
+msgid "Spearman correlation between similarity and residual correlation"
+msgstr "Correlación de Spearman entre la similitud y la correlación residual"
 
 #: R/semsim.b.R
 msgid "Spearman correlation between the similarities of the %d pairs (%s and %s)"
@@ -1069,7 +1290,9 @@ msgstr "El modelo de comparación %s no está disponible: %s"
 msgid ""
 "The comparison model is the same as the main model, so there is nothing to "
 "compare."
-msgstr "El modelo de comparación es el mismo que el principal, así que no hay nada que comparar."
+msgstr ""
+"El modelo de comparación es el mismo que el principal, así que no hay nada "
+"que comparar."
 
 #: R/texts.R
 msgid ""
@@ -1108,9 +1331,27 @@ msgstr ""
 "coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje "
 "superior de todos los pares."
 
+#: R/semsim.b.R
+msgid "The data of the items could not be read."
+msgstr "No se pudieron leer los datos de los ítems."
+
 #: R/texts.R
 msgid "The downloaded file could not be renamed."
 msgstr "No se pudo renombrar el archivo descargado."
+
+#: R/semsim.b.R
+msgid "The factor model could not be fitted"
+msgstr "No se pudo ajustar el modelo factorial"
+
+#: R/texts.R
+msgid ""
+"The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the "
+"residual correlations can also reflect a misspecified model."
+msgstr "El ajuste del modelo factorial es limitado (CFI %.2f, RMSEA %.2f), así que las correlaciones residuales también pueden reflejar un modelo mal especificado."
+
+#: R/semsim.b.R
+msgid "The grouping variable needs at least two groups with 10 respondents each."
+msgstr "La variable de agrupación necesita al menos dos grupos con 10 participantes cada uno."
 
 #: R/texts.R
 msgid ""
@@ -1215,6 +1456,10 @@ msgstr ""
 "sería válida."
 
 #: R/texts.R
+msgid "The residual correlations could not be computed (see their table)."
+msgstr "No se pudieron calcular las correlaciones residuales (ver su tabla)."
+
+#: R/texts.R
 msgid ""
 "The result depends on the cutoff: with a low cutoff the links chain together "
 "and one large group appears; raise the cutoff or look at the dendrogram to "
@@ -1241,18 +1486,27 @@ msgstr ""
 msgid "The SHA-256 does not match; the downloaded file was deleted."
 msgstr "El SHA-256 no coincide; se borró el archivo descargado."
 
+#: R/semsim.b.R
+msgid "the top quarter of the pairs"
+msgstr "el cuarto superior de los pares"
+
 #: R/texts.R
 msgid ""
 "The two models (%s and %s) order the pairs differently (Spearman %.2f), and "
 "only %d of the %d most similar pairs are the same, so conclusions about "
 "specific pairs depend on the model."
-msgstr "Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman %.2f), y solo %d de los %d pares más similares son los mismos, de modo que las conclusiones sobre pares concretos dependen del modelo."
+msgstr ""
+"Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman "
+"%.2f), y solo %d de los %d pares más similares son los mismos, de modo que "
+"las conclusiones sobre pares concretos dependen del modelo."
 
 #: R/texts.R
 msgid ""
 "The two models (%s and %s) order the pairs in nearly the same way (Spearman "
 "%.2f), and %d of the %d most similar pairs are the same."
-msgstr "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d de los %d pares más similares son los mismos."
+msgstr ""
+"Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d "
+"de los %d pares más similares son los mismos."
 
 #: R/shared-helpers.R
 msgid ""
@@ -1261,6 +1515,12 @@ msgid ""
 msgstr ""
 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a "
 "los factores o ponle nombre a cada texto."
+
+#: R/texts.R
+msgid ""
+"There is no evidence in your data that pairs with more similar wording have "
+"higher residual correlations (Spearman %.2f, permutation p %s)."
+msgstr "No hay evidencia en tus datos de que los pares con redacción más similar tengan correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
 
 #: R/shared-helpers.R
 msgid "These items have more than one text: %s."
@@ -1281,6 +1541,12 @@ msgid ""
 msgstr ""
 "Estos números pertenecen a este modelo. Repite el análisis con otro modelo "
 "antes de sacar conclusiones sobre ítems concretos."
+
+#: R/semsim.b.R
+msgid ""
+"These tables need the variables of the data set in the factor boxes, linked "
+"to the item texts."
+msgstr "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
 
 #: R/semsim.b.R
 msgid "This comparison needs at least two factors, each with items."
@@ -1307,6 +1573,7 @@ msgid "Total time: %.2f s"
 msgstr "Tiempo total: %.2f s"
 
 #: semsim/results/modelCompare.columns.title
+#: semsim/results/residualSummary.columns.title
 msgid "Value"
 msgstr "Valor"
 
@@ -1404,6 +1671,17 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"What the answers add. The residual correlations of a factor model show where "
+"the answers of the respondents are related beyond what the factors explain "
+"(local dependence), and the differential item functioning shows the items "
+"that work differently between groups. Both are computed from your data, so "
+"unlike the similarity they do describe the answers. Compare them with the "
+"pairs and groups above: pairs that are similar in wording and have a high "
+"residual correlation deserve a first look."
+msgstr "Qué aportan las respuestas. Las correlaciones residuales de un modelo factorial muestran dónde las respuestas de los participantes se relacionan más allá de lo que explican los factores (dependencia local), y el funcionamiento diferencial de los ítems muestra los ítems que funcionan distinto entre grupos. Ambos se calculan con tus datos, así que, a diferencia de la similitud, sí describen las respuestas. Compáralos con los pares y grupos anteriores: los pares con redacción similar y correlación residual alta merecen una primera mirada."
+
+#: R/texts.R
+msgid ""
 "What the literature shows: in survey data, the semantic overlap of items "
 "predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & "
 "Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item "
@@ -1441,6 +1719,17 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"What the table shows: for each item, whether respondents of different groups "
+"who have the same level on the rest of the scale answer it differently "
+"(differential item functioning, DIF). An ordinal logistic regression "
+"compares three models: the item on the rest score, then adding the group "
+"(uniform DIF) and then the interaction (non-uniform DIF); the chi-square "
+"tests the group and the interaction together (Zumbo, 1999; Swaminathan & "
+"Rogers, 1990; see references)."
+msgstr "Qué muestra la tabla: para cada ítem, si participantes de grupos distintos con el mismo nivel en el resto de la escala lo responden de forma distinta (funcionamiento diferencial del ítem, DIF). Una regresión logística ordinal compara tres modelos: el ítem sobre la puntuación del resto, luego añadiendo el grupo (DIF uniforme) y luego la interacción (DIF no uniforme); el chi-cuadrado prueba el grupo y la interacción juntos (Zumbo, 1999; Swaminathan y Rogers, 1990; ver referencias)."
+
+#: R/texts.R
+msgid ""
 "What the table shows: groups of near-redundant items. Two items are linked "
 "when their similarity is at or above your cutoff, and a group is a set of "
 "items connected through such links, so items that resemble the same others "
@@ -1459,7 +1748,13 @@ msgid ""
 "similar pairs of one model are also among the most similar of the other. The "
 "second table gives, for each item, the agreement of its similarities with "
 "all the other items and its most similar item in each model."
-msgstr "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera fila es la correlación de Spearman entre las similitudes de todos los pares en los dos modelos; la segunda cuenta cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
+msgstr ""
+"Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos "
+"ítems. La primera fila es la correlación de Spearman entre las similitudes "
+"de todos los pares en los dos modelos; la segunda cuenta cuántos de los "
+"pares más similares de un modelo están también entre los más similares del "
+"otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con "
+"todos los demás ítems y su ítem más similar en cada modelo."
 
 #: R/texts.R
 msgid ""
@@ -1498,6 +1793,17 @@ msgstr ""
 "línea del editor empezaba con el nombre de la variable; por posición "
 "significa que la línea no tenía nombre y tomó la siguiente variable en el "
 "orden de las cajas de factores."
+
+#: R/texts.R
+msgid ""
+"What the tables show: a confirmatory factor model is fitted to the answers "
+"in your data, one factor for each box, and the residual correlation of a "
+"pair is what the model leaves unexplained of the association between the two "
+"items (Rosseel, 2012; see references). The first table gives the fit of the "
+"model, the Spearman correlation between the similarity of the wording and "
+"the residual correlation of all the pairs, and how many pairs are flagged. "
+"The second table lists the pairs with the highest residual correlation."
+msgstr "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan. La segunda tabla lista los pares con mayor correlación residual."
 
 #: R/texts.R
 #: semsim/results/guideIntro.title
@@ -1552,7 +1858,13 @@ msgid ""
 "(Reimers & Gurevych, 2019; see references). What the models can be compared "
 "on is the order of the pairs, not the values of the cosine, which is why a "
 "rank correlation is used (Ethayarajh, 2019; see references)."
-msgstr "Por qué ayuda: cada modelo tiene su propia escala y su propio entrenamiento, así que una conclusión sobre un par o un ítem concreto es más segura cuando dos modelos coinciden (Reimers y Gurevych, 2019; ver referencias). Lo que se puede comparar entre modelos es el orden de los pares, no los valores del coseno, por eso se usa una correlación de rangos (Ethayarajh, 2019; ver referencias)."
+msgstr ""
+"Por qué ayuda: cada modelo tiene su propia escala y su propio entrenamiento, "
+"así que una conclusión sobre un par o un ítem concreto es más segura cuando "
+"dos modelos coinciden (Reimers y Gurevych, 2019; ver referencias). Lo que se "
+"puede comparar entre modelos es el orden de los pares, no los valores del "
+"coseno, por eso se usa una correlación de rangos (Ethayarajh, 2019; ver "
+"referencias)."
 
 #: R/texts.R
 msgid ""
@@ -1598,6 +1910,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Why it matters here: when the wording of an item differs between groups, for "
+"example in two language versions, a group difference in how it is answered "
+"can come from the wording. The mean similarity shows how close the item is "
+"in meaning to the others."
+msgstr "Por qué importa aquí: cuando la redacción de un ítem difiere entre grupos, por ejemplo en dos versiones de idioma, una diferencia entre grupos en cómo se responde puede venir de la redacción. La similitud media muestra qué tan cerca en significado está el ítem de los demás."
+
+#: R/texts.R
+msgid ""
 "Why it matters: if one line is shifted, every item gets the wording of "
 "another item and the whole analysis describes the wrong items, with nothing "
 "else in the output to warn you. Read this table once for every new analysis."
@@ -1605,6 +1925,16 @@ msgstr ""
 "Por qué importa: si una línea está desplazada, cada ítem recibe la redacción "
 "de otro ítem y todo el análisis describe ítems equivocados, sin que nada más "
 "en la salida te avise. Lee esta tabla una vez en cada análisis nuevo."
+
+#: R/texts.R
+msgid ""
+"Why it matters: if the factors explain all the association between the "
+"items, the residuals are close to zero. A residual correlation clearly above "
+"zero between two items is a sign of local dependence (Yen, 1993; Chen & "
+"Thissen, 1997; see references), and similar wording is one reason why it can "
+"occur. Absolute residual correlations above .10 are usually taken as worth a "
+"closer look (Kline, 2016; see references)."
+msgstr "Por qué importa: si los factores explican toda la asociación entre los ítems, los residuos son cercanos a cero. Una correlación residual claramente superior a cero entre dos ítems es señal de dependencia local (Yen, 1993; Chen y Thissen, 1997; ver referencias), y una redacción similar es una de las razones por las que puede ocurrir. Las correlaciones residuales absolutas superiores a .10 suelen considerarse dignas de una mirada más atenta (Kline, 2016; ver referencias)."
 
 #: R/texts.R
 msgid ""
@@ -1666,6 +1996,10 @@ msgstr ""
 "Fijaste tu propio prefijo, que el módulo añade antes de cada ítem en lugar "
 "del del modelo. Un modelo entrenado con prefijo, como los e5, da peores "
 "resultados sin él."
+
+#: R/semsim.b.R
+msgid "your cutoff"
+msgstr "tu umbral"
 
 #: semsim/results/summary.columns.title
 msgid "z of the mean"

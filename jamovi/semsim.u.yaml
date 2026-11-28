@@ -66,6 +66,14 @@ children:
                       isTarget: true
                       height: auto
                       ghostText: drag variables here
+          - type: TargetLayoutBox
+            label: Grouping Variable (optional)
+            children:
+              - type: VariablesListBox
+                name: groupVar
+                maxItemCount: 1
+                isTarget: true
+                ghostText: drag a variable here
       - type: Label
         label: 'Item texts (one per line, as name: text)'
         children:
@@ -97,6 +105,23 @@ children:
         children:
           - type: ActionButton
             name: run
+  - type: CollapseBox
+    label: Psychometric link
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showResiduals
+          - type: CheckBox
+            name: showDif
+          - type: ComboBox
+            name: itemScale
+          - type: TextBox
+            name: residualCut
+            format: number
   - type: CollapseBox
     label: Report content
     collapsed: true

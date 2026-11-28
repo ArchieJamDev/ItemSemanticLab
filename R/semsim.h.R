@@ -20,6 +20,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             cutoffValue = 0,
             orderByClusters = TRUE,
             seed = 1234,
+            groupVar = NULL,
+            showResiduals = FALSE,
+            showDif = FALSE,
+            itemScale = "ordinal",
+            residualCut = 0.1,
             showKeySummary = TRUE,
             showChoicesGuide = FALSE,
             showGuides = FALSE,
@@ -121,6 +126,33 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 seed,
                 min=1,
                 default=1234)
+            private$..groupVar <- jmvcore::OptionVariable$new(
+                "groupVar",
+                groupVar,
+                default=NULL,
+                permitted=list(
+                    "factor"))
+            private$..showResiduals <- jmvcore::OptionBool$new(
+                "showResiduals",
+                showResiduals,
+                default=FALSE)
+            private$..showDif <- jmvcore::OptionBool$new(
+                "showDif",
+                showDif,
+                default=FALSE)
+            private$..itemScale <- jmvcore::OptionList$new(
+                "itemScale",
+                itemScale,
+                options=list(
+                    "ordinal",
+                    "continuous"),
+                default="ordinal")
+            private$..residualCut <- jmvcore::OptionNumber$new(
+                "residualCut",
+                residualCut,
+                min=0,
+                max=1,
+                default=0.1)
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
@@ -150,6 +182,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..cutoffValue)
             self$.addOption(private$..orderByClusters)
             self$.addOption(private$..seed)
+            self$.addOption(private$..groupVar)
+            self$.addOption(private$..showResiduals)
+            self$.addOption(private$..showDif)
+            self$.addOption(private$..itemScale)
+            self$.addOption(private$..residualCut)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
             self$.addOption(private$..showGuides)
@@ -169,6 +206,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         cutoffValue = function() private$..cutoffValue$value,
         orderByClusters = function() private$..orderByClusters$value,
         seed = function() private$..seed$value,
+        groupVar = function() private$..groupVar$value,
+        showResiduals = function() private$..showResiduals$value,
+        showDif = function() private$..showDif$value,
+        itemScale = function() private$..itemScale$value,
+        residualCut = function() private$..residualCut$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
         showGuides = function() private$..showGuides$value,
@@ -187,6 +229,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..cutoffValue = NA,
         ..orderByClusters = NA,
         ..seed = NA,
+        ..groupVar = NA,
+        ..showResiduals = NA,
+        ..showDif = NA,
+        ..itemScale = NA,
+        ..residualCut = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
         ..showGuides = NA,
@@ -216,6 +263,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         guideCompare = function() private$.items[["guideCompare"]],
         modelCompare = function() private$.items[["modelCompare"]],
         compareItems = function() private$.items[["compareItems"]],
+        guideResiduals = function() private$.items[["guideResiduals"]],
+        residualSummary = function() private$.items[["residualSummary"]],
+        residualPairs = function() private$.items[["residualPairs"]],
+        guideDif = function() private$.items[["guideDif"]],
+        dif = function() private$.items[["dif"]],
         guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
         guideHeat = function() private$.items[["guideHeat"]],
@@ -546,6 +598,132 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideResiduals",
+                title="How to read the residual correlations",
+                visible="(showGuides && showResiduals)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="residualSummary",
+                title="Factor model and link with the wording",
+                rows=0,
+                visible="(showResiduals)",
+                refs=list(
+                    "rosseel_2012",
+                    "li_2016",
+                    "hu_1999",
+                    "mantel_1967"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "itemScale",
+                    "seed"),
+                columns=list(
+                    list(
+                        `name`="what", 
+                        `title`="Measure", 
+                        `type`="text"),
+                    list(
+                        `name`="value", 
+                        `title`="Value", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="residualPairs",
+                title="Residual correlation and similarity of the pairs",
+                rows=0,
+                visible="(showResiduals)",
+                refs=list(
+                    "kline_2016",
+                    "yen_1993",
+                    "chen_1997"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "itemScale",
+                    "residualCut",
+                    "cutoffType",
+                    "cutoffValue",
+                    "topN"),
+                columns=list(
+                    list(
+                        `name`="pair", 
+                        `title`="Pair", 
+                        `type`="text"),
+                    list(
+                        `name`="similarity", 
+                        `title`="Similarity", 
+                        `type`="number"),
+                    list(
+                        `name`="residual", 
+                        `title`="Residual correlation", 
+                        `type`="number"),
+                    list(
+                        `name`="candidate", 
+                        `title`="Candidate for local dependence", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideDif",
+                title="How to read the differential item functioning",
+                visible="(showGuides && showDif)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="dif",
+                title="Differential item functioning by group",
+                rows=0,
+                visible="(showDif)",
+                refs=list(
+                    "zumbo_1999",
+                    "swaminathan_1990",
+                    "jodoin_2001",
+                    "holm_1979"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "groupVar"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="similarity", 
+                        `title`="Mean similarity", 
+                        `type`="number"),
+                    list(
+                        `name`="chi2", 
+                        `title`="Chi-square", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="p_holm", 
+                        `title`="p (Holm)", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="delta_r2", 
+                        `title`="Change in R\u00B2", 
+                        `type`="number"),
+                    list(
+                        `name`="size", 
+                        `title`="Size of the effect", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="guideGroups",
                 title="How to read the groups of near-redundant items",
                 visible="(showGuides)"))
@@ -660,6 +838,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param cutoffValue .
 #' @param orderByClusters .
 #' @param seed .
+#' @param groupVar .
+#' @param showResiduals .
+#' @param showDif .
+#' @param itemScale .
+#' @param residualCut .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
 #' @param showGuides .
@@ -685,6 +868,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$guideCompare} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$residualSummary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideDif} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$dif} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
@@ -717,6 +905,11 @@ semsim <- function(
     cutoffValue = 0,
     orderByClusters = TRUE,
     seed = 1234,
+    groupVar = NULL,
+    showResiduals = FALSE,
+    showDif = FALSE,
+    itemScale = "ordinal",
+    residualCut = 0.1,
     showKeySummary = TRUE,
     showChoicesGuide = FALSE,
     showGuides = FALSE,
@@ -725,6 +918,7 @@ semsim <- function(
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
+    if ( ! missing(groupVar)) groupVar <- jmvcore::resolveQuo(jmvcore::enquo(groupVar))
 
     options <- semsimOptions$new(
         model = model,
@@ -740,6 +934,11 @@ semsim <- function(
         cutoffValue = cutoffValue,
         orderByClusters = orderByClusters,
         seed = seed,
+        groupVar = groupVar,
+        showResiduals = showResiduals,
+        showDif = showDif,
+        itemScale = itemScale,
+        residualCut = residualCut,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
         showGuides = showGuides,

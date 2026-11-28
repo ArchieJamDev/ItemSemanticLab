@@ -105,6 +105,8 @@
         within  = .("How to read the comparison within and between factors"),
         groups  = .("How to read the groups of near-redundant items"),
         compare = .("How to read the comparison between models"),
+        residuals = .("How to read the residual correlations"),
+        dif     = .("How to read the differential item functioning"),
         heat    = .("How to read the heat map"),
         dendro  = .("How to read the dendrogram")
     ),
@@ -153,6 +155,20 @@
             .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
+        ),
+        residuals = c(
+            .("What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged. The second table lists the pairs with the highest residual correlation."),
+            .("Why it matters: if the factors explain all the association between the items, the residuals are close to zero. A residual correlation clearly above zero between two items is a sign of local dependence (Yen, 1993; Chen & Thissen, 1997; see references), and similar wording is one reason why it can occur. Absolute residual correlations above .10 are usually taken as worth a closer look (Kline, 2016; see references)."),
+            .("How the p value is obtained: the items are shuffled among the rows and columns of one matrix and the correlation is recomputed many times (a Mantel test; Mantel, 1967; see references). The test is one sided, because the hypothesis is that more similar wording goes with higher residuals, and the seed in the options makes it reproducible."),
+            .("Candidates are pairs that are both similar in wording (at or above your cutoff or, if you set none, among the most similar quarter of the pairs) and have a residual correlation at or above the value you chose. They are candidates for a closer look, not proof that the wording causes the dependence: there are other causes, such as a shared context or a missing factor."),
+            .("How far to trust the numbers: the residuals are only meaningful if the factor model fits reasonably (for example CFI and TLI near .95 or more and RMSEA near .06 or less; Hu & Bentler, 1999; see references). With ordered categories the module uses WLSMV with polychoric correlations, the usual choice for few response categories (Li, 2016; see references); use the continuous option only for scales with many categories."),
+            .("Common misreading: a weak or absent association does not mean that the wording is irrelevant, and a strong one does not mean that deleting an item will fix the model. Decide with the content of the items.")
+        ),
+        dif = c(
+            .("What the table shows: for each item, whether respondents of different groups who have the same level on the rest of the scale answer it differently (differential item functioning, DIF). An ordinal logistic regression compares three models: the item on the rest score, then adding the group (uniform DIF) and then the interaction (non-uniform DIF); the chi-square tests the group and the interaction together (Zumbo, 1999; Swaminathan & Rogers, 1990; see references)."),
+            .("Size of the effect: the change in Nagelkerke R-squared is classified as negligible (A, below .035), moderate (B, from .035 to .07) or large (C, above .07), because with many respondents a tiny difference can be significant (Jodoin & Gierl, 2001; see references). The p values are adjusted across the items with Holm's method (Holm, 1979; see references)."),
+            .("Why it matters here: when the wording of an item differs between groups, for example in two language versions, a group difference in how it is answered can come from the wording. The mean similarity shows how close the item is in meaning to the others."),
+            .("Common misreading: DIF does not mean that the item is biased in itself; it means that the same level on the rest of the scale gives different answers in the groups, and the cause has to be sought in the content, the translation or the sample.")
         ),
         compare = c(
             .("What the table shows: how much the two models agree about the same items. The first row is the Spearman correlation between the similarities of all the pairs in the two models; the second row counts how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model."),
@@ -213,6 +229,14 @@
         f_nogroups = .("No items are linked at the cutoff you set."),
         f_compare_high = .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same."),
         f_compare_low = .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),
+        f_resid_pos = .("In your data, pairs of items with more similar wording tend to have higher residual correlations (Spearman %.2f, permutation p %s)."),
+        f_resid_no = .("There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s)."),
+        f_candidates = .("%d pairs are both similar in wording and have a residual correlation of at least %.2f: %s."),
+        f_nocandidates = .("No pair is both similar in wording and has a residual correlation of at least %.2f."),
+        f_dif = .("Items with a moderate or large DIF effect and a significant adjusted p: %s."),
+        f_nodif = .("No item shows a moderate or large DIF effect with a significant adjusted p."),
+        u_fit = .("The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model."),
+        u_resid_failed = .("The residual correlations could not be computed (see their table)."),
         f_compare_same = .("The comparison model is the same as the main model, so there is nothing to compare."),
         u_model = .("These numbers belong to this model. Repeat the analysis with another model before drawing conclusions about specific items."),
         u_small = .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."),
@@ -228,6 +252,7 @@
         means = .("What it means. A high similarity between two items raises the possibility that their answers are correlated because of the wording, which is a form of local dependence (Yen, 1993; see references); it does not show that they are. Similarity is not agreement: an item and its negation are very close in meaning (Weijters & Baumgartner, 2012; see references)."),
         means_atypical = .("The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them."),
         means_groups = .("The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
+        psy = .("What the answers add. The residual correlations of a factor model show where the answers of the respondents are related beyond what the factors explain (local dependence), and the differential item functioning shows the items that work differently between groups. Both are computed from your data, so unlike the similarity they do describe the answers. Compare them with the pairs and groups above: pairs that are similar in wording and have a high residual correlation deserve a first look."),
         next_ = .("What to do now. Compare the pairs and groups above with your data: the residual correlations of the factor model and the item-rest correlations show whether the similarity of the wording matters for the answers. If two items are near-redundant and ask about the same aspect, consider keeping the clearer one, and decide with the content of the items. Repeat the analysis with a second model and trust the conclusions that hold with both.")
     )
 )

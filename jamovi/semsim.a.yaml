@@ -149,6 +149,44 @@ options:
       min: 1
       default: 1234
 
+    # Grouping variable for differential item functioning (optional).
+    # ES: Variable de agrupación para el funcionamiento diferencial (opcional).
+    - name: groupVar
+      title: Grouping variable
+      type: Variable
+      default: NULL
+      permitted:
+        - factor
+
+    # Psychometric link: the answers of the respondents against the wording.
+    # ES: Vínculo psicométrico: las respuestas frente a la redacción.
+    - name: showResiduals
+      title: Residual correlations of the factor model
+      type: Bool
+      default: false
+
+    - name: showDif
+      title: Differential item functioning by group
+      type: Bool
+      default: false
+
+    - name: itemScale
+      title: Response scale of the items
+      type: List
+      options:
+        - title: Ordered categories (WLSMV)
+          name:  ordinal
+        - title: Continuous (MLR)
+          name:  continuous
+      default: ordinal
+
+    - name: residualCut
+      title: Residual correlation to flag
+      type: Number
+      min: 0
+      max: 1
+      default: 0.10
+
     # Report content. The key findings are on by default; the teaching blocks
     # are off, to keep the output short, and the user ticks them to read the
     # methodology.

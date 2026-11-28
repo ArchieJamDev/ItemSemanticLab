@@ -76,7 +76,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               c("guideMatrix", "matrix"), c("guideSummary", "summary"),
                               c("guidePairs", "pairs"), c("guideWithin", "within"),
                               c("guideGroups", "groups"), c("guideHeat", "heat"),
-                              c("guideDendro", "dendro"), c("guideCompare", "compare")))
+                              c("guideDendro", "dendro"), c("guideCompare", "compare"),
+                              c("guideResiduals", "residuals"), c("guideDif", "dif")))
                 res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
             res$choicesGuide$setContent(.is_choices_block(lang, private$.choices(lang)))
         },
@@ -86,7 +87,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Los hallazgos clave y la interpretación aplicada (cuatro preguntas: qué
         # ocurrió, por qué, qué significa, qué hacer ahora), escritos desde los
         # resultados.
-        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL) {
+        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL, psy = NULL) {
             txt <- function(section, k) .is_text(lang, section, k)
             n <- length(labels)
             idx <- which(lower.tri(S), arr.ind = TRUE)
@@ -115,7 +116,23 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 findings <- c(findings, sprintf(
                     txt("key", if (cmp$rho >= 0.8) "f_compare_high" else "f_compare_low"),
                     model$name, model2$name, cmp$rho, cmp$top_shared, cmp$top_k))
+            if (!is.null(psy$link)) {
+                findings <- c(findings, sprintf(
+                    txt("key", if (psy$link$rho > 0 && psy$link$p < 0.05) "f_resid_pos" else "f_resid_no"),
+                    psy$link$rho, .is_fmt_p(psy$link$p)))
+                findings <- c(findings, if (length(psy$candidates) > 0)
+                    sprintf(txt("key", "f_candidates"), length(psy$candidates), psy$cut,
+                            paste(psy$candidates, collapse = "; "))
+                    else sprintf(txt("key", "f_nocandidates"), psy$cut))
+            }
+            if (!is.null(psy$dif))
+                findings <- c(findings, if (length(psy$dif) > 0)
+                    sprintf(txt("key", "f_dif"), paste(psy$dif, collapse = ", "))
+                    else txt("key", "f_nodif"))
+            fit_weak <- !is.null(psy$fit) && (isTRUE(psy$fit[["cfi"]] < 0.90) || isTRUE(psy$fit[["rmsea"]] > 0.08))
             uncertain <- c(if (is.null(cmp)) txt("key", "u_model"),
+                           if (fit_weak) sprintf(txt("key", "u_fit"), psy$fit[["cfi"]], psy$fit[["rmsea"]]),
+                           if (isTRUE(psy$failed)) txt("key", "u_resid_failed"),
                            if (n < 10) txt("key", "u_small"),
                            if (is.null(wb)) txt("key", "u_notest"))
             self$results$keySummary$setContent(.is_key_block(
@@ -135,6 +152,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 parts <- c(parts, sprintf(txt("interp", "means_atypical"), paste(atypical, collapse = ", ")))
             if (length(groups) > 0)
                 parts <- c(parts, sprintf(txt("interp", "means_groups"), paste(group_text(groups), collapse = "; ")))
+            if (!is.null(psy$link) || !is.null(psy$dif))
+                parts <- c(parts, txt("interp", "psy"))
             parts <- c(parts, txt("interp", "next_"))
             self$results$interpretation$setContent(.is_interpretation_block(lang, parts))
         },
@@ -337,6 +356,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillPairs(S, labels, factor_cmp, texts, cutoff, .)
             wb <- private$.fillWithinBetween(S, factor_cmp, .)
             private$.fillGroups(S, labels, cutoff, .)
+            psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
 
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
@@ -345,7 +365,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
 
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
-            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2)
+            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
 
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
@@ -393,6 +413,123 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     item = cmp$items$item[i], rho = cmp$items$rho[i],
                     partner1 = cmp$items$partner1[i], partner2 = cmp$items$partner2[i]))
             cmp
+        },
+
+        # The columns of the items of the factor boxes, as numbers, from the data set.
+        # ES: Las columnas de los ítems de las cajas de factores, como números.
+        .itemData = function(vars) {
+            d <- tryCatch(self$data, error = function(e) NULL)
+            if (is.null(d) || !all(vars %in% names(d)))
+                return(NULL)
+            out <- lapply(vars, function(v) if (is.factor(d[[v]])) as.integer(d[[v]]) else as.numeric(d[[v]]))
+            out <- as.data.frame(out, stringsAsFactors = FALSE)
+            names(out) <- vars
+            out
+        },
+
+        # The psychometric link: residual correlations of a factor model against the
+        # similarity, and differential item functioning by group. Everything here
+        # needs the data of the respondents; failures stay in the tables (Category B).
+        # ES: El vínculo psicométrico: correlaciones residuales de un modelo factorial
+        # frente a la similitud, y funcionamiento diferencial por grupo. Todo esto
+        # necesita los datos de los participantes; los fallos quedan en las tablas.
+        .fillPsychometrics = function(S, labels, items, factor, cutoff, .) {
+            opt <- self$options
+            out <- list()
+            if (!isTRUE(opt$showResiduals) && !isTRUE(opt$showDif))
+                return(out)
+            say <- function(tbl, text, key = "item") {
+                vals <- list(text); names(vals) <- key
+                tbl$addRow(rowKey = 1, values = vals)
+            }
+            fmt_p <- function(p) sub("^= ", "", .is_fmt_p(p))
+            has_vars <- all(!is.na(factor))
+            data <- if (has_vars) private$.itemData(items$variable) else NULL
+            no_data <- if (!has_vars) .("These tables need the variables of the data set in the factor boxes, linked to the item texts.")
+                       else if (is.null(data)) .("The data of the items could not be read.")
+            sims <- S[lower.tri(S)]
+            idx <- which(lower.tri(S), arr.ind = TRUE)
+
+            if (isTRUE(opt$showResiduals)) {
+                tbl <- self$results$residualSummary
+                if (!is.null(no_data)) {
+                    say(tbl, no_data, "what"); out$failed <- TRUE
+                } else {
+                    fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal")),
+                                    error = function(e) e)
+                    if (inherits(fit, "error")) {
+                        tbl$addRow(rowKey = 1, values = list(what = .("The factor model could not be fitted"),
+                                                             value = conditionMessage(fit)))
+                        out$failed <- TRUE
+                    } else {
+                        mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed))
+                        res <- fit$R[lower.tri(fit$R)]
+                        cut <- opt$residualCut
+                        sim_thr <- if (!is.na(cutoff)) cutoff else unname(stats::quantile(sims, 0.75))
+                        cand <- which(sims >= sim_thr & !is.na(res) & res >= cut)
+                        pair_label <- function(k) paste(labels[idx[k, 2]], labels[idx[k, 1]], sep = " \u2013 ")
+                        rows <- list(
+                            c(.("Respondents used"), sprintf("%d", fit$n)),
+                            c(.("Factors"), sprintf("%d", fit$factors)),
+                            c("CFI", sprintf("%.3f", fit$fit[["cfi"]])),
+                            c("TLI", sprintf("%.3f", fit$fit[["tli"]])),
+                            c("RMSEA", sprintf("%.3f", fit$fit[["rmsea"]])),
+                            c("SRMR", sprintf("%.3f", fit$fit[["srmr"]])))
+                        if (!is.null(mt))
+                            rows <- c(rows, list(
+                                c(.("Spearman correlation between similarity and residual correlation"), sprintf("%.2f", mt$rho)),
+                                c(.("p (permutation of the items, one sided)"), fmt_p(mt$p))))
+                        rows <- c(rows, list(
+                            c(sprintf(.("Pairs with a residual correlation of at least %s"), format(cut)),
+                              sprintf("%d / %d", sum(res >= cut, na.rm = TRUE), sum(!is.na(res)))),
+                            c(.("Candidates (similar wording and high residual)"), sprintf("%d", length(cand)))))
+                        for (i in seq_along(rows))
+                            tbl$addRow(rowKey = i, values = list(what = rows[[i]][1], value = rows[[i]][2]))
+                        tbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
+                                                    sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
+                                                    format(cut)), init = FALSE)
+                        ord <- order(res, decreasing = TRUE, na.last = NA)
+                        ptbl <- self$results$residualPairs
+                        yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
+                        for (j in seq_len(min(length(ord), max(1, opt$topN))))
+                            ptbl$addRow(rowKey = j, values = list(
+                                pair = pair_label(ord[j]), similarity = sims[ord[j]], residual = res[ord[j]],
+                                candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
+                        out$link <- mt
+                        out$cut <- cut
+                        out$fit <- fit$fit
+                        out$candidates <- vapply(cand, pair_label, "")
+                    }
+                }
+            }
+
+            if (isTRUE(opt$showDif)) {
+                tbl <- self$results$dif
+                gv <- opt$groupVar
+                if (!is.null(no_data))
+                    say(tbl, no_data)
+                else if (is.null(gv) || !nzchar(gv))
+                    say(tbl, .("Place a grouping variable in its box to compute this table."))
+                else {
+                    full <- tryCatch(self$data, error = function(e) NULL)
+                    grp <- if (!is.null(full) && gv %in% names(full)) full[[gv]] else NULL
+                    sizes <- if (!is.null(grp)) table(grp)
+                    if (is.null(grp) || sum(sizes >= 10) < 2) {
+                        say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
+                    } else {
+                        d <- .is_dif(data, grp, labels)
+                        msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
+                        for (i in seq_len(nrow(d)))
+                            tbl$addRow(rowKey = i, values = list(
+                                item = d$item[i], similarity = msim[i], chi2 = d$chi2[i], df = d$df[i],
+                                p = d$p[i], p_holm = d$p_holm[i], delta_r2 = d$delta_r2[i],
+                                size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
+                        tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
+                        out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
+                    }
+                }
+            }
+            out
         },
 
         # Items compared with the rest of the scale.

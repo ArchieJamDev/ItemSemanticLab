@@ -20,6 +20,9 @@
             "%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed.": [
                 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como máximo %d."
             ],
+            "%d pairs are both similar in wording and have a residual correlation of at least %.2f: %s.": [
+                "%d pares son a la vez similares en redacción y tienen una correlación residual de al menos %.2f: %s."
+            ],
             "<p><b>The models run on your own computer.</b> The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed.</p> <ul> <li>The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.</li> <li>The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.</li> <li>You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.</li> <li><b>This module cannot be used in the cloud</b> (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.</li> </ul> <p>To continue: choose the model, tick &ldquo;Allow downloading the model&rdquo;, wait until the status says &ldquo;In cache&rdquo;, put the item texts in &ldquo;Data&rdquo; and press &ldquo;Activate calculations&rdquo;.</p>": [
                 "<p><b>Los modelos se ejecutan en tu propia computadora.</b> El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora y no hace falta ninguna cuenta ni clave de API.</p> <ul> <li>El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión.</li> <li>El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica.</li> <li>Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que indica la tabla de estado.</li> <li><b>Este módulo no se puede usar en la nube</b> (jamovi cloud ni versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora.</li> </ul> <p>Para continuar: elige el modelo, marca &ldquo;Permitir descargar el modelo&rdquo;, espera a que el estado diga &ldquo;En caché&rdquo;, pon los textos de los ítems en &ldquo;Datos&rdquo; y pulsa &ldquo;Activar cálculos&rdquo;.</p>"
             ],
@@ -110,14 +113,38 @@
             "Cache folder:": [
                 "Carpeta de caché:"
             ],
+            "Candidate for local dependence": [
+                "Candidato a dependencia local"
+            ],
+            "Candidates (similar wording and high residual)": [
+                "Candidatos (redacción similar y residuo alto)"
+            ],
+            "Candidates are pairs that are both similar in wording (at or above your cutoff or, if you set none, among the most similar quarter of the pairs) and have a residual correlation at or above the value you chose. They are candidates for a closer look, not proof that the wording causes the dependence: there are other causes, such as a shared context or a missing factor.": [
+                "Los candidatos son pares que a la vez se parecen en redacción (iguales o por encima de tu umbral o, si no fijaste ninguno, entre el cuarto más similar de los pares) y tienen una correlación residual igual o superior al valor que elegiste. Son candidatos a mirarlos de cerca, no una prueba de que la redacción cause la dependencia: hay otras causas, como un contexto compartido o un factor omitido."
+            ],
+            "Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s.": [
+                "Candidatos: similitud igual o superior a %.3f (%s) y correlación residual igual o superior a %s."
+            ],
+            "Change in R²": [
+                "Cambio en R²"
+            ],
+            "Chi-square": [
+                "Chi-cuadrado"
+            ],
             "Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.": [
                 "Error de lectura frecuente: un grupo describe la redacción; no es una recomendación de eliminar ítems. Decide con el contenido de los ítems y con los resultados psicométricos."
             ],
             "Common misreading: a similar pair of items is not proof that their answers correlate. Check it against your data, for example with the residual correlations of the factor model.": [
                 "Error de lectura frecuente: un par de ítems similares no es una prueba de que sus respuestas se correlacionen. Compruébalo con tus datos, por ejemplo con las correlaciones residuales del modelo factorial."
             ],
+            "Common misreading: a weak or absent association does not mean that the wording is irrelevant, and a strong one does not mean that deleting an item will fix the model. Decide with the content of the items.": [
+                "Error de lectura frecuente: una asociación débil o ausente no significa que la redacción sea irrelevante, y una fuerte no significa que eliminar un ítem arreglará el modelo. Decide con el contenido de los ítems."
+            ],
             "Common misreading: agreement between models is not a proof that the similarity is right, since models trained on similar data can share the same biases. It only shows that the result does not depend on one particular model.": [
                 "Error de lectura frecuente: el acuerdo entre modelos no prueba que la similitud sea correcta, pues modelos entrenados con datos parecidos pueden compartir los mismos sesgos. Solo muestra que el resultado no depende de un modelo en particular."
+            ],
+            "Common misreading: DIF does not mean that the item is biased in itself; it means that the same level on the rest of the scale gives different answers in the groups, and the cause has to be sought in the content, the translation or the sample.": [
+                "Error de lectura frecuente: el DIF no significa que el ítem esté sesgado en sí mismo; significa que el mismo nivel en el resto de la escala da respuestas distintas en los grupos, y la causa hay que buscarla en el contenido, la traducción o la muestra."
             ],
             "Common misreading: reading the matrix as if it were a correlation matrix of responses. It describes the wording only; the answers of the respondents are not involved.": [
                 "Error de lectura frecuente: leer la matriz como si fuera una matriz de correlaciones de respuestas. Describe solo la redacción; las respuestas de los participantes no intervienen."
@@ -139,6 +166,9 @@
             ],
             "context reused": [
                 "contexto reutilizado"
+            ],
+            "Continuous (MLR)": [
+                "Continua (MLR)"
             ],
             "Cosine similarity between items": [
                 "Similitud coseno entre ítems"
@@ -167,8 +197,14 @@
             "Data": [
                 "Datos"
             ],
+            "df": [
+                "gl"
+            ],
             "Difference": [
                 "Diferencia"
+            ],
+            "Differential item functioning by group": [
+                "Funcionamiento diferencial de los ítems por grupo"
             ],
             "Distance (1 - cosine)": [
                 "Distancia (1 - coseno)"
@@ -187,6 +223,9 @@
             ],
             "Download: %.1f s": [
                 "Descarga: %.1f s"
+            ],
+            "drag a variable here": [
+                "arrastra una variable aquí"
             ],
             "drag variables here": [
                 "arrastra las variables aquí"
@@ -212,6 +251,9 @@
             "Factor 1": [
                 "Factor 1"
             ],
+            "Factor model and link with the wording": [
+                "Modelo factorial y vínculo con la redacción"
+            ],
             "Factors": [
                 "Factores"
             ],
@@ -236,6 +278,12 @@
             "Group": [
                 "Grupo"
             ],
+            "Grouping variable": [
+                "Variable de agrupación"
+            ],
+            "Grouping Variable (optional)": [
+                "Variable de agrupación (opcional)"
+            ],
             "Groups of near-redundant items": [
                 "Grupos de ítems casi redundantes"
             ],
@@ -251,8 +299,14 @@
             "How far to trust the numbers: every model has its own scale. Embedding spaces are not centred, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.": [
                 "Cuánto fiarse de los números: cada modelo tiene su propia escala. Los espacios de incrustación no están centrados, de modo que textos sin relación no obtienen un coseno cercano a 0 (Ethayarajh, 2019; ver referencias), y los modelos multilingual-e5 concentran sus cosenos entre aproximadamente 0.7 y 1.0, como indican sus autores en la ficha del modelo. Compara los ítems entre sí dentro de un mismo modelo, nunca valores absolutos entre modelos, y repite el análisis con un segundo modelo antes de sacar conclusiones sobre ítems concretos."
             ],
+            "How far to trust the numbers: the residuals are only meaningful if the factor model fits reasonably (for example CFI and TLI near .95 or more and RMSEA near .06 or less; Hu & Bentler, 1999; see references). With ordered categories the module uses WLSMV with polychoric correlations, the usual choice for few response categories (Li, 2016; see references); use the continuous option only for scales with many categories.": [
+                "Hasta qué punto fiarse de los números: los residuos solo tienen sentido si el modelo factorial ajusta razonablemente (por ejemplo CFI y TLI cerca de .95 o más y RMSEA cerca de .06 o menos; Hu y Bentler, 1999; ver referencias). Con categorías ordenadas el módulo usa WLSMV con correlaciones policóricas, la opción habitual con pocas categorías de respuesta (Li, 2016; ver referencias); usa la opción continua solo para escalas con muchas categorías."
+            ],
             "How the p value is obtained: the factor labels are shuffled among the items many times and the difference is recomputed each time; the p value is the share of shuffles that give a difference at least as large as the observed one (Good, 2005; see references). A permutation test is used because the pairs share items and are not independent, so an ordinary test would not be valid. The seed in the options makes the result reproducible.": [
                 "Cómo se obtiene el valor p: las etiquetas de los factores se barajan muchas veces entre los ítems y la diferencia se recalcula cada vez; el valor p es la proporción de barajados que dan una diferencia al menos tan grande como la observada (Good, 2005; ver referencias). Se usa una prueba de permutación porque los pares comparten ítems y no son independientes, de modo que una prueba ordinaria no sería válida. La semilla de las opciones hace reproducible el resultado."
+            ],
+            "How the p value is obtained: the items are shuffled among the rows and columns of one matrix and the correlation is recomputed many times (a Mantel test; Mantel, 1967; see references). The test is one sided, because the hypothesis is that more similar wording goes with higher residuals, and the seed in the options makes it reproducible.": [
+                "Cómo se obtiene el valor p: los ítems se barajan entre las filas y columnas de una matriz y la correlación se recalcula muchas veces (una prueba de Mantel; Mantel, 1967; ver referencias). La prueba es unilateral, porque la hipótesis es que una redacción más similar va con residuos más altos, y la semilla de las opciones la hace reproducible."
             ],
             "How to read each table": [
                 "Cómo leer cada tabla"
@@ -272,6 +326,9 @@
             "How to read the dendrogram": [
                 "Cómo leer el dendrograma"
             ],
+            "How to read the differential item functioning": [
+                "Cómo leer el funcionamiento diferencial de los ítems"
+            ],
             "How to read the groups of near-redundant items": [
                 "Cómo leer los grupos de ítems casi redundantes"
             ],
@@ -287,6 +344,9 @@
             "How to read the pairs": [
                 "Cómo leer los pares"
             ],
+            "How to read the residual correlations": [
+                "Cómo leer las correlaciones residuales"
+            ],
             "How to read the similarity matrix": [
                 "Cómo leer la matriz de similitud"
             ],
@@ -301,6 +361,9 @@
             ],
             "In cache (downloaded now)": [
                 "En caché (descargado ahora)"
+            ],
+            "In your data, pairs of items with more similar wording tend to have higher residual correlations (Spearman %.2f, permutation p %s).": [
+                "En tus datos, los pares de ítems con redacción más similar tienden a tener correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
             ],
             "IPIP Big Five items from the SAPA Personality Inventory (70 items)": [
                 "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
@@ -346,6 +409,9 @@
             ],
             "Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff.": [
                 "Los ítems que se parecen a los mismos otros quedan en un solo grupo: cada grupo es un conjunto de ítems unidos por pares iguales o por encima del umbral."
+            ],
+            "Items with a moderate or large DIF effect and a significant adjusted p: %s.": [
+                "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
             ],
             "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once), and pairs every result with plain-language interpretation. It needs the desktop version of jamovi and cannot be used in the cloud.": [
                 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que se ejecutan en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez), y acompaña cada resultado con una interpretación en lenguaje claro. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
@@ -431,11 +497,17 @@
             "No findings to report.": [
                 "No hay hallazgos que informar."
             ],
+            "No item shows a moderate or large DIF effect with a significant adjusted p.": [
+                "Ningún ítem muestra un efecto DIF moderado o grande con una p ajustada significativa."
+            ],
             "No items are linked at the cutoff you set.": [
                 "Con el umbral que fijaste no hay ítems unidos."
             ],
             "No items are linked at this cutoff.": [
                 "Con este umbral no hay ítems unidos."
+            ],
+            "No pair is both similar in wording and has a residual correlation of at least %.2f.": [
+                "Ningún par es a la vez similar en redacción y tiene una correlación residual de al menos %.2f."
             ],
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
@@ -473,11 +545,23 @@
             "Order the heat map by clusters": [
                 "Ordenar el mapa de calor por grupos"
             ],
+            "Ordered categories (WLSMV)": [
+                "Categorías ordenadas (WLSMV)"
+            ],
             "Origin:": [
                 "Origen:"
             ],
+            "p (Holm)": [
+                "p (Holm)"
+            ],
+            "p (permutation of the items, one sided)": [
+                "p (permutación de los ítems, unilateral)"
+            ],
             "p (permutation)": [
                 "p (permutación)"
+            ],
+            "Pair": [
+                "Par"
             ],
             "Pairs (within / between)": [
                 "Pares (dentro / entre)"
@@ -488,11 +572,20 @@
             "Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another.": [
                 "Se listan los pares iguales o superiores al valor que fijaste y se unen en grupos. Como la escala del coseno depende del modelo, un valor que funciona con un modelo puede resultar demasiado bajo o demasiado alto con otro."
             ],
+            "Pairs with a residual correlation of at least %s": [
+                "Pares con una correlación residual de al menos %s"
+            ],
+            "Place a grouping variable in its box to compute this table.": [
+                "Coloca una variable de agrupación en su caja para calcular esta tabla."
+            ],
             "Points of uncertainty": [
                 "Puntos de incertidumbre"
             ],
             "Prefix (empty = the model's)": [
                 "Prefijo (vacío = el del modelo)"
+            ],
+            "Psychometric link": [
+                "Vínculo psicométrico"
             ],
             "R:": [
                 "R:"
@@ -502,6 +595,24 @@
             ],
             "Report content": [
                 "Contenido del informe"
+            ],
+            "Residual correlation": [
+                "Correlación residual"
+            ],
+            "Residual correlation and similarity of the pairs": [
+                "Correlación residual y similitud de los pares"
+            ],
+            "Residual correlation to flag": [
+                "Correlación residual a señalar"
+            ],
+            "Residual correlations of the factor model": [
+                "Correlaciones residuales del modelo factorial"
+            ],
+            "Respondents used": [
+                "Participantes usados"
+            ],
+            "Response scale of the items": [
+                "Escala de respuesta de los ítems"
             ],
             "Seed": [
                 "Semilla"
@@ -545,6 +656,18 @@
             "Size": [
                 "Tamaño"
             ],
+            "Size of the effect": [
+                "Tamaño del efecto"
+            ],
+            "Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large.": [
+                "Tamaño del efecto (cambio en el R² de Nagelkerke): A despreciable, B moderado, C grande."
+            ],
+            "Size of the effect: the change in Nagelkerke R-squared is classified as negligible (A, below .035), moderate (B, from .035 to .07) or large (C, above .07), because with many respondents a tiny difference can be significant (Jodoin & Gierl, 2001; see references). The p values are adjusted across the items with Holm's method (Holm, 1979; see references).": [
+                "Tamaño del efecto: el cambio en el R² de Nagelkerke se clasifica como despreciable (A, menos de .035), moderado (B, de .035 a .07) o grande (C, más de .07), porque con muchos participantes una diferencia diminuta puede ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
+            ],
+            "Spearman correlation between similarity and residual correlation": [
+                "Correlación de Spearman entre la similitud y la correlación residual"
+            ],
             "Spearman correlation between the similarities of the %d pairs (%s and %s)": [
                 "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
             ],
@@ -584,8 +707,20 @@
             "The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. You can give a value of the cosine or the top percent of all the pairs.": [
                 "El umbral lo fijas tú: no hay un valor universal, porque la escala del coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje superior de todos los pares."
             ],
+            "The data of the items could not be read.": [
+                "No se pudieron leer los datos de los ítems."
+            ],
             "The downloaded file could not be renamed.": [
                 "No se pudo renombrar el archivo descargado."
+            ],
+            "The factor model could not be fitted": [
+                "No se pudo ajustar el modelo factorial"
+            ],
+            "The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model.": [
+                "El ajuste del modelo factorial es limitado (CFI %.2f, RMSEA %.2f), así que las correlaciones residuales también pueden reflejar un modelo mal especificado."
+            ],
+            "The grouping variable needs at least two groups with 10 respondents each.": [
+                "La variable de agrupación necesita al menos dos grupos con 10 participantes cada uno."
             ],
             "The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
                 "Los grupos de ítems casi redundantes (%s) son conjuntos de ítems que dicen casi lo mismo, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
@@ -620,6 +755,9 @@
             "The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid.": [
                 "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
             ],
+            "The residual correlations could not be computed (see their table).": [
+                "No se pudieron calcular las correlaciones residuales (ver su tabla)."
+            ],
             "The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff.": [
                 "El resultado depende del umbral: con un umbral bajo los vínculos se encadenan y aparece un grupo grande; sube el umbral o mira el dendrograma para ver cómo se forman los grupos. La tabla queda vacía hasta que fijes un umbral."
             ],
@@ -629,6 +767,9 @@
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
             ],
+            "the top quarter of the pairs": [
+                "el cuarto superior de los pares"
+            ],
             "The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model.": [
                 "Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman %.2f), y solo %d de los %d pares más similares son los mismos, de modo que las conclusiones sobre pares concretos dependen del modelo."
             ],
@@ -637,6 +778,9 @@
             ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
+            ],
+            "There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s).": [
+                "No hay evidencia en tus datos de que los pares con redacción más similar tengan correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
             ],
             "These items have more than one text: %s.": [
                 "Estos ítems tienen más de un texto: %s."
@@ -649,6 +793,9 @@
             ],
             "These numbers belong to this model. Repeat the analysis with another model before drawing conclusions about specific items.": [
                 "Estos números pertenecen a este modelo. Repite el análisis con otro modelo antes de sacar conclusiones sobre ítems concretos."
+            ],
+            "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
+                "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
             ],
             "This comparison needs at least two factors, each with items.": [
                 "Esta comparación necesita al menos dos factores, cada uno con ítems."
@@ -698,6 +845,9 @@
             "What it means. A high similarity between two items raises the possibility that their answers are correlated because of the wording, which is a form of local dependence (Yen, 1993; see references); it does not show that they are. Similarity is not agreement: an item and its negation are very close in meaning (Weijters & Baumgartner, 2012; see references).": [
                 "Qué significa. Una similitud alta entre dos ítems aumenta la posibilidad de que sus respuestas estén correlacionadas por la redacción, una forma de dependencia local (Yen, 1993; ver referencias); no demuestra que lo estén. La similitud no es acuerdo: un ítem y su negación están muy cerca en significado (Weijters y Baumgartner, 2012; ver referencias)."
             ],
+            "What the answers add. The residual correlations of a factor model show where the answers of the respondents are related beyond what the factors explain (local dependence), and the differential item functioning shows the items that work differently between groups. Both are computed from your data, so unlike the similarity they do describe the answers. Compare them with the pairs and groups above: pairs that are similar in wording and have a high residual correlation deserve a first look.": [
+                "Qué aportan las respuestas. Las correlaciones residuales de un modelo factorial muestran dónde las respuestas de los participantes se relacionan más allá de lo que explican los factores (dependencia local), y el funcionamiento diferencial de los ítems muestra los ítems que funcionan distinto entre grupos. Ambos se calculan con tus datos, así que, a diferencia de la similitud, sí describen las respuestas. Compáralos con los pares y grupos anteriores: los pares con redacción similar y correlación residual alta merecen una primera mirada."
+            ],
             "What the literature shows: in survey data, the semantic overlap of items predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item texts can be factor analysed or used to detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025; see references).": [
                 "Lo que muestra la literatura: en datos de encuestas, el solapamiento semántico de los ítems predice qué tan fuerte se correlacionan sus respuestas (Arnulf et al., 2014; Gefen y Larsen, 2017; Hommel y Arslan, 2024; ver referencias), y las incrustaciones de los textos de ítems pueden analizarse factorialmente o usarse para detectar solapamiento entre escalas (Guenole et al., 2024; Wulff y Mata, 2025; ver referencias)."
             ],
@@ -706,6 +856,9 @@
             ],
             "What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi.": [
                 "Qué muestra el gráfico: la matriz de similitud como colores; cuanto más oscura la celda, más cerca en significado están los dos ítems. Los colores siguen la paleta de jamovi."
+            ],
+            "What the table shows: for each item, whether respondents of different groups who have the same level on the rest of the scale answer it differently (differential item functioning, DIF). An ordinal logistic regression compares three models: the item on the rest score, then adding the group (uniform DIF) and then the interaction (non-uniform DIF); the chi-square tests the group and the interaction together (Zumbo, 1999; Swaminathan & Rogers, 1990; see references).": [
+                "Qué muestra la tabla: para cada ítem, si participantes de grupos distintos con el mismo nivel en el resto de la escala lo responden de forma distinta (funcionamiento diferencial del ítem, DIF). Una regresión logística ordinal compara tres modelos: el ítem sobre la puntuación del resto, luego añadiendo el grupo (DIF uniforme) y luego la interacción (DIF no uniforme); el chi-cuadrado prueba el grupo y la interacción juntos (Zumbo, 1999; Swaminathan y Rogers, 1990; ver referencias)."
             ],
             "What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs.": [
                 "Qué muestra la tabla: grupos de ítems casi redundantes. Dos ítems se unen cuando su similitud es igual o superior a tu umbral, y un grupo es un conjunto de ítems conectados por esos vínculos, de modo que los ítems que se parecen a los mismos otros terminan juntos y no solo los pares sueltos."
@@ -721,6 +874,9 @@
             ],
             "What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable; by position means that the line had no name and took the next variable in the order of the factor boxes.": [
                 "Qué muestra la tabla: qué texto se asignó a cada variable, en qué factor está la variable y cómo se hizo el vínculo. Por nombre significa que la línea del editor empezaba con el nombre de la variable; por posición significa que la línea no tenía nombre y tomó la siguiente variable en el orden de las cajas de factores."
+            ],
+            "What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged. The second table lists the pairs with the highest residual correlation.": [
+                "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan. La segunda tabla lista los pares con mayor correlación residual."
             ],
             "What this analysis does": [
                 "Qué hace este análisis"
@@ -746,8 +902,14 @@
             "Why it matters for psychometrics: when two items say almost the same thing, respondents tend to answer them alike because of the wording, and not only because of the trait. That can inflate the correlations between items, produce factors that only reflect wording, and leave correlated residuals after a factor model is fitted, a form of local dependence (Yen, 1993; Chen & Thissen, 1997; see references).": [
                 "Por qué importa para la psicometría: cuando dos ítems dicen casi lo mismo, los participantes tienden a responderlos de forma parecida por la redacción y no solo por el rasgo. Eso puede inflar las correlaciones entre ítems, producir factores que solo reflejan la redacción y dejar residuos correlacionados tras ajustar un modelo factorial, una forma de dependencia local (Yen, 1993; Chen y Thissen, 1997; ver referencias)."
             ],
+            "Why it matters here: when the wording of an item differs between groups, for example in two language versions, a group difference in how it is answered can come from the wording. The mean similarity shows how close the item is in meaning to the others.": [
+                "Por qué importa aquí: cuando la redacción de un ítem difiere entre grupos, por ejemplo en dos versiones de idioma, una diferencia entre grupos en cómo se responde puede venir de la redacción. La similitud media muestra qué tan cerca en significado está el ítem de los demás."
+            ],
             "Why it matters: if one line is shifted, every item gets the wording of another item and the whole analysis describes the wrong items, with nothing else in the output to warn you. Read this table once for every new analysis.": [
                 "Por qué importa: si una línea está desplazada, cada ítem recibe la redacción de otro ítem y todo el análisis describe ítems equivocados, sin que nada más en la salida te avise. Lee esta tabla una vez en cada análisis nuevo."
+            ],
+            "Why it matters: if the factors explain all the association between the items, the residuals are close to zero. A residual correlation clearly above zero between two items is a sign of local dependence (Yen, 1993; Chen & Thissen, 1997; see references), and similar wording is one reason why it can occur. Absolute residual correlations above .10 are usually taken as worth a closer look (Kline, 2016; see references).": [
+                "Por qué importa: si los factores explican toda la asociación entre los ítems, los residuos son cercanos a cero. Una correlación residual claramente superior a cero entre dos ítems es señal de dependencia local (Yen, 1993; Chen y Thissen, 1997; ver referencias), y una redacción similar es una de las razones por las que puede ocurrir. Las correlaciones residuales absolutas superiores a .10 suelen considerarse dignas de una mirada más atenta (Kline, 2016; ver referencias)."
             ],
             "Why. The model measures closeness of meaning from the wording alone. Pairs that score high usually share the topic, the situation they describe or the same words; pairs that score low differ in content.": [
                 "Por qué. El modelo mide la cercanía de significado solo a partir de la redacción. Los pares con valores altos suelen compartir el tema, la situación que describen o las mismas palabras; los de valores bajos difieren en contenido."
@@ -778,6 +940,9 @@
             ],
             "You set your own prefix, which the module adds before each item instead of the one of the model. A model trained with a prefix, such as the e5 models, gives worse results without it.": [
                 "Fijaste tu propio prefijo, que el módulo añade antes de cada ítem en lugar del del modelo. Un modelo entrenado con prefijo, como los e5, da peores resultados sin él."
+            ],
+            "your cutoff": [
+                "tu umbral"
             ],
             "z of the mean": [
                 "z de la media"

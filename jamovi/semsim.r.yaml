@@ -302,6 +302,118 @@ items:
           title: Most similar item, second model
           type: text
 
+    - name: guideResiduals
+      title: How to read the residual correlations
+      type: Html
+      visible: (showGuides && showResiduals)
+
+    - name: residualSummary
+      title: Factor model and link with the wording
+      type: Table
+      rows: 0
+      visible: (showResiduals)
+      refs:
+        - rosseel_2012
+        - li_2016
+        - hu_1999
+        - mantel_1967
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - itemScale
+        - seed
+      columns:
+        - name: what
+          title: Measure
+          type: text
+        - name: value
+          title: Value
+          type: text
+
+    - name: residualPairs
+      title: Residual correlation and similarity of the pairs
+      type: Table
+      rows: 0
+      visible: (showResiduals)
+      refs:
+        - kline_2016
+        - yen_1993
+        - chen_1997
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - itemScale
+        - residualCut
+        - cutoffType
+        - cutoffValue
+        - topN
+      columns:
+        - name: pair
+          title: Pair
+          type: text
+        - name: similarity
+          title: Similarity
+          type: number
+        - name: residual
+          title: Residual correlation
+          type: number
+        - name: candidate
+          title: Candidate for local dependence
+          type: text
+
+    - name: guideDif
+      title: How to read the differential item functioning
+      type: Html
+      visible: (showGuides && showDif)
+
+    - name: dif
+      title: Differential item functioning by group
+      type: Table
+      rows: 0
+      visible: (showDif)
+      refs:
+        - zumbo_1999
+        - swaminathan_1990
+        - jodoin_2001
+        - holm_1979
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - groupVar
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: similarity
+          title: Mean similarity
+          type: number
+        - name: chi2
+          title: Chi-square
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: p_holm
+          title: p (Holm)
+          type: number
+          format: zto,pvalue
+        - name: delta_r2
+          title: Change in R²
+          type: number
+        - name: size
+          title: Size of the effect
+          type: text
+
     - name: guideGroups
       title: How to read the groups of near-redundant items
       type: Html
