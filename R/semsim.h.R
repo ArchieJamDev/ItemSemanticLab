@@ -10,6 +10,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             allowDownload = FALSE,
             redownload = FALSE,
+            vars = NULL,
+            factors = list(
+                list(label="Factor 1", vars=list())),
             itemsText = "",
             topN = 10,
             run = FALSE, ...) {
@@ -41,6 +44,38 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "redownload",
                 redownload,
                 default=FALSE)
+            private$..vars <- jmvcore::OptionVariables$new(
+                "vars",
+                vars,
+                suggested=list(
+                    "continuous",
+                    "ordinal",
+                    "nominal"),
+                permitted=list(
+                    "numeric",
+                    "factor"))
+            private$..factors <- jmvcore::OptionArray$new(
+                "factors",
+                factors,
+                default=list(
+                    list(label="Factor 1", vars=list())),
+                template=jmvcore::OptionGroup$new(
+                    "factors",
+                    NULL,
+                    elements=list(
+                        jmvcore::OptionString$new(
+                            "label",
+                            NULL),
+                        jmvcore::OptionVariables$new(
+                            "vars",
+                            NULL,
+                            suggested=list(
+                                "continuous",
+                                "ordinal",
+                                "nominal"),
+                            permitted=list(
+                                "numeric",
+                                "factor")))))
             private$..itemsText <- jmvcore::OptionString$new(
                 "itemsText",
                 itemsText,
@@ -60,6 +95,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
             self$.addOption(private$..redownload)
+            self$.addOption(private$..vars)
+            self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
             self$.addOption(private$..topN)
             self$.addOption(private$..run)
@@ -69,6 +106,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
         redownload = function() private$..redownload$value,
+        vars = function() private$..vars$value,
+        factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
         topN = function() private$..topN$value,
         run = function() private$..run$value),
@@ -77,6 +116,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..prefix = NA,
         ..allowDownload = NA,
         ..redownload = NA,
+        ..vars = NA,
+        ..factors = NA,
         ..itemsText = NA,
         ..topN = NA,
         ..run = NA)
@@ -89,6 +130,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         instructions = function() private$.items[["instructions"]],
         modelInfo = function() private$.items[["modelInfo"]],
         status = function() private$.items[["status"]],
+        link = function() private$.items[["link"]],
         sim = function() private$.items[["sim"]],
         pairs = function() private$.items[["pairs"]],
         heatmap = function() private$.items[["heatmap"]],
@@ -135,6 +177,32 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="folder", 
                         `title`="Folder", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="link",
+                title="Link between the variables and the texts",
+                rows=0,
+                clearWith=list(
+                    "vars",
+                    "factors",
+                    "itemsText"),
+                columns=list(
+                    list(
+                        `name`="variable", 
+                        `title`="Variable", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="how", 
+                        `title`="Linked", 
+                        `type`="text"),
+                    list(
+                        `name`="text", 
+                        `title`="Text", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -222,6 +290,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param prefix .
 #' @param allowDownload .
 #' @param redownload .
+#' @param vars .
+#' @param factors .
 #' @param itemsText .
 #' @param topN .
 #' @param run .
@@ -230,6 +300,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$instructions} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$modelInfo} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
@@ -249,6 +320,9 @@ semsim <- function(
     prefix = "",
     allowDownload = FALSE,
     redownload = FALSE,
+    vars,
+    factors = list(
+                list(label="Factor 1", vars=list())),
     itemsText = "",
     topN = 10,
     run = FALSE) {
@@ -256,9 +330,11 @@ semsim <- function(
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
+    if ( ! missing(vars)) vars <- jmvcore::resolveQuo(jmvcore::enquo(vars))
     if (missing(data))
         data <- jmvcore::marshalData(
-            parent.frame())
+            parent.frame(),
+            `if`( ! missing(vars), vars, NULL))
 
 
     options <- semsimOptions$new(
@@ -266,6 +342,8 @@ semsim <- function(
         prefix = prefix,
         allowDownload = allowDownload,
         redownload = redownload,
+        vars = vars,
+        factors = factors,
         itemsText = itemsText,
         topN = topN,
         run = run)

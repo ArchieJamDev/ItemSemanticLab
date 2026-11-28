@@ -46,7 +46,7 @@ E <- do.call(rbind, lapply(items$text_en, function(x)
 direct <- E %*% t(E)
 edgemodelr::edge_free_model(ctx)
 
-res <- semsim(itemsText = paste(items$id, items$text_en, sep = ": ", collapse = "\n"),
+res <- semsim(vars = character(), itemsText = paste(items$id, items$text_en, sep = ": ", collapse = "\n"),
               model = "e5small",
               topN = 5, run = TRUE)
 S <- as.matrix(as.data.frame(res$sim)[, -1])

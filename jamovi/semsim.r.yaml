@@ -56,6 +56,28 @@ items:
           title: Folder
           type: text
 
+    - name: link
+      title: Link between the variables and the texts
+      type: Table
+      rows: 0
+      clearWith:
+        - vars
+        - factors
+        - itemsText
+      columns:
+        - name: variable
+          title: Variable
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: how
+          title: Linked
+          type: text
+        - name: text
+          title: Text
+          type: text
+
     - name: sim
       title: Cosine similarity between items
       type: Table

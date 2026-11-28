@@ -59,6 +59,25 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 folder = folder))
         },
 
+        # Fill the link table, or explain what is wrong with the link.
+        # ES: Llenar la tabla de vínculo, o explicar qué falla en el vínculo.
+        .fillLink = function(linked, problem, .) {
+            tbl <- self$results$link
+            if (nzchar(problem)) {
+                tbl$setNote("problem", problem)
+                return(invisible(NULL))
+            }
+            items <- linked$items
+            if (is.null(items) || nrow(items) == 0)
+                return(invisible(NULL))
+            factor <- .is_factor_of(items$variable, self$options$factors, .("(none)"))
+            how <- c(name = .("By name"), position = .("By position"), id = .("By its own name"))
+            for (i in seq_len(nrow(items)))
+                tbl$addRow(rowKey = i, values = list(
+                    variable = items$variable[i], factor = factor[i],
+                    how = unname(how[items$how[i]]), text = items$text[i]))
+        },
+
         # Build the matrix table: columns and rows must be built in .run()
         # because .init() receives header-only data (zero rows).
         # ES: Construir la tabla de la matriz en .run(): .init() recibe datos
@@ -97,6 +116,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.note("edgemodelr: ", as.character(utils::packageVersion("edgemodelr")))
             private$.note(.("Cache folder:"), " ", folder)
 
+            # 0. Link between the variables of the "Items" box and the texts of the
+            #    editor. It is shown even before the model is ready.
+            # ES: Vínculo entre las variables de la caja «Items» y los textos del
+            # editor. Se muestra incluso antes de que el modelo esté listo.
+            linked  <- .is_link_items(self$options$itemsText, self$options$vars, .("Item %d"))
+            problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
+            private$.fillLink(linked, problem, .)
+
             # 1. Check the model (and download it if allowed).
             ensured <- .is_ensure_model(
                 model, folder,
@@ -115,15 +142,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 return()
             }
 
-            # 3. Item texts: one per line of the editor, as "id: text".
-            items <- .is_parse_items(self$options$itemsText, .("Item %d"))
+            # 3. Item texts, linked to the variables (Category A when the link is
+            #    incomplete: the message says exactly what is missing).
+            if (nzchar(problem))
+                jmvcore::reject(problem, code = "link_problem")
+            items <- linked$items
             if (nrow(items) < 2)
-                jmvcore::reject(.("Write at least two items in the editor, one per line, as \"id: text\"."),
+                jmvcore::reject(.("Write at least two items in the editor, one per line, as \"name: text\"."),
                                 code = "few_texts")
             texts  <- items$text
-            labels <- make.unique(items$id, sep = "_")
+            labels <- make.unique(items$variable, sep = "_")
             prefix <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-            if (anyDuplicated(items$id) > 0)
+            if (anyDuplicated(items$variable) > 0)
                 private$.note(.("Repeated identifiers were made unique."))
 
             # 4. Embeddings (kept in memory per texts, model and prefix).

@@ -45,8 +45,47 @@ options:
       type: Bool
       default: false
 
-    # The item texts, one per line as "id: text" (a line without an id gets
-    # "Item n"). Written in the editor of jamovi/js/items-editor.js.
+    # The items of the scale: the columns of the data set that hold the
+    # responses. The order of this box is the order in which the texts without a
+    # name are linked to the variables.
+    - name: vars
+      title: Items
+      type: Variables
+      suggested:
+        - continuous
+        - ordinal
+        - nominal
+      permitted:
+        - numeric
+        - factor
+
+    # Optional factors: every box holds the items of one factor, as in the CFA of
+    # jamovi and in EGAnetLab. Used to compare the similarity within and between
+    # factors.
+    - name: factors
+      title: Theoretical structure
+      type: Array
+      default:
+        - label: Factor 1
+          vars: []
+      template:
+        type: Group
+        elements:
+          - name: label
+            type: String
+          - name: vars
+            type: Variables
+            suggested:
+              - continuous
+              - ordinal
+              - nominal
+            permitted:
+              - numeric
+              - factor
+
+    # The item texts, one per line as "name: text" (a line without a name is
+    # linked by position, or gets "Item n" when there are no variables).
+    # Written in the editor of jamovi/js/items-editor.js.
     - name: itemsText
       hidden: true
       title: Item texts

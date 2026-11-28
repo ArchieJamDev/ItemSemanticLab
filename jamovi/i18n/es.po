@@ -7,6 +7,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "Language: es\n"
 
+#: R/semsim.b.R
+msgid "(none)"
+msgstr "(ninguno)"
+
 #: semsim/results/instructions.content
 msgid ""
 "<p><b>The models run on your own computer.</b> The model you choose is "
@@ -39,6 +43,10 @@ msgstr "Acerca del modelo elegido"
 msgid "Activate calculations"
 msgstr "Activar cálculos"
 
+#: semsim/ui[1][0][1]/factors.addButton
+msgid "Add New Factor"
+msgstr "Agregar un factor"
+
 #: semsim/options/allowDownload.title
 msgid "Allow downloading the model"
 msgstr "Permitir descargar el modelo"
@@ -54,6 +62,18 @@ msgstr "Antes de empezar"
 #: semsim/options/model/bgem3.title
 msgid "bge-m3 (605 MB)"
 msgstr "bge-m3 (605 MB)"
+
+#: R/semsim.b.R
+msgid "By its own name"
+msgstr "Por su propio nombre"
+
+#: R/semsim.b.R
+msgid "By name"
+msgstr "Por nombre"
+
+#: R/semsim.b.R
+msgid "By position"
+msgstr "Por posición"
 
 #: R/semsim.b.R
 msgid "Cache folder:"
@@ -102,6 +122,10 @@ msgstr "Volver a descargar el modelo"
 msgid "Download: %.1f s"
 msgstr "Descarga: %.1f s"
 
+#: semsim/ui[1][0][1]/factors.template/blockList.ghostText
+msgid "drag variables here"
+msgstr "arrastra las variables aquí"
+
 #: R/semsim.b.R
 msgid "Embeddings reused from this session."
 msgstr "Incrustaciones reutilizadas de esta sesión."
@@ -109,6 +133,18 @@ msgstr "Incrustaciones reutilizadas de esta sesión."
 #: R/semsim.b.R
 msgid "Embeddings: %d items x %d dimensions in %.2f s"
 msgstr "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
+
+#: semsim/results/link.columns.title
+msgid "Factor"
+msgstr "Factor"
+
+#: jamovi/js/factors.js:24
+msgid "Factor {0}"
+msgstr "Factor {0}"
+
+#: semsim/options/factors.default[0].label
+msgid "Factor 1"
+msgstr "Factor 1"
 
 #: semsim/results/status.columns.title
 msgid "Folder"
@@ -152,9 +188,9 @@ msgstr "Item Semantic Lab"
 msgid "Item texts"
 msgstr "Textos de los ítems"
 
-#: semsim/ui[1][0].label
-msgid "Item texts (one per line, as id: text)"
-msgstr "Textos de los ítems (uno por línea, como id: texto)"
+#: semsim/ui[1][1].label
+msgid "Item texts (one per line, as name: text)"
+msgstr "Textos de los ítems (uno por línea, como nombre: texto)"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).description
 msgid ""
@@ -167,6 +203,11 @@ msgid ""
 "Item texts of the revised Compound PsyCap Scale, in English and German, with "
 "the item id and its factor - see data/README.md"
 msgstr "Textos de los ítems de la Compound PsyCap Scale revisada, en inglés y alemán, con el id del ítem y su factor - ver data/README.md"
+
+#: semsim/options/vars.title
+#: semsim/ui[1][0][0].label
+msgid "Items"
+msgstr "Ítems"
 
 #: package.description
 msgid ""
@@ -184,6 +225,14 @@ msgstr "LaBSE (489 MB)"
 #: R/texts.R
 msgid "Licence:"
 msgstr "Licencia:"
+
+#: semsim/results/link.title
+msgid "Link between the variables and the texts"
+msgstr "Vínculo entre las variables y los textos"
+
+#: semsim/results/link.columns.title
+msgid "Linked"
+msgstr "Vinculado"
 
 #: semsim/options/model.title
 #: semsim/results/status.columns.title
@@ -283,6 +332,10 @@ msgstr "Estado"
 msgid "Technical information"
 msgstr "Información técnica"
 
+#: semsim/results/link.columns.title
+msgid "Text"
+msgstr "Texto"
+
 #: R/texts.R
 msgid "Text prefix:"
 msgstr "Prefijo del texto:"
@@ -303,6 +356,32 @@ msgstr "El modelo está listo. Pulsa «Activar cálculos» para calcular."
 msgid "The SHA-256 does not match; the downloaded file was deleted."
 msgstr "El SHA-256 no coincide; se borró el archivo descargado."
 
+#: semsim/options/factors.title
+msgid "Theoretical structure"
+msgstr "Estructura teórica"
+
+#: semsim/ui[1][0][1].label
+msgid "Theoretical Structure"
+msgstr "Estructura teórica"
+
+#: R/shared-helpers.R
+msgid ""
+"There are %d texts without a name and no item left for them. Add the items "
+"to the \"Items\" box or give each text a name."
+msgstr "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a la caja «Ítems» o ponle nombre a cada texto."
+
+#: R/shared-helpers.R
+msgid "These items have more than one text: %s."
+msgstr "Estos ítems tienen más de un texto: %s."
+
+#: R/shared-helpers.R
+msgid "These items have no text: %s."
+msgstr "Estos ítems no tienen texto: %s."
+
+#: R/shared-helpers.R
+msgid "These names in the editor are not in the \"Items\" box: %s."
+msgstr "Estos nombres del editor no están en la caja «Ítems»: %s."
+
 #: R/texts.R
 msgid "This model is not hosted yet."
 msgstr "Este modelo aún no está alojado."
@@ -315,10 +394,14 @@ msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»
 msgid "Total time: %.2f s"
 msgstr "Tiempo total: %.2f s"
 
+#: semsim/results/link.columns.title
+msgid "Variable"
+msgstr "Variable"
+
 #: R/texts.R
 msgid "Vector dimension:"
 msgstr "Dimensión del vector:"
 
 #: R/semsim.b.R
-msgid "Write at least two items in the editor, one per line, as \"id: text\"."
-msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «id: texto»."
+msgid "Write at least two items in the editor, one per line, as \"name: text\"."
+msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."

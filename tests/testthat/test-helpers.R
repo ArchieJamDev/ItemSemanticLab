@@ -78,3 +78,44 @@ test_that("item lines are parsed as 'id: text' or as plain text", {
     expect_equal(nrow(ItemSemanticLab:::.is_parse_items(NULL, "Item %d")), 0)
     expect_equal(nrow(ItemSemanticLab:::.is_parse_items("  \n \n", "Item %d")), 0)
 })
+
+test_that("texts are linked to the variables by name, by position or both", {
+    link <- ItemSemanticLab:::.is_link_items("Ef1: c\nfirst\nsecond", c("Ho1", "Ho2", "Ef1"))
+    expect_equal(length(link$problems), 0)
+    expect_equal(link$items$variable, c("Ho1", "Ho2", "Ef1"))
+    expect_equal(link$items$text, c("first", "second", "c"))
+    expect_equal(link$items$how, c("position", "position", "name"))
+
+    # Only positions: the order of the Items box is the order of the lines.
+    link <- ItemSemanticLab:::.is_link_items("one\ntwo", c("B", "A"))
+    expect_equal(link$items$variable, c("B", "A"))
+    expect_equal(link$items$text, c("one", "two"))
+
+    # Variable names with spaces are accepted, in any order.
+    link <- ItemSemanticLab:::.is_link_items("item two: b\nitem one: a", c("item one", "item two"))
+    expect_equal(link$items$text, c("a", "b"))
+    expect_equal(link$items$how, c("name", "name"))
+
+    # Without variables the lines are the items.
+    link <- ItemSemanticLab:::.is_link_items("Ho1: a\nb", character(), "Item %d")
+    expect_equal(link$items$variable, c("Ho1", "Item 2"))
+    expect_equal(link$items$how, c("id", "id"))
+})
+
+test_that("an incomplete link reports exactly what is wrong and guesses nothing", {
+    f <- ItemSemanticLab:::.is_link_items
+    expect_equal(f("Zz: a\nHo1: b", c("Ho1", "Ho2"))$problems$unknown, "Zz")
+    expect_equal(f("Ho1: a\nHo1: b", c("Ho1", "Ho2"))$problems$repeated, "Ho1")
+    expect_equal(f("a\nb\nc", c("Ho1", "Ho2"))$problems$extra, 1)
+    expect_equal(f("a", c("Ho1", "Ho2", "Ef1"))$problems$missing, c("Ho2", "Ef1"))
+    expect_null(f("a", c("Ho1", "Ho2"))$items)
+    msg <- ItemSemanticLab:::.is_link_message(f("a", c("Ho1", "Ho2"))$problems, identity)
+    expect_match(msg, "Ho2")
+})
+
+test_that("the factor of every variable is the first box that holds it", {
+    factors <- list(list(label = "Hope", vars = c("Ho1", "Ho2")),
+                    list(label = "Efficacy", vars = c("Ef1", "Ho1")))
+    expect_equal(ItemSemanticLab:::.is_factor_of(c("Ho1", "Ef1", "Op1"), factors, "(none)"),
+                 c("Hope", "Efficacy", "(none)"))
+})

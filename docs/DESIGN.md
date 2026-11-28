@@ -41,9 +41,13 @@ sin Python ni claves de API.
 **Sección «Datos»** (desplegable). El módulo trabaja con la **base de datos de jamovi** (columnas de ítems,
 edad, sexo, etc.); no se pega ni se reescribe nada de ella.
 - **Lista de variables** de la base (a la izquierda, como en los demás módulos de la suite).
-- **Cajas de factores** (decidido, como en el AFC de jamovi y en EGAnetLab): el usuario crea uno o más factores
-  y arrastra a cada caja los ítems (variables) que lo componen. El conjunto de ítems del análisis es la unión
-  de las cajas, en el orden en que quedan (factor por factor). Con un solo factor equivale a una caja de ítems.
+- **Caja «Items»** (como en EGAnetLab): el usuario arrastra aquí las columnas de respuesta de la escala. El
+  orden de esta caja es el «mismo orden» con que se vinculan los textos que no llevan nombre.
+- **Cajas de factores («Theoretical structure»)**, opcionales (decidido, como en el AFC de jamovi y en
+  EGAnetLab): el usuario crea uno o más factores y arrastra a cada caja los ítems que lo componen. Sirven para
+  comparar la similitud dentro y entre factores y para el AFC del enlace psicométrico.
+- **Caja «Negatively worded items»** (propuesta, como en EGAnetLab; pendiente de construir): los ítems
+  invertidos, para leer bien la similitud frente a las correlaciones residuales.
 - **Variable de agrupación** (para el DIF): una variable de la base, por ejemplo sexo, grupo de edad o idioma.
 - **Textos de los ítems** (editor, una línea por ítem). Se vinculan con las variables así:
   1. Si la línea es `nombre: texto` y `nombre` es una de las variables de las cajas, se vincula **por nombre**

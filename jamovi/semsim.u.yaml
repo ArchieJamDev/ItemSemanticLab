@@ -28,8 +28,50 @@ children:
     collapsed: false
     stretchFactor: 1
     children:
+      - type: VariableSupplier
+        persistentItems: true
+        stretchFactor: 1
+        children:
+          - type: TargetLayoutBox
+            label: Items
+            children:
+              - type: VariablesListBox
+                name: vars
+                isTarget: true
+          - type: TargetLayoutBox
+            label: Theoretical Structure
+            children:
+              - type: ListBox
+                name: factors
+                height: large
+                addButton: Add New Factor
+                events:
+                  listItemAdded: ./factors::onFactorsChanged
+                  listItemRemoved: ./factors::onFactorsChanged
+                templateName: linreg-block-template
+                template:
+                  type: LayoutBox
+                  margin: normal
+                  children:
+                    - type: TextBox
+                      valueKey:
+                        - label
+                      borderless: true
+                      name: blockName
+                      stretchFactor: 1
+                      margin: normal
+                      events:
+                        change: ./factors::onFactorsChanged
+                    - type: VariablesListBox
+                      valueFilter: unique
+                      valueKey:
+                        - vars
+                      name: blockList
+                      isTarget: true
+                      height: auto
+                      ghostText: drag variables here
       - type: Label
-        label: 'Item texts (one per line, as id: text)'
+        label: 'Item texts (one per line, as name: text)'
         children:
           - type: CustomControl
             name: itemsEditor

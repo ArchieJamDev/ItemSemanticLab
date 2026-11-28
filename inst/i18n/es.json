@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "(none)": [
+                "(ninguno)"
+            ],
             "<p><b>The models run on your own computer.</b> The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed.</p> <ul> <li>The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.</li> <li>The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.</li> <li>You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.</li> <li><b>This module cannot be used in the cloud</b> (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.</li> </ul> <p>To continue: choose the model, tick &ldquo;Allow downloading the model&rdquo;, wait until the status says &ldquo;In cache&rdquo;, put the item texts in &ldquo;Data&rdquo; and press &ldquo;Activate calculations&rdquo;.</p>": [
                 "<p><b>Los modelos se ejecutan en tu propia computadora.</b> El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora y no hace falta ninguna cuenta ni clave de API.</p> <ul> <li>El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión.</li> <li>El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica.</li> <li>Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que indica la tabla de estado.</li> <li><b>Este módulo no se puede usar en la nube</b> (jamovi cloud ni versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora.</li> </ul> <p>Para continuar: elige el modelo, marca &ldquo;Permitir descargar el modelo&rdquo;, espera a que el estado diga &ldquo;En caché&rdquo;, pon los textos de los ítems en &ldquo;Datos&rdquo; y pulsa &ldquo;Activar cálculos&rdquo;.</p>"
             ],
@@ -20,6 +23,9 @@
             "Activate calculations": [
                 "Activar cálculos"
             ],
+            "Add New Factor": [
+                "Agregar un factor"
+            ],
             "Allow downloading the model": [
                 "Permitir descargar el modelo"
             ],
@@ -31,6 +37,15 @@
             ],
             "bge-m3 (605 MB)": [
                 "bge-m3 (605 MB)"
+            ],
+            "By its own name": [
+                "Por su propio nombre"
+            ],
+            "By name": [
+                "Por nombre"
+            ],
+            "By position": [
+                "Por posición"
             ],
             "Cache folder:": [
                 "Carpeta de caché:"
@@ -65,11 +80,23 @@
             "Download: %.1f s": [
                 "Descarga: %.1f s"
             ],
+            "drag variables here": [
+                "arrastra las variables aquí"
+            ],
             "Embeddings reused from this session.": [
                 "Incrustaciones reutilizadas de esta sesión."
             ],
             "Embeddings: %d items x %d dimensions in %.2f s": [
                 "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
+            ],
+            "Factor": [
+                "Factor"
+            ],
+            "Factor {0}": [
+                "Factor {0}"
+            ],
+            "Factor 1": [
+                "Factor 1"
             ],
             "Folder": [
                 "Carpeta"
@@ -101,14 +128,17 @@
             "Item texts": [
                 "Textos de los ítems"
             ],
-            "Item texts (one per line, as id: text)": [
-                "Textos de los ítems (uno por línea, como id: texto)"
+            "Item texts (one per line, as name: text)": [
+                "Textos de los ítems (uno por línea, como nombre: texto)"
             ],
             "Item texts of 70 IPIP items with their factor and keying, from psychTools - see data/README.md": [
                 "Textos de 70 ítems del IPIP con su factor y su dirección de puntuación, de psychTools - ver data/README.md"
             ],
             "Item texts of the revised Compound PsyCap Scale, in English and German, with the item id and its factor - see data/README.md": [
                 "Textos de los ítems de la Compound PsyCap Scale revisada, en inglés y alemán, con el id del ítem y su factor - ver data/README.md"
+            ],
+            "Items": [
+                "Ítems"
             ],
             "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once), and pairs every result with plain-language interpretation. It needs the desktop version of jamovi and cannot be used in the cloud.": [
                 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que se ejecutan en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez), y acompaña cada resultado con una interpretación en lenguaje claro. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
@@ -118,6 +148,12 @@
             ],
             "Licence:": [
                 "Licencia:"
+            ],
+            "Link between the variables and the texts": [
+                "Vínculo entre las variables y los textos"
+            ],
+            "Linked": [
+                "Vinculado"
             ],
             "Model": [
                 "Modelo"
@@ -188,6 +224,9 @@
             "Technical information": [
                 "Información técnica"
             ],
+            "Text": [
+                "Texto"
+            ],
             "Text prefix:": [
                 "Prefijo del texto:"
             ],
@@ -203,6 +242,24 @@
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
             ],
+            "Theoretical structure": [
+                "Estructura teórica"
+            ],
+            "Theoretical Structure": [
+                "Estructura teórica"
+            ],
+            "There are %d texts without a name and no item left for them. Add the items to the \"Items\" box or give each text a name.": [
+                "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a la caja «Ítems» o ponle nombre a cada texto."
+            ],
+            "These items have more than one text: %s.": [
+                "Estos ítems tienen más de un texto: %s."
+            ],
+            "These items have no text: %s.": [
+                "Estos ítems no tienen texto: %s."
+            ],
+            "These names in the editor are not in the \"Items\" box: %s.": [
+                "Estos nombres del editor no están en la caja «Ítems»: %s."
+            ],
             "This model is not hosted yet.": [
                 "Este modelo aún no está alojado."
             ],
@@ -212,11 +269,14 @@
             "Total time: %.2f s": [
                 "Tiempo total: %.2f s"
             ],
+            "Variable": [
+                "Variable"
+            ],
             "Vector dimension:": [
                 "Dimensión del vector:"
             ],
-            "Write at least two items in the editor, one per line, as \"id: text\".": [
-                "Escribe al menos dos ítems en el editor, uno por línea, como «id: texto»."
+            "Write at least two items in the editor, one per line, as \"name: text\".": [
+                "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."
             ]
         }
     }

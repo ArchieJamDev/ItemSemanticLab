@@ -333,11 +333,9 @@
 # y el identificador se genera por posición. Las líneas en blanco se ignoran.
 # -----------------------------------------------------------------------------
 .is_parse_items <- function(x, template = "Item %d") {
-    empty <- data.frame(id = character(), text = character(), stringsAsFactors = FALSE)
-    if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(trimws(x)))
-        return(empty)
-    lines <- trimws(strsplit(gsub("\r", "", x, fixed = TRUE), "\n", fixed = TRUE)[[1]])
-    lines <- lines[nzchar(lines)]
+    empty <- data.frame(id = character(), text = character(), named = logical(),
+                        stringsAsFactors = FALSE)
+    lines <- .is_lines(x)
     if (length(lines) == 0)
         return(empty)
     has_id <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines)
@@ -345,7 +343,139 @@
     text <- lines
     id[has_id]   <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[has_id])
     text[has_id] <- sub("^[^[:space:]:]+[[:space:]]*:[[:space:]]*", "", lines[has_id])
-    data.frame(id = id, text = text, stringsAsFactors = FALSE)
+    data.frame(id = id, text = text, named = has_id, stringsAsFactors = FALSE)
+}
+
+# The non-empty, trimmed lines of the editor.
+# ES: Las líneas no vacías del editor, sin espacios en los extremos.
+.is_lines <- function(x) {
+    if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(trimws(x)))
+        return(character())
+    lines <- trimws(strsplit(gsub("\r", "", x, fixed = TRUE), "\n", fixed = TRUE)[[1]])
+    lines[nzchar(lines)]
+}
+
+# -----------------------------------------------------------------------------
+# .is_link_items()
+#
+# Input: x - the text of the item editor; vars - the variables of the "Items"
+#   box, in order; template - the translated template of the automatic
+#   identifier.
+# Output: list(items, problems). `items` has one row per item (variable, text,
+#   how), in the order of the box (or of the lines when there are no
+#   variables); `how` is "name", "position" or "id". `problems` is a list that
+#   is empty when the link is complete.
+#
+# Rules (docs/DESIGN.md): a line "name: text" whose name is one of the
+# variables is linked by name, whatever its position (names with spaces are
+# accepted); a line without a name is linked by position, the n-th such line
+# to the n-th variable that has no text yet. Nothing is guessed: unknown
+# names, repeated names, missing texts and surplus texts are reported.
+# Without variables the lines are the items and their ids are labels.
+#
+# ES: Una línea «nombre: texto» cuyo nombre es una de las variables se vincula
+# por nombre, sin importar su posición (se aceptan nombres con espacios); una
+# línea sin nombre se vincula por posición, la n-ésima a la n-ésima variable
+# que aún no tiene texto. No se adivina nada: se informan nombres
+# desconocidos, nombres repetidos, textos que faltan y textos que sobran.
+# Sin variables, las líneas son los ítems y sus ids son etiquetas.
+# -----------------------------------------------------------------------------
+.is_link_items <- function(x, vars, template = "Item %d") {
+
+    vars <- as.character(vars)
+    if (length(vars) == 0) {
+        parsed <- .is_parse_items(x, template)
+        return(list(items = data.frame(variable = parsed$id, text = parsed$text,
+                                       how = rep("id", nrow(parsed)),
+                                       stringsAsFactors = FALSE),
+                    problems = list()))
+    }
+
+    lines <- .is_lines(x)
+    matched <- rep(NA_character_, length(lines))
+    body <- lines
+    longest_first <- vars[order(nchar(vars), decreasing = TRUE)]
+    for (i in seq_along(lines)) {
+        for (v in longest_first) {
+            if (startsWith(lines[i], v)) {
+                rest <- substring(lines[i], nchar(v) + 1)
+                if (grepl("^[[:space:]]*:[[:space:]]*\\S", rest)) {
+                    matched[i] <- v
+                    body[i] <- sub("^[[:space:]]*:[[:space:]]*", "", rest)
+                    break
+                }
+            }
+        }
+    }
+
+    problems <- list()
+    other <- which(is.na(matched))
+    looks_named <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines[other])
+    unknown <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[other][looks_named])
+    if (length(unknown) > 0)
+        problems$unknown <- unique(unknown)
+    named_ok <- matched[!is.na(matched)]
+    if (anyDuplicated(named_ok) > 0)
+        problems$repeated <- unique(named_ok[duplicated(named_ok)])
+
+    positional <- other[!looks_named]
+    free <- vars[!vars %in% named_ok]
+    if (length(positional) > length(free))
+        problems$extra <- length(positional) - length(free)
+    if (length(positional) < length(free))
+        problems$missing <- free[(length(positional) + 1):length(free)]
+
+    if (length(problems) > 0)
+        return(list(items = NULL, problems = problems))
+
+    text <- character(length(vars)); how <- character(length(vars))
+    for (i in which(!is.na(matched))) {
+        k <- match(matched[i], vars)
+        text[k] <- body[i]; how[k] <- "name"
+    }
+    k_free <- match(free, vars)
+    text[k_free] <- lines[positional]; how[k_free] <- "position"
+    list(items = data.frame(variable = vars, text = text, how = how,
+                            stringsAsFactors = FALSE),
+         problems = list())
+}
+
+# -----------------------------------------------------------------------------
+# .is_link_message()
+# The translated message that describes the problems of .is_link_items().
+# ES: El mensaje traducido que describe los problemas de .is_link_items().
+# -----------------------------------------------------------------------------
+.is_link_message <- function(problems, .) {
+    msg <- character()
+    if (!is.null(problems$unknown))
+        msg <- c(msg, sprintf(.("These names in the editor are not in the \"Items\" box: %s."),
+                              paste(problems$unknown, collapse = ", ")))
+    if (!is.null(problems$repeated))
+        msg <- c(msg, sprintf(.("These items have more than one text: %s."),
+                              paste(problems$repeated, collapse = ", ")))
+    if (!is.null(problems$extra))
+        msg <- c(msg, sprintf(.("There are %d texts without a name and no item left for them. Add the items to the \"Items\" box or give each text a name."),
+                              problems$extra))
+    if (!is.null(problems$missing))
+        msg <- c(msg, sprintf(.("These items have no text: %s."),
+                              paste(problems$missing, collapse = ", ")))
+    paste(msg, collapse = " ")
+}
+
+# -----------------------------------------------------------------------------
+# .is_factor_of()
+# The factor of every variable: the first factor box that holds it, or `none`.
+# ES: El factor de cada variable: la primera caja de factor que la contiene, o
+# `none`.
+# -----------------------------------------------------------------------------
+.is_factor_of <- function(vars, factors, none) {
+    out <- rep(none, length(vars))
+    names(out) <- vars
+    for (f in factors)
+        for (v in f$vars)
+            if (v %in% vars && identical(out[[v]], none))
+                out[[v]] <- as.character(f$label)
+    unname(out)
 }
 
 # -----------------------------------------------------------------------------
