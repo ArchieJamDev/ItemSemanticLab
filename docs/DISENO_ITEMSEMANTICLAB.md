@@ -12,7 +12,24 @@ sin Python ni claves de API.
 ## Estructura del panel de opciones
 
 **Sección «Modelo semántico»** (desplegable)
+- **Instrucciones previas** (texto fijo, arriba de la sección, en lenguaje claro). Contenido mínimo:
+  - Los modelos se **descargan a su computadora**, una sola vez por modelo, a la carpeta de caché del usuario
+    (se muestra la ruta). Después se usan sin conexión.
+  - El **tiempo de descarga depende del tamaño del modelo** (de ~126 MB a ~605 MB) y de su conexión.
+    El **tiempo de cálculo depende del tamaño del modelo y de las características de su equipo** (procesador y
+    memoria); el módulo calcula con CPU, sin tarjeta gráfica.
+  - Es necesario tener **espacio libre en disco** y conexión a internet solo para la descarga.
+  - **Este módulo no se puede usar en la nube** (jamovi Cloud ni versiones alojadas): necesita jamovi de
+    escritorio, porque descarga y ejecuta el modelo en la misma computadora.
+  - Los textos de los ítems **no salen de su computadora**: el cálculo es local y no usa servicios externos
+    ni claves de API.
+  - Cómo continuar: elegir el modelo, marcar «Permitir descargar el modelo», esperar a que el estado diga
+    «En caché» y pulsar «Activar cálculos» en la sección «Datos».
+  - Dónde se guardan los modelos y cómo liberar espacio (borrar la carpeta de caché).
 - Modelo: desplegable con el catálogo (ver abajo). Cada modelo trae prefijo, dimensión, tamaño y licencia.
+- **Descripción del modelo elegido** (panel informativo que cambia con la selección): nombre y origen, para qué
+  sirve (idiomas, tipo de texto), tamaño de descarga, dimensión del vector, licencia y cita, prefijo que usa,
+  y una nota de velocidad relativa (pequeño o grande).
 - Prefijo: vacío = el del modelo (e5 necesita `query: `).
 - Permitir descargar el modelo / Volver a descargar el modelo.
 - Estado del modelo (tabla): nombre, tamaño, estado, carpeta.
@@ -55,6 +72,13 @@ licencia, prefijo, dimensión, URL de descarga). Semilla: los cuatro de la corri
 - Descarga forzada una sola vez por marcado; el contexto del modelo se reutiliza mientras el motor R siga vivo
   y se libera al cambiar de modelo.
 - El botón `Action` dispara un solo cálculo y se libera al terminar.
+
+## Catálogo: modelos seleccionados e información que se mostrará
+
+La información de cada modelo vive en `models.csv` y alimenta tanto el desplegable como el panel descriptivo.
+Campos previstos para la descripción: nombre, organización de origen, idiomas, tipo de uso recomendado, tamaño
+de descarga, dimensión, licencia, cita, prefijo y enlace a la ficha del modelo. El texto descriptivo de cada
+modelo (idiomas y para qué sirve) está por redactar y verificar con la ficha de cada uno antes de publicarlo.
 
 ## Por decidir
 
