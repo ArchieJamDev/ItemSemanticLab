@@ -6,7 +6,8 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
 
 ## Changes visible to users
 
-* First analysis: **Semantic Similarity** with a local embedding model: model section
+* First analysis: **Semantic Similarity** with a local embedding model: an editor for the item
+  texts (one per line, as `id: text`), model section
   (list, description, download), item by item matrix, most similar pairs and heat map
   (the psychometric link is still to come; see `docs/DESIGN.md`).
 

@@ -21,3 +21,7 @@ __pycache__/
 # ES: Archivos del sistema operativo
 .DS_Store
 Thumbs.db
+
+# Third-party JavaScript used to build the editor (npm package brace)
+# ES: JavaScript de terceros usado para construir el editor (paquete npm brace)
+node_modules/

@@ -7,29 +7,39 @@
 // Copyright (C) 2026 Arquímedes De León Chacón Chacón
 //
 // This file is part of ItemSemanticLab; see the GNU General Public License
-// v3.0 or later in the LICENSE file.
+// v3.0 or later in the LICENSE file. It bundles the Ace editor through the npm
+// package `brace` (MIT licence; Ace is BSD-3-Clause), see docs/THIRD_PARTY.md.
 // -----------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------
 // jamovi has no multi-line text control, so the editor is a custom control: an
 // empty `CustomControl` of the analysis' user interface (name `itemsText`,
-// bound to the String option of the same name) in which this script builds a
-// text box. The pattern is the one used by modules with a syntax editor
-// (SEMLj, Rj); the code is our own.
+// bound to the String option of the same name) in which this script builds an
+// Ace editor with line numbers and a run button. The pattern is the one used by
+// modules with a syntax editor (SEMLj, Rj); the code is our own.
 //
 // ES: jamovi no tiene un control de texto de varias líneas, así que el editor
 // es un control personalizado: un `CustomControl` vacío de la interfaz del
 // análisis (nombre `itemsText`, enlazado a la opción de texto del mismo
-// nombre) en el que este script construye una caja de texto. El patrón es el
-// de los módulos con editor de sintaxis (SEMLj, Rj); el código es propio.
+// nombre) en el que este script construye un editor Ace con números de línea
+// y un botón de ejecutar. El patrón es el de los módulos con editor de
+// sintaxis (SEMLj, Rj); el código es propio.
 //
-// The option is updated when the box loses focus and with Ctrl + Shift +
-// Enter (not on every key press, because jamovi runs the analysis on every
-// change of an option).
-// ES: La opción se actualiza al salir de la caja y con Ctrl + Mayús + Enter
-// (no con cada tecla, porque jamovi ejecuta el análisis en cada cambio de una
-// opción).
+// The option is updated when the editor loses focus and with Ctrl + Shift +
+// Enter or the run button (not on every key press, because jamovi runs the
+// analysis on every change of an option).
+// ES: La opción se actualiza al salir del editor y con Ctrl + Mayús + Enter o
+// el botón de ejecutar (no con cada tecla, porque jamovi ejecuta el análisis
+// en cada cambio de una opción).
 // -----------------------------------------------------------------------------
+
+const ace = require('brace');
+require('brace/mode/text');
+
+const PLACEHOLDER =
+    'Ho1: If I should find myself in a jam, I could think of many ways to get out of it.\n' +
+    'Ho2: Right now, I see myself as being pretty successful.\n' +
+    '...';
 
 const css = `
 .isl-editor-box {
@@ -38,18 +48,48 @@ const css = `
     display: flex;
     flex-direction: column;
     position: relative;
-    height: 260px;
+    height: 300px;
 }
 .isl-editor {
-    flex-grow: 1;
-    resize: vertical;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     border: 1px solid #AAAAAA;
-    padding: 4px 6px;
+    font-size: 13px;
+}
+.isl-placeholder {
+    position: absolute;
+    top: 4px;
+    left: 56px;
+    right: 40px;
+    color: #AAAAAA;
     font-family: Consolas, 'Courier New', monospace;
     font-size: 13px;
     line-height: 1.4;
-    white-space: pre;
-    overflow: auto;
+    white-space: pre-wrap;
+    pointer-events: none;
+    z-index: 5;
+}
+.isl-toolbar {
+    position: absolute;
+    top: 4px;
+    right: 24px;
+    z-index: 10;
+}
+.isl-run {
+    width: 21px;
+    height: 21px;
+    border-radius: 2px;
+    cursor: pointer;
+    background-size: 80% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><polygon points="4,2 17,10 4,18" fill="%23228B22"/></svg>');
+}
+.isl-run:hover {
+    background-color: #EEEEEE;
 }
 .isl-info {
     position: absolute;
@@ -58,10 +98,11 @@ const css = `
     color: #666666;
     font-size: 11px;
     pointer-events: none;
+    z-index: 10;
 }
 `;
 
-let area = null;
+let editor = null;
 
 let node = document.createElement('style');
 node.innerHTML = css;
@@ -85,35 +126,60 @@ const events = {
         $contents.style.flexDirection = 'column';
         $contents.insertAdjacentHTML('beforeend', `
             <div class="isl-editor-box">
-                <textarea class="isl-editor" spellcheck="false"
-                    placeholder="Ho1: If I should find myself in a jam, I could think of many ways to get out of it.&#10;Ho2: Right now, I see myself as being pretty successful."></textarea>
+                <div class="isl-editor"></div>
+                <div class="isl-placeholder"></div>
+                <div class="isl-toolbar"><div class="isl-run" title="Run"></div></div>
                 <div class="isl-info">Ctrl + Shift + Enter to run</div>
             </div>`);
 
-        let $area = $contents.querySelector('.isl-editor');
         let $info = $contents.querySelector('.isl-info');
         if (navigator.platform === 'MacIntel')
             $info.textContent = '⌘ + Shift + Enter to run';
 
-        area = $area;
+        $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
 
-        let push = () => { ui.itemsText.setValue($area.value); };
-
-        $area.addEventListener('blur', push);
-        $area.addEventListener('keydown', (event) => {
-            if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'Enter') {
-                event.preventDefault();
-                push();
-                runCalculations(ui);
-            }
+        $contents.querySelector('.isl-run').addEventListener('click', () => {
+            if (editor !== null)
+                ui.itemsText.setValue(editor.getValue());
+            runCalculations(ui);
         });
     },
 
     loaded: function(ui) {
-        if (area === null)
-            return;
+
+        let $contents = ui.itemsText.el;
+        let $placeholder = $contents.querySelector('.isl-placeholder');
+
+        editor = ace.edit($contents.querySelector('.isl-editor'));
+        editor.$blockScrolling = Infinity;   // disable a warning
+        editor.getSession().setMode('ace/mode/text');
+        editor.getSession().setUseWrapMode(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+
         let value = ui.itemsText.value();
-        area.value = (value === null || value === undefined) ? '' : value;
+        editor.setValue((value === null || value === undefined) ? '' : value, -1);
+
+        let togglePlaceholder = () => {
+            $placeholder.style.display = editor.getValue().length === 0 ? 'block' : 'none';
+        };
+        togglePlaceholder();
+        editor.on('change', togglePlaceholder);
+
+        editor.on('blur', () => {
+            ui.itemsText.setValue(editor.getValue());
+        });
+
+        editor.commands.addCommand({
+            name: 'runCalculations',
+            bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Command-Shift-Enter' },
+            exec: () => {
+                ui.itemsText.setValue(editor.getValue());
+                runCalculations(ui);
+            }
+        });
+
+        editor.resize();
     }
 };
 
