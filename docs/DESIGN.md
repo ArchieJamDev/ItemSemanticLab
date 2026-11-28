@@ -38,11 +38,29 @@ sin Python ni claves de API.
 - Permitir descargar el modelo / Volver a descargar el modelo.
 - Estado del modelo (tabla): nombre, tamaño, estado, carpeta.
 
-**Sección «Datos»** (desplegable)
-- Variables de respuesta (cuando se usa el enlace psicométrico).
-- **Textos de los ítems (decidido):** una caja de texto del módulo, un ítem por línea y en el mismo orden que las
-  variables de respuesta. Sin respuestas (solo similitud), los textos bastan.
-- Identificadores (opcional): si faltan, se usan los nombres de las variables o «Ítem 1…».
+**Sección «Datos»** (desplegable). El módulo trabaja con la **base de datos de jamovi** (columnas de ítems,
+edad, sexo, etc.); no se pega ni se reescribe nada de ella.
+- **Lista de variables** de la base (a la izquierda, como en los demás módulos de la suite).
+- **Cajas de factores** (decidido, como en el AFC de jamovi y en EGAnetLab): el usuario crea uno o más factores
+  y arrastra a cada caja los ítems (variables) que lo componen. El conjunto de ítems del análisis es la unión
+  de las cajas, en el orden en que quedan (factor por factor). Con un solo factor equivale a una caja de ítems.
+- **Variable de agrupación** (para el DIF): una variable de la base, por ejemplo sexo, grupo de edad o idioma.
+- **Textos de los ítems** (editor, una línea por ítem). Se vinculan con las variables así:
+  1. Si la línea es `nombre: texto` y `nombre` es una de las variables de las cajas, se vincula **por nombre**
+     (no importa el orden).
+  2. Si la línea no lleva nombre, se vincula **por posición**: la n-ésima línea sin nombre corresponde a la
+     n-ésima variable (en el orden de las cajas) que aún no tiene texto.
+  3. El módulo comprueba el vínculo y lo muestra en una tabla («variable, texto, cómo se vinculó»). Si falta un
+     texto, sobra uno, o un nombre no coincide con ninguna variable, se detiene con un error de categoría A que
+     dice exactamente qué falta, sin adivinar.
+  4. Un botón del editor «Rellenar con los nombres de las variables» escribe `nombre: ` en las líneas, en el
+     orden de las cajas, para que el usuario solo complete los textos.
+- **Sin base de datos con respuestas** (solo se quiere la similitud de unos textos): las cajas de factores se
+  pueden dejar vacías y los textos se escriben como `id: texto`; los ids son solo etiquetas. En ese modo no hay
+  comparación dentro y entre factores ni enlace psicométrico (se avisa en el informe).
+- **Umbral para los pares** (decidido): una opción del módulo que fija el usuario, sin valor impuesto: tipo
+  (valor del coseno o porcentaje superior) y valor. Mientras esté vacío no se marca ningún par; solo se listan
+  los N más similares.
 - Segunda versión del texto (opcional, uso secundario: otro idioma): activa la matriz entre versiones y la
   similitud de cada ítem con su propia traducción.
 - Botón **Activar cálculos**: calcula una vez con un solo modelo. Para otro modelo, se cambia y se pulsa de nuevo.
@@ -111,12 +129,17 @@ similitud. Esa advertencia debe ir en el bloque «Cómo leer» de cada tabla.
 - «Atípico» y «redundante» son etiquetas descriptivas, no pruebas de hipótesis.
 - Las palabras compartidas son una pista de la superficie del texto, no una explicación de lo que hizo el modelo.
 
-### Para decidir
+### Decidido por Archie (28 nov 2026)
 
-1. Cómo se da el factor de cada ítem cuando solo se analiza la similitud: etiqueta opcional en la línea del
-   editor (`Ho1 [Hope]: texto`) o cajas por factor (como en el AFC).
-2. Umbral por defecto: percentil superior (propuesto, 5 %) o un valor fijo del coseno por modelo.
-3. Si el dendrograma entra en la primera versión.
+1. **El factor de cada ítem se indica con cajas de factores**, como en los demás módulos de la suite (no con
+   etiquetas en el editor).
+2. **El umbral lo decide el usuario**: es una opción del módulo, sin percentil ni valor impuestos.
+3. **El dendrograma entra en la primera versión** (junto con el orden del mapa de calor según el árbol).
+
+Consecuencia: la primera versión incluye la tabla por ítem, los pares sobre el umbral del usuario con la marca
+dentro o entre factores, los grupos de ítems casi redundantes, los ítems atípicos, el agrupamiento con
+dendrograma y las palabras compartidas (versión simple). Queda para después la red de ítems, la explicación por
+oclusión y la comparación entre modelos.
 
 ## Catálogo de modelos
 
@@ -150,8 +173,13 @@ modelo (idiomas y para qué sirve) está por redactar y verificar con la ficha d
 ## Por decidir
 
 Decidido el 28 nov 2026: alcance (similitud y enlace psicométrico con residuales y DIF), textos de los ítems en
-una caja de texto, residuales con lavaan, construcción en `main` con el módulo en la raíz del repo, y modelos en
-un repositorio aparte (solo releases, p. ej. `ItemSemanticLab-models`).
+un editor del módulo, residuales con lavaan, construcción en `main` con el módulo en la raíz del repo, modelos en
+un repositorio aparte (solo releases, p. ej. `ItemSemanticLab-models`), cajas de factores como en los demás
+módulos, umbral decidido por el usuario y dendrograma en la primera versión.
+
+0. **Pendiente de confirmar:** la regla de vínculo entre las variables de las cajas y los textos del editor
+   (por nombre, y por posición cuando no hay nombre; ver «Sección Datos»), y qué hacer en el modo solo
+   textos, sin base de datos.
 
 1. Qué método de DIF se usa (y con qué paquete) para relacionar el DIF con la similitud.
 2. Redactar y verificar el texto descriptivo de cada modelo (idiomas, uso, cita) con su ficha.
