@@ -175,6 +175,8 @@
             r <- range(xy[, k])
             xy[, k] <- if (diff(r) > 0) (xy[, k] - mean(r)) / diff(r) * 2 else 0
         }
+    if (!layout %in% c("circle", "factorCircle"))
+        xy <- .is_separate(xy)
     nodes <- data.frame(item = labels, x = xy[, 1], y = xy[, 2], group = group,
                         strength = vapply(seq_len(n), function(i) mean(S[i, -i]), numeric(1)),
                         stringsAsFactors = FALSE)
@@ -267,4 +269,43 @@
     }
     list(items = items, factors = base$factors, factors_all = base$factors_all, loadings = ld,
          arcs = arcs, links = links, top = top)
+}
+# -----------------------------------------------------------------------------
+# .is_separate()
+#
+# Pushes apart the nodes that are closer than `min_dist`, so that no label hides
+# another one. The positions move as little as possible and the result is always the
+# same for the same input. Coincident nodes are moved along fixed angles.
+#
+# ES: Separa los nodos que están más cerca que `min_dist`, para que ninguna etiqueta
+# tape a otra. Las posiciones se mueven lo menos posible y el resultado es siempre el
+# mismo para la misma entrada. Los nodos que coinciden se mueven según ángulos fijos.
+# -----------------------------------------------------------------------------
+.is_separate <- function(xy, min_dist = 0.13, iter = 120) {
+    n <- nrow(xy)
+    if (n < 2)
+        return(xy)
+    for (it in seq_len(iter)) {
+        moved <- FALSE
+        for (i in seq_len(n - 1))
+            for (j in (i + 1):n) {
+                dx <- xy[j, 1] - xy[i, 1]; dy <- xy[j, 2] - xy[i, 2]
+                dd <- sqrt(dx^2 + dy^2)
+                if (dd < min_dist) {
+                    if (dd < 1e-9) {
+                        a <- 2 * pi * ((i * 7 + j) %% 13) / 13
+                        ux <- cos(a); uy <- sin(a)
+                    } else {
+                        ux <- dx / dd; uy <- dy / dd
+                    }
+                    push <- (min_dist - dd) / 2
+                    xy[i, ] <- xy[i, ] - c(ux, uy) * push
+                    xy[j, ] <- xy[j, ] + c(ux, uy) * push
+                    moved <- TRUE
+                }
+            }
+        if (!moved)
+            break
+    }
+    xy
 }

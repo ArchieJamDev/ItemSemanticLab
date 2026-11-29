@@ -126,3 +126,16 @@ test_that("the plot options are read with a value for every empty option", {
     expect_null(ItemSemanticLab:::.is_vlabel(FALSE, label = "x"))
     expect_equal(ItemSemanticLab:::.is_edge_colour("dark", "red"), "grey20")
 })
+
+test_that("nodes that overlap are pushed apart and the rest stay where they are", {
+    xy <- rbind(c(0, 0), c(0.01, 0), c(1, 1), c(0, 0))
+    out <- ItemSemanticLab:::.is_separate(xy, min_dist = 0.13)
+    d <- as.matrix(stats::dist(out))
+    expect_true(all(d[lower.tri(d)] >= 0.13 - 1e-6))
+    expect_equal(out[3, ], c(1, 1))
+    # already separated nodes are not touched
+    far <- rbind(c(0, 0), c(1, 0), c(0, 1))
+    expect_identical(ItemSemanticLab:::.is_separate(far), far)
+    # and the result is always the same
+    expect_identical(ItemSemanticLab:::.is_separate(xy), ItemSemanticLab:::.is_separate(xy))
+})
