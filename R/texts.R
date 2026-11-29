@@ -136,6 +136,7 @@
         within  = .("How to read the comparison within and between factors"),
         groups  = .("How to read the groups of near-redundant items"),
         compare = .("How to read the comparison between models"),
+        diagram = .("How to read the semantic diagram"),
         residuals = .("How to read the residual correlations"),
         dif     = .("How to read the differential item functioning"),
         heat    = .("How to read the heat map"),
@@ -186,6 +187,13 @@
             .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
+        ),
+        diagram = c(
+            .("What the diagram shows: the factors you defined, drawn as in the path diagram of a factor model (factors as ellipses, items as rectangles under their factor; Kline, 2016; see references), but with the similarity of the wording instead of estimated coefficients. It is a map of the wording, not a fitted model."),
+            .("The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor: a high value means the item is worded like its factor-mates, a low one that it stands apart from them. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning."),
+            .("Between the factors, the double arrow carries the mean cosine between the items of both factors, which says how close their wordings are. With the second-order factor the factors hang from it, as in a higher-order model, and each arrow carries the mean cosine of the factor with the items of the other factors; in that case the arrows between factors are left out, as in a path diagram."),
+            .("Common misreading: the numbers are cosines, not loadings or correlations. A factor whose items are worded alike is not evidence that the factor exists, and a second-order factor drawn here does not mean that a second-order model fits your data: for that, use the residual correlations and the fit of the factor model."),
+            .("A factor with a single item has no arrow, because there is no other item to compare it with.")
         ),
         residuals = c(
             .("What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged. The second table lists the pairs with the highest residual correlation."),

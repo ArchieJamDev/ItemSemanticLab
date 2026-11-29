@@ -487,6 +487,27 @@ items:
         - itemsText
         - factors
 
+    - name: guideDiagram
+      title: How to read the semantic diagram
+      type: Html
+      visible: (showGuides && showDiagram)
+
+    - name: semDiagram
+      title: Semantic diagram of the factors
+      type: Image
+      width: 760
+      height: 520
+      renderFun: .semdiagram
+      visible: (showDiagram)
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - factors
+        - cutoffType
+        - cutoffValue
+        - secondOrder
+
     - name: interpretation
       title: Applied interpretation
       type: Html

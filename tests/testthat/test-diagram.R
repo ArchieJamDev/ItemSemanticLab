@@ -1,0 +1,49 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab - tests of the geometry of the semantic diagram.
+# ES: Pruebas de la geometría del diagrama semántico.
+# -----------------------------------------------------------------------------
+
+diagram_matrix <- function() {
+    set.seed(4)
+    E <- matrix(rnorm(8 * 6), 8, 6)
+    ItemSemanticLab:::.is_cosine(E)
+}
+
+test_that("the layout places the items under their factor and counts the arcs", {
+    S <- diagram_matrix()
+    labels <- paste0("i", 1:8)
+    factor <- rep(c("A", "B"), each = 4)
+    lay <- ItemSemanticLab:::.is_diagram_layout(S, labels, factor, cutoff = 0.2)
+    expect_equal(nrow(lay$items), 8)
+    expect_equal(nrow(lay$factors), 2)
+    expect_equal(nrow(lay$loadings), 8)
+    # each factor is centred on its items
+    expect_equal(lay$factors$x[1], mean(lay$items$x[1:4]))
+    pairs <- which(lower.tri(S), arr.ind = TRUE)
+    expect_equal(nrow(lay$arcs), sum(S[pairs] >= 0.2))
+    # one double arrow between the two factors, none with a second-order factor
+    expect_equal(nrow(lay$links), 1)
+    expect_equal(lay$links$sim, mean(S[1:4, 5:8]))
+    second <- ItemSemanticLab:::.is_diagram_layout(S, labels, factor, cutoff = 0.2, second = TRUE)
+    expect_null(second$links)
+    expect_equal(nrow(second$top$edges), 2)
+    expect_equal(second$top$edges$label[1], mean(S[1:4, 5:8]))
+})
+
+test_that("without a cutoff the 10 percent most similar pairs are drawn", {
+    S <- diagram_matrix()
+    lay <- ItemSemanticLab:::.is_diagram_layout(S, paste0("i", 1:8), rep("A", 8), cutoff = NA_real_)
+    expect_equal(nrow(lay$arcs), ceiling(0.10 * 28))
+    expect_equal(max(lay$arcs$sim), max(S[lower.tri(S)]))
+    expect_null(lay$links)
+})
+
+test_that("items without a factor get no arrows and a single item has no label", {
+    S <- diagram_matrix()
+    lay <- ItemSemanticLab:::.is_diagram_layout(S, paste0("i", 1:8), c(rep("A", 7), "B"), cutoff = 0.3)
+    expect_true(is.na(lay$loadings$label[8]))
+    none <- ItemSemanticLab:::.is_diagram_layout(S, paste0("i", 1:8), rep(NA_character_, 8), cutoff = 0.3)
+    expect_equal(nrow(none$loadings), 0)
+    expect_equal(nrow(none$factors), 0)
+    expect_null(ItemSemanticLab:::.is_diagram_layout(S[1, 1, drop = FALSE], "i1", "A"))
+})

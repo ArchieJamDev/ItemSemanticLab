@@ -199,6 +199,16 @@ options:
     # ES: Contenido del informe. Los hallazgos clave están activados por defecto;
     # los bloques didácticos, no, para que la salida sea breve; el usuario los
     # marca para leer la metodología.
+    - name: showDiagram
+      title: Semantic diagram (path-diagram style)
+      type: Bool
+      default: false
+
+    - name: secondOrder
+      title: Include a second-order factor
+      type: Bool
+      default: false
+
     - name: showKeySummary
       title: Key findings
       type: Bool

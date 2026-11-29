@@ -54,6 +54,12 @@ msgstr "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
 
 #: R/texts.R
 msgid ""
+"A factor with a single item has no arrow, because there is no other item to "
+"compare it with."
+msgstr "Un factor con un solo ítem no tiene flecha, porque no hay otro ítem con el que compararlo."
+
+#: R/texts.R
+msgid ""
 "A language-agnostic model that maps 109 languages to one shared space; it "
 "was built to match sentences with their translations, so it suits the "
 "comparison of two language versions of a scale. It needs no prefix."
@@ -151,6 +157,13 @@ msgstr "Otra ejecución está descargando este modelo; se espera a que termine."
 msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
 
+#: R/semsim.b.R
+msgid ""
+"Arrows from a factor: mean cosine of the item with the other items of its "
+"factor. Arcs: cosine of the pairs at or above the cutoff (thicker and darker "
+"= closer in meaning). Similarity of the wording, not a fitted model."
+msgstr "Flechas desde un factor: coseno medio del ítem con los demás ítems de su factor. Arcos: coseno de los pares iguales o superiores al umbral (más gruesos y oscuros = más cerca en significado). Similitud de la redacción, no un modelo ajustado."
+
 #: semsim/results/summary.columns.title
 msgid "Atypical"
 msgstr "Atípico"
@@ -192,6 +205,16 @@ msgstr "Entre"
 #: semsim/results/withinBetween.columns.title
 msgid "Between factors"
 msgstr "Entre factores"
+
+#: R/texts.R
+msgid ""
+"Between the factors, the double arrow carries the mean cosine between the "
+"items of both factors, which says how close their wordings are. With the "
+"second-order factor the factors hang from it, as in a higher-order model, "
+"and each arrow carries the mean cosine of the factor with the items of the "
+"other factors; in that case the arrows between factors are left out, as in a "
+"path diagram."
+msgstr "Entre los factores, la flecha doble lleva el coseno medio entre los ítems de ambos factores, que dice qué tan cerca están sus redacciones. Con el factor de segundo orden, los factores cuelgan de él, como en un modelo de orden superior, y cada flecha lleva el coseno medio del factor con los ítems de los demás factores; en ese caso se omiten las flechas entre factores, como en un diagrama de trayectorias."
 
 #: semsim/options/model/bgem3.title
 #: semsim/options/compareModel/bgem3.title
@@ -356,6 +379,15 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"Common misreading: the numbers are cosines, not loadings or correlations. A "
+"factor whose items are worded alike is not evidence that the factor exists, "
+"and a second-order factor drawn here does not mean that a second-order model "
+"fits your data: for that, use the residual correlations and the fit of the "
+"factor model."
+msgstr "Error de lectura frecuente: los números son cosenos, no cargas ni correlaciones. Que los ítems de un factor estén redactados de forma parecida no es evidencia de que el factor exista, y un factor de segundo orden dibujado aquí no significa que un modelo de segundo orden ajuste a tus datos: para eso, usa las correlaciones residuales y el ajuste del modelo factorial."
+
+#: R/texts.R
+msgid ""
 "Common misreading: the order of the leaves inside a branch is arbitrary, "
 "since a branch can be flipped without changing the tree, so only the heights "
 "and the branches carry information."
@@ -386,6 +418,10 @@ msgstr "contexto reutilizado"
 #: semsim/options/itemScale/continuous.title
 msgid "Continuous (MLR)"
 msgstr "Continua (MLR)"
+
+#: R/semsim.b.R
+msgid "Cosine"
+msgstr "Coseno"
 
 #: semsim/results/sim.title
 msgid "Cosine similarity between items"
@@ -728,6 +764,11 @@ msgid "How to read the residual correlations"
 msgstr "Cómo leer las correlaciones residuales"
 
 #: R/texts.R
+#: semsim/results/guideDiagram.title
+msgid "How to read the semantic diagram"
+msgstr "Cómo leer el diagrama semántico"
+
+#: R/texts.R
 #: semsim/results/guideMatrix.title
 msgid "How to read the similarity matrix"
 msgstr "Cómo leer la matriz de similitud"
@@ -769,6 +810,10 @@ msgid ""
 msgstr ""
 "En tus datos, los pares de ítems con redacción más similar tienden a tener "
 "correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
+
+#: semsim/options/secondOrder.title
+msgid "Include a second-order factor"
+msgstr "Incluir un factor de segundo orden"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).name
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
@@ -1214,6 +1259,10 @@ msgstr "Participantes usados"
 msgid "Response scale of the items"
 msgstr "Escala de respuesta de los ítems"
 
+#: R/semsim.b.R
+msgid "Second order"
+msgstr "Segundo orden"
+
 #: semsim/options/seed.title
 msgid "Seed"
 msgstr "Semilla"
@@ -1221,6 +1270,14 @@ msgstr "Semilla"
 #: R/texts.R
 msgid "Seed: %s."
 msgstr "Semilla: %s."
+
+#: semsim/options/showDiagram.title
+msgid "Semantic diagram (path-diagram style)"
+msgstr "Diagrama semántico (estilo diagrama de trayectorias)"
+
+#: semsim/results/semDiagram.title
+msgid "Semantic diagram of the factors"
+msgstr "Diagrama semántico de los factores"
 
 #: semsim/ui[0].label
 msgid "Semantic model"
@@ -1342,6 +1399,16 @@ msgstr "Prefijo del texto:"
 #: R/texts.R
 msgid "Text prefix: %s."
 msgstr "Prefijo del texto: %s."
+
+#: R/texts.R
+msgid ""
+"The arrow from a factor to an item carries the mean cosine of that item with "
+"the other items of its factor: a high value means the item is worded like "
+"its factor-mates, a low one that it stands apart from them. The curved arcs "
+"under the items join the pairs at or above your cutoff (or, with no cutoff, "
+"the 10 % most similar pairs); the thicker and darker the arc, the closer in "
+"meaning."
+msgstr "La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los demás ítems de su factor: un valor alto significa que el ítem está redactado como sus compañeros de factor, y uno bajo que se aparta de ellos. Los arcos curvos bajo los ítems unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesos y oscuros, más cerca en significado."
 
 #: R/texts.R
 msgid "The cached model could not be deleted (is it in use?)."
@@ -1834,6 +1901,15 @@ msgstr ""
 #: R/texts.R
 msgid "What the button does."
 msgstr "Qué hace el botón."
+
+#: R/texts.R
+msgid ""
+"What the diagram shows: the factors you defined, drawn as in the path "
+"diagram of a factor model (factors as ellipses, items as rectangles under "
+"their factor; Kline, 2016; see references), but with the similarity of the "
+"wording instead of estimated coefficients. It is a map of the wording, not a "
+"fitted model."
+msgstr "Qué muestra el diagrama: los factores que definiste, dibujados como en el diagrama de trayectorias de un modelo factorial (factores como elipses, ítems como rectángulos bajo su factor; Kline, 2016; ver referencias), pero con la similitud de la redacción en lugar de coeficientes estimados. Es un mapa de la redacción, no un modelo ajustado."
 
 #: R/texts.R
 msgid ""

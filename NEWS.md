@@ -18,6 +18,9 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   "Applied interpretation" in four questions (what happened, why, what it means,
   what to do now); citations in prose with the native references under the tables.
   Complete list in `docs/Bibliography.md`.
+* Semantic diagram in the style of a path diagram: the factors as ellipses, the items
+  under them and the similarity of the wording on the arrows and arcs, with an option
+  to include a second-order factor.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

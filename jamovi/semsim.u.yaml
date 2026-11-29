@@ -132,6 +132,11 @@ children:
         margin: large
         children:
           - type: CheckBox
+            name: showDiagram
+          - type: CheckBox
+            name: secondOrder
+            enable: (showDiagram)
+          - type: CheckBox
             name: showKeySummary
           - type: CheckBox
             name: showChoicesGuide

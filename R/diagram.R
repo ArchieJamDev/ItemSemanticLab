@@ -1,0 +1,124 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab.
+#
+# ItemSemanticLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ItemSemanticLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ItemSemanticLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# .is_diagram_layout()
+#
+# The geometry of the semantic diagram, drawn in the style of a path diagram of a
+# factor model: the factors are ellipses, the items rectangles below their factor,
+# and the data of the arrows and arcs is the SIMILARITY of the wording, not the
+# estimates of a fitted model.
+#   - arrow factor -> item: mean cosine of the item with the other items of its factor;
+#   - arc between two items: cosine of the pair, for the pairs at or above the
+#     cutoff (when there is none, the 10 % most similar pairs);
+#   - without a second-order factor, double arrow between two factors: mean
+#     cosine between the items of both;
+#   - with a second-order factor, arrow second-order factor -> factor: mean cosine
+#     of the items of the factor with the items of the other factors.
+#
+# Input: S (cosine matrix), labels, factor (factor of each item, NA = none),
+#   cutoff (NA = none), second (draw a second-order factor).
+# Output: list(items, factors, loadings, arcs, links, top, limits) of plain data
+#   frames, or NULL when there are no items.
+#
+# ES: La geometría del diagrama semántico, dibujado al estilo del diagrama de
+# trayectorias de un modelo factorial: los factores son elipses, los ítems
+# rectángulos bajo su factor, y lo que muestran las flechas y los arcos es la
+# SIMILITUD de la redacción, no las estimaciones de un modelo ajustado.
+# -----------------------------------------------------------------------------
+.is_diagram_layout <- function(S, labels, factor, cutoff = NA_real_, second = FALSE) {
+    n <- length(labels)
+    if (n < 2)
+        return(NULL)
+    group <- ifelse(is.na(factor), "", as.character(factor))
+    groups <- unique(group)
+    gap <- 0.9
+    x <- numeric(n); pos <- 0
+    for (g in groups) {
+        idx <- which(group == g)
+        x[idx] <- pos + seq_along(idx) - 1
+        pos <- pos + length(idx) + gap
+    }
+    items <- data.frame(item = labels, x = x, y = 0, group = group, stringsAsFactors = FALSE)
+
+    factors <- do.call(rbind, lapply(groups, function(g) {
+        idx <- which(group == g)
+        data.frame(group = g, x = mean(x[idx]), y = 2.3, rx = max(0.9, 0.45 * length(idx)),
+                   ry = 0.5, n = length(idx), stringsAsFactors = FALSE)
+    }))
+    named <- factors$group != ""
+
+    mean_within <- vapply(seq_len(n), function(i) {
+        others <- setdiff(which(group == group[i]), i)
+        if (length(others) == 0) NA_real_ else mean(S[i, others])
+    }, numeric(1))
+    loadings <- data.frame(
+        x = factors$x[match(group, factors$group)], y = 2.3 - 0.5, xend = x, yend = 0.38,
+        label = mean_within, stringsAsFactors = FALSE)
+    loadings <- loadings[named[match(group, factors$group)], , drop = FALSE]
+
+    pairs <- which(lower.tri(S), arr.ind = TRUE)
+    sims <- S[pairs]
+    keep <- if (!is.na(cutoff)) which(sims >= cutoff)
+            else order(sims, decreasing = TRUE)[seq_len(max(1, ceiling(0.10 * length(sims))))]
+    arcs <- data.frame(i = pairs[keep, 2], j = pairs[keep, 1], sim = sims[keep])
+
+    links <- NULL
+    if (sum(named) >= 2 && !isTRUE(second)) {
+        fp <- t(utils::combn(which(named), 2))
+        links <- data.frame(
+            a = fp[, 1], b = fp[, 2],
+            sim = vapply(seq_len(nrow(fp)), function(k)
+                mean(S[group == factors$group[fp[k, 1]], group == factors$group[fp[k, 2]]]), numeric(1)))
+    }
+
+    top <- NULL
+    if (isTRUE(second) && sum(named) >= 2) {
+        gx <- mean(factors$x[named])
+        top <- data.frame(group = "", x = gx, y = 4.6, rx = 1.1, ry = 0.5, stringsAsFactors = FALSE)
+        between <- vapply(which(named), function(k) {
+            inside <- group == factors$group[k]
+            if (all(inside)) NA_real_ else mean(S[inside, !inside])
+        }, numeric(1))
+        top <- list(node = top, edges = data.frame(
+            x = gx, y = 4.6 - 0.5, xend = factors$x[named], yend = 2.3 + 0.5, label = between))
+    }
+    list(items = items, factors = factors[named, , drop = FALSE], factors_all = factors, loadings = loadings,
+         arcs = arcs, links = links, top = top, named = which(named), n_groups = length(groups))
+}
+
+# A quadratic Bezier curve between two points through a control point.
+# ES: Una curva de Bézier cuadrática entre dos puntos, por un punto de control.
+.is_bezier <- function(p0, p1, p2, n = 40) {
+    t <- seq(0, 1, length.out = n)
+    data.frame(x = (1 - t)^2 * p0[1] + 2 * (1 - t) * t * p1[1] + t^2 * p2[1],
+               y = (1 - t)^2 * p0[2] + 2 * (1 - t) * t * p1[2] + t^2 * p2[2])
+}
+
+# The points of an ellipse.
+# ES: Los puntos de una elipse.
+.is_ellipse <- function(x, y, rx, ry, n = 60) {
+    a <- seq(0, 2 * pi, length.out = n)
+    data.frame(x = x + rx * cos(a), y = y + ry * sin(a))
+}

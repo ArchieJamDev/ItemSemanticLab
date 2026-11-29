@@ -25,6 +25,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showDif = FALSE,
             itemScale = "ordinal",
             residualCut = 0.1,
+            showDiagram = FALSE,
+            secondOrder = FALSE,
             showKeySummary = TRUE,
             showChoicesGuide = FALSE,
             showGuides = FALSE,
@@ -153,6 +155,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.1)
+            private$..showDiagram <- jmvcore::OptionBool$new(
+                "showDiagram",
+                showDiagram,
+                default=FALSE)
+            private$..secondOrder <- jmvcore::OptionBool$new(
+                "secondOrder",
+                secondOrder,
+                default=FALSE)
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
@@ -187,6 +197,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showDif)
             self$.addOption(private$..itemScale)
             self$.addOption(private$..residualCut)
+            self$.addOption(private$..showDiagram)
+            self$.addOption(private$..secondOrder)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
             self$.addOption(private$..showGuides)
@@ -211,6 +223,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showDif = function() private$..showDif$value,
         itemScale = function() private$..itemScale$value,
         residualCut = function() private$..residualCut$value,
+        showDiagram = function() private$..showDiagram$value,
+        secondOrder = function() private$..secondOrder$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
         showGuides = function() private$..showGuides$value,
@@ -234,6 +248,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showDif = NA,
         ..itemScale = NA,
         ..residualCut = NA,
+        ..showDiagram = NA,
+        ..secondOrder = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
         ..showGuides = NA,
@@ -275,6 +291,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         heatmap = function() private$.items[["heatmap"]],
         guideDendro = function() private$.items[["guideDendro"]],
         dendrogram = function() private$.items[["dendrogram"]],
+        guideDiagram = function() private$.items[["guideDiagram"]],
+        semDiagram = function() private$.items[["semDiagram"]],
         interpretation = function() private$.items[["interpretation"]],
         info = function() private$.items[["info"]]),
     private = list(),
@@ -814,6 +832,27 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideDiagram",
+                title="How to read the semantic diagram",
+                visible="(showGuides && showDiagram)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="semDiagram",
+                title="Semantic diagram of the factors",
+                width=760,
+                height=520,
+                renderFun=".semdiagram",
+                visible="(showDiagram)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "itemsText",
+                    "factors",
+                    "cutoffType",
+                    "cutoffValue",
+                    "secondOrder")))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Applied interpretation",
                 clearWith=list(
@@ -879,6 +918,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showDif .
 #' @param itemScale .
 #' @param residualCut .
+#' @param showDiagram .
+#' @param secondOrder .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
 #' @param showGuides .
@@ -916,6 +957,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDendro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideDiagram} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$semDiagram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
@@ -948,6 +991,8 @@ semsim <- function(
     showDif = FALSE,
     itemScale = "ordinal",
     residualCut = 0.1,
+    showDiagram = FALSE,
+    secondOrder = FALSE,
     showKeySummary = TRUE,
     showChoicesGuide = FALSE,
     showGuides = FALSE,
@@ -983,6 +1028,8 @@ semsim <- function(
         showDif = showDif,
         itemScale = itemScale,
         residualCut = residualCut,
+        showDiagram = showDiagram,
+        secondOrder = secondOrder,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
         showGuides = showGuides,
