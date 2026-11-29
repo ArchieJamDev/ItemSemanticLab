@@ -41,6 +41,9 @@
             "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s).": [
                 "Se ajustó un modelo factorial confirmatorio con %d factores con lavaan %s (%s, %d participantes) y las correlaciones residuales se compararon con la similitud mediante una prueba de permutación de los ítems (2000 permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
             ],
+            "A language model turns the text of each item into a list of numbers, and the module compares two items with the cosine of their lists: the closer to 1, the closer in meaning. The similarity describes the wording, not the answers of anyone, and it never says that an item should be deleted.": [
+                "Un modelo de lenguaje convierte el texto de cada ítem en una lista de números, y el módulo compara dos ítems con el coseno de sus listas: cuanto más cerca de 1, más cerca en significado. La similitud describe la redacción, no las respuestas de nadie, y nunca dice que un ítem deba eliminarse."
+            ],
             "A language-agnostic model that maps 109 languages to one shared space; it was built to match sentences with their translations, so it suits the comparison of two language versions of a scale. It needs no prefix.": [
                 "Un modelo independiente del idioma que lleva 109 idiomas a un mismo espacio; se construyó para emparejar oraciones con sus traducciones, así que sirve para comparar dos versiones de una escala en distintos idiomas. No necesita prefijo."
             ],
@@ -109,6 +112,9 @@
             ],
             "Allow downloading the model": [
                 "Permitir descargar el modelo"
+            ],
+            "An optional exploratory factor analysis of the wording.": [
+                "Un análisis factorial exploratorio opcional de la redacción."
             ],
             "Another run is downloading this model; waiting for it to finish.": [
                 "Otra ejecución está descargando este modelo; se espera a que termine."
@@ -506,6 +512,9 @@
             "How far to trust the numbers: the residuals are only meaningful if the factor model fits reasonably (for example CFI and TLI near .95 or more and RMSEA near .06 or less; Hu & Bentler, 1999; see references). With ordered categories the module uses WLSMV with polychoric correlations, the usual choice for few response categories (Li, 2016; see references); use the continuous option only for scales with many categories.": [
                 "Hasta qué punto fiarse de los números: los residuos solo tienen sentido si el modelo factorial ajusta razonablemente (por ejemplo CFI y TLI cerca de .95 o más y RMSEA cerca de .06 o menos; Hu y Bentler, 1999; ver referencias). Con categorías ordenadas el módulo usa WLSMV con correlaciones policóricas, la opción habitual con pocas categorías de respuesta (Li, 2016; ver referencias); usa la opción continua solo para escalas con muchas categorías."
             ],
+            "How it works.": [
+                "Cómo funciona."
+            ],
             "How the p value is obtained: the factor labels are shuffled among the items many times and the difference is recomputed each time; the p value is the share of shuffles that give a difference at least as large as the observed one (Good, 2005; see references). A permutation test is used because the pairs share items and are not independent, so an ordinary test would not be valid. The seed in the options makes the result reproducible.": [
                 "Cómo se obtiene el valor p: las etiquetas de los factores se barajan muchas veces entre los ítems y la diferencia se recalcula cada vez; el valor p es la proporción de barajados que dan una diferencia al menos tan grande como la observada (Good, 2005; ver referencias). Se usa una prueba de permutación porque los pares comparten ítems y no son independientes, de modo que una prueba ordinaria no sería válida. La semilla de las opciones hace reproducible el resultado."
             ],
@@ -583,6 +592,9 @@
             ],
             "How to write the item texts.": [
                 "Cómo escribir los textos de los ítems."
+            ],
+            "How two models, or a model file of your own, agree about the same items.": [
+                "Cómo coinciden dos modelos, o un archivo de modelo propio, sobre los mismos ítems."
             ],
             "If something does not fit, the module does not guess: it says which names are not among the items, which items have more than one text, which have none, or how many texts are left over.": [
                 "Si algo no encaja, el módulo no adivina: dice qué nombres no están entre los ítems, qué ítems tienen más de un texto, cuáles no tienen ninguno o cuántos textos sobran."
@@ -679,6 +691,9 @@
             ],
             "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once, or a model file of your own), and relates it to the psychometrics of the scale: the residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Every result comes with a guide, plain-language interpretation and references. It needs the desktop version of jamovi and cannot be used in the cloud.": [
                 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que corren en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez, o un archivo de modelo propio), y la relaciona con la psicometría de la escala: las correlaciones residuales de un modelo factorial, el funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Cada resultado trae una guía, interpretación en lenguaje sencillo y referencias. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
+            ],
+            "ItemSemanticLab shows how much the items of a scale resemble each other in meaning, from their wording alone, and puts that next to the psychometrics of the scale. Items that say almost the same thing can share variance that the factor model does not explain (local dependence) or ask the same question twice.": [
+                "ItemSemanticLab muestra cuánto se parecen entre sí en significado los ítems de una escala, solo por su redacción, y lo pone junto a la psicometría de la escala. Los ítems que dicen casi lo mismo pueden compartir una varianza que el modelo factorial no explica (dependencia local) o preguntar dos veces lo mismo."
             ],
             "Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.": [
                 "Su capacidad es menor que la de los modelos grandes, así que puede difuminar diferencias finas de significado."
@@ -1649,8 +1664,14 @@
             "What this analysis does": [
                 "Qué hace este análisis"
             ],
+            "What this module does.": [
+                "Qué hace este módulo."
+            ],
             "What to do now. Compare the pairs and groups above with your data: the residual correlations of the factor model and the item-rest correlations show whether the similarity of the wording matters for the answers. If two items are near-redundant and ask about the same aspect, consider keeping the clearer one, and decide with the content of the items. Repeat the analysis with a second model and trust the conclusions that hold with both.": [
                 "Qué hacer ahora. Compara los pares y los grupos anteriores con tus datos: las correlaciones residuales del modelo factorial y las correlaciones ítem-resto muestran si la similitud de la redacción importa para las respuestas. Si dos ítems son casi redundantes y preguntan por el mismo aspecto, considera conservar el más claro y decide con el contenido de los ítems. Repite el análisis con un segundo modelo y confía en las conclusiones que se mantienen con ambos."
+            ],
+            "Which pairs and groups of items are closest in meaning, and whether the items of a factor are closer to each other than to those of the other factors.": [
+                "Qué pares y grupos de ítems están más cerca en significado, y si los ítems de un factor están más cerca entre sí que de los de los otros factores."
             ],
             "Why it helps: a candidate group of three or more items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
                 "Por qué ayuda: un grupo candidato de tres o más ítems sugiere que una misma idea se pregunta varias veces, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
@@ -1687,6 +1708,9 @@
             ],
             "With fewer than 10 items the atypical flag is not applied: the z of the mean is unstable. It is a description, not a test.": [
                 "Con menos de 10 ítems no se aplica la marca de atípico: la z de la media es inestable. Es una descripción, no una prueba."
+            ],
+            "With the answers of your respondents: whether the pairs with similar wording have higher residual correlations in a factor model, and which items work differently between groups (differential item functioning).": [
+                "Con las respuestas de tus participantes: si los pares con redacción parecida tienen correlaciones residuales más altas en un modelo factorial, y qué ítems funcionan distinto entre grupos (funcionamiento diferencial de los ítems)."
             ],
             "With two or more factors you can draw one network with all the items, one network for each factor, or both; a factor needs at least three items to have a network of its own. The network of a factor shows how its items are arranged among themselves, with the same cutoff, so an item that sits far from the others in its factor network is worded differently from them.": [
                 "Con dos o más factores puedes dibujar una red con todos los ítems, una red para cada factor, o ambas; un factor necesita al menos tres ítems para tener red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, con el mismo umbral, así que un ítem que queda lejos de los demás en la red de su factor está redactado de forma distinta."

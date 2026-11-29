@@ -22,6 +22,8 @@ changes, so saved analyses are not affected.
 * **The syntax of the item texts is explained where the user looks:** a paragraph "How to write the
   item texts" in the instructions that open with the analysis (English and Spanish), an example of
   the forms of name in the empty editor, and a section in the README.
+* **The instructions that open with the analysis start with what the module does** (what it is for, what it
+  can show and how it works in one paragraph) and only then talk about the models and the downloads.
 * The title of the box for the path of a model of your own is shorter, and the path no longer appears twice
   in the panel (the option had no control of its own and the compiler added a second box under the button).
 * **The button "Add New Factor" is above the names of the factors and the icons of the type of variable.**

@@ -82,6 +82,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"A language model turns the text of each item into a list of numbers, and the "
+"module compares two items with the cosine of their lists: the closer to 1, "
+"the closer in meaning. The similarity describes the wording, not the answers "
+"of anyone, and it never says that an item should be deleted."
+msgstr "Un modelo de lenguaje convierte el texto de cada ítem en una lista de números, y el módulo compara dos ítems con el coseno de sus listas: cuanto más cerca de 1, más cerca en significado. La similitud describe la redacción, no las respuestas de nadie, y nunca dice que un ítem deba eliminarse."
+
+#: R/texts.R
+msgid ""
 "A language-agnostic model that maps 109 languages to one shared space; it "
 "was built to match sentences with their translations, so it suits the "
 "comparison of two language versions of a scale. It needs no prefix."
@@ -244,6 +252,10 @@ msgstr ""
 #: semsim/options/allowDownload.title
 msgid "Allow downloading the model"
 msgstr "Permitir descargar el modelo"
+
+#: R/texts.R
+msgid "An optional exploratory factor analysis of the wording."
+msgstr "Un análisis factorial exploratorio opcional de la redacción."
 
 #: R/shared-helpers.R
 msgid "Another run is downloading this model; waiting for it to finish."
@@ -1011,6 +1023,10 @@ msgstr ""
 "categorías."
 
 #: R/texts.R
+msgid "How it works."
+msgstr "Cómo funciona."
+
+#: R/texts.R
 msgid ""
 "How the p value is obtained: the factor labels are shuffled among the items "
 "many times and the difference is recomputed each time; the p value is the "
@@ -1212,6 +1228,10 @@ msgstr ""
 #: R/texts.R
 msgid "How to write the item texts."
 msgstr "Cómo escribir los textos de los ítems."
+
+#: R/texts.R
+msgid "How two models, or a model file of your own, agree about the same items."
+msgstr "Cómo coinciden dos modelos, o un archivo de modelo propio, sobre los mismos ítems."
 
 #: R/texts.R
 msgid ""
@@ -1427,6 +1447,15 @@ msgstr ""
 "ítems y un análisis factorial semántico opcional. Cada resultado trae una "
 "guía, interpretación en lenguaje sencillo y referencias. Necesita la versión "
 "de escritorio de jamovi y no se puede usar en la nube."
+
+#: R/texts.R
+msgid ""
+"ItemSemanticLab shows how much the items of a scale resemble each other in "
+"meaning, from their wording alone, and puts that next to the psychometrics "
+"of the scale. Items that say almost the same thing can share variance that "
+"the factor model does not explain (local dependence) or ask the same "
+"question twice."
+msgstr "ItemSemanticLab muestra cuánto se parecen entre sí en significado los ítems de una escala, solo por su redacción, y lo pone junto a la psicometría de la escala. Los ítems que dicen casi lo mismo pueden compartir una varianza que el modelo factorial no explica (dependencia local) o preguntar dos veces lo mismo."
 
 #: R/texts.R
 msgid ""
@@ -1688,7 +1717,14 @@ msgid ""
 "centers the matrix on the mean item, which takes out that common part so "
 "that the differences between groups of items show; in our tests it helped "
 "with some models and not with others, so compare both ways."
-msgstr "La mayor parte de la varianza de una matriz de cosenos suele estar en un factor general, porque todos los ítems de una escala hablan del mismo tema, y entonces el análisis separa poco. La opción «Quitar lo que comparten todos los textos» centra la matriz sobre el ítem medio, lo que saca esa parte común para que se vean las diferencias entre grupos de ítems; en nuestras pruebas ayudó con algunos modelos y con otros no, así que compara las dos formas."
+msgstr ""
+"La mayor parte de la varianza de una matriz de cosenos suele estar en un "
+"factor general, porque todos los ítems de una escala hablan del mismo tema, "
+"y entonces el análisis separa poco. La opción «Quitar lo que comparten todos "
+"los textos» centra la matriz sobre el ítem medio, lo que saca esa parte "
+"común para que se vean las diferencias entre grupos de ítems; en nuestras "
+"pruebas ayudó con algunos modelos y con otros no, así que compara las dos "
+"formas."
 
 #: semsim/results/summary.columns.title
 msgid "Most similar item"
@@ -2483,7 +2519,10 @@ msgid ""
 "The cosine matrix was centered on the mean item before the analysis, which "
 "removes what all the texts share; the eigenvalues and the loadings are those "
 "of the centered matrix."
-msgstr "La matriz de cosenos se centró sobre el ítem medio antes del análisis, lo que quita lo que comparten todos los textos; los valores propios y las cargas son los de la matriz centrada."
+msgstr ""
+"La matriz de cosenos se centró sobre el ítem medio antes del análisis, lo "
+"que quita lo que comparten todos los textos; los valores propios y las "
+"cargas son los de la matriz centrada."
 
 #: R/texts.R
 msgid "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s)."
@@ -2853,7 +2892,9 @@ msgstr ""
 msgid ""
 "The rotation (oblimin) did not converge, so the factors may change slightly "
 "with the starting point; read the loadings with caution."
-msgstr "La rotación (oblimin) no convergió, así que los factores pueden cambiar un poco según el punto de partida; lee las cargas con cuidado."
+msgstr ""
+"La rotación (oblimin) no convergió, así que los factores pueden cambiar un "
+"poco según el punto de partida; lee las cargas con cuidado."
 
 #: R/texts.R
 msgid ""
@@ -3487,6 +3528,10 @@ msgid "What this analysis does"
 msgstr "Qué hace este análisis"
 
 #: R/texts.R
+msgid "What this module does."
+msgstr "Qué hace este módulo."
+
+#: R/texts.R
 msgid ""
 "What to do now. Compare the pairs and groups above with your data: the "
 "residual correlations of the factor model and the item-rest correlations "
@@ -3502,6 +3547,13 @@ msgstr ""
 "aspecto, considera conservar el más claro y decide con el contenido de los "
 "ítems. Repite el análisis con un segundo modelo y confía en las conclusiones "
 "que se mantienen con ambos."
+
+#: R/texts.R
+msgid ""
+"Which pairs and groups of items are closest in meaning, and whether the "
+"items of a factor are closer to each other than to those of the other "
+"factors."
+msgstr "Qué pares y grupos de ítems están más cerca en significado, y si los ítems de un factor están más cerca entre sí que de los de los otros factores."
 
 #: R/texts.R
 msgid ""
@@ -3649,6 +3701,13 @@ msgid ""
 msgstr ""
 "Con menos de 10 ítems no se aplica la marca de atípico: la z de la media es "
 "inestable. Es una descripción, no una prueba."
+
+#: R/texts.R
+msgid ""
+"With the answers of your respondents: whether the pairs with similar wording "
+"have higher residual correlations in a factor model, and which items work "
+"differently between groups (differential item functioning)."
+msgstr "Con las respuestas de tus participantes: si los pares con redacción parecida tienen correlaciones residuales más altas en un modelo factorial, y qué ítems funcionan distinto entre grupos (funcionamiento diferencial de los ítems)."
 
 #: R/texts.R
 msgid ""

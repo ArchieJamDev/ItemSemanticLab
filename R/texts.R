@@ -61,7 +61,16 @@
 .is_instructions_html <- function(.) {
     li <- function(x) paste0("<li>", x, "</li>")
     paste0(
-        "<p><b>", .("The models run on your own computer."), "</b> ",
+        "<p><b>", .("What this module does."), "</b> ",
+        .("ItemSemanticLab shows how much the items of a scale resemble each other in meaning, from their wording alone, and puts that next to the psychometrics of the scale. Items that say almost the same thing can share variance that the factor model does not explain (local dependence) or ask the same question twice."),
+        "</p>\n<ul>\n",
+        li(.("Which pairs and groups of items are closest in meaning, and whether the items of a factor are closer to each other than to those of the other factors.")), "\n",
+        li(.("How two models, or a model file of your own, agree about the same items.")), "\n",
+        li(.("With the answers of your respondents: whether the pairs with similar wording have higher residual correlations in a factor model, and which items work differently between groups (differential item functioning).")), "\n",
+        li(.("An optional exploratory factor analysis of the wording.")), "\n",
+        "</ul>\n<p><b>", .("How it works."), "</b> ",
+        .("A language model turns the text of each item into a list of numbers, and the module compares two items with the cosine of their lists: the closer to 1, the closer in meaning. The similarity describes the wording, not the answers of anyone, and it never says that an item should be deleted."),
+        "</p>\n<p><b>", .("The models run on your own computer."), "</b> ",
         .("The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed."),
         "</p>\n<ul>\n",
         li(.("The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.")), "\n",
