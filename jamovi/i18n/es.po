@@ -82,14 +82,6 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"A factor with a single item has no arrow, because there is no other item to "
-"compare it with."
-msgstr ""
-"Un factor con un solo ítem no tiene flecha, porque no hay otro ítem con el "
-"que compararlo."
-
-#: R/texts.R
-msgid ""
 "A language-agnostic model that maps 109 languages to one shared space; it "
 "was built to match sentences with their translations, so it suits the "
 "comparison of two language versions of a scale. It needs no prefix."
@@ -231,10 +223,6 @@ msgstr ""
 "significados, pero es más lento. Los textos más largos que la longitud "
 "recomendada por la ficha del modelo pueden representarse peor."
 
-#: semsim/options/diagramReference/scale.title
-msgid "All the other items of the scale"
-msgstr "Todos los demás ítems de la escala"
-
 #: semsim/options/allowDownload.title
 msgid "Allow downloading the model"
 msgstr "Permitir descargar el modelo"
@@ -247,18 +235,6 @@ msgstr "Otra ejecución está descargando este modelo; se espera a que termine."
 #: semsim/results/interpretation.title
 msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
-
-#: R/semsim.b.R
-msgid ""
-"Arrows from a factor: mean cosine of the item with the other items (of its "
-"factor or of the scale, as chosen). Arcs: cosine of the pairs at or above "
-"the cutoff. Thicker and darker lines = closer in meaning. Similarity of the "
-"wording, not a fitted model."
-msgstr ""
-"Flechas desde un factor: coseno medio del ítem con los demás ítems (de su "
-"factor o de la escala, según elijas). Arcos: coseno de los pares iguales o "
-"superiores al umbral. Líneas más gruesas y oscuras = más cerca en "
-"significado. Similitud de la redacción, no un modelo ajustado."
 
 #: R/semsim.b.R
 msgid ""
@@ -313,22 +289,6 @@ msgstr "Entre"
 #: semsim/results/withinBetween.columns.title
 msgid "Between factors"
 msgstr "Entre factores"
-
-#: R/texts.R
-msgid ""
-"Between the factors, the double arrow carries the mean cosine between the "
-"items of both factors, which says how close their wordings are. With the "
-"second-order factor the factors hang from it, as in a higher-order model, "
-"and each arrow carries the mean cosine of the factor with the items of the "
-"other factors; in that case the arrows between factors are left out, as in a "
-"path diagram."
-msgstr ""
-"Entre los factores, la flecha doble lleva el coseno medio entre los ítems de "
-"ambos factores, que dice qué tan cerca están sus redacciones. Con el factor "
-"de segundo orden, los factores cuelgan de él, como en un modelo de orden "
-"superior, y cada flecha lleva el coseno medio del factor con los ítems de "
-"los demás factores; en ese caso se omiten las flechas entre factores, como "
-"en un diagrama de trayectorias."
 
 #: semsim/options/model/bgem3.title
 #: semsim/options/compareModel/bgem3.title
@@ -596,21 +556,6 @@ msgstr ""
 "Error de lectura frecuente: la longitud del ítem importa. Los ítems muy "
 "cortos o muy largos pueden diferir del resto en parte por su longitud, por "
 "eso se muestra el número de palabras."
-
-#: R/texts.R
-msgid ""
-"Common misreading: the numbers are cosines, not loadings or correlations. A "
-"factor whose items are worded alike is not evidence that the factor exists, "
-"and a second-order factor drawn here does not mean that a second-order model "
-"fits your data: for that, use the residual correlations and the fit of the "
-"factor model."
-msgstr ""
-"Error de lectura frecuente: los números son cosenos, no cargas ni "
-"correlaciones. Que los ítems de un factor estén redactados de forma parecida "
-"no es evidencia de que el factor exista, y un factor de segundo orden "
-"dibujado aquí no significa que un modelo de segundo orden ajuste a tus "
-"datos: para eso, usa las correlaciones residuales y el ajuste del modelo "
-"factorial."
 
 #: R/texts.R
 msgid ""
@@ -893,8 +838,8 @@ msgid "Heat map of the similarity"
 msgstr "Mapa de calor de la similitud"
 
 #: semsim/options/edgeMin.title
-msgid "Hide lines weaker than (cosine)"
-msgstr "Ocultar líneas más débiles que (coseno)"
+msgid "Hide network lines weaker than (cosine)"
+msgstr "Ocultar líneas de la red más débiles que (coseno)"
 
 #: semsim/results/dendrogram.title
 msgid "Hierarchical clustering of the items"
@@ -1100,11 +1045,6 @@ msgid "How to read the residual correlations"
 msgstr "Cómo leer las correlaciones residuales"
 
 #: R/texts.R
-#: semsim/results/guideDiagram.title
-msgid "How to read the semantic diagram"
-msgstr "Cómo leer el diagrama semántico"
-
-#: R/texts.R
 #: semsim/results/guideMatrix.title
 msgid "How to read the similarity matrix"
 msgstr "Cómo leer la matriz de similitud"
@@ -1150,10 +1090,6 @@ msgid ""
 msgstr ""
 "En tus datos, los pares de ítems con redacción más similar tienden a tener "
 "correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
-
-#: semsim/options/secondOrder.title
-msgid "Include a second-order factor"
-msgstr "Incluir un factor de segundo orden"
 
 #: semsim/options/showModelsInfo.title
 msgid "Information about the models of the list"
@@ -1705,16 +1641,16 @@ msgid "No warnings."
 msgstr "Sin advertencias."
 
 #: semsim/options/nodeAlpha.title
-msgid "Node fill opacity"
-msgstr "Opacidad del relleno de los nodos"
+msgid "Node fill opacity (network)"
+msgstr "Opacidad del relleno de los nodos (red)"
 
 #: semsim/options/nodeShape.title
-msgid "Node shape"
-msgstr "Forma de los nodos"
+msgid "Node shape (network)"
+msgstr "Forma de los nodos (red)"
 
 #: semsim/options/nodeSize.title
-msgid "Node size"
-msgstr "Tamaño de los nodos"
+msgid "Node size (network)"
+msgstr "Tamaño de los nodos (red)"
 
 #: semsim/ui[3][1][0].label
 msgid "Nodes, Points and Labels"
@@ -1875,8 +1811,8 @@ msgid "Plot title"
 msgstr "Título del gráfico"
 
 #: semsim/options/pointSize.title
-msgid "Point size"
-msgstr "Tamaño de los puntos"
+msgid "Point size (scatter plots)"
+msgstr "Tamaño de los puntos (diagramas de dispersión)"
 
 #: R/texts.R
 msgid "Points of uncertainty"
@@ -1960,6 +1896,10 @@ msgstr "Segundo modelo"
 msgid "Second order"
 msgstr "Segundo orden"
 
+#: semsim/options/secondOrder.title
+msgid "Second-order factor in that diagram"
+msgstr "Factor de segundo orden en ese diagrama"
+
 #: semsim/options/seed.title
 msgid "Seed"
 msgstr "Semilla"
@@ -1971,14 +1911,6 @@ msgstr "Semilla de las pruebas de permutación: %d."
 #: R/texts.R
 msgid "Seed: %s."
 msgstr "Semilla: %s."
-
-#: semsim/options/showDiagram.title
-msgid "Semantic diagram (path-diagram style)"
-msgstr "Diagrama semántico (estilo diagrama de trayectorias)"
-
-#: semsim/results/semDiagram.title
-msgid "Semantic diagram of the factors"
-msgstr "Diagrama semántico de los factores"
 
 #: semsim/ui[0].label
 msgid "Semantic Model"
@@ -2045,10 +1977,6 @@ msgstr ""
 "La similitud no es acuerdo: un ítem y su negación están muy cerca en "
 "significado, de modo que los ítems invertidos requieren un cuidado especial "
 "cuando la similitud se compara con correlaciones."
-
-#: semsim/options/diagramReference.title
-msgid "Similarity of each item with"
-msgstr "Similitud de cada ítem con"
 
 #: R/semsim.b.R
 msgid "Similarity of the wording (cosine)"
@@ -2161,24 +2089,6 @@ msgstr ""
 "similitudes de los pares (rho = %.2f)."
 
 #: R/texts.R
-msgid ""
-"The arrow from a factor to an item carries the mean cosine of that item with "
-"the other items of its factor (or with all the other items of the scale, if "
-"you chose that): a high value means the item is worded like them, a low one "
-"that it stands apart from them. The thicker and darker an arrow or an arc, "
-"the closer in meaning. The curved arcs under the items join the pairs at or "
-"above your cutoff (or, with no cutoff, the 10 % most similar pairs); the "
-"thicker and darker the arc, the closer in meaning."
-msgstr ""
-"La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los "
-"demás ítems de su factor (o con todos los demás ítems de la escala, si "
-"eliges eso): un valor alto significa que el ítem está redactado como ellos, "
-"y uno bajo que se aparta de ellos. Cuanto más gruesa y oscura es una flecha "
-"o un arco, más cerca en significado. Los arcos curvos bajo los ítems unen "
-"los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares "
-"más similares); cuanto más gruesos y oscuros, más cerca en significado."
-
-#: R/texts.R
 msgid "The cached model could not be deleted (is it in use?)."
 msgstr "No se pudo borrar el modelo en caché (¿está en uso?)."
 
@@ -2270,7 +2180,9 @@ msgstr ""
 msgid ""
 "The cutoff keeps almost every pair, so these groups cannot be read as "
 "redundancy: raise the cutoff."
-msgstr "El umbral conserva casi todos los pares, así que estos grupos no se pueden leer como redundancia: sube el umbral."
+msgstr ""
+"El umbral conserva casi todos los pares, así que estos grupos no se pueden "
+"leer como redundancia: sube el umbral."
 
 #: R/texts.R
 msgid ""
@@ -2496,10 +2408,6 @@ msgstr ""
 #: R/texts.R
 msgid "The most similar pair is %s and %s (cosine %.2f)."
 msgstr "El par más similar es %s y %s (coseno %.2f)."
-
-#: semsim/options/diagramReference/factor.title
-msgid "The other items of its factor"
-msgstr "Los demás ítems de su factor"
 
 #: R/semsim.b.R
 msgid ""
@@ -2745,16 +2653,16 @@ msgstr ""
 "el coseno de dos ítems."
 
 #: semsim/options/showTrend.title
-msgid "Trend line"
-msgstr "Línea de tendencia"
+msgid "Trend line (scatter plots)"
+msgstr "Línea de tendencia (diagramas de dispersión)"
 
 #: semsim/options/nodeShape/triangle.title
 msgid "Triangle"
 msgstr "Triángulo"
 
 #: semsim/options/showEdgeLabels.title
-msgid "Values on the lines of the diagrams"
-msgstr "Valores sobre las líneas de los diagramas"
+msgid "Values on the lines of the model diagram"
+msgstr "Valores en las líneas del diagrama del modelo"
 
 #: semsim/options/showNetworkLabels.title
 msgid "Values on the lines of the network"
@@ -2913,20 +2821,6 @@ msgstr ""
 "sus correlaciones (Rosseel, 2012; Kline, 2016; ver referencias). Con un "
 "factor de segundo orden, los factores cuelgan de él y llevan sus cargas; eso "
 "necesita al menos tres factores."
-
-#: R/texts.R
-msgid ""
-"What the diagram shows: the factors you defined, drawn as in the path "
-"diagram of a factor model (factors as ellipses, items as rectangles under "
-"their factor; Kline, 2016; see references), but with the similarity of the "
-"wording instead of estimated coefficients. It is a map of the wording, not a "
-"fitted model."
-msgstr ""
-"Qué muestra el diagrama: los factores que definiste, dibujados como en el "
-"diagrama de trayectorias de un modelo factorial (factores como elipses, "
-"ítems como rectángulos bajo su factor; Kline, 2016; ver referencias), pero "
-"con la similitud de la redacción en lugar de coeficientes estimados. Es un "
-"mapa de la redacción, no un modelo ajustado."
 
 #: R/texts.R
 msgid ""

@@ -181,6 +181,11 @@ options:
       type: Bool
       default: false
 
+    - name: secondOrder
+      title: Second-order factor in that diagram
+      type: Bool
+      default: false
+
     - name: showSimResidual
       title: Plot of the similarity against the residual correlation
       type: Bool
@@ -227,14 +232,14 @@ options:
       default: mds
 
     - name: nodeSize
-      title: Node size
+      title: Node size (network)
       type: Number
       min: 2
       max: 30
       default: 12
 
     - name: nodeShape
-      title: Node shape
+      title: Node shape (network)
       type: List
       options:
         - title: Circle
@@ -248,21 +253,21 @@ options:
       default: circle
 
     - name: nodeAlpha
-      title: Node fill opacity
+      title: Node fill opacity (network)
       type: Number
       min: 0
       max: 1
       default: 0.85
 
     - name: pointSize
-      title: Point size
+      title: Point size (scatter plots)
       type: Number
       min: 0.5
       max: 8
       default: 2.4
 
     - name: showTrend
-      title: Trend line
+      title: Trend line (scatter plots)
       type: Bool
       default: true
 
@@ -313,7 +318,7 @@ options:
     # ES: Las líneas de los diagramas y de la red cuyo coseno es menor que este valor se
     # ocultan solo en el gráfico; las tablas no cambian.
     - name: edgeMin
-      title: Hide lines weaker than (cosine)
+      title: Hide network lines weaker than (cosine)
       type: Number
       min: 0
       max: 1
@@ -331,7 +336,7 @@ options:
       default: 30
 
     - name: showEdgeLabels
-      title: Values on the lines of the diagrams
+      title: Values on the lines of the model diagram
       type: Bool
       default: true
 
@@ -393,26 +398,6 @@ options:
       title: Information about the models of the list
       type: Bool
       default: true
-
-    - name: showDiagram
-      title: Semantic diagram (path-diagram style)
-      type: Bool
-      default: false
-
-    - name: secondOrder
-      title: Include a second-order factor
-      type: Bool
-      default: false
-
-    - name: diagramReference
-      title: Similarity of each item with
-      type: List
-      options:
-        - title: The other items of its factor
-          name:  factor
-        - title: All the other items of the scale
-          name:  scale
-      default: factor
 
     - name: showNetwork
       title: Network of the items (style of a network plot)

@@ -24,6 +24,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showResiduals = FALSE,
             showDif = FALSE,
             showFittedDiagram = FALSE,
+            secondOrder = FALSE,
             showSimResidual = FALSE,
             itemScale = "ordinal",
             residualCut = 0.1,
@@ -49,9 +50,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             legendTitle = "",
             showModelScatter = FALSE,
             showModelsInfo = TRUE,
-            showDiagram = FALSE,
-            secondOrder = FALSE,
-            diagramReference = "factor",
             showNetwork = FALSE,
             networkScope = "general",
             showRepro = TRUE,
@@ -173,6 +171,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showFittedDiagram <- jmvcore::OptionBool$new(
                 "showFittedDiagram",
                 showFittedDiagram,
+                default=FALSE)
+            private$..secondOrder <- jmvcore::OptionBool$new(
+                "secondOrder",
+                secondOrder,
                 default=FALSE)
             private$..showSimResidual <- jmvcore::OptionBool$new(
                 "showSimResidual",
@@ -322,21 +324,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showModelsInfo",
                 showModelsInfo,
                 default=TRUE)
-            private$..showDiagram <- jmvcore::OptionBool$new(
-                "showDiagram",
-                showDiagram,
-                default=FALSE)
-            private$..secondOrder <- jmvcore::OptionBool$new(
-                "secondOrder",
-                secondOrder,
-                default=FALSE)
-            private$..diagramReference <- jmvcore::OptionList$new(
-                "diagramReference",
-                diagramReference,
-                options=list(
-                    "factor",
-                    "scale"),
-                default="factor")
             private$..showNetwork <- jmvcore::OptionBool$new(
                 "showNetwork",
                 showNetwork,
@@ -386,6 +373,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showResiduals)
             self$.addOption(private$..showDif)
             self$.addOption(private$..showFittedDiagram)
+            self$.addOption(private$..secondOrder)
             self$.addOption(private$..showSimResidual)
             self$.addOption(private$..itemScale)
             self$.addOption(private$..residualCut)
@@ -411,9 +399,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..legendTitle)
             self$.addOption(private$..showModelScatter)
             self$.addOption(private$..showModelsInfo)
-            self$.addOption(private$..showDiagram)
-            self$.addOption(private$..secondOrder)
-            self$.addOption(private$..diagramReference)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
             self$.addOption(private$..showRepro)
@@ -440,6 +425,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showResiduals = function() private$..showResiduals$value,
         showDif = function() private$..showDif$value,
         showFittedDiagram = function() private$..showFittedDiagram$value,
+        secondOrder = function() private$..secondOrder$value,
         showSimResidual = function() private$..showSimResidual$value,
         itemScale = function() private$..itemScale$value,
         residualCut = function() private$..residualCut$value,
@@ -465,9 +451,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         legendTitle = function() private$..legendTitle$value,
         showModelScatter = function() private$..showModelScatter$value,
         showModelsInfo = function() private$..showModelsInfo$value,
-        showDiagram = function() private$..showDiagram$value,
-        secondOrder = function() private$..secondOrder$value,
-        diagramReference = function() private$..diagramReference$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
         showRepro = function() private$..showRepro$value,
@@ -493,6 +476,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showResiduals = NA,
         ..showDif = NA,
         ..showFittedDiagram = NA,
+        ..secondOrder = NA,
         ..showSimResidual = NA,
         ..itemScale = NA,
         ..residualCut = NA,
@@ -518,9 +502,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..legendTitle = NA,
         ..showModelScatter = NA,
         ..showModelsInfo = NA,
-        ..showDiagram = NA,
-        ..secondOrder = NA,
-        ..diagramReference = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
         ..showRepro = NA,
@@ -573,8 +554,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         heatmap = function() private$.items[["heatmap"]],
         guideDendro = function() private$.items[["guideDendro"]],
         dendrogram = function() private$.items[["dendrogram"]],
-        guideDiagram = function() private$.items[["guideDiagram"]],
-        semDiagram = function() private$.items[["semDiagram"]],
         guideNetwork = function() private$.items[["guideNetwork"]],
         semNetwork = function() private$.items[["semNetwork"]],
         semNetworkFactors = function() private$.items[["semNetworkFactors"]],
@@ -1364,48 +1343,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors")))
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guideDiagram",
-                title="How to read the semantic diagram",
-                visible="(showGuides && showDiagram)"))
-            self$add(jmvcore::Image$new(
-                options=options,
-                name="semDiagram",
-                title="Semantic diagram of the factors",
-                width=760,
-                height=520,
-                renderFun=".semdiagram",
-                visible="(showDiagram)",
-                clearWith=list(
-                    "model",
-                    "prefix",
-                    "itemsText",
-                    "factors",
-                    "cutoffType",
-                    "cutoffValue",
-                    "secondOrder",
-                    "diagramReference",
-                    "plotTitle",
-                    "networkLayout",
-                    "nodeSize",
-                    "nodeShape",
-                    "nodeAlpha",
-                    "labelSize",
-                    "labelColor",
-                    "edgeSize",
-                    "edgeColor",
-                    "edgeMin",
-                    "maxLines",
-                    "showEdgeLabels",
-                    "showNetworkLabels",
-                    "edgeLabelSize",
-                    "edgeLabelDigits",
-                    "showLegend",
-                    "legendPosition",
-                    "legendTitle",
-                    "pointSize",
-                    "showTrend")))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="guideNetwork",
                 title="How to read the network of the items",
                 visible="(showGuides && showNetwork)"))
@@ -1559,6 +1496,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showResiduals .
 #' @param showDif .
 #' @param showFittedDiagram .
+#' @param secondOrder .
 #' @param showSimResidual .
 #' @param itemScale .
 #' @param residualCut .
@@ -1584,9 +1522,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param legendTitle .
 #' @param showModelScatter .
 #' @param showModelsInfo .
-#' @param showDiagram .
-#' @param secondOrder .
-#' @param diagramReference .
 #' @param showNetwork .
 #' @param networkScope .
 #' @param showRepro .
@@ -1635,8 +1570,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDendro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$guideDiagram} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$semDiagram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideNetwork} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
@@ -1673,6 +1606,7 @@ semsim <- function(
     showResiduals = FALSE,
     showDif = FALSE,
     showFittedDiagram = FALSE,
+    secondOrder = FALSE,
     showSimResidual = FALSE,
     itemScale = "ordinal",
     residualCut = 0.1,
@@ -1698,9 +1632,6 @@ semsim <- function(
     legendTitle = "",
     showModelScatter = FALSE,
     showModelsInfo = TRUE,
-    showDiagram = FALSE,
-    secondOrder = FALSE,
-    diagramReference = "factor",
     showNetwork = FALSE,
     networkScope = "general",
     showRepro = TRUE,
@@ -1738,6 +1669,7 @@ semsim <- function(
         showResiduals = showResiduals,
         showDif = showDif,
         showFittedDiagram = showFittedDiagram,
+        secondOrder = secondOrder,
         showSimResidual = showSimResidual,
         itemScale = itemScale,
         residualCut = residualCut,
@@ -1763,9 +1695,6 @@ semsim <- function(
         legendTitle = legendTitle,
         showModelScatter = showModelScatter,
         showModelsInfo = showModelsInfo,
-        showDiagram = showDiagram,
-        secondOrder = secondOrder,
-        diagramReference = diagramReference,
         showNetwork = showNetwork,
         networkScope = networkScope,
         showRepro = showRepro,

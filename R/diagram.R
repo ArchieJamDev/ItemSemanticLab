@@ -25,8 +25,9 @@
 # -----------------------------------------------------------------------------
 # .is_diagram_layout()
 #
-# The geometry of the semantic diagram, drawn in the style of a path diagram of a
-# factor model: the factors are ellipses, the items rectangles below their factor,
+# The geometry of the path diagram (used by the diagram of the fitted factor model; the
+# semantic diagram that first used it was replaced by the network of the items). In the
+# style of a path diagram of a factor model: the factors are ellipses, the items rectangles below their factor,
 # and the data of the arrows and arcs is the SIMILARITY of the wording, not the
 # estimates of a fitted model.
 #   - arrow factor -> item: mean cosine of the item with the other items of its factor;

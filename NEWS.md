@@ -7,6 +7,7 @@ Corrections after an independent review of the 1.0.0 output, and checks of the i
 * One rule (absolute value at or above the value chosen) decides which residual correlations are high in the table, the counts and the diagram; the diagram says when it uses the model with a second-order factor.
 * "Points of uncertainty" now include the disagreement between two models, a cutoff that does not tell pairs apart and the warnings of the factor model.
 * Checks of the item texts (duplicates, very short or long items, strange characters and negations) appear among the warnings.
+* The semantic diagram in the style of a path diagram was removed: the network of the items shows the same information more readably and shared its parameters, so changing them altered both graphics. The diagram of the fitted factor model, which is a different graphic, stays, with the option for a second-order factor.
 * A Method paragraph, ready to copy, is written from what the run did and added to the reproducibility record.
 
 Repository reorganized as a Lab-suite module: the repository root is now the

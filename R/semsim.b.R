@@ -115,7 +115,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               c("guideGroups", "groups"), c("guideHeat", "heat"),
                               c("guideDendro", "dendro"), c("guideCompare", "compare"),
                               c("guideResiduals", "residuals"), c("guideDif", "dif"),
-                              c("guideDiagram", "diagram"), c("guideNetwork", "network"),
+                              c("guideNetwork", "network"),
                               c("guideFitted", "fitted"), c("guideScatter", "scatter"),
                               c("guideModelScatter", "modelscatter")))
                 res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
@@ -493,10 +493,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
-            self$results$semDiagram$setState(list(
-                S = S, labels = labels, factor = factor, cutoff = cutoff,
-                second = isTRUE(self$options$secondOrder),
-                reference = self$options$diagramReference))
             self$results$semNetwork$setState(list(
                 S = S, labels = labels, factor = factor, cutoff = cutoff))
 
@@ -848,126 +844,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
                 ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
             print(plot)
-            TRUE
-        },
-
-        # Semantic diagram in the style of a path diagram; reads only the saved state.
-        # ES: Diagrama semántico al estilo del diagrama de trayectorias; lee solo el estado.
-        .semdiagram = function(image, ggtheme, theme, ...) {
-            state <- image$state
-            if (is.null(state))
-                return(FALSE)
-            lang <- .is_lang(self$options)
-            . <- lang$tr
-            lay <- .is_diagram_layout(state$S, state$labels, state$factor, state$cutoff, state$second,
-                                  if (is.null(state$reference)) "factor" else state$reference)
-            if (is.null(lay))
-                return(FALSE)
-            pal <- .is_global_palette(1, theme, type = "color")
-            po <- .is_plot_opts(self$options)
-            hi <- .is_edge_colour(po$ecol, pal)
-            lay$arcs <- lay$arcs[lay$arcs$sim >= po$emin, , drop = FALSE]
-            n_pass <- nrow(lay$arcs)
-            lay$arcs <- .is_strongest(lay$arcs, "sim", po$maxlines)
-            g <- ggplot2::ggplot() + ggplot2::coord_cartesian(clip = "off")
-            lab <- function(v) formatC(v, format = "f", digits = po$digits)
-            # one scale of width and colour for every line of the diagram
-            all_values <- c(lay$arcs$sim, lay$loadings$label, lay$links$sim,
-                            if (!is.null(lay$top)) lay$top$edges$label)
-            all_values <- all_values[!is.na(all_values)]
-            lims <- if (length(all_values) > 0) range(all_values) else c(0, 1)
-            if (diff(lims) < 1e-9) lims <- lims + c(-0.01, 0.01)
-
-            # arcs between items, below them
-            if (nrow(lay$arcs) > 0) {
-                arcs <- do.call(rbind, lapply(seq_len(nrow(lay$arcs)), function(k) {
-                    xi <- lay$items$x[lay$arcs$i[k]]; xj <- lay$items$x[lay$arcs$j[k]]
-                    d <- .is_bezier(c(xi, -0.35), c((xi + xj) / 2, -0.35 - 0.32 * abs(xj - xi)), c(xj, -0.35))
-                    d$id <- k; d$sim <- lay$arcs$sim[k]; d
-                }))
-                g <- g + ggplot2::geom_path(data = arcs, ggplot2::aes(x = x, y = y, group = id, colour = sim, linewidth = sim),
-                                            lineend = "round")
-                if (nrow(lay$arcs) <= 12) {
-                    mids <- data.frame(
-                        x = (lay$items$x[lay$arcs$i] + lay$items$x[lay$arcs$j]) / 2,
-                        y = -0.35 - 0.16 * abs(lay$items$x[lay$arcs$j] - lay$items$x[lay$arcs$i]) - 0.12,
-                        label = lab(lay$arcs$sim))
-                    g <- g + .is_vtext(po$elabels, data = mids, ggplot2::aes(x = x, y = y, label = label), size = po$elsize)
-                }
-            }
-            # items
-            g <- g + ggplot2::geom_rect(data = lay$items, ggplot2::aes(xmin = x - 0.4, xmax = x + 0.4, ymin = -0.35, ymax = 0.35),
-                                        fill = "white", colour = "grey20") +
-                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = po$lsize, colour = po$lcol)
-            # factors and their arrows
-            if (nrow(lay$factors) > 0) {
-                for (k in seq_len(nrow(lay$factors))) {
-                    e <- .is_ellipse(lay$factors$x[k], lay$factors$y[k], lay$factors$rx[k], lay$factors$ry[k])
-                    g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20")
-                }
-                g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = po$lsize * 1.06, colour = po$lcol)
-                if (nrow(lay$loadings) > 0) {
-                    l <- lay$loadings
-                    g <- g + ggplot2::geom_segment(data = l[!is.na(l$label), , drop = FALSE],
-                                                   ggplot2::aes(x = x, y = y, xend = xend, yend = yend, colour = label, linewidth = label),
-                                                   arrow = grid::arrow(length = grid::unit(0.09, "inches")))
-                    if (any(is.na(l$label)))
-                        g <- g + ggplot2::geom_segment(data = l[is.na(l$label), , drop = FALSE],
-                                                       ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
-                                                       arrow = grid::arrow(length = grid::unit(0.09, "inches")),
-                                                       colour = "grey70", linetype = "dotted")
-                    ll <- l[!is.na(l$label), , drop = FALSE]
-                    if (nrow(ll) > 0)
-                        g <- g + .is_vlabel(po$elabels, 
-                            data = data.frame(x = ll$x + 0.55 * (ll$xend - ll$x), y = ll$y + 0.55 * (ll$yend - ll$y), label = lab(ll$label)),
-                            ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0, label.padding = grid::unit(0.08, "lines"))
-                }
-            }
-            # between factors (no second-order factor): double arrows over the ellipses
-            if (!is.null(lay$links)) {
-                fa <- lay$factors_all
-                for (k in seq_len(nrow(lay$links))) {
-                    xa <- fa$x[lay$links$a[k]]; xb <- fa$x[lay$links$b[k]]
-                    d <- .is_bezier(c(xa, 2.8), c((xa + xb) / 2, 2.8 + 0.30 * abs(xb - xa) + 0.2), c(xb, 2.8))
-                    d$sim <- lay$links$sim[k]
-                    g <- g + ggplot2::geom_path(data = d, ggplot2::aes(x = x, y = y, colour = sim, linewidth = sim),
-                                                arrow = grid::arrow(length = grid::unit(0.09, "inches"), ends = "both"))
-                    g <- g + .is_vlabel(po$elabels, 
-                        data = data.frame(x = (xa + xb) / 2, y = 2.8 + 0.15 * abs(xb - xa) + 0.1 + 0.1, label = lab(lay$links$sim[k])),
-                        ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0, label.padding = grid::unit(0.08, "lines"))
-                }
-            }
-            # second-order factor
-            if (!is.null(lay$top)) {
-                e <- .is_ellipse(lay$top$node$x, lay$top$node$y, lay$top$node$rx, lay$top$node$ry)
-                g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20") +
-                    ggplot2::geom_text(data = data.frame(x = lay$top$node$x, y = lay$top$node$y, label = .("Second order")),
-                                       ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06, colour = po$lcol) +
-                    ggplot2::geom_segment(data = lay$top$edges[!is.na(lay$top$edges$label), , drop = FALSE],
-                                          ggplot2::aes(x = x, y = y, xend = xend, yend = yend, colour = label, linewidth = label),
-                                          arrow = grid::arrow(length = grid::unit(0.09, "inches")))
-                te <- lay$top$edges[!is.na(lay$top$edges$label), , drop = FALSE]
-                if (nrow(te) > 0)
-                    g <- g + .is_vlabel(po$elabels, 
-                        data = data.frame(x = te$x + 0.5 * (te$xend - te$x), y = te$y + 0.5 * (te$yend - te$y), label = lab(te$label)),
-                        ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0, label.padding = grid::unit(0.08, "lines"))
-            }
-            many <- if (nrow(lay$arcs) < n_pass)
-                        sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$arcs), n_pass)
-                    else if (n_pass > 25)
-                        .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.")
-                    else ""
-            caption <- paste(strwrap(paste(.("Arrows from a factor: mean cosine of the item with the other items (of its factor or of the scale, as chosen). Arcs: cosine of the pairs at or above the cutoff. Thicker and darker lines = closer in meaning. Similarity of the wording, not a fitted model."), many), width = 120), collapse = "\n")
-            g <- g + ggtheme +
-                ggplot2::scale_colour_gradient(low = "grey75", high = hi, limits = lims,
-                                               name = if (nzchar(po$ltitle)) po$ltitle else .("Cosine")) +
-                ggplot2::scale_linewidth(range = c(0.4, po$esize), limits = lims, guide = "none") +
-                .is_legend_theme(po) +
-                ggplot2::labs(x = NULL, y = NULL, caption = caption, title = if (nzchar(po$title)) po$title) +
-                ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
-                               axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
-                               plot.caption = ggplot2::element_text(hjust = 0, size = 8))
-            print(g)
             TRUE
         },
 

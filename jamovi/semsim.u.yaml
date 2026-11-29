@@ -121,6 +121,9 @@ children:
           - type: CheckBox
             name: showFittedDiagram
           - type: CheckBox
+            name: secondOrder
+            enable: (showFittedDiagram)
+          - type: CheckBox
             name: showSimResidual
           - type: ComboBox
             name: itemScale
@@ -221,14 +224,6 @@ children:
             name: showModelsInfo
           - type: CheckBox
             name: showModelScatter
-          - type: CheckBox
-            name: showDiagram
-          - type: CheckBox
-            name: secondOrder
-            enable: (showDiagram)
-          - type: ComboBox
-            name: diagramReference
-            enable: (showDiagram)
           - type: CheckBox
             name: showNetwork
           - type: ComboBox

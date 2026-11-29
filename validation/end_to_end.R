@@ -69,7 +69,7 @@ run_analysis <- function(second) {
         allowDownload = TRUE, run = TRUE, groupVar = "sex",
         cutoffType = "cosine", cutoffValue = 0.88,
         showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
-        showModelScatter = TRUE, showDiagram = TRUE, showNetwork = TRUE, networkScope = "both",
+        showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both",
         secondOrder = second, showGuides = TRUE, showChoicesGuide = TRUE, residualCut = 0.05)
     analysis <- ns$semsimClass$new(options = options, data = responses)
     analysis$run()
@@ -105,7 +105,6 @@ draw <- function(label, fun, image) {
 }
 draw("heat map", private$.heatmap, res$heatmap)
 draw("dendrogram", private$.dendrogram, res$dendrogram)
-draw("semantic diagram", private$.semdiagram, res$semDiagram)
 draw("network of all the items", private$.semnetwork, res$semNetwork)
 draw("network of one factor", private$.semnetwork, res$semNetworkFactors$get(key = "Hope"))
 draw("diagram of the factor model", private$.cfadiagram, res$cfaDiagram)

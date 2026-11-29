@@ -199,7 +199,6 @@
         within  = .("How to read the comparison within and between factors"),
         groups  = .("How to read the groups of items connected at the cutoff"),
         compare = .("How to read the comparison between models"),
-        diagram = .("How to read the semantic diagram"),
         network = .("How to read the network of the items"),
         fitted = .("How to read the diagram of the factor model"),
         scatter = .("How to read the plot of similarity and residuals"),
@@ -276,13 +275,6 @@
             .("The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the colour is the factor you gave the item. Items of one colour that form a clump are worded alike; a node of one colour sitting inside the clump of another is worded like the other factor."),
             .("With two or more factors you can draw one network with all the items, one network for each factor, or both; a factor needs at least three items to have a network of its own. The network of a factor shows how its items are arranged among themselves, with the same cutoff, so an item that sits far from the others in its factor network is worded differently from them."),
             .("Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.")
-        ),
-        diagram = c(
-            .("What the diagram shows: the factors you defined, drawn as in the path diagram of a factor model (factors as ellipses, items as rectangles under their factor; Kline, 2016; see references), but with the similarity of the wording instead of estimated coefficients. It is a map of the wording, not a fitted model."),
-            .("The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor (or with all the other items of the scale, if you chose that): a high value means the item is worded like them, a low one that it stands apart from them. The thicker and darker an arrow or an arc, the closer in meaning. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning."),
-            .("Between the factors, the double arrow carries the mean cosine between the items of both factors, which says how close their wordings are. With the second-order factor the factors hang from it, as in a higher-order model, and each arrow carries the mean cosine of the factor with the items of the other factors; in that case the arrows between factors are left out, as in a path diagram."),
-            .("Common misreading: the numbers are cosines, not loadings or correlations. A factor whose items are worded alike is not evidence that the factor exists, and a second-order factor drawn here does not mean that a second-order model fits your data: for that, use the residual correlations and the fit of the factor model."),
-            .("A factor with a single item has no arrow, because there is no other item to compare it with.")
         ),
         residuals = c(
             .("What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model; the second, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged; the third lists the pairs with the highest residual correlation."),
