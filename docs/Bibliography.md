@@ -7,6 +7,13 @@ the native jamovi citations (`refs:` in `jamovi/semsim.r.yaml`, defined in
 Crossref, the ACL Anthology, arXiv or CRAN; check it again before a release
 (DEVELOPER_GUIDE.md §16). `edgemodelr` must be cited from `citation("edgemodelr")`.
 
+Four entries have no DOI or are books or reports that Crossref does not describe
+(Holm 1979, Mantel 1967, Kline 2016, Zumbo 1999). Their authors, title, publisher,
+volume and pages were checked on 29 November 2026 against library catalogues, JSTOR and
+the page of the author (Zumbo), not against the originals. The statements that the
+texts attribute to them (for example the .10 limit for residual correlations in Kline)
+still have to be checked in the books themselves.
+
 ## Embedding models in the catalog
 
 - Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024).
