@@ -108,15 +108,25 @@ const css = `
 }
 `;
 
-let editor = null;
-
 let node = document.createElement('style');
 node.innerHTML = css;
 document.body.appendChild(node);
 
-// Press the "Activate calculations" button of the analysis.
-// ES: Pulsar el botón «Activar cálculos» del análisis.
-// (defined below, after the option helpers)
+// -----------------------------------------------------------------------------
+// One editor is shared by all the analyses of the session, and jamovi hands the
+// options of each analysis to the `update` event (with the id of the analysis),
+// not to `loaded`: reading the option in `loaded` finds it empty when a saved
+// file is opened. So every analysis keeps its own Ace edit session, created in
+// `update` from the saved text, and the option is written through the `ui` of the
+// analysis that is on screen. The pattern is the one of the R editor of jamovi.
+//
+// ES: Un solo editor lo comparten todos los análisis de la sesión, y jamovi
+// entrega las opciones de cada análisis al evento `update` (con el id del
+// análisis), no a `loaded`: leer la opción en `loaded` la encuentra vacía al abrir
+// un archivo guardado. Por eso cada análisis tiene su propia sesión de edición de
+// Ace, creada en `update` desde el texto guardado, y la opción se escribe con el
+// `ui` del análisis que está en pantalla. El patrón es el del editor de R de jamovi.
+// -----------------------------------------------------------------------------
 
 // Read and write the option that stores the text. A failure here must never
 // break the loading of the analysis' interface.
@@ -135,13 +145,16 @@ const readOption = function(ui) {
 
 const writeOption = function(ui, text) {
     try {
-        ui.itemsText.setValue(text);
+        if (ui.itemsText.value() !== text)
+            ui.itemsText.setValue(text);
     }
     catch (e) {
         console.error('ItemSemanticLab editor: could not write the option', e);
     }
 };
 
+// Press the "Activate calculations" button of the analysis.
+// ES: Pulsar el botón «Activar cálculos» del análisis.
 const runCalculations = function(ui) {
     try {
         if (ui.run === undefined || ui.run.el === undefined)
@@ -155,18 +168,40 @@ const runCalculations = function(ui) {
 };
 
 // Run a handler so that an error is reported in the console instead of
-// breaking the whole interface.
+// breaking the whole interface. `this` is the shared context of the events.
 // ES: Ejecutar un manejador de modo que un error se informe en la consola en
-// lugar de romper toda la interfaz.
+// lugar de romper toda la interfaz. `this` es el contexto compartido de los eventos.
 const safely = function(name, handler) {
-    return function(ui) {
+    return function(...args) {
         try {
-            handler(ui);
+            return handler.apply(this, args);
         }
         catch (e) {
             console.error('ItemSemanticLab editor (' + name + ')', e);
         }
     };
+};
+
+// Show the text of the analysis `id` in the editor.
+// ES: Mostrar en el editor el texto del análisis `id`.
+const showSession = function(context, ui, id) {
+    context.ui = ui;
+    if (context.editor === undefined || context.editor === null)
+        return;
+    if (context.sessions === undefined)
+        context.sessions = {};
+    let session = context.sessions[id];
+    if (session === undefined) {
+        session = ace.createEditSession(readOption(ui), 'ace/mode/text');
+        session.setUseWrapMode(true);
+        context.sessions[id] = session;
+    }
+    else if (session.getValue() !== readOption(ui) && !context.editor.isFocused()) {
+        session.setValue(readOption(ui));
+    }
+    context.editor.setSession(session);
+    context.editor.resize();
+    context.togglePlaceholder();
 };
 
 const events = {
@@ -193,9 +228,10 @@ const events = {
         $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
 
         $contents.querySelector('.isl-run').addEventListener('click', () => {
-            if (editor !== null)
-                writeOption(ui, editor.getValue());
-            runCalculations(ui);
+            if (this.editor !== undefined && this.editor !== null && this.ui !== undefined) {
+                writeOption(this.ui, this.editor.getValue());
+                runCalculations(this.ui);
+            }
         });
     }),
 
@@ -204,35 +240,48 @@ const events = {
         let $contents = ui.itemsEditor.el;
         let $placeholder = $contents.querySelector('.isl-placeholder');
 
-        editor = ace.edit($contents.querySelector('.isl-editor'));
-        editor.$blockScrolling = Infinity;   // disable a warning
-        editor.getSession().setMode('ace/mode/text');
-        editor.getSession().setUseWrapMode(true);
-        editor.setShowPrintMargin(false);
-        editor.setHighlightActiveLine(false);
+        this.ui = ui;
+        this.sessions = {};
+        this.editor = ace.edit($contents.querySelector('.isl-editor'));
+        this.editor.$blockScrolling = Infinity;   // disable a warning
+        this.editor.getSession().setMode('ace/mode/text');
+        this.editor.getSession().setUseWrapMode(true);
+        this.editor.setShowPrintMargin(false);
+        this.editor.setHighlightActiveLine(false);
 
-        editor.setValue(readOption(ui), -1);
-
-        let togglePlaceholder = () => {
-            $placeholder.style.display = editor.getValue().length === 0 ? 'block' : 'none';
+        this.togglePlaceholder = () => {
+            $placeholder.style.display = this.editor.getValue().length === 0 ? 'block' : 'none';
         };
-        togglePlaceholder();
-        editor.on('change', togglePlaceholder);
+        this.editor.on('change', this.togglePlaceholder);
+        this.editor.on('changeSession', this.togglePlaceholder);
 
-        editor.on('blur', () => {
-            writeOption(ui, editor.getValue());
+        this.editor.on('blur', () => {
+            if (this.ui !== undefined)
+                writeOption(this.ui, this.editor.getValue());
         });
 
-        editor.commands.addCommand({
+        this.editor.commands.addCommand({
             name: 'runCalculations',
             bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Command-Shift-Enter' },
             exec: () => {
-                writeOption(ui, editor.getValue());
-                runCalculations(ui);
+                writeOption(this.ui, this.editor.getValue());
+                runCalculations(this.ui);
             }
         });
 
-        editor.resize();
+        // an `update` that arrived before the editor existed
+        if (this.pending !== undefined)
+            showSession(this, this.pending.ui, this.pending.id);
+        else
+            showSession(this, ui, 'first');
+    }),
+
+    update: safely('update', function(ui, event) {
+        let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
+        if (this.editor === undefined || this.editor === null)
+            this.pending = { ui: ui, id: id };
+        else
+            showSession(this, ui, id);
     })
 };
 

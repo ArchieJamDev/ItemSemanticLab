@@ -5,6 +5,7 @@ stage: 0
 compilerMode: tame
 events:
   loaded: ./items-editor::loaded
+  update: ./items-editor::update
 children:
   - type: CollapseBox
     label: Semantic model
