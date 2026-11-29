@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.0.2
+# ItemSemanticLab 1.0.2 (released 2026-11-29, DOI 10.5281/zenodo.24657330)
 
 Housekeeping for the jamovi Library, after checking the repository against what jamovi's
 audits asked of MokkenLab and EGAnetLab. The results are the same as in 1.0.1 and no option
