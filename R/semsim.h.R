@@ -286,8 +286,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="instructions",
-                title="Before you start",
-                content="<p><b>The models run on your own computer.</b> The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed.</p> <ul> <li>The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.</li> <li>The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.</li> <li>You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.</li> <li><b>This module cannot be used in the cloud</b> (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.</li> </ul> <p>To continue: choose the model, tick &ldquo;Allow downloading the model&rdquo;, wait until the status says &ldquo;In cache&rdquo;, put the item texts in &ldquo;Data&rdquo; and press &ldquo;Activate calculations&rdquo;.</p>\n"))
+                title="Before you start"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="modelInfo",

@@ -54,6 +54,22 @@
 
 # Description of the chosen model, from the facts of the catalog only.
 # ES: Descripción del modelo elegido, solo con los datos del catálogo.
+.is_instructions_html <- function(.) {
+    li <- function(x) paste0("<li>", x, "</li>")
+    paste0(
+        "<p><b>", .("The models run on your own computer."), "</b> ",
+        .("The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed."),
+        "</p>\n<ul>\n",
+        li(.("The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.")), "\n",
+        li(.("The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.")), "\n",
+        li(.("You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.")), "\n",
+        li(paste0("<b>", .("This module cannot be used in the cloud"), "</b> ",
+                  .("(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer."))), "\n",
+        "</ul>\n<p>",
+        .("To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\"."),
+        "</p>\n")
+}
+
 .is_model_info_html <- function(model, .) {
     esc <- .is_html_escape
     prefix <- if (nzchar(model$prefix)) esc(model$prefix) else .("none")

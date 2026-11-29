@@ -262,6 +262,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model)
+            self$results$instructions$setContent(.is_instructions_html(.))
             self$results$modelInfo$setContent(.is_model_info_html(model, .))
             private$.setGuides(lang)
 

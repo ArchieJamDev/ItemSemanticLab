@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.": [
+                "(jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
+            ],
             "(none)": [
                 "(ninguno)"
             ],
@@ -19,9 +22,6 @@
             ],
             "%d pairs are both similar in wording and have a residual correlation of at least %.2f: %s.": [
                 "%d pares son a la vez similares en redacción y tienen una correlación residual de al menos %.2f: %s."
-            ],
-            "<p><b>The models run on your own computer.</b> The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed.</p> <ul> <li>The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.</li> <li>The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.</li> <li>You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.</li> <li><b>This module cannot be used in the cloud</b> (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.</li> </ul> <p>To continue: choose the model, tick &ldquo;Allow downloading the model&rdquo;, wait until the status says &ldquo;In cache&rdquo;, put the item texts in &ldquo;Data&rdquo; and press &ldquo;Activate calculations&rdquo;.</p>": [
-                "<p><b>Los modelos se ejecutan en tu propia computadora.</b> El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora y no hace falta ninguna cuenta ni clave de API.</p> <ul> <li>El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión.</li> <li>El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica.</li> <li>Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que indica la tabla de estado.</li> <li><b>Este módulo no se puede usar en la nube</b> (jamovi cloud ni versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora.</li> </ul> <p>Para continuar: elige el modelo, marca &ldquo;Permitir descargar el modelo&rdquo;, espera a que el estado diga &ldquo;En caché&rdquo;, pon los textos de los ítems en &ldquo;Datos&rdquo; y pulsa &ldquo;Activar cálculos&rdquo;.</p>"
             ],
             "A .part file from an earlier incomplete download was found (%s).": [
                 "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
@@ -689,6 +689,9 @@
             "The cached model could not be deleted (is it in use?).": [
                 "No se pudo borrar el modelo en caché (¿está en uso?)."
             ],
+            "The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.": [
+                "El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica."
+            ],
             "The comparison model %s is not available: %s": [
                 "El modelo de comparación %s no está disponible: %s"
             ],
@@ -709,6 +712,9 @@
             ],
             "The data of the items could not be read.": [
                 "No se pudieron leer los datos de los ítems."
+            ],
+            "The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.": [
+                "El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión."
             ],
             "The downloaded file could not be renamed.": [
                 "No se pudo renombrar el archivo descargado."
@@ -745,6 +751,12 @@
             ],
             "The model is ready. Press \"Activate calculations\" to calculate.": [
                 "El modelo está listo. Pulsa «Activar cálculos» para calcular."
+            ],
+            "The model you choose is downloaded once to a folder of your computer (shown below) and is used offline afterwards. The texts of your items never leave your computer, and no account or API key is needed.": [
+                "El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora, y no se necesita cuenta ni clave de API."
+            ],
+            "The models run on your own computer.": [
+                "Los modelos se ejecutan en tu propia computadora."
             ],
             "The module adds before each item the prefix that this model was trained with (for the multilingual-e5 models it is 'query: ' (Wang et al., 2024; see references); the other models need none). Leave the box empty unless you know that another prefix suits your texts.": [
                 "El módulo añade antes de cada ítem el prefijo con el que se entrenó este modelo (en los modelos multilingual-e5 es 'query: ' (Wang et al., 2024; ver referencias); los demás modelos no lo necesitan). Deja la caja vacía salvo que sepas que otro prefijo conviene a tus textos."
@@ -802,6 +814,12 @@
             ],
             "This model is not hosted yet.": [
                 "Este modelo aún no está alojado."
+            ],
+            "This module cannot be used in the cloud": [
+                "Este módulo no se puede usar en la nube"
+            ],
+            "To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\".": [
+                "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
             ],
             "To download again, also tick \"Allow downloading the model\".": [
                 "Para volver a descargar, marca también «Permitir descargar el modelo»."
@@ -937,6 +955,9 @@
             ],
             "Yes": [
                 "Sí"
+            ],
+            "You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.": [
+                "Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que se muestra en la tabla de estado."
             ],
             "You set your own prefix, which the module adds before each item instead of the one of the model. A model trained with a prefix, such as the e5 models, gives worse results without it.": [
                 "Fijaste tu propio prefijo, que el módulo añade antes de cada ítem en lugar del del modelo. Un modelo entrenado con prefijo, como los e5, da peores resultados sin él."

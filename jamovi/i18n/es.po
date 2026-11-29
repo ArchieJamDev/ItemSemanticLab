@@ -7,6 +7,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "Language: es\n"
 
+#: R/texts.R
+msgid ""
+"(jamovi cloud or hosted versions): it needs the desktop version of jamovi, "
+"because the model is downloaded and run on the same computer."
+msgstr "(jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
+
 #: R/semsim.b.R
 msgid "(none)"
 msgstr "(ninguno)"
@@ -32,43 +38,6 @@ msgid ""
 msgstr ""
 "%d pares son a la vez similares en redacción y tienen una correlación "
 "residual de al menos %.2f: %s."
-
-#: semsim/results/instructions.content
-msgid ""
-"<p><b>The models run on your own computer.</b> The model you choose is "
-"downloaded once to a folder of your computer (shown below) and is used "
-"offline afterwards. The texts of your items never leave your computer, and "
-"no account or API key is needed.</p> <ul> <li>The download time depends on "
-"the size of the model (from about 126 MB to 605 MB) and on your "
-"connection.</li> <li>The calculation time depends on the size of the model "
-"and on the characteristics of your computer (processor and memory). The "
-"module calculates with the processor, without a graphics card.</li> <li>You "
-"need free disk space for the model. To free it, delete the model file in the "
-"folder shown in the status table.</li> <li><b>This module cannot be used in "
-"the cloud</b> (jamovi cloud or hosted versions): it needs the desktop "
-"version of jamovi, because the model is downloaded and run on the same "
-"computer.</li> </ul> <p>To continue: choose the model, tick &ldquo;Allow "
-"downloading the model&rdquo;, wait until the status says &ldquo;In "
-"cache&rdquo;, put the item texts in &ldquo;Data&rdquo; and press "
-"&ldquo;Activate calculations&rdquo;.</p>"
-msgstr ""
-"<p><b>Los modelos se ejecutan en tu propia computadora.</b> El modelo que "
-"elijas se descarga una sola vez a una carpeta de tu computadora (se muestra "
-"abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de "
-"tu computadora y no hace falta ninguna cuenta ni clave de API.</p> <ul> "
-"<li>El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a "
-"605 MB) y de tu conexión.</li> <li>El tiempo de cálculo depende del tamaño "
-"del modelo y de las características de tu computadora (procesador y "
-"memoria). El módulo calcula con el procesador, sin tarjeta gráfica.</li> "
-"<li>Necesitas espacio libre en disco para el modelo. Para liberarlo, borra "
-"el archivo del modelo en la carpeta que indica la tabla de estado.</li> "
-"<li><b>Este módulo no se puede usar en la nube</b> (jamovi cloud ni "
-"versiones alojadas): necesita la versión de escritorio de jamovi, porque el "
-"modelo se descarga y se ejecuta en la misma computadora.</li> </ul> <p>Para "
-"continuar: elige el modelo, marca &ldquo;Permitir descargar el "
-"modelo&rdquo;, espera a que el estado diga &ldquo;En caché&rdquo;, pon los "
-"textos de los ítems en &ldquo;Datos&rdquo; y pulsa &ldquo;Activar "
-"cálculos&rdquo;.</p>"
 
 #: R/shared-helpers.R
 msgid "A .part file from an earlier incomplete download was found (%s)."
@@ -1323,6 +1292,13 @@ msgstr "Prefijo del texto: %s."
 msgid "The cached model could not be deleted (is it in use?)."
 msgstr "No se pudo borrar el modelo en caché (¿está en uso?)."
 
+#: R/texts.R
+msgid ""
+"The calculation time depends on the size of the model and on the "
+"characteristics of your computer (processor and memory). The module "
+"calculates with the processor, without a graphics card."
+msgstr "El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica."
+
 #: R/semsim.b.R
 msgid "The comparison model %s is not available: %s"
 msgstr "El modelo de comparación %s no está disponible: %s"
@@ -1376,6 +1352,12 @@ msgstr ""
 #: R/semsim.b.R
 msgid "The data of the items could not be read."
 msgstr "No se pudieron leer los datos de los ítems."
+
+#: R/texts.R
+msgid ""
+"The download time depends on the size of the model (from about 126 MB to 605 "
+"MB) and on your connection."
+msgstr "El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión."
 
 #: R/texts.R
 msgid "The downloaded file could not be renamed."
@@ -1476,6 +1458,17 @@ msgstr ""
 #: R/semsim.b.R
 msgid "The model is ready. Press \"Activate calculations\" to calculate."
 msgstr "El modelo está listo. Pulsa «Activar cálculos» para calcular."
+
+#: R/texts.R
+msgid ""
+"The model you choose is downloaded once to a folder of your computer (shown "
+"below) and is used offline afterwards. The texts of your items never leave "
+"your computer, and no account or API key is needed."
+msgstr "El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora, y no se necesita cuenta ni clave de API."
+
+#: R/texts.R
+msgid "The models run on your own computer."
+msgstr "Los modelos se ejecutan en tu propia computadora."
 
 #: R/texts.R
 msgid ""
@@ -1607,6 +1600,17 @@ msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems."
 #: R/texts.R
 msgid "This model is not hosted yet."
 msgstr "Este modelo aún no está alojado."
+
+#: R/texts.R
+msgid "This module cannot be used in the cloud"
+msgstr "Este módulo no se puede usar en la nube"
+
+#: R/texts.R
+msgid ""
+"To continue: choose the model, tick \"Allow downloading the model\", wait "
+"until the status says \"In cache\", put the item texts in \"Data\" and press "
+"\"Activate calculations\"."
+msgstr "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
 
 #: R/texts.R
 msgid "To download again, also tick \"Allow downloading the model\"."
@@ -2071,6 +2075,12 @@ msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «nombre:
 #: R/semsim.b.R
 msgid "Yes"
 msgstr "Sí"
+
+#: R/texts.R
+msgid ""
+"You need free disk space for the model. To free it, delete the model file in "
+"the folder shown in the status table."
+msgstr "Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que se muestra en la tabla de estado."
 
 #: R/texts.R
 msgid ""
