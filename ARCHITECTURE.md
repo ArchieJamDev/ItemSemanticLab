@@ -185,11 +185,11 @@ ItemSemanticLab/
 
 ├── jamovi/
 
-│   └── assets/
+│   └── icons/
 
 ├── inst/
 
-│   └── assets/
+│   └── i18n/
 
 ├── data/
 
@@ -237,12 +237,14 @@ not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
 
-Defines analysis options and user interfaces. Also holds `jamovi/assets/`
-(the module's own icon) and `jamovi/icons/` (the menu icon).
+Defines analysis options and user interfaces. Also holds the ribbon icon,
+`jamovi/icons/itemsemanticlab.svg`, which `menuIcons:` in `0000.yaml` maps to the
+*Item Semantic Lab* menu group; it is the module's only icon route (jamovi does not
+read an `icon:` key), and the translations in `jamovi/i18n/`.
 
 ### inst/
 
-Package-installed resources: the plain-text `CITATION` file and `inst/models.csv`,
+Package-installed resources: the translations (`inst/i18n/`), the plain-text `CITATION` file and `inst/models.csv`,
 the catalog of embedding models (origin, commit, file, size, SHA-256, licence,
 prefix, dimension, download URL) that feeds the model list and the description
 of the chosen model.

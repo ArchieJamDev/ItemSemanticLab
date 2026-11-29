@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/status-in%20development-E6AC40" alt="Status: in development">
+  <img src="https://img.shields.io/badge/version-1.0.1-E6AC40" alt="Version 1.0.1">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -16,14 +16,16 @@ residual correlations of a confirmatory factor analysis (local dependence) and t
 differential item functioning (DIF).
 
 > **Version 1.0.1.** Semantic similarity of the items of a scale with local embedding
-> models, comparison between two models, and the link with the answers (residual
-> correlations of a factor model and DIF). The design is in
-> [`docs/DESIGN.md`](docs/DESIGN.md).
+> models, comparison between two models (or your own model file), an optional semantic
+> factor analysis, and the link with the answers (residual correlations of a factor
+> model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
+> [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
 
 - [Why ItemSemanticLab?](#why-itemsemanticlab)
-- [Planned analyses](#planned-analyses)
+- [What it does](#what-it-does)
+- [Install](#install)
 - [Local models](#local-models)
 - [Example datasets](#example-datasets)
 - [For developers](#for-developers)
@@ -42,17 +44,38 @@ similarity of every pair of items next to the residual correlations of the CFA
 other items of the scale. Comparing two language versions of a scale is a
 secondary use of the same similarity.
 
-## Planned analyses
+## What it does
 
-- **Semantic similarity within a scale (the main analysis):** item × item matrix,
-  heat map and most similar pairs.
-- **Psychometric link:** residual correlations of a CFA (lavaan) and DIF compared
-  with the semantic similarity between the items of the scale.
-- **Between language versions (secondary):** similarity between two versions of the
-  same items, and of each item with its translation.
+- **Similarity of the wording (the main analysis):** cosine matrix between the items,
+  heat map, most similar pairs with their shared words, summary and atypical items,
+  groups of items connected at a cutoff you set, and a dendrogram.
+- **Dimensional structure:** similarity within and between factors, with a permutation test.
+- **Comparison of two models:** agreement of the order of the pairs and of each item; one
+  of the two can be a model file of your own (`.gguf`).
+- **Link with the answers:** residual correlations of a lavaan factor model against the
+  similarity (Mantel-type permutation test), candidates for local dependence, and DIF by group.
+- **Semantic factor analysis (optional):** an exploratory factor analysis of the cosine
+  matrix with psych, compared with the factors you defined.
+- **Graphics:** network of the items, diagram of the fitted factor model with residuals
+  coloured by similarity, and two scatter plots, all customisable in Plot Options.
+- **Between language versions (secondary):** the same similarity between two versions of
+  the same items.
 
-Every result comes with a plain-language interpretation, in the language of
+Every result comes with a plain-language interpretation, a guide to read it, key findings,
+references and a reproducibility record with the equivalent R code, in the language of
 jamovi's interface (English and Spanish).
+
+## Install
+
+Download `ItemSemanticLab_<version>_windows.jmo` from the
+[releases](https://github.com/ArchieJamDev/ItemSemanticLab/releases) and open it from jamovi
+(Modules > jamovi library > Install from file). It needs the desktop version of jamovi 2.7 or
+later. The first time you choose a model of the list, tick "Allow downloading the model": the
+models are hosted at
+[ItemSemanticLab-models](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0)
+and are checked with their SHA-256. There is no `.jmo` for macOS or Linux yet: on those
+systems the module installs as an R package and passes its tests, but its installation inside
+jamovi has not been tested.
 
 ## Local models
 
@@ -69,6 +92,9 @@ version of jamovi: it **cannot be used in the cloud**.
 | paraphrase-multilingual-MiniLM-L12-v2 | 126 MB | Apache-2.0 |
 | LaBSE | 489 MB | Apache-2.0 |
 | bge-m3 | 605 MB | MIT |
+
+You can also use a model file of your own: choose "Your own model (.gguf file)" and write the
+full path of the file. The module does not verify it and shows warnings.
 
 ## Example datasets
 
@@ -126,4 +152,6 @@ tu propia computadora, y la relaciona con las correlaciones residuales de un
 análisis factorial confirmatorio (dependencia local) y con el funcionamiento
 diferencial de los ítems. Los modelos se descargan una sola vez a tu
 computadora (de 126 MB a 605 MB); ningún texto sale de tu equipo y el módulo no
-funciona en la nube. Está en desarrollo: el diseño está en `docs/DESIGN.md`.
+funciona en la nube. Incluye comparación entre dos modelos (o un archivo de modelo propio), un
+análisis factorial semántico opcional y textos de interpretación en español e inglés. Las novedades
+están en `NEWS.md` y el diseño en `docs/DESIGN.md`.

@@ -72,7 +72,7 @@
 # residuales, índices de ajuste, n y número de factores. Falla con un mensaje
 # que dice por qué.
 # -----------------------------------------------------------------------------
-.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE) {
+.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE, checkpoint = function() NULL) {
     if (!requireNamespace("lavaan", quietly = TRUE))
         stop("The package lavaan is not installed.", call. = FALSE)
     k <- length(labels)
@@ -97,6 +97,7 @@
     for (nm in names(d))
         d[[nm]] <- if (ordinal) ordered(d[[nm]]) else as.numeric(d[[nm]])
     warns <- character()
+    checkpoint()
     fit <- withCallingHandlers(
         tryCatch(
             if (ordinal) lavaan::cfa(model, data = d, ordered = names(d), estimator = "WLSMV", std.lv = TRUE)
@@ -106,6 +107,7 @@
             warns <<- c(warns, conditionMessage(w))
             invokeRestart("muffleWarning")
         })
+    checkpoint()
     if (!isTRUE(lavaan::lavInspect(fit, "converged")))
         stop("The factor model did not converge.", call. = FALSE)
     # Every call that works on the fitted model can warn: all the warnings are kept.
@@ -165,7 +167,7 @@
 # «mayor») en el que se barajan los ÍTEMS (filas y columnas de una matriz a la
 # vez), porque los pares comparten ítems y no son independientes.
 # -----------------------------------------------------------------------------
-.is_mantel <- function(S, R, seed = 1234, nperm = 2000) {
+.is_mantel <- function(S, R, seed = 1234, nperm = 2000, checkpoint = function() NULL) {
     keep <- which(rowSums(!is.na(R)) > 0)
     S <- S[keep, keep, drop = FALSE]; R <- R[keep, keep, drop = FALSE]
     n <- nrow(S)
@@ -174,7 +176,7 @@
         return(NULL)
     rho_of <- function(Rm) suppressWarnings(stats::cor(S[lo], Rm[lo], method = "spearman"))
     observed <- rho_of(R)
-    perm <- .is_with_seed(seed, replicate(nperm, { p <- sample(n); rho_of(R[p, p]) }))
+    perm <- .is_with_seed(seed, .is_permute(nperm, function() { p <- sample(n); rho_of(R[p, p]) }, checkpoint))
     perm <- perm[!is.na(perm)]
     list(rho = observed, p = (1 + sum(perm >= observed - 1e-12)) / (length(perm) + 1),
          n_pairs = sum(lo), n_items = n)
@@ -202,7 +204,7 @@
 # uniforme y global. El tamaño del efecto es el aumento de R² de Nagelkerke
 # (Jodoin y Gierl, 2001). Los valores p se ajustan con Holm entre ítems.
 # -----------------------------------------------------------------------------
-.is_dif <- function(data, group, labels) {
+.is_dif <- function(data, group, labels, checkpoint = function() NULL) {
     ok <- stats::complete.cases(data) & !is.na(group)
     d <- data[ok, , drop = FALSE]
     g <- droplevels(factor(group[ok]))
@@ -216,6 +218,7 @@
         cs / (1 - exp((2 / n) * ll0))
     }
     for (i in seq_len(k)) {
+        checkpoint()
         y <- ordered(d[[i]])
         rest <- rowSums(d[, -i, drop = FALSE])
         m <- data.frame(y = y, t = as.numeric(scale(rest)), g = g)
@@ -234,7 +237,7 @@
             df <- length(coef(f3)) - length(coef(f1))
             c(chi2 = chi2, df = df, p = stats::pchisq(chi2, df, lower.tail = FALSE),
               dr2 = nagelkerke(ll(f0), ll(f3), n) - nagelkerke(ll(f0), ll(f1), n))
-        }, error = function(e) NULL)
+        }, error = function(e) { .is_keep_restart(e); NULL })
         if (!is.null(r)) {
             out$chi2[i] <- r[["chi2"]]; out$df[i] <- r[["df"]]; out$p[i] <- r[["p"]]
             out$delta_r2[i] <- r[["dr2"]]

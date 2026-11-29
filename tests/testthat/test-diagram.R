@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# ItemSemanticLab - tests of the geometry of the semantic diagram.
+# ItemSemanticLab - tests of the geometry of the diagrams.
 # ES: Pruebas de la geometría del diagrama semántico.
 # -----------------------------------------------------------------------------
 

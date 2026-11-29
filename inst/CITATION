@@ -1,10 +1,24 @@
+# R provides `meta` (the parsed DESCRIPTION) when it reads this file, so the
+# version always matches the installed package. The DOI is Zenodo's concept
+# DOI: it covers all versions and resolves to the latest one.
+# ES: R entrega `meta` (el DESCRIPTION leído) al leer este archivo, así que la
+# versión siempre coincide con el paquete instalado. El DOI es el DOI de concepto
+# de Zenodo: cubre todas las versiones y lleva a la última.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+doi <- "10.5281/zenodo.24652634"
+
 bibentry(
     bibtype = "Manual",
-    title = "ItemSemanticLab",
-    author = person("A.", "Chacon"),
+    title = "ItemSemanticLab: A jamovi Module for the Semantic Similarity of Scale Items",
+    author = person("Arquímedes De León", "Chacón Chacón"),
     year = "2026",
-    note = "Version 1.0.1 [jamovi module]. Zenodo",
-    doi = "10.5281/zenodo.24656417",
-    url = "https://doi.org/10.5281/zenodo.24656417",
-    textVersion = "Chacon, A. (2026). ItemSemanticLab (Version 1.0.1) [jamovi module]. Zenodo. https://doi.org/10.5281/zenodo.24656417"
+    note = paste0("Version ", version, " [jamovi module]"),
+    publisher = "Zenodo",
+    doi = doi,
+    url = "https://github.com/ArchieJamDev/ItemSemanticLab",
+    textVersion = paste0(
+        "Chacón Chacón, A. D. L. (2026). ItemSemanticLab: A jamovi Module for the ",
+        "Semantic Similarity of Scale Items (Version ", version,
+        ") [Computer software]. Zenodo. https://doi.org/", doi
+    )
 )

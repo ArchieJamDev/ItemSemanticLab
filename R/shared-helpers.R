@@ -134,6 +134,31 @@
                              linetype = "dashed", linewidth = 0.6)
     else NULL
 }
+# .is_permute(): the draws of a permutation test, in the same order as replicate() would
+# give them (so the results do not change), calling `checkpoint` every `chunk` draws so that
+# jamovi can stop an out-of-date run. .is_keep_restart(): jamovi's checkpoint stops a run with
+# an error whose code is "restart"; a handler that catches errors must pass it on.
+# ES: .is_permute(): los sorteos de una prueba de permutación, en el mismo orden que daría
+# replicate() (los resultados no cambian), llamando a `checkpoint` cada `chunk` sorteos para
+# que jamovi pueda detener una ejecución desactualizada. .is_keep_restart(): el checkpoint
+# de jamovi detiene la ejecución con un error de código "restart"; un manejador que captura
+# errores debe dejarlo pasar.
+.is_permute <- function(nperm, draw, checkpoint = function() NULL, chunk = 200L) {
+    out <- numeric(nperm)
+    for (i in seq_len(nperm)) {
+        if ((i - 1L) %% chunk == 0L)
+            checkpoint()
+        out[i] <- draw()
+    }
+    out
+}
+
+.is_keep_restart <- function(e) {
+    if (identical(e$code, "restart"))
+        stop(e)
+    invisible(e)
+}
+
 # A theme that removes every axis element of a drawing (network and diagrams, where the
 # coordinates mean nothing). Each variant is blanked on its own: a theme of jamovi that sets
 # `axis.text.x` or `axis.ticks.y` explicitly would otherwise override a blank `axis.text`.

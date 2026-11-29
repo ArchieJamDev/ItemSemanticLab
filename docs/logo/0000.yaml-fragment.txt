@@ -1,5 +1,0 @@
-# Añadir a jamovi/0000.yaml (nivel superior)
-icon: assets/itemsemanticlab-icon.png
-menuIcons:
-  Item Semantic Lab: icons/itemsemanticlab.svg
-# y usar menuGroup: Item Semantic Lab en cada análisis

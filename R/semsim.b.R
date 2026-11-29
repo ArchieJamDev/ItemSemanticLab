@@ -563,7 +563,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.note(.("Own model: the file was not verified by the module."))
                 e <- tryCatch(.is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint()),
                               error = function(e) {
-                                  if (inherits(e, "jmvcoreError") || grepl("restart|interrupt", conditionMessage(e), ignore.case = TRUE)) stop(e)
+                                  .is_keep_restart(e)
                                   jmvcore::reject(sprintf(.("The file could not be used as an embedding model: %s"), conditionMessage(e)), code = "custom_model")
                               })
                 if (!all(is.finite(e$E)) || ncol(e$E) < 2 || all(apply(e$E, 2, stats::sd) < 1e-12))
@@ -680,21 +680,22 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (!is.null(no_data)) {
                     say(tbl, no_data); say(ltbl, no_data); out$failed <- TRUE
                 } else {
-                    fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal")),
-                                    error = function(e) e)
+                    ck <- function() private$.checkpoint()
+                    fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal"), checkpoint = ck),
+                                    error = function(e) { .is_keep_restart(e); e })
                     fit_diag <- fit
                     # The diagram uses a second-order model only when it is asked for.
                     if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
                         fit$factors >= 3)
                         fit_diag <- tryCatch(.is_cfa_residuals(data, labels, factor,
-                                                               ordinal = identical(opt$itemScale, "ordinal"), second = TRUE),
-                                             error = function(e) fit)
+                                                               ordinal = identical(opt$itemScale, "ordinal"), second = TRUE, checkpoint = ck),
+                                             error = function(e) { .is_keep_restart(e); fit })
                     if (inherits(fit, "error")) {
                         msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
                         say(tbl, msg); say(ltbl, msg)
                         out$failed <- TRUE
                     } else {
-                        mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed))
+                        mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed), checkpoint = ck)
                         res <- fit$R[lower.tri(fit$R)]
                         cut <- opt$residualCut
                         sim_thr <- if (!is.na(cutoff)) cutoff else unname(stats::quantile(sims, 0.75))
@@ -750,7 +751,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     if (is.null(grp) || sum(sizes >= 10) < 2) {
                         say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
                     } else {
-                        d <- .is_dif(data, grp, labels)
+                        d <- .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint())
                         msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
                         for (i in seq_len(nrow(d)))
                             tbl$addRow(rowKey = i, values = list(
@@ -810,7 +811,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Similitud media dentro y entre factores, con una prueba de permutación.
         .fillWithinBetween = function(S, factor, .) {
             tbl <- self$results$withinBetween
-            wb <- .is_within_between(S, factor, seed = self$options$seed)
+            wb <- .is_within_between(S, factor, seed = self$options$seed, checkpoint = function() private$.checkpoint())
             if (is.null(wb)) {
                 tbl$addRow(rowKey = 1, values = list(
                     pairs = .("This comparison needs at least two factors, each with items.")))

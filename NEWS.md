@@ -13,6 +13,21 @@ Corrections after an independent review of the 1.0.0 output, and checks of the i
 * A new optional section, Semantic Factor Analysis, runs an exploratory factor analysis of the cosine matrix with the psych package (no responses and no Python): semantic loadings, eigenvalues, fit (KMO, RMSR, variance) and the congruence of Tucker between the semantic factors and the factors you defined. The number of factors is chosen by the user, because the retention rules designed for responses are not reliable with embeddings.
 * A model of your own: the list of models has the option "Your own model (.gguf file)", with a box for the full path of the file and one for its text prefix. The module checks the file, does not download or delete anything, shows a card with warnings (not verified, architectures that may not load, memory, licence), adds a warning to the key findings and writes the path, size and SHA-256 of the file in the technical information.
 * The axes (numbers and ticks) no longer appear in the network and in the diagram of the factor model: with the theme of jamovi they could come back, so every axis element is now removed one by one.
+* **One icon route.** The ribbon icon comes only from `menuIcons:` in `jamovi/0000.yaml`
+  (`jamovi/icons/itemsemanticlab.svg`). The `icon:` key, which jamovi does not read, and
+  the file it pointed to, `jamovi/assets/itemsemanticlab-icon.png`, were removed, so the
+  PNG is no longer packaged into the module. The duplicate `docs/logo/analysis-itemsemanticlab.svg`
+  and the obsolete `docs/logo/0000.yaml-fragment.txt` were removed too, and `R/00jmv.R` is tracked
+  like in the other modules of the suite.
+* **Long calculations yield to jamovi.** The permutation tests (within and between factors,
+  residual link), the factor model and the DIF regressions call jamovi's checkpoint, so a
+  change in the options panel stops an out-of-date run instead of letting it finish; the
+  handlers that turn errors into notices let jamovi's stop request through. The results do
+  not change (the permutation draws come in the same order).
+* The GPL header was added to the files that lacked it (the three `.yaml` of the analysis,
+  `R/sfa.R` and the tests), and the README describes what the module does and how to install it.
+* `citation("ItemSemanticLab")` cites the installed version and the Zenodo DOI of all the
+  versions, with the author as in `DESCRIPTION`.
 * A Method paragraph, ready to copy, is written from what the run did and added to the reproducibility record.
 
 Repository reorganized as a Lab-suite module: the repository root is now the
@@ -71,6 +86,9 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   `docs/logo/` holds the SVG sources and the light and dark README logos.
   `jamovi/0000.yaml` is not in the repository yet: the `icon` and
   `menuIcons` fields to add are in `docs/logo/0000.yaml-fragment.txt`.
+  *Correction (added after 1.0.1): jamovi does not read the `icon:` key, so the PNG
+  never showed in jamovi; the ribbon icon that works is the `menuIcons:` one, and the
+  PNG and the fragment were removed in 1.0.1.*
 
 * Item texts moved to `data/`, and the model conversion and similarity
   scripts to `data-raw/`.

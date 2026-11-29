@@ -1,4 +1,27 @@
 # -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab.
+#
+# ItemSemanticLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ItemSemanticLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ItemSemanticLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 # ItemSemanticLab - tests of the shared helpers.
 # ES: Pruebas de los helpers compartidos.
 #
@@ -176,4 +199,25 @@ test_that("a model file of the user is checked without downloading anything", {
     k1 <- ns$.is_sim_key("a", m, "")
     Sys.sleep(1.1); writeLines("yy", gg)
     expect_false(identical(k1, ns$.is_sim_key("a", ns$.is_model("custom", gg, "query: "), "")))
+})
+
+test_that("the permutation draws equal replicate() and call the checkpoint", {
+    ns <- asNamespace("ItemSemanticLab")
+    set.seed(5); a <- replicate(450, mean(sample(10, 3)))
+    calls <- 0
+    set.seed(5); b <- ns$.is_permute(450, function() mean(sample(10, 3)), function() calls <<- calls + 1)
+    expect_equal(a, b)
+    expect_equal(calls, 3)                      # draws 1, 201 and 401
+})
+
+test_that("a restart request of jamovi is passed on and any other error is not", {
+    ns <- asNamespace("ItemSemanticLab")
+    restart <- structure(class = c("error", "condition"), list(message = "restart", call = NULL, code = "restart"))
+    expect_error(ns$.is_keep_restart(restart), "restart")
+    other <- simpleError("boom")
+    expect_identical(ns$.is_keep_restart(other), other)
+    # inside a tryCatch that turns errors into values, a restart still stops the run
+    res <- tryCatch(tryCatch(stop(restart), error = function(e) { ns$.is_keep_restart(e); "swallowed" }),
+                    error = function(e) "stopped")
+    expect_equal(res, "stopped")
 })

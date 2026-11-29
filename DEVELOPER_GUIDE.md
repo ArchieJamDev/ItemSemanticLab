@@ -120,11 +120,11 @@ ItemSemanticLab/
 
 ├── jamovi/
 
-│   └── assets/
+│   └── icons/
 
 ├── inst/
 
-│   └── assets/
+│   └── i18n/
 
 ├── data/
 
@@ -163,12 +163,13 @@ Statistical algorithms.
 
 **jamovi/**
 
-User interface definitions, plus the module's own icon and bundled example
-dataset under `jamovi/assets/`.
+User interface definitions, plus the ribbon icon `jamovi/icons/itemsemanticlab.svg`
+(declared with `menuIcons:` in `0000.yaml`) and the translations in `jamovi/i18n/`.
 
 **inst/**
 
-Package-installed icons/logos and the plain-text `CITATION` file.
+Package-installed translations (`inst/i18n/`), the catalog of models `inst/models.csv`
+and the plain-text `CITATION` file.
 
 **data/ and data-raw/**
 

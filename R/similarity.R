@@ -197,7 +197,7 @@
 # fuera. Devuelve NULL si no hay dos factores con un par cada uno. La semilla
 # se muestra en la interfaz y el estado aleatorio se restaura.
 # -----------------------------------------------------------------------------
-.is_within_between <- function(S, factor, seed = 1234, nperm = 2000) {
+.is_within_between <- function(S, factor, seed = 1234, nperm = 2000, checkpoint = function() NULL) {
     keep <- which(!is.na(factor))
     if (length(unique(factor[keep])) < 2)
         return(NULL)
@@ -224,7 +224,7 @@
             rm(".Random.seed", envir = globalenv())
     }, add = TRUE)
     set.seed(seed)
-    perm <- replicate(nperm, difference(sample(f)))
+    perm <- .is_permute(nperm, function() difference(sample(f)), checkpoint)
     perm <- perm[!is.na(perm)]
     list(within = mean(sims[same]), between = mean(sims[!same]),
          difference = observed,
