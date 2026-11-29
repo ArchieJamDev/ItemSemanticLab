@@ -85,7 +85,7 @@ items:
           type: text
 
     - name: modelsInfo
-      title: Models of the list and what each is useful for
+      title: Models of the List
       type: Table
       rows: 0
       visible: (showModelsInfo)
@@ -108,7 +108,7 @@ items:
           title: Languages
           type: text
         - name: tokens
-          title: Length recommended by the model card (tokens)
+          title: Recommended length (tokens)
           type: integer
         - name: dim
           title: Vector dimension
@@ -118,9 +118,6 @@ items:
           type: text
         - name: license
           title: Licence
-          type: text
-        - name: use
-          title: What it is useful for
           type: text
 
     - name: guideLink
@@ -168,6 +165,7 @@ items:
         - model
         - prefix
         - itemsText
+        - maxMatrix
       columns:
         - name: item
           title: ""

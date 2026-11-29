@@ -89,6 +89,9 @@ children:
           - type: TextBox
             name: topN
             format: number
+          - type: TextBox
+            name: maxMatrix
+            format: number
           - type: CheckBox
             name: showLink
           - type: ComboBox

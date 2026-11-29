@@ -16,6 +16,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             itemsText = "",
             showLink = TRUE,
             topN = 10,
+            maxMatrix = 30,
             cutoffType = "cosine",
             cutoffValue = 0,
             orderByClusters = TRUE,
@@ -132,6 +133,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=1,
                 max=200,
                 default=10)
+            private$..maxMatrix <- jmvcore::OptionInteger$new(
+                "maxMatrix",
+                maxMatrix,
+                min=2,
+                max=500,
+                default=30)
             private$..cutoffType <- jmvcore::OptionList$new(
                 "cutoffType",
                 cutoffType,
@@ -365,6 +372,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..itemsText)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
+            self$.addOption(private$..maxMatrix)
             self$.addOption(private$..cutoffType)
             self$.addOption(private$..cutoffValue)
             self$.addOption(private$..orderByClusters)
@@ -417,6 +425,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         itemsText = function() private$..itemsText$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
+        maxMatrix = function() private$..maxMatrix$value,
         cutoffType = function() private$..cutoffType$value,
         cutoffValue = function() private$..cutoffValue$value,
         orderByClusters = function() private$..orderByClusters$value,
@@ -468,6 +477,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..itemsText = NA,
         ..showLink = NA,
         ..topN = NA,
+        ..maxMatrix = NA,
         ..cutoffType = NA,
         ..cutoffValue = NA,
         ..orderByClusters = NA,
@@ -647,7 +657,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelsInfo",
-                title="Models of the list and what each is useful for",
+                title="Models of the List",
                 rows=0,
                 visible="(showModelsInfo)",
                 refs=list(
@@ -673,7 +683,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="tokens", 
-                        `title`="Length recommended by the model card (tokens)", 
+                        `title`="Recommended length (tokens)", 
                         `type`="integer"),
                     list(
                         `name`="dim", 
@@ -686,10 +696,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="license", 
                         `title`="Licence", 
-                        `type`="text"),
-                    list(
-                        `name`="use", 
-                        `title`="What it is useful for", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -740,7 +746,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "itemsText"),
+                    "itemsText",
+                    "maxMatrix"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -1488,6 +1495,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param itemsText .
 #' @param showLink .
 #' @param topN .
+#' @param maxMatrix .
 #' @param cutoffType .
 #' @param cutoffValue .
 #' @param orderByClusters .
@@ -1598,6 +1606,7 @@ semsim <- function(
     itemsText = "",
     showLink = TRUE,
     topN = 10,
+    maxMatrix = 30,
     cutoffType = "cosine",
     cutoffValue = 0,
     orderByClusters = TRUE,
@@ -1661,6 +1670,7 @@ semsim <- function(
         itemsText = itemsText,
         showLink = showLink,
         topN = topN,
+        maxMatrix = maxMatrix,
         cutoffType = cutoffType,
         cutoffValue = cutoffValue,
         orderByClusters = orderByClusters,

@@ -123,6 +123,14 @@ options:
       max: 200
       default: 10
 
+    # Largest number of items shown in the matrix table (the other results use all the items).
+    - name: maxMatrix
+      title: Items shown in the matrix table
+      type: Integer
+      min: 2
+      max: 500
+      default: 30
+
     # Cutoff above which a pair is flagged and groups of connected items are formed.
     # The module imposes none: the value 0 means that the user has not set one.
     - name: cutoffType

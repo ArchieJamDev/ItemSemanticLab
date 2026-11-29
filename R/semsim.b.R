@@ -88,7 +88,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             else if (!identical(cm, "none") && identical(id, cm)) .("Second model") else "",
                     languages = facts$languages, tokens = facts$tokens,
                     dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
-                    license = models$license[i], use = facts$use))
+                    license = models$license[i]))
             }
             tbl$setNote("multi", .("All the models of the list are multilingual: they place texts written in different languages in one space, so items in two languages can be compared with each other. Choose by the languages of your items, by how long they are and by the time you can wait; a larger model usually separates meanings better but is slower. Texts longer than the length recommended by the model card may be represented less well."), init = FALSE)
         },
@@ -295,6 +295,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # sin filas.
         .prepareSim = function(labels) {
             sim <- self$results$sim
+            labels <- utils::head(labels, max(2L, self$options$maxMatrix))
             have <- vapply(sim$columns, function(col) col$name, character(1))
             for (i in seq_along(labels)) {
                 nm <- paste0("c", i)
@@ -459,11 +460,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # 5. Tables and plot.
             private$.prepareSim(labels)
             sim <- self$results$sim
-            for (i in seq_along(labels)) {
-                vals <- as.list(S[i, ])
-                names(vals) <- paste0("c", seq_along(labels))
+            shown <- seq_len(min(length(labels), max(2L, self$options$maxMatrix)))
+            for (i in shown) {
+                vals <- as.list(S[i, shown])
+                names(vals) <- paste0("c", shown)
                 sim$setRow(rowKey = i, values = vals)
             }
+            if (length(shown) < length(labels))
+                sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items so that it fits on a page. The heat map, the pairs, the network and the other results use all the items; to see more of this table, raise \"Items shown in the matrix table\"."), length(shown), length(labels)), init = FALSE)
 
             # What else the matrix says (docs/DESIGN.md, additional results).
             factor <- if (length(vars) > 0)

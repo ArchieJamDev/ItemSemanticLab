@@ -84,20 +84,16 @@
 }
 
 # Facts of each model, taken from its model card (languages, maximum length of a text in
-# tokens) and a short statement of what it is useful for.
+# tokens).
 # ES: Datos de cada modelo, tomados de su ficha (idiomas, longitud máxima de un texto en
-# tokens) y una frase de para qué sirve.
+# tokens).
 .is_model_facts <- function(id, .) {
     switch(id,
-        e5small = list(languages = .("100 languages"), tokens = 512L,
-                       use = .("A small general-purpose model to find texts of similar meaning, in many languages; its authors warn that low-resource languages may perform worse. It needs the prefix \"query: \", which the module adds.")),
-        minilm = list(languages = .("About 50 languages"), tokens = 128L,
-                      use = .("Trained on paraphrase data, so it is good at recognising sentences that say the same thing in other words. It is light and fast, and its card recommends texts of up to 128 tokens, which is enough for ordinary items.")),
-        labse = list(languages = .("109 languages"), tokens = 256L,
-                     use = .("Built to match a sentence with its translation, so it is a natural choice to compare two language versions of a scale. It needs no prefix.")),
-        bgem3 = list(languages = .("More than 100 languages"), tokens = 8192L,
-                     use = .("The largest model of the list: many languages and very long texts. It is the slowest and uses the most memory, and it can pick up finer differences of meaning.")),
-        list(languages = "", tokens = NA_integer_, use = ""))
+        e5small = list(languages = .("100 languages"), tokens = 512L),
+        minilm = list(languages = .("About 50 languages"), tokens = 128L),
+        labse = list(languages = .("109 languages"), tokens = 256L),
+        bgem3 = list(languages = .("More than 100 languages"), tokens = 8192L),
+        list(languages = "", tokens = NA_integer_))
 }
 
 # Advantages and points to take into account of each model, from its model card (and from

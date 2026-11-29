@@ -154,7 +154,6 @@ test_that("every model of the catalog has facts for the models table", {
     for (id in models$id) {
         facts <- ItemSemanticLab:::.is_model_facts(id, lang)
         expect_true(nzchar(facts$languages), info = id)
-        expect_true(nzchar(facts$use), info = id)
         expect_true(facts$tokens >= 128, info = id)
     }
     expect_equal(ItemSemanticLab:::.is_model_facts("bgem3", lang)$tokens, 8192L)
