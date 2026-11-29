@@ -134,6 +134,26 @@
                              linetype = "dashed", linewidth = 0.6)
     else NULL
 }
+# A theme that removes every axis element of a drawing (network and diagrams, where the
+# coordinates mean nothing). Each variant is blanked on its own: a theme of jamovi that sets
+# `axis.text.x` or `axis.ticks.y` explicitly would otherwise override a blank `axis.text`.
+# ES: Un tema que quita todos los elementos de los ejes de un dibujo (red y diagramas, donde
+# las coordenadas no significan nada). Cada variante se vacía por separado: un tema de jamovi
+# que define `axis.text.x` o `axis.ticks.y` explícitamente anularía un `axis.text` vacío.
+.is_no_axes <- function() {
+    b <- ggplot2::element_blank()
+    ggplot2::theme(
+        axis.text = b, axis.text.x = b, axis.text.y = b, axis.text.x.top = b,
+        axis.text.x.bottom = b, axis.text.y.left = b, axis.text.y.right = b,
+        axis.ticks = b, axis.ticks.x = b, axis.ticks.y = b, axis.ticks.x.top = b,
+        axis.ticks.x.bottom = b, axis.ticks.y.left = b, axis.ticks.y.right = b,
+        axis.ticks.length = ggplot2::unit(0, "pt"),
+        axis.line = b, axis.line.x = b, axis.line.y = b, axis.line.x.top = b,
+        axis.line.x.bottom = b, axis.line.y.left = b, axis.line.y.right = b,
+        axis.title = b, axis.title.x = b, axis.title.y = b,
+        panel.grid = b, panel.grid.major = b, panel.grid.minor = b, panel.border = b)
+}
+
 .is_legend_theme <- function(po)
     ggplot2::theme(legend.position = if (isTRUE(po$legend)) po$lpos else "none")
 

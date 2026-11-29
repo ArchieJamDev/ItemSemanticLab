@@ -165,3 +165,15 @@ test_that("every model has advantages and points to take into account, and its c
     plain <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("e5small"), lang)
     expect_false(grepl("Main model", plain, fixed = TRUE))
 })
+
+test_that("a theme that sets the axis elements one by one cannot bring the axes back", {
+    skip_if_not_installed("ggplot2")
+    jam <- ggplot2::theme_classic() +
+        ggplot2::theme(axis.text.x = ggplot2::element_text(size = 12), axis.text.y = ggplot2::element_text(size = 12),
+                       axis.ticks.x = ggplot2::element_line(), axis.ticks.y = ggplot2::element_line(),
+                       axis.line.x = ggplot2::element_line(), axis.title.y = ggplot2::element_text())
+    th <- jam + ItemSemanticLab:::.is_no_axes()
+    for (el in c("axis.text.x.bottom", "axis.text.y.left", "axis.ticks.x.bottom", "axis.ticks.y.left",
+                 "axis.line.x.bottom", "axis.title.y.left"))
+        expect_true(inherits(ggplot2::calc_element(el, th), "element_blank"), info = el)
+})

@@ -1061,9 +1061,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                                name = if (nzchar(po$ltitle)) po$ltitle else .("Similarity")) +
                 .is_legend_theme(po) +
                 ggplot2::labs(x = NULL, y = NULL, caption = caption, title = if (nzchar(po$title)) po$title) +
-                ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
-                               axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
-                               plot.caption = ggplot2::element_text(hjust = 0, size = 8))
+                .is_no_axes() +
+                ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8))
             print(g)
             TRUE
         },
@@ -1188,9 +1187,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
-                ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
-                               axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
-                               plot.caption = ggplot2::element_text(hjust = 0, size = 8)) +
+                .is_no_axes() +
+                ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8)) +
                 .is_legend_theme(po)
             if (length(groups) == 1 && groups == "")
                 g <- g + ggplot2::guides(fill = "none")
