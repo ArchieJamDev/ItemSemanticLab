@@ -35,6 +35,10 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   node size, shape and opacity, point size, trend line, label size and colour, maximum line
   width, colour of the strongest lines, hiding of weak lines, values on the lines and their
   size and decimals, and the legend (visibility, position and title).
+* Table "Models of the list and what each is useful for", on by default: languages, length
+  recommended by the model card, vector dimension, size, licence and what each model is
+  useful for, with the main and the second model marked. All the data come from the model
+  cards.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

@@ -231,6 +231,8 @@ children:
         margin: large
         children:
           - type: CheckBox
+            name: showModelsInfo
+          - type: CheckBox
             name: showModelScatter
           - type: CheckBox
             name: showDiagram

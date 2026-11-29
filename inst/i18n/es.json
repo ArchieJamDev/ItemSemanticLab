@@ -23,6 +23,12 @@
             "%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed.": [
                 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como máximo %d."
             ],
+            "100 languages": [
+                "100 idiomas"
+            ],
+            "109 languages": [
+                "109 idiomas"
+            ],
             "A .part file from an earlier incomplete download was found (%s).": [
                 "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
             ],
@@ -35,6 +41,9 @@
             "A single factor is used, as for a scale that is not dimensional. No comparison within and between factors is possible, and the pairs are not marked as within or between.": [
                 "Se usa un solo factor, como en una escala no dimensional. No es posible comparar dentro y entre factores, y los pares no se marcan como dentro o entre."
             ],
+            "A small general-purpose model to find texts of similar meaning, in many languages; its authors warn that low-resource languages may perform worse. It needs the prefix \"query: \", which the module adds.": [
+                "Un modelo pequeño de uso general para encontrar textos de significado parecido, en muchos idiomas; sus autores advierten que en idiomas con pocos recursos puede rendir peor. Necesita el prefijo «query: », que el módulo añade."
+            ],
             "A small multilingual model for about 100 languages, trained from a compact multilingual encoder for text retrieval; its authors warn that low-resource languages may perform worse. It was trained with a prefix before every text (\"query: \"), which the module adds for you.": [
                 "Un modelo multilingüe pequeño para unos 100 idiomas, entrenado a partir de un codificador multilingüe compacto para recuperación de textos; sus autores advierten que en idiomas con pocos recursos puede rendir peor. Se entrenó con un prefijo antes de cada texto («query: »), que el módulo añade por ti."
             ],
@@ -46,6 +55,9 @@
             ],
             "A thicker arrow is a larger loading. There is no universal limit for a good loading, so compare the items with each other and read the loadings together with the fit of the model.": [
                 "Una flecha más gruesa es una carga mayor. No hay un límite universal para una buena carga, así que compara los ítems entre sí y lee las cargas junto con el ajuste del modelo."
+            ],
+            "About 50 languages": [
+                "Unos 50 idiomas"
             ],
             "About the chosen model": [
                 "Acerca del modelo elegido"
@@ -70,6 +82,9 @@
             ],
             "Agreement by item needs at least four items.": [
                 "El acuerdo por ítem necesita al menos cuatro ítems."
+            ],
+            "All the models of the list are multilingual: they place texts written in different languages in one space, so items in two languages can be compared with each other. Choose by the languages of your items, by how long they are and by the time you can wait; a larger model usually separates meanings better but is slower. Texts longer than the length recommended by the model card may be represented less well.": [
+                "Todos los modelos de la lista son multilingües: ubican en un mismo espacio textos escritos en idiomas distintos, así que se pueden comparar entre sí ítems en dos idiomas. Elige según los idiomas de tus ítems, su longitud y el tiempo que puedas esperar; un modelo más grande suele separar mejor los significados, pero es más lento. Los textos más largos que la longitud recomendada por la ficha del modelo pueden representarse peor."
             ],
             "All the other items of the scale": [
                 "Todos los demás ítems de la escala"
@@ -127,6 +142,9 @@
             ],
             "Bottom": [
                 "Abajo"
+            ],
+            "Built to match a sentence with its translation, so it is a natural choice to compare two language versions of a scale. It needs no prefix.": [
+                "Creado para emparejar una oración con su traducción, así que es una elección natural para comparar dos versiones de una escala en distintos idiomas. No necesita prefijo."
             ],
             "By its own name": [
                 "Por su propio nombre"
@@ -305,6 +323,9 @@
             "Download failed (see Technical information).": [
                 "La descarga falló (ver Información técnica)."
             ],
+            "Download size": [
+                "Tamaño de descarga"
+            ],
             "Download size:": [
                 "Tamaño de descarga:"
             ],
@@ -479,11 +500,17 @@
             "In cache (downloaded now)": [
                 "En caché (descargado ahora)"
             ],
+            "In use": [
+                "En uso"
+            ],
             "In your data, pairs of items with more similar wording tend to have higher residual correlations (Spearman %.2f, permutation p %s).": [
                 "En tus datos, los pares de ítems con redacción más similar tienden a tener correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
             ],
             "Include a second-order factor": [
                 "Incluir un factor de segundo orden"
+            ],
+            "Information about the models of the list": [
+                "Información sobre los modelos de la lista"
             ],
             "IPIP Big Five items from the SAPA Personality Inventory (70 items)": [
                 "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
@@ -548,6 +575,9 @@
             "LaBSE (489 MB)": [
                 "LaBSE (489 MB)"
             ],
+            "Languages": [
+                "Idiomas"
+            ],
             "Layout of the network": [
                 "Disposición de la red"
             ],
@@ -563,8 +593,14 @@
             "Legend title": [
                 "Título de la leyenda"
             ],
+            "Length recommended by the model card (tokens)": [
+                "Longitud recomendada por la ficha del modelo (tokens)"
+            ],
             "Lexical closeness is a known source of inflated correlations (Gefen & Larsen, 2017; see references): a high similarity with a high word overlap points to repeated words, whereas a high similarity with little overlap points to a paraphrase. Shared words are a clue about the wording, not an explanation of what the model did.": [
                 "La cercanía léxica es una fuente conocida de correlaciones infladas (Gefen y Larsen, 2017; ver referencias): una similitud alta con mucho solapamiento de palabras apunta a palabras repetidas, mientras que una similitud alta con poco solapamiento apunta a una paráfrasis. Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo."
+            ],
+            "Licence": [
+                "Licencia"
             ],
             "Licence:": [
                 "Licencia:"
@@ -580,6 +616,9 @@
             ],
             "Linked": [
                 "Vinculado"
+            ],
+            "Main model": [
+                "Modelo principal"
             ],
             "Maximum line width": [
                 "Grosor máximo de línea"
@@ -607,6 +646,12 @@
             ],
             "Model: %s.": [
                 "Modelo: %s."
+            ],
+            "Models of the list and what each is useful for": [
+                "Modelos de la lista y para qué sirve cada uno"
+            ],
+            "More than 100 languages": [
+                "Más de 100 idiomas"
             ],
             "Most similar item": [
                 "Ítem más parecido"
@@ -845,6 +890,9 @@
             "Same factor": [
                 "Mismo factor"
             ],
+            "Second model": [
+                "Segundo modelo"
+            ],
             "Second order": [
                 "Segundo orden"
             ],
@@ -1010,6 +1058,9 @@
             "The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them.": [
                 "Los ítems marcados como atípicos (%s) se parecen menos al resto de la escala que los demás; esto puede significar otro aspecto del constructo, otro estilo de redacción o un ítem fuera de tema, y es un motivo para leerlos, no para eliminarlos."
             ],
+            "The largest model of the list: many languages and very long texts. It is the slowest and uses the most memory, and it can pick up finer differences of meaning.": [
+                "El modelo más grande de la lista: muchos idiomas y textos muy largos. Es el más lento y el que más memoria usa, y puede captar diferencias de significado más finas."
+            ],
             "The largest model of the list: more than 100 languages and texts of up to 8192 tokens. Its card also describes sparse and multi-vector retrieval; the module only uses the dense vectors. It is the slowest and uses the most memory.": [
                 "El modelo más grande de la lista: más de 100 idiomas y textos de hasta 8192 tokens. Su ficha describe también la recuperación dispersa y multivectorial; el módulo solo usa los vectores densos. Es el más lento y el que más memoria usa."
             ],
@@ -1121,6 +1172,9 @@
             "Total time: %.2f s": [
                 "Tiempo total: %.2f s"
             ],
+            "Trained on paraphrase data, so it is good at recognising sentences that say the same thing in other words. It is light and fast, and its card recommends texts of up to 128 tokens, which is enough for ordinary items.": [
+                "Entrenado con datos de paráfrasis, así que reconoce bien oraciones que dicen lo mismo con otras palabras. Es ligero y rápido, y su ficha recomienda textos de hasta 128 tokens, suficiente para ítems normales."
+            ],
             "Trend line": [
                 "Línea de tendencia"
             ],
@@ -1138,6 +1192,9 @@
             ],
             "Variable": [
                 "Variable"
+            ],
+            "Vector dimension": [
+                "Dimensión del vector"
             ],
             "Vector dimension:": [
                 "Dimensión del vector:"
@@ -1159,6 +1216,9 @@
             ],
             "What it does: a language model reads the wording of each item and turns it into a list of numbers (an embedding) that places the item in a space where texts with a similar meaning lie close together (Reimers & Gurevych, 2019; see references). The module compares two items with the cosine of their lists: the closer the cosine is to 1, the more alike the meaning of the two wordings.": [
                 "Qué hace: un modelo de lenguaje lee la redacción de cada ítem y la convierte en una lista de números (una incrustación) que sitúa el ítem en un espacio donde los textos de significado parecido quedan cerca (Reimers y Gurevych, 2019; ver referencias). El módulo compara dos ítems con el coseno de sus listas: cuanto más cerca de 1 está el coseno, más se parece el significado de las dos redacciones."
+            ],
+            "What it is useful for": [
+                "Para qué sirve"
             ],
             "What it means. A high similarity between two items raises the possibility that their answers are correlated because of the wording, which is a form of local dependence (Yen, 1993; see references); it does not show that they are. Similarity is not agreement: an item and its negation are very close in meaning (Weijters & Baumgartner, 2012; see references).": [
                 "Qué significa. Una similitud alta entre dos ítems aumenta la posibilidad de que sus respuestas estén correlacionadas por la redacción, una forma de dependencia local (Yen, 1993; ver referencias); no demuestra que lo estén. La similitud no es acuerdo: un ítem y su negación están muy cerca en significado (Weijters y Baumgartner, 2012; ver referencias)."

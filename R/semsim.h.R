@@ -47,6 +47,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             legendPosition = "right",
             legendTitle = "",
             showModelScatter = FALSE,
+            showModelsInfo = TRUE,
             showDiagram = FALSE,
             secondOrder = FALSE,
             diagramReference = "factor",
@@ -309,6 +310,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showModelScatter",
                 showModelScatter,
                 default=FALSE)
+            private$..showModelsInfo <- jmvcore::OptionBool$new(
+                "showModelsInfo",
+                showModelsInfo,
+                default=TRUE)
             private$..showDiagram <- jmvcore::OptionBool$new(
                 "showDiagram",
                 showDiagram,
@@ -392,6 +397,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..legendPosition)
             self$.addOption(private$..legendTitle)
             self$.addOption(private$..showModelScatter)
+            self$.addOption(private$..showModelsInfo)
             self$.addOption(private$..showDiagram)
             self$.addOption(private$..secondOrder)
             self$.addOption(private$..diagramReference)
@@ -443,6 +449,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         legendPosition = function() private$..legendPosition$value,
         legendTitle = function() private$..legendTitle$value,
         showModelScatter = function() private$..showModelScatter$value,
+        showModelsInfo = function() private$..showModelsInfo$value,
         showDiagram = function() private$..showDiagram$value,
         secondOrder = function() private$..secondOrder$value,
         diagramReference = function() private$..diagramReference$value,
@@ -493,6 +500,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..legendPosition = NA,
         ..legendTitle = NA,
         ..showModelScatter = NA,
+        ..showModelsInfo = NA,
         ..showDiagram = NA,
         ..secondOrder = NA,
         ..diagramReference = NA,
@@ -515,6 +523,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         choicesGuide = function() private$.items[["choicesGuide"]],
         guideIntro = function() private$.items[["guideIntro"]],
         status = function() private$.items[["status"]],
+        modelsInfo = function() private$.items[["modelsInfo"]],
         guideLink = function() private$.items[["guideLink"]],
         link = function() private$.items[["link"]],
         guideMatrix = function() private$.items[["guideMatrix"]],
@@ -634,6 +643,53 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="folder", 
                         `title`="Folder", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="modelsInfo",
+                title="Models of the list and what each is useful for",
+                rows=0,
+                visible="(showModelsInfo)",
+                refs=list(
+                    "wang_2024",
+                    "reimers_2020",
+                    "feng_2022",
+                    "chen_2024"),
+                clearWith=list(
+                    "model",
+                    "compareModel"),
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text"),
+                    list(
+                        `name`="inuse", 
+                        `title`="In use", 
+                        `type`="text"),
+                    list(
+                        `name`="languages", 
+                        `title`="Languages", 
+                        `type`="text"),
+                    list(
+                        `name`="tokens", 
+                        `title`="Length recommended by the model card (tokens)", 
+                        `type`="integer"),
+                    list(
+                        `name`="dim", 
+                        `title`="Vector dimension", 
+                        `type`="integer"),
+                    list(
+                        `name`="size", 
+                        `title`="Download size", 
+                        `type`="text"),
+                    list(
+                        `name`="license", 
+                        `title`="Licence", 
+                        `type`="text"),
+                    list(
+                        `name`="use", 
+                        `title`="What it is useful for", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -1411,6 +1467,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param legendPosition .
 #' @param legendTitle .
 #' @param showModelScatter .
+#' @param showModelsInfo .
 #' @param showDiagram .
 #' @param secondOrder .
 #' @param diagramReference .
@@ -1429,6 +1486,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$guideIntro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$modelsInfo} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideLink} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideMatrix} \tab \tab \tab \tab \tab a html \cr
@@ -1518,6 +1576,7 @@ semsim <- function(
     legendPosition = "right",
     legendTitle = "",
     showModelScatter = FALSE,
+    showModelsInfo = TRUE,
     showDiagram = FALSE,
     secondOrder = FALSE,
     diagramReference = "factor",
@@ -1580,6 +1639,7 @@ semsim <- function(
         legendPosition = legendPosition,
         legendTitle = legendTitle,
         showModelScatter = showModelScatter,
+        showModelsInfo = showModelsInfo,
         showDiagram = showDiagram,
         secondOrder = secondOrder,
         diagramReference = diagramReference,

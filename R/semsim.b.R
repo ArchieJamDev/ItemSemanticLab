@@ -71,6 +71,28 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
         },
 
+        # The table with the four models and what each is useful for; it marks the main
+        # model and the second one.
+        # ES: La tabla con los cuatro modelos y para qué sirve cada uno; marca el modelo
+        # principal y el segundo.
+        .fillModelsInfo = function(model, .) {
+            tbl <- self$results$modelsInfo
+            models <- .is_models_table()
+            cm <- self$options$compareModel
+            for (i in seq_len(nrow(models))) {
+                id <- models$id[i]
+                facts <- .is_model_facts(id, .)
+                tbl$addRow(rowKey = i, values = list(
+                    model = models$name[i],
+                    inuse = if (identical(id, model$id)) .("Main model")
+                            else if (!identical(cm, "none") && identical(id, cm)) .("Second model") else "",
+                    languages = facts$languages, tokens = facts$tokens,
+                    dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
+                    license = models$license[i], use = facts$use))
+            }
+            tbl$setNote("multi", .("All the models of the list are multilingual: they place texts written in different languages in one space, so items in two languages can be compared with each other. Choose by the languages of your items, by how long they are and by the time you can wait; a larger model usually separates meanings better but is slower. Texts longer than the length recommended by the model card may be represented less well."), init = FALSE)
+        },
+
         .setStatus = function(model, text, path, folder, key = 1) {
             size <- if (file.exists(path)) file.size(path) else NA
             self$results$status$addRow(rowKey = key, values = list(
@@ -275,7 +297,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # an earlier run (options that do not clear a table) must not be added twice.
             # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
             # restauró de una ejecución anterior no deben añadirse dos veces.
-            for (nm in c("status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
+            for (nm in c("modelsInfo", "status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
                          "compareItems", "residualSummary", "residualPairs", "dif"))
                 self$results[[nm]]$deleteRows()
 
@@ -284,6 +306,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$instructions$setContent(.is_instructions_html(.))
             self$results$modelInfo$setContent(.is_model_info_html(model, .))
             private$.setGuides(lang)
+
+            private$.fillModelsInfo(model, .)
 
             folder <- .is_cache_dir()
             private$.note(.("R:"), " ", R.version.string)

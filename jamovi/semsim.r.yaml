@@ -84,6 +84,45 @@ items:
           title: Folder
           type: text
 
+    - name: modelsInfo
+      title: Models of the list and what each is useful for
+      type: Table
+      rows: 0
+      visible: (showModelsInfo)
+      refs:
+        - wang_2024
+        - reimers_2020
+        - feng_2022
+        - chen_2024
+      clearWith:
+        - model
+        - compareModel
+      columns:
+        - name: model
+          title: Model
+          type: text
+        - name: inuse
+          title: In use
+          type: text
+        - name: languages
+          title: Languages
+          type: text
+        - name: tokens
+          title: Length recommended by the model card (tokens)
+          type: integer
+        - name: dim
+          title: Vector dimension
+          type: integer
+        - name: size
+          title: Download size
+          type: text
+        - name: license
+          title: Licence
+          type: text
+        - name: use
+          title: What it is useful for
+          type: text
+
     - name: guideLink
       title: How to read the link between variables and texts
       type: Html

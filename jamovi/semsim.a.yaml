@@ -378,6 +378,11 @@ options:
       type: Bool
       default: false
 
+    - name: showModelsInfo
+      title: Information about the models of the list
+      type: Bool
+      default: true
+
     - name: showDiagram
       title: Semantic diagram (path-diagram style)
       type: Bool
