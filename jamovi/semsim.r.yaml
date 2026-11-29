@@ -635,12 +635,12 @@ items:
         - showTrend
 
     - name: guideGroups
-      title: How to read the groups of near-redundant items
+      title: How to read the groups of items connected at the cutoff
       type: Html
       visible: (showGuides)
 
     - name: groups
-      title: Groups of near-redundant items
+      title: Groups of items connected at the cutoff
       type: Table
       rows: 0
       refs:
@@ -666,6 +666,15 @@ items:
         - name: mean
           title: Mean similarity
           type: number
+        - name: minSim
+          title: Lowest similarity inside
+          type: number
+        - name: density
+          title: Share of pairs at the cutoff
+          type: number
+        - name: candidate
+          title: Candidate for redundancy
+          type: text
 
     - name: guideHeat
       title: How to read the heat map

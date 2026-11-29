@@ -1,4 +1,13 @@
-# ItemSemanticLab 1.0.0
+# ItemSemanticLab 1.0.1
+
+Corrections after an independent review of the 1.0.0 output, and checks of the item texts.
+
+* The cutoff is always stated with the number of pairs that reach it, and the report warns when it keeps almost every pair or none, or when no cutoff is set (a ranking always has candidates).
+* "Groups of near-redundant items" are now "groups of items connected at the cutoff", with the lowest similarity inside each group and the share of its pairs that reach the cutoff; only a group whose pairs all reach it is a candidate for redundancy.
+* One rule (absolute value at or above the value chosen) decides which residual correlations are high in the table, the counts and the diagram; the diagram says when it uses the model with a second-order factor.
+* "Points of uncertainty" now include the disagreement between two models, a cutoff that does not tell pairs apart and the warnings of the factor model.
+* Checks of the item texts (duplicates, very short or long items, strange characters and negations) appear among the warnings.
+* A Method paragraph, ready to copy, is written from what the run did and added to the reproducibility record.
 
 Repository reorganized as a Lab-suite module: the repository root is now the
 module (documentation, metadata and folder layout follow MokkenLab, EGAnetLab,

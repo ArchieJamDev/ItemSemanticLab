@@ -15,7 +15,7 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.0.** Semantic similarity of the items of a scale with local embedding
+> **Version 1.0.1.** Semantic similarity of the items of a scale with local embedding
 > models, comparison between two models, and the link with the answers (residual
 > correlations of a factor model and DIF). The design is in
 > [`docs/DESIGN.md`](docs/DESIGN.md).

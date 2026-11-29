@@ -7,6 +7,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "Language: es\n"
 
+#: R/reproducibility.R
+msgid ", with the text prefix \"%s\""
+msgstr ", con el prefijo de texto «%s»"
+
 #: R/texts.R
 msgid ""
 "\"Activate calculations\" is only needed to run the model, which takes time: "
@@ -63,6 +67,18 @@ msgstr "109 idiomas en un mismo espacio."
 #: R/shared-helpers.R
 msgid "A .part file from an earlier incomplete download was found (%s)."
 msgstr "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
+
+#: R/reproducibility.R
+msgid ""
+"A confirmatory factor model with %d factors was fitted with lavaan %s (%s, "
+"%d respondents) and the residual correlations were compared with the "
+"similarity with a permutation test of the items (2000 permutations, seed %d; "
+"Spearman rho = %.2f, p %s)."
+msgstr ""
+"Se ajustó un modelo factorial confirmatorio con %d factores con lavaan %s "
+"(%s, %d participantes) y las correlaciones residuales se compararon con la "
+"similitud mediante una prueba de permutación de los ítems (2000 "
+"permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
 
 #: R/texts.R
 msgid ""
@@ -149,7 +165,9 @@ msgstr ""
 msgid ""
 "About 100 languages in one shared space, so items in different languages can "
 "be compared."
-msgstr "Unos 100 idiomas en un mismo espacio, así que se pueden comparar ítems en idiomas distintos."
+msgstr ""
+"Unos 100 idiomas en un mismo espacio, así que se pueden comparar ítems en "
+"idiomas distintos."
 
 #: R/texts.R
 msgid "About 50 languages"
@@ -346,7 +364,9 @@ msgstr ""
 msgid ""
 "Built to match sentences with their translations: the natural choice to "
 "compare two language versions of a scale."
-msgstr "Creado para emparejar oraciones con sus traducciones: la elección natural para comparar dos versiones de una escala en distintos idiomas."
+msgstr ""
+"Creado para emparejar oraciones con sus traducciones: la elección natural "
+"para comparar dos versiones de una escala en distintos idiomas."
 
 #: R/semsim.b.R
 msgid "By its own name"
@@ -384,6 +404,10 @@ msgstr "Hace falta calcular"
 msgid "Candidate for local dependence"
 msgstr "Candidato a dependencia local"
 
+#: semsim/results/groups.columns.title
+msgid "Candidate for redundancy"
+msgstr "Candidato a redundancia"
+
 #: semsim/results/residualLink.columns.title
 msgid "Candidates"
 msgstr "Candidatos"
@@ -403,6 +427,10 @@ msgstr ""
 "elegiste. Son candidatos a mirarlos de cerca, no una prueba de que la "
 "redacción cause la dependencia: hay otras causas, como un contexto "
 "compartido o un factor omitido."
+
+#: R/texts.R
+msgid "Candidates for redundancy (every pair of the group reaches the cutoff): %s."
+msgstr "Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
 
 #: R/semsim.b.R
 msgid ""
@@ -705,6 +733,16 @@ msgstr "Diferencia"
 msgid "Different factors"
 msgstr "Factores distintos"
 
+#: R/reproducibility.R
+msgid ""
+"Differential item functioning by %s was assessed with ordinal logistic "
+"regression on the rest score, with Holm-adjusted p values and the change in "
+"Nagelkerke R-squared as the effect size."
+msgstr ""
+"El funcionamiento diferencial de los ítems según %s se evaluó con regresión "
+"logística ordinal sobre la puntuación del resto, con valores p ajustados por "
+"Holm y el cambio en el R² de Nagelkerke como tamaño del efecto."
+
 #: semsim/options/showDif.title
 #: semsim/results/dif.title
 msgid "Differential item functioning by group"
@@ -843,12 +881,12 @@ msgid "Grouping Variable (optional)"
 msgstr "Variable de agrupación (opcional)"
 
 #: semsim/results/groups.title
-msgid "Groups of near-redundant items"
-msgstr "Grupos de ítems casi redundantes"
+msgid "Groups of items connected at the cutoff"
+msgstr "Grupos de ítems conectados al umbral"
 
 #: R/texts.R
-msgid "Groups of near-redundant items at the cutoff you set (%d): %s."
-msgstr "Grupos de ítems casi redundantes con el umbral que fijaste (%d): %s."
+msgid "Groups of items connected at the cutoff you set (%d): %s."
+msgstr "Grupos de ítems conectados al umbral que fijaste (%d): %s."
 
 #: semsim/results/heatmap.title
 msgid "Heat map of the similarity"
@@ -1018,8 +1056,8 @@ msgstr "Cómo leer el funcionamiento diferencial de los ítems"
 
 #: R/texts.R
 #: semsim/results/guideGroups.title
-msgid "How to read the groups of near-redundant items"
-msgstr "Cómo leer los grupos de ítems casi redundantes"
+msgid "How to read the groups of items connected at the cutoff"
+msgstr "Cómo leer los grupos de ítems conectados al umbral"
 
 #: R/texts.R
 #: semsim/results/guideHeat.title
@@ -1133,13 +1171,17 @@ msgstr "No necesita prefijo."
 msgid ""
 "It needs the prefix \"query: \", which the module adds; its authors say that "
 "the quality drops without it."
-msgstr "Necesita el prefijo «query: », que el módulo añade; sus autores dicen que la calidad baja sin él."
+msgstr ""
+"Necesita el prefijo «query: », que el módulo añade; sus autores dicen que la "
+"calidad baja sin él."
 
 #: R/texts.R
 msgid ""
 "It was built to pair translations, so when you compare items of a single "
 "language check it against a second model."
-msgstr "Se creó para emparejar traducciones, así que cuando compares ítems de un solo idioma contrástalo con un segundo modelo."
+msgstr ""
+"Se creó para emparejar traducciones, así que cuando compares ítems de un "
+"solo idioma contrástalo con un segundo modelo."
 
 #: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
@@ -1232,15 +1274,38 @@ msgstr ""
 #: R/semsim.b.R
 msgid ""
 "Items that resemble the same other items end up in one group: each group is "
-"a set of items linked by pairs at or above the cutoff."
+"a set of items linked by pairs at or above the cutoff, not necessarily "
+"interchangeable ones. Only a group whose pairs all reach the cutoff (share "
+"1) is a candidate for redundancy."
 msgstr ""
 "Los ítems que se parecen a los mismos otros quedan en un solo grupo: cada "
-"grupo es un conjunto de ítems unidos por pares iguales o por encima del "
-"umbral."
+"grupo es un conjunto de ítems unidos por pares iguales o superiores al "
+"umbral, no necesariamente intercambiables. Solo un grupo cuyos pares "
+"alcanzan todos el umbral (proporción 1) es candidato a redundancia."
 
 #: R/texts.R
 msgid "Items with a moderate or large DIF effect and a significant adjusted p: %s."
 msgstr "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
+
+#: R/similarity.R
+msgid ""
+"Items with a negation, possible reversed items: %s. An item and its negation "
+"are very close in meaning, so check them before comparing the similarity "
+"with correlations."
+msgstr ""
+"Ítems con una negación, posibles ítems invertidos: %s. Un ítem y su negación "
+"están muy cerca en significado, así que revísalos antes de comparar la "
+"similitud con correlaciones."
+
+#: R/similarity.R
+msgid "Items with exactly the same text: %s."
+msgstr "Ítems con exactamente el mismo texto: %s."
+
+#: R/similarity.R
+msgid ""
+"Items with strange characters: %s. The text may have been damaged when it "
+"was copied."
+msgstr "Ítems con caracteres extraños: %s. El texto puede haberse dañado al copiarlo."
 
 #: R/reproducibility.R
 msgid "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s."
@@ -1264,26 +1329,35 @@ msgstr ""
 msgid ""
 "Its capacity is smaller than that of the large models, so it may blur fine "
 "differences of meaning."
-msgstr "Su capacidad es menor que la de los modelos grandes, así que puede difuminar diferencias finas de significado."
+msgstr ""
+"Su capacidad es menor que la de los modelos grandes, así que puede difuminar "
+"diferencias finas de significado."
 
 #: R/texts.R
 msgid ""
 "Its card recommends texts of up to 128 tokens: a long or double-barrelled "
 "item may be represented less well."
-msgstr "Su ficha recomienda textos de hasta 128 tokens: un ítem largo o con dos ideas puede representarse peor."
+msgstr ""
+"Su ficha recomienda textos de hasta 128 tokens: un ítem largo o con dos "
+"ideas puede representarse peor."
 
 #: R/texts.R
 msgid ""
 "Its cosines concentrate between about 0.7 and 1.0 (model card), so the "
 "differences between items look small: read them against the rest of the "
 "matrix."
-msgstr "Sus cosenos se concentran entre aproximadamente 0.7 y 1.0 (ficha del modelo), así que las diferencias entre ítems parecen pequeñas: léelas frente al resto de la matriz."
+msgstr ""
+"Sus cosenos se concentran entre aproximadamente 0.7 y 1.0 (ficha del "
+"modelo), así que las diferencias entre ítems parecen pequeñas: léelas frente "
+"al resto de la matriz."
 
 #: R/texts.R
 msgid ""
 "Its extra functions (sparse and multi-vector retrieval) are not used here, "
 "only its dense vectors."
-msgstr "Sus funciones adicionales (recuperación dispersa y multivectorial) no se usan aquí, solo sus vectores densos."
+msgstr ""
+"Sus funciones adicionales (recuperación dispersa y multivectorial) no se "
+"usan aquí, solo sus vectores densos."
 
 #: R/texts.R
 #: semsim/options/showKeySummary.title
@@ -1383,6 +1457,10 @@ msgstr "Vinculado"
 msgid "Low-resource languages may perform worse (its authors)."
 msgstr "En idiomas con pocos recursos puede rendir peor (sus autores)."
 
+#: semsim/results/groups.columns.title
+msgid "Lowest similarity inside"
+msgstr "Similitud más baja dentro del grupo"
+
 #: R/semsim.b.R
 msgid "Main model"
 msgstr "Modelo principal"
@@ -1412,6 +1490,14 @@ msgstr "Similitud media"
 #: semsim/results/groups.columns.title
 msgid "Members"
 msgstr "Miembros"
+
+#: R/reproducibility.R
+msgid "Method paragraph"
+msgstr "Párrafo de Método"
+
+#: R/reproducibility.R
+msgid "MLR, continuous items"
+msgstr "MLR, ítems continuos"
 
 #: semsim/options/model.title
 #: semsim/results/status.columns.title
@@ -1531,6 +1617,16 @@ msgstr ""
 "grupos. No existe un umbral universal, porque el coseno depende del modelo: "
 "elige uno después de mirar la matriz."
 
+#: R/texts.R
+msgid ""
+"No cutoff is set, so the pairs are only ranked by similarity: a ranking "
+"always has candidates, even in a good scale, and it is not evidence of "
+"redundancy."
+msgstr ""
+"No se fijó ningún umbral, así que los pares solo se ordenan por similitud: "
+"un orden siempre tiene candidatos, incluso en una buena escala, y no es "
+"evidencia de redundancia."
+
 #: R/semsim.b.R
 msgid ""
 "No cutoff is set: the most similar pairs are listed. Set a cutoff in the "
@@ -1577,6 +1673,10 @@ msgid ""
 msgstr ""
 "Ningún par es a la vez similar en redacción y tiene una correlación residual "
 "de al menos %.2f."
+
+#: R/texts.R
+msgid "No pair reaches the cutoff: lower it to see the most similar pairs."
+msgstr "Ningún par alcanza el umbral: bájalo para ver los pares más similares."
 
 #: R/texts.R
 msgid "No points of uncertainty were detected."
@@ -1678,13 +1778,17 @@ msgstr "Una red con todos los ítems"
 
 #: R/semsim.b.R
 msgid "Only the %d largest of the %d residual correlations that reach %s are drawn."
-msgstr "Solo se dibujan las %d correlaciones residuales más grandes de las %d que llegan a %s."
+msgstr ""
+"Solo se dibujan las %d correlaciones residuales más grandes de las %d que "
+"llegan a %s."
 
 #: R/semsim.b.R
 msgid ""
 "Only the %d strongest of the %d pairs that pass the cutoff are drawn (see "
 "the option for the maximum number of lines)."
-msgstr "Solo se dibujan los %d pares más fuertes de los %d que superan el umbral (ver la opción del número máximo de líneas)."
+msgstr ""
+"Solo se dibujan los %d pares más fuertes de los %d que superan el umbral "
+"(ver la opción del número máximo de líneas)."
 
 #: semsim/options/orderByClusters.title
 msgid "Order the heat map by clusters"
@@ -1889,10 +1993,8 @@ msgid "Semantic Similarity"
 msgstr "Similitud semántica"
 
 #: R/semsim.b.R
-msgid "Set a cutoff in the options to find groups of near-redundant items."
-msgstr ""
-"Fija un umbral en las opciones para encontrar grupos de ítems casi "
-"redundantes."
+msgid "Set a cutoff in the options to find groups of connected items."
+msgstr "Fija un umbral en las opciones para encontrar grupos de ítems conectados."
 
 #: R/shared-helpers.R
 msgid "SHA-256 obtained:"
@@ -1901,6 +2003,10 @@ msgstr "SHA-256 obtenido:"
 #: R/shared-helpers.R
 msgid "SHA-256 verified and file renamed."
 msgstr "SHA-256 verificado y archivo renombrado."
+
+#: semsim/results/groups.columns.title
+msgid "Share of pairs at the cutoff"
+msgstr "Proporción de pares que alcanzan el umbral"
 
 #: semsim/results/pairs.columns.title
 msgid "Shared words"
@@ -2046,6 +2152,14 @@ msgstr "Prefijo del texto:"
 msgid "Text prefix: %s."
 msgstr "Prefijo del texto: %s."
 
+#: R/reproducibility.R
+msgid ""
+"The agreement between %s and %s was assessed with the Spearman correlation "
+"between the similarities of the pairs (rho = %.2f)."
+msgstr ""
+"El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las "
+"similitudes de los pares (rho = %.2f)."
+
 #: R/texts.R
 msgid ""
 "The arrow from a factor to an item carries the mean cosine of that item with "
@@ -2112,6 +2226,10 @@ msgstr ""
 "similitudes distintas."
 
 #: R/texts.R
+msgid "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s)."
+msgstr "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
+
+#: R/texts.R
 msgid ""
 "The cutoff is the cosine that leaves above it the top percent of all the "
 "pairs that you set. A relative cutoff is easier to compare across models, "
@@ -2124,6 +2242,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of the "
+"%d pairs reach it."
+msgstr ""
+"El umbral es el %s %% superior de los pares, que equivale a un coseno de %s: "
+"%d de los %d pares lo alcanzan."
+
+#: R/texts.R
+msgid ""
 "The cutoff is yours to set: there is no universal value, because the scale "
 "of the cosine depends on the model. You can give a value of the cosine or "
 "the top percent of all the pairs."
@@ -2131,6 +2257,20 @@ msgstr ""
 "El umbral lo fijas tú: no hay un valor universal, porque la escala del "
 "coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje "
 "superior de todos los pares."
+
+#: R/texts.R
+msgid ""
+"The cutoff keeps almost every pair (%d of %d), so it does not tell pairs "
+"apart: raise it."
+msgstr ""
+"El umbral conserva casi todos los pares (%d de %d), así que no distingue "
+"unos de otros: súbelo."
+
+#: R/semsim.b.R
+msgid ""
+"The cutoff keeps almost every pair, so these groups cannot be read as "
+"redundancy: raise the cutoff."
+msgstr "El umbral conserva casi todos los pares, así que estos grupos no se pueden leer como redundancia: sube el umbral."
 
 #: R/texts.R
 msgid ""
@@ -2170,6 +2310,14 @@ msgstr "No se pudo ajustar el modelo factorial"
 
 #: R/texts.R
 msgid ""
+"The factor model produced warnings (see the notices at the top of the "
+"results): read the residual correlations with care."
+msgstr ""
+"El modelo factorial produjo advertencias (ver los avisos al inicio de los "
+"resultados): lee las correlaciones residuales con cuidado."
+
+#: R/texts.R
+msgid ""
 "The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the "
 "residual correlations can also reflect a misspecified model."
 msgstr ""
@@ -2185,13 +2333,19 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"The groups of near-redundant items (%s) are sets of items that say almost "
-"the same thing, which can inflate the internal consistency without adding "
-"information about the trait (Clark & Watson, 1995; see references)."
+"The groups of items connected at the cutoff (%s) are sets of items linked "
+"through pairs that reach it, not necessarily interchangeable items; a group "
+"in which every pair reaches the cutoff is a candidate for redundancy, which "
+"can inflate the internal consistency without adding information about the "
+"trait (Clark & Watson, 1995; see references). Decide with the content of the "
+"items."
 msgstr ""
-"Los grupos de ítems casi redundantes (%s) son conjuntos de ítems que dicen "
-"casi lo mismo, lo que puede inflar la consistencia interna sin aportar "
-"información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
+"Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos "
+"por pares que lo alcanzan, no necesariamente ítems intercambiables; un grupo "
+"en el que todos los pares alcanzan el umbral es un candidato a redundancia, "
+"lo que puede inflar la consistencia interna sin aportar información sobre el "
+"rasgo (Clark y Watson, 1995; ver referencias). Decide con el contenido de "
+"los ítems."
 
 #: R/semsim.b.R
 msgid ""
@@ -2241,7 +2395,9 @@ msgstr "La mayor capacidad de la lista, y textos de hasta 8192 tokens."
 msgid ""
 "The largest download (605 MB), the slowest model and the one that uses the "
 "most memory."
-msgstr "La descarga más grande (605 MB), el modelo más lento y el que más memoria usa."
+msgstr ""
+"La descarga más grande (605 MB), el modelo más lento y el que más memoria "
+"usa."
 
 #: R/texts.R
 msgid ""
@@ -2280,6 +2436,16 @@ msgid ""
 msgstr ""
 "Las líneas sin nombre toman las variables en el orden de las cajas de "
 "factores, factor por factor, así que las líneas deben seguir ese mismo orden."
+
+#: R/reproducibility.R
+msgid ""
+"The mean similarity of the pairs of items within the same factor (%.2f) and "
+"between factors (%.2f) was compared with a permutation test (2000 "
+"permutations of the factor labels, seed %d; p %s)."
+msgstr ""
+"La similitud media de los pares de ítems del mismo factor (%.2f) y de "
+"factores distintos (%.2f) se comparó con una prueba de permutación (2000 "
+"permutaciones de las etiquetas de factor, semilla %d; p %s)."
 
 #: R/texts.R
 msgid ""
@@ -2344,6 +2510,22 @@ msgstr ""
 "permutaciones); los pares comparten ítems, así que una prueba ordinaria no "
 "sería válida."
 
+#: R/reproducibility.R
+msgid "The pairs of items were examined at a cosine cutoff of %s."
+msgstr "Los pares de ítems se examinaron con un umbral de coseno de %s."
+
+#: R/reproducibility.R
+msgid ""
+"The pairs of items were examined at the top %s %% of the pairs (cosine of %s "
+"or higher)."
+msgstr ""
+"Los pares de ítems se examinaron en el %s %% superior de los pares (coseno "
+"de %s o más)."
+
+#: R/reproducibility.R
+msgid "The pairs of items were ranked by similarity, without a cutoff."
+msgstr "Los pares de ítems se ordenaron por similitud, sin umbral."
+
 #: R/texts.R
 msgid "The residual correlations could not be computed (see their table)."
 msgstr "No se pudieron calcular las correlaciones residuales (ver su tabla)."
@@ -2374,6 +2556,16 @@ msgstr ""
 "comparación dentro y entre factores, de modo que los mismos datos y la misma "
 "semilla dan siempre el mismo valor p. El módulo restaura después el estado "
 "aleatorio de jamovi."
+
+#: R/reproducibility.R
+msgid ""
+"The semantic similarity of the %d items was computed as the cosine between "
+"the embeddings of their texts, obtained on a local computer with the model "
+"%s (%d dimensions; edgemodelr %s)%s."
+msgstr ""
+"La similitud semántica de los %d ítems se calculó como el coseno entre las "
+"incrustaciones de sus textos, obtenidas en un computador local con el modelo "
+"%s (%d dimensiones; edgemodelr %s)%s."
 
 #: R/texts.R
 msgid "The SHA-256 does not match; the downloaded file was deleted."
@@ -2414,6 +2606,14 @@ msgid ""
 msgstr ""
 "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d "
 "de los %d pares más similares son los mismos."
+
+#: R/texts.R
+msgid ""
+"The two models disagree about the order of the pairs (Spearman %.2f): the "
+"conclusions about specific pairs depend on the model."
+msgstr ""
+"Los dos modelos discrepan en el orden de los pares (Spearman %.2f): las "
+"conclusiones sobre pares concretos dependen del modelo."
 
 #: R/shared-helpers.R
 msgid ""
@@ -2463,6 +2663,14 @@ msgstr ""
 #: R/semsim.b.R
 msgid "This comparison needs at least two factors, each with items."
 msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems."
+
+#: R/semsim.b.R
+msgid ""
+"This diagram uses the model with a second-order factor, so its residuals can "
+"differ from those of the tables, which come from the model without it."
+msgstr ""
+"Este diagrama usa el modelo con un factor de segundo orden, así que sus "
+"residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
 
 #: R/texts.R
 msgid "This model is not hosted yet."
@@ -2524,13 +2732,17 @@ msgstr ""
 msgid ""
 "Trained on paraphrases: it recognises sentences that say the same thing in "
 "other words, which is close to detecting redundant items."
-msgstr "Entrenado con paráfrasis: reconoce oraciones que dicen lo mismo con otras palabras, algo cercano a detectar ítems redundantes."
+msgstr ""
+"Entrenado con paráfrasis: reconoce oraciones que dicen lo mismo con otras "
+"palabras, algo cercano a detectar ítems redundantes."
 
 #: R/texts.R
 msgid ""
 "Trained to find texts of similar meaning, which is what the cosine of two "
 "items measures."
-msgstr "Entrenado para encontrar textos de significado parecido, que es lo que mide el coseno de dos ítems."
+msgstr ""
+"Entrenado para encontrar textos de significado parecido, que es lo que mide "
+"el coseno de dos ítems."
 
 #: semsim/options/showTrend.title
 msgid "Trend line"
@@ -2559,6 +2771,20 @@ msgstr "Dimensión del vector"
 #: R/texts.R
 msgid "Vector dimension:"
 msgstr "Dimensión del vector:"
+
+#: R/similarity.R
+msgid "Very long items (more than 40 words): %s. Check that they ask a single thing."
+msgstr ""
+"Ítems muy largos (más de 40 palabras): %s. Comprueba que preguntan una sola "
+"cosa."
+
+#: R/similarity.R
+msgid ""
+"Very short items (fewer than 3 words): %s. A short text gives little for the "
+"model to read."
+msgstr ""
+"Ítems muy cortos (menos de 3 palabras): %s. Un texto corto da poco que leer "
+"al modelo."
 
 #: R/texts.R
 msgid "Warnings"
@@ -2806,15 +3032,25 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"What the table shows: groups of near-redundant items. Two items are linked "
-"when their similarity is at or above your cutoff, and a group is a set of "
+"What the table shows: groups of items connected at your cutoff. Two items "
+"are linked when their similarity is at or above it, and a group is a set of "
 "items connected through such links, so items that resemble the same others "
-"end up together and not only loose pairs."
+"end up together and not only loose pairs. A group is a connected set, not a "
+"set of interchangeable items: A may be linked to B and B to C without A and "
+"C being alike. The table gives the lowest similarity inside the group and "
+"the share of its pairs that reach the cutoff; only a group in which every "
+"pair reaches it (share 1) is a candidate for redundancy, to be confirmed by "
+"reading the items."
 msgstr ""
-"Qué muestra la tabla: grupos de ítems casi redundantes. Dos ítems se unen "
-"cuando su similitud es igual o superior a tu umbral, y un grupo es un "
-"conjunto de ítems conectados por esos vínculos, de modo que los ítems que se "
-"parecen a los mismos otros terminan juntos y no solo los pares sueltos."
+"Qué muestra la tabla: grupos de ítems conectados a tu umbral. Dos ítems se "
+"unen cuando su similitud es igual o superior a él, y un grupo es un conjunto "
+"de ítems conectados por esos vínculos, de modo que los ítems que se parecen "
+"a los mismos otros terminan juntos y no solo los pares sueltos. Un grupo es "
+"un conjunto conectado, no un conjunto de ítems intercambiables: A puede "
+"estar unido a B y B a C sin que A y C se parezcan. La tabla da la similitud "
+"más baja dentro del grupo y la proporción de sus pares que alcanzan el "
+"umbral; solo un grupo en el que todos los pares lo alcanzan (proporción 1) "
+"es candidato a redundancia, a confirmar leyendo los ítems."
 
 #: R/texts.R
 msgid ""
@@ -2912,14 +3148,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Why it helps: a group of three or more near-redundant items suggests that "
-"one idea is being asked several times, which can inflate the internal "
+"Why it helps: a candidate group of three or more items suggests that one "
+"idea is being asked several times, which can inflate the internal "
 "consistency without adding information about the trait (Clark & Watson, "
 "1995; see references)."
 msgstr ""
-"Por qué ayuda: un grupo de tres o más ítems casi redundantes sugiere que una "
-"misma idea se pregunta varias veces, lo que puede inflar la consistencia "
-"interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver "
+"Por qué ayuda: un grupo candidato de tres o más ítems sugiere que una misma "
+"idea se pregunta varias veces, lo que puede inflar la consistencia interna "
+"sin aportar información sobre el rasgo (Clark y Watson, 1995; ver "
 "referencias)."
 
 #: R/texts.R
@@ -3078,6 +3314,10 @@ msgstr "Dentro"
 #: semsim/results/withinBetween.columns.title
 msgid "Within factors"
 msgstr "Dentro de los factores"
+
+#: R/reproducibility.R
+msgid "WLSMV, ordered categories"
+msgstr "WLSMV, categorías ordenadas"
 
 #: semsim/results/pairs.columns.title
 msgid "Word overlap"

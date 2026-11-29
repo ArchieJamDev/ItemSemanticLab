@@ -1283,12 +1283,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideGroups",
-                title="How to read the groups of near-redundant items",
+                title="How to read the groups of items connected at the cutoff",
                 visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
-                title="Groups of near-redundant items",
+                title="Groups of items connected at the cutoff",
                 rows=0,
                 refs=list(
                     "kaufman_1990",
@@ -1316,7 +1316,19 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="mean", 
                         `title`="Mean similarity", 
-                        `type`="number"))))
+                        `type`="number"),
+                    list(
+                        `name`="minSim", 
+                        `title`="Lowest similarity inside", 
+                        `type`="number"),
+                    list(
+                        `name`="density", 
+                        `title`="Share of pairs at the cutoff", 
+                        `type`="number"),
+                    list(
+                        `name`="candidate", 
+                        `title`="Candidate for redundancy", 
+                        `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideHeat",
@@ -1513,7 +1525,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,0,0),
+                version = c(1,0,1),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,

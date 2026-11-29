@@ -253,7 +253,7 @@
                      label = ld$est, stringsAsFactors = FALSE)
     pairs <- which(lower.tri(R), arr.ind = TRUE)
     res <- R[pairs]
-    keep <- which(!is.na(res) & abs(res) >= cut)
+    keep <- which(.is_residual_rule(res, cut))
     arcs <- data.frame(i = pairs[keep, 2], j = pairs[keep, 1], res = res[keep], sim = S[pairs][keep])
     links <- NULL
     if (!is.null(fcor) && nrow(fcor) > 0) {

@@ -269,8 +269,10 @@
     groups <- groups[vapply(groups, length, integer(1)) >= 2]
     lapply(groups, function(members) {
         sub <- S[members, members, drop = FALSE]
+        pairs <- sub[lower.tri(sub)]
         list(items = labels[members], size = length(members),
-             mean = mean(sub[lower.tri(sub)]))
+             mean = mean(pairs), min = min(pairs), density = mean(pairs >= cutoff),
+             complete = all(pairs >= cutoff))
     })
 }
 
@@ -355,4 +357,50 @@
         stringsAsFactors = FALSE)
     list(rho = rho, n_pairs = length(v1), top_k = k,
          top_shared = length(intersect(top1, top2)), items = items)
+}
+# -----------------------------------------------------------------------------
+# .is_residual_rule()
+#
+# The one rule that decides which residual correlations are "high": the absolute value
+# at or above the value chosen. The table, the counts and the diagram all use it, so
+# they never disagree.
+# ES: La única regla que decide qué correlaciones residuales son «altas»: el valor
+# absoluto igual o superior al valor elegido. La tabla, los conteos y el diagrama la
+# usan, así que nunca discrepan.
+# -----------------------------------------------------------------------------
+.is_residual_rule <- function(res, cut)
+    !is.na(res) & abs(res) >= cut
+
+# -----------------------------------------------------------------------------
+# .is_check_texts()
+#
+# Quick checks of the item texts before reading the similarity: exact duplicates, very
+# short or very long texts, strange characters and negations (a possible reversed item,
+# whose similarity with its non-negated twin is high although the answers go the other
+# way). Returns a character vector with one sentence for each problem found.
+# ES: Comprobaciones rápidas de los textos de los ítems antes de leer la similitud:
+# duplicados exactos, textos muy cortos o muy largos, caracteres extraños y negaciones
+# (un posible ítem invertido, cuya similitud con su gemelo sin negación es alta aunque
+# las respuestas vayan al revés). Devuelve una frase por cada problema hallado.
+# -----------------------------------------------------------------------------
+.is_check_texts <- function(texts, labels, .) {
+    out <- character()
+    norm <- tolower(gsub("[[:space:]]+", " ", gsub("[[:punct:]]", "", trimws(texts))))
+    dup <- unique(labels[duplicated(norm) | duplicated(norm, fromLast = TRUE)])
+    if (length(dup) > 0)
+        out <- c(out, sprintf(.("Items with exactly the same text: %s."), paste(dup, collapse = ", ")))
+    n_words <- lengths(strsplit(trimws(texts), "[[:space:]]+"))
+    short <- labels[n_words < 3]; long <- labels[n_words > 40]
+    if (length(short) > 0)
+        out <- c(out, sprintf(.("Very short items (fewer than 3 words): %s. A short text gives little for the model to read."), paste(short, collapse = ", ")))
+    if (length(long) > 0)
+        out <- c(out, sprintf(.("Very long items (more than 40 words): %s. Check that they ask a single thing."), paste(long, collapse = ", ")))
+    odd <- labels[grepl("[[:cntrl:]]", texts) | grepl(intToUtf8(65533), texts, fixed = TRUE)]
+    if (length(odd) > 0)
+        out <- c(out, sprintf(.("Items with strange characters: %s. The text may have been damaged when it was copied."), paste(odd, collapse = ", ")))
+    neg <- labels[grepl("\\b(not|no|never|neither|without|nobody|nothing|nunca|jam\u00e1s|nada|nadie|sin|nicht|kein|keine|nie)\\b|n't\\b",
+                        tolower(texts), perl = TRUE)]
+    if (length(neg) > 0)
+        out <- c(out, sprintf(.("Items with a negation, possible reversed items: %s. An item and its negation are very close in meaning, so check them before comparing the similarity with correlations."), paste(neg, collapse = ", ")))
+    out
 }

@@ -135,3 +135,40 @@ test_that("the comparison of two models gives the rank agreement of the pairs", 
     rev <- ItemSemanticLab:::.is_compare_models(S, -S, labels)
     expect_equal(rev$rho, -1)
 })
+
+test_that("a group is a candidate for redundancy only when every pair reaches the cutoff", {
+    S <- matrix(0.5, 4, 4); diag(S) <- 1
+    S[1, 2] <- S[2, 1] <- 0.92
+    S[2, 3] <- S[3, 2] <- 0.91
+    S[1, 3] <- S[3, 1] <- 0.60            # A-B and B-C are linked, A-C is not
+    S[3, 4] <- S[4, 3] <- 0.95; S[4, 3] <- 0.95
+    groups <- ItemSemanticLab:::.is_redundant_groups(S, c("A", "B", "C", "D"), 0.90)
+    expect_length(groups, 1)
+    expect_setequal(groups[[1]]$items, c("A", "B", "C", "D"))
+    expect_false(groups[[1]]$complete)
+    expect_equal(groups[[1]]$min, 0.5)
+    expect_lt(groups[[1]]$density, 1)
+    tight <- matrix(0.95, 3, 3); diag(tight) <- 1
+    g2 <- ItemSemanticLab:::.is_redundant_groups(tight, c("A", "B", "C"), 0.90)
+    expect_true(g2[[1]]$complete)
+    expect_equal(g2[[1]]$density, 1)
+})
+
+test_that("one rule decides which residuals are high", {
+    res <- c(0.15, -0.12, 0.05, NA, -0.02)
+    expect_equal(ItemSemanticLab:::.is_residual_rule(res, 0.10), c(TRUE, TRUE, FALSE, FALSE, FALSE))
+})
+
+test_that("the checks of the item texts find duplicates, short, long, odd and negated items", {
+    lang <- function(x) x
+    texts <- c("I am happy with my life.", "I am happy with my life!", "Yes.", "I do not feel useful at all.",
+               paste(rep("word", 45), collapse = " "), "Broken � text here now", "I feel calm in class.")
+    labels <- paste0("i", 1:7)
+    msg <- paste(ItemSemanticLab:::.is_check_texts(texts, labels, lang), collapse = " | ")
+    expect_match(msg, "same text: i1, i2", fixed = TRUE)
+    expect_match(msg, "Very short items (fewer than 3 words): i3", fixed = TRUE)
+    expect_match(msg, "Very long items (more than 40 words): i5", fixed = TRUE)
+    expect_match(msg, "strange characters: i6", fixed = TRUE)
+    expect_match(msg, "negation, possible reversed items: i4", fixed = TRUE)
+    expect_length(ItemSemanticLab:::.is_check_texts(c("I feel calm in class.", "I like my teachers a lot."), c("a", "b"), lang), 0)
+})

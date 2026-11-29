@@ -2,7 +2,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.0.0'
+version: '1.0.1'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and
@@ -123,7 +123,7 @@ options:
       max: 200
       default: 10
 
-    # Cutoff above which a pair is flagged and near-redundant groups are formed.
+    # Cutoff above which a pair is flagged and groups of connected items are formed.
     # The module imposes none: the value 0 means that the user has not set one.
     - name: cutoffType
       title: Cutoff

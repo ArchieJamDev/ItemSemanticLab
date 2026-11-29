@@ -197,7 +197,7 @@
         summary = .("How to read the item summary"),
         pairs   = .("How to read the pairs"),
         within  = .("How to read the comparison within and between factors"),
-        groups  = .("How to read the groups of near-redundant items"),
+        groups  = .("How to read the groups of items connected at the cutoff"),
         compare = .("How to read the comparison between models"),
         diagram = .("How to read the semantic diagram"),
         network = .("How to read the network of the items"),
@@ -250,8 +250,8 @@
             .("The comparison needs at least two factors, each with items. With one factor, as for a scale that is not dimensional, there is nothing to compare.")
         ),
         groups = c(
-            .("What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs."),
-            .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
+            .("What the table shows: groups of items connected at your cutoff. Two items are linked when their similarity is at or above it, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs. A group is a connected set, not a set of interchangeable items: A may be linked to B and B to C without A and C being alike. The table gives the lowest similarity inside the group and the share of its pairs that reach the cutoff; only a group in which every pair reaches it (share 1) is a candidate for redundancy, to be confirmed by reading the items."),
+            .("Why it helps: a candidate group of three or more items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
         ),
@@ -353,7 +353,15 @@
         f_within_yes = .("Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
         f_within_no = .("No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
         f_atypical = .("Atypical items (low similarity with the rest of the scale): %s."),
-        f_groups = .("Groups of near-redundant items at the cutoff you set (%d): %s."),
+        f_groups = .("Groups of items connected at the cutoff you set (%d): %s."),
+        f_groups_complete = .("Candidates for redundancy (every pair of the group reaches the cutoff): %s."),
+        f_cutoff_cos = .("The cutoff is a cosine of %s: %d of the %d pairs reach it (%s)."),
+        f_cutoff_top = .("The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of the %d pairs reach it."),
+        f_cutoff_none = .("No cutoff is set, so the pairs are only ranked by similarity: a ranking always has candidates, even in a good scale, and it is not evidence of redundancy."),
+        u_cutoff_all = .("The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it."),
+        u_cutoff_none = .("No pair reaches the cutoff: lower it to see the most similar pairs."),
+        u_models = .("The two models disagree about the order of the pairs (Spearman %.2f): the conclusions about specific pairs depend on the model."),
+        u_warnings = .("The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care."),
         f_nogroups = .("No items are linked at the cutoff you set."),
         f_compare_high = .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same."),
         f_compare_low = .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),
@@ -379,7 +387,7 @@
         why_within_no = .("Items of the same factor are not clearly closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording alone does not separate the proposed factors with this model."),
         means = .("What it means. A high similarity between two items raises the possibility that their answers are correlated because of the wording, which is a form of local dependence (Yen, 1993; see references); it does not show that they are. Similarity is not agreement: an item and its negation are very close in meaning (Weijters & Baumgartner, 2012; see references)."),
         means_atypical = .("The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them."),
-        means_groups = .("The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
+        means_groups = .("The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items."),
         psy = .("What the answers add. The residual correlations of a factor model show where the answers of the respondents are related beyond what the factors explain (local dependence), and the differential item functioning shows the items that work differently between groups. Both are computed from your data, so unlike the similarity they do describe the answers. Compare them with the pairs and groups above: pairs that are similar in wording and have a high residual correlation deserve a first look."),
         next_ = .("What to do now. Compare the pairs and groups above with your data: the residual correlations of the factor model and the item-rest correlations show whether the similarity of the wording matters for the answers. If two items are near-redundant and ask about the same aspect, consider keeping the clearer one, and decide with the content of the items. Repeat the analysis with a second model and trust the conclusions that hold with both.")
     )

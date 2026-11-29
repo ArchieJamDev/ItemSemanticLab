@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            ", with the text prefix \"%s\"": [
+                ", con el prefijo de texto «%s»"
+            ],
             "\"Activate calculations\" is only needed to run the model, which takes time: press it the first time and every time you change the item texts or the model. Every other option (cutoff, guides, psychometric link, grouping variable...) updates the results by itself, without the model running again, and a saved file shows its results when you reopen it.": [
                 "«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: púlsalo la primera vez y cada vez que cambies los textos de los ítems o el modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, variable de agrupación...) actualizan los resultados por sí solas, sin volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al reabrirlo."
             ],
@@ -34,6 +37,9 @@
             ],
             "A .part file from an earlier incomplete download was found (%s).": [
                 "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
+            ],
+            "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s).": [
+                "Se ajustó un modelo factorial confirmatorio con %d factores con lavaan %s (%s, %d participantes) y las correlaciones residuales se compararon con la similitud mediante una prueba de permutación de los ítems (2000 permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
             ],
             "A factor with a single item has no arrow, because there is no other item to compare it with.": [
                 "Un factor con un solo ítem no tiene flecha, porque no hay otro ítem con el que compararlo."
@@ -188,11 +194,17 @@
             "Candidate for local dependence": [
                 "Candidato a dependencia local"
             ],
+            "Candidate for redundancy": [
+                "Candidato a redundancia"
+            ],
             "Candidates": [
                 "Candidatos"
             ],
             "Candidates are pairs that are both similar in wording (at or above your cutoff or, if you set none, among the most similar quarter of the pairs) and have a residual correlation at or above the value you chose. They are candidates for a closer look, not proof that the wording causes the dependence: there are other causes, such as a shared context or a missing factor.": [
                 "Los candidatos son pares que a la vez se parecen en redacción (iguales o por encima de tu umbral o, si no fijaste ninguno, entre el cuarto más similar de los pares) y tienen una correlación residual igual o superior al valor que elegiste. Son candidatos a mirarlos de cerca, no una prueba de que la redacción cause la dependencia: hay otras causas, como un contexto compartido o un factor omitido."
+            ],
+            "Candidates for redundancy (every pair of the group reaches the cutoff): %s.": [
+                "Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
             ],
             "Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s.": [
                 "Candidatos: similitud igual o superior a %.3f (%s) y correlación residual igual o superior a %s."
@@ -332,6 +344,9 @@
             "Different factors": [
                 "Factores distintos"
             ],
+            "Differential item functioning by %s was assessed with ordinal logistic regression on the rest score, with Holm-adjusted p values and the change in Nagelkerke R-squared as the effect size.": [
+                "El funcionamiento diferencial de los ítems según %s se evaluó con regresión logística ordinal sobre la puntuación del resto, con valores p ajustados por Holm y el cambio en el R² de Nagelkerke como tamaño del efecto."
+            ],
             "Differential item functioning by group": [
                 "Funcionamiento diferencial de los ítems por grupo"
             ],
@@ -422,11 +437,11 @@
             "Grouping Variable (optional)": [
                 "Variable de agrupación (opcional)"
             ],
-            "Groups of near-redundant items": [
-                "Grupos de ítems casi redundantes"
+            "Groups of items connected at the cutoff": [
+                "Grupos de ítems conectados al umbral"
             ],
-            "Groups of near-redundant items at the cutoff you set (%d): %s.": [
-                "Grupos de ítems casi redundantes con el umbral que fijaste (%d): %s."
+            "Groups of items connected at the cutoff you set (%d): %s.": [
+                "Grupos de ítems conectados al umbral que fijaste (%d): %s."
             ],
             "Heat map of the similarity": [
                 "Mapa de calor de la similitud"
@@ -482,8 +497,8 @@
             "How to read the differential item functioning": [
                 "Cómo leer el funcionamiento diferencial de los ítems"
             ],
-            "How to read the groups of near-redundant items": [
-                "Cómo leer los grupos de ítems casi redundantes"
+            "How to read the groups of items connected at the cutoff": [
+                "Cómo leer los grupos de ítems conectados al umbral"
             ],
             "How to read the heat map": [
                 "Cómo leer el mapa de calor"
@@ -590,11 +605,20 @@
             "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording of the items reflects, to some extent, the proposed factors.": [
                 "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción de los ítems refleja, hasta cierto punto, los factores propuestos."
             ],
-            "Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff.": [
-                "Los ítems que se parecen a los mismos otros quedan en un solo grupo: cada grupo es un conjunto de ítems unidos por pares iguales o por encima del umbral."
+            "Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff, not necessarily interchangeable ones. Only a group whose pairs all reach the cutoff (share 1) is a candidate for redundancy.": [
+                "Los ítems que se parecen a los mismos otros quedan en un solo grupo: cada grupo es un conjunto de ítems unidos por pares iguales o superiores al umbral, no necesariamente intercambiables. Solo un grupo cuyos pares alcanzan todos el umbral (proporción 1) es candidato a redundancia."
             ],
             "Items with a moderate or large DIF effect and a significant adjusted p: %s.": [
                 "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
+            ],
+            "Items with a negation, possible reversed items: %s. An item and its negation are very close in meaning, so check them before comparing the similarity with correlations.": [
+                "Ítems con una negación, posibles ítems invertidos: %s. Un ítem y su negación están muy cerca en significado, así que revísalos antes de comparar la similitud con correlaciones."
+            ],
+            "Items with exactly the same text: %s.": [
+                "Ítems con exactamente el mismo texto: %s."
+            ],
+            "Items with strange characters: %s. The text may have been damaged when it was copied.": [
+                "Ítems con caracteres extraños: %s. El texto puede haberse dañado al copiarlo."
             ],
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
@@ -677,6 +701,9 @@
             "Low-resource languages may perform worse (its authors).": [
                 "En idiomas con pocos recursos puede rendir peor (sus autores)."
             ],
+            "Lowest similarity inside": [
+                "Similitud más baja dentro del grupo"
+            ],
             "Main model": [
                 "Modelo principal"
             ],
@@ -694,6 +721,12 @@
             ],
             "Members": [
                 "Miembros"
+            ],
+            "Method paragraph": [
+                "Párrafo de Método"
+            ],
+            "MLR, continuous items": [
+                "MLR, ítems continuos"
             ],
             "Model": [
                 "Modelo"
@@ -776,6 +809,9 @@
             "No cutoff is set, so the module lists the most similar pairs and forms no groups. There is no universal cutoff, because the cosine depends on the model: choose one after looking at the matrix.": [
                 "No hay umbral, así que el módulo lista los pares más similares y no forma grupos. No existe un umbral universal, porque el coseno depende del modelo: elige uno después de mirar la matriz."
             ],
+            "No cutoff is set, so the pairs are only ranked by similarity: a ranking always has candidates, even in a good scale, and it is not evidence of redundancy.": [
+                "No se fijó ningún umbral, así que los pares solo se ordenan por similitud: un orden siempre tiene candidatos, incluso en una buena escala, y no es evidencia de redundancia."
+            ],
             "No cutoff is set: the most similar pairs are listed. Set a cutoff in the options to flag pairs.": [
                 "No hay umbral: se listan los pares más similares. Fija un umbral en las opciones para marcar pares."
             ],
@@ -799,6 +835,9 @@
             ],
             "No pair is both similar in wording and has a residual correlation of at least %.2f.": [
                 "Ningún par es a la vez similar en redacción y tiene una correlación residual de al menos %.2f."
+            ],
+            "No pair reaches the cutoff: lower it to see the most similar pairs.": [
+                "Ningún par alcanza el umbral: bájalo para ver los pares más similares."
             ],
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
@@ -1007,14 +1046,17 @@
             "Semantic Similarity": [
                 "Similitud semántica"
             ],
-            "Set a cutoff in the options to find groups of near-redundant items.": [
-                "Fija un umbral en las opciones para encontrar grupos de ítems casi redundantes."
+            "Set a cutoff in the options to find groups of connected items.": [
+                "Fija un umbral en las opciones para encontrar grupos de ítems conectados."
             ],
             "SHA-256 obtained:": [
                 "SHA-256 obtenido:"
             ],
             "SHA-256 verified and file renamed.": [
                 "SHA-256 verificado y archivo renombrado."
+            ],
+            "Share of pairs at the cutoff": [
+                "Proporción de pares que alcanzan el umbral"
             ],
             "Shared words": [
                 "Palabras compartidas"
@@ -1103,6 +1145,9 @@
             "Text prefix: %s.": [
                 "Prefijo del texto: %s."
             ],
+            "The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f).": [
+                "El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las similitudes de los pares (rho = %.2f)."
+            ],
             "The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor (or with all the other items of the scale, if you chose that): a high value means the item is worded like them, a low one that it stands apart from them. The thicker and darker an arrow or an arc, the closer in meaning. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning.": [
                 "La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los demás ítems de su factor (o con todos los demás ítems de la escala, si eliges eso): un valor alto significa que el ítem está redactado como ellos, y uno bajo que se aparta de ellos. Cuanto más gruesa y oscura es una flecha o un arco, más cerca en significado. Los arcos curvos bajo los ítems unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesos y oscuros, más cerca en significado."
             ],
@@ -1124,11 +1169,23 @@
             "The correlation is not computable: it needs at least three pairs with different similarities.": [
                 "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
             ],
+            "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s).": [
+                "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
+            ],
             "The cutoff is the cosine that leaves above it the top percent of all the pairs that you set. A relative cutoff is easier to compare across models, because it depends on the order of the pairs and not on the scale of the cosine.": [
                 "El umbral es el coseno que deja por encima el porcentaje superior de todos los pares que fijes. Un umbral relativo es más fácil de comparar entre modelos, porque depende del orden de los pares y no de la escala del coseno."
             ],
+            "The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of the %d pairs reach it.": [
+                "El umbral es el %s %% superior de los pares, que equivale a un coseno de %s: %d de los %d pares lo alcanzan."
+            ],
             "The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. You can give a value of the cosine or the top percent of all the pairs.": [
                 "El umbral lo fijas tú: no hay un valor universal, porque la escala del coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje superior de todos los pares."
+            ],
+            "The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it.": [
+                "El umbral conserva casi todos los pares (%d de %d), así que no distingue unos de otros: súbelo."
+            ],
+            "The cutoff keeps almost every pair, so these groups cannot be read as redundancy: raise the cutoff.": [
+                "El umbral conserva casi todos los pares, así que estos grupos no se pueden leer como redundancia: sube el umbral."
             ],
             "The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The colour of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references).": [
                 "Los arcos discontinuos bajo los ítems son las correlaciones residuales iguales o superiores al valor que elegiste: lo que el modelo deja sin explicar entre dos ítems. El color de un arco es la similitud de la redacción del par, así que un arco grueso y oscuro es un par que los factores dejan sin explicar y cuya redacción es parecida, un candidato a dependencia local (Yen, 1993; ver referencias)."
@@ -1145,14 +1202,17 @@
             "The factor model could not be fitted": [
                 "No se pudo ajustar el modelo factorial"
             ],
+            "The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care.": [
+                "El modelo factorial produjo advertencias (ver los avisos al inicio de los resultados): lee las correlaciones residuales con cuidado."
+            ],
             "The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model.": [
                 "El ajuste del modelo factorial es limitado (CFI %.2f, RMSEA %.2f), así que las correlaciones residuales también pueden reflejar un modelo mal especificado."
             ],
             "The grouping variable needs at least two groups with 10 respondents each.": [
                 "La variable de agrupación necesita al menos dos grupos con 10 participantes cada uno."
             ],
-            "The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
-                "Los grupos de ítems casi redundantes (%s) son conjuntos de ítems que dicen casi lo mismo, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
+            "The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items.": [
+                "Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos por pares que lo alcanzan, no necesariamente ítems intercambiables; un grupo en el que todos los pares alcanzan el umbral es un candidato a redundancia, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias). Decide con el contenido de los ítems."
             ],
             "The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.": [
                 "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
@@ -1184,6 +1244,9 @@
             "The lines without a name take the variables in the order of the factor boxes, factor by factor, so the lines must follow that same order.": [
                 "Las líneas sin nombre toman las variables en el orden de las cajas de factores, factor por factor, así que las líneas deben seguir ese mismo orden."
             ],
+            "The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s).": [
+                "La similitud media de los pares de ítems del mismo factor (%.2f) y de factores distintos (%.2f) se comparó con una prueba de permutación (2000 permutaciones de las etiquetas de factor, semilla %d; p %s)."
+            ],
             "The model decides what 'similar' means. The models of the list read many languages, but they were trained with different data and objectives, so they give different cosines and can rank pairs differently. A smaller model is faster; a larger one usually captures finer differences of meaning. Repeat the analysis with a second model: conclusions that hold with both are safer.": [
                 "El modelo decide qué significa «similar». Los modelos de la lista leen muchos idiomas, pero se entrenaron con datos y objetivos distintos, así que dan cosenos distintos y pueden ordenar los pares de otra manera. Un modelo más pequeño es más rápido; uno más grande suele captar diferencias de significado más finas. Repite el análisis con un segundo modelo: las conclusiones que se mantienen con ambos son más seguras."
             ],
@@ -1208,6 +1271,15 @@
             "The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid.": [
                 "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
             ],
+            "The pairs of items were examined at a cosine cutoff of %s.": [
+                "Los pares de ítems se examinaron con un umbral de coseno de %s."
+            ],
+            "The pairs of items were examined at the top %s %% of the pairs (cosine of %s or higher).": [
+                "Los pares de ítems se examinaron en el %s %% superior de los pares (coseno de %s o más)."
+            ],
+            "The pairs of items were ranked by similarity, without a cutoff.": [
+                "Los pares de ítems se ordenaron por similitud, sin umbral."
+            ],
             "The residual correlations could not be computed (see their table).": [
                 "No se pudieron calcular las correlaciones residuales (ver su tabla)."
             ],
@@ -1219,6 +1291,9 @@
             ],
             "The seed starts the random generator of the permutation test of the comparison within and between factors, so that the same data and the same seed always give the same p value. The module restores the random state of jamovi afterwards.": [
                 "La semilla inicia el generador aleatorio de la prueba de permutación de la comparación dentro y entre factores, de modo que los mismos datos y la misma semilla dan siempre el mismo valor p. El módulo restaura después el estado aleatorio de jamovi."
+            ],
+            "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)%s.": [
+                "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s)%s."
             ],
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
@@ -1234,6 +1309,9 @@
             ],
             "The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.": [
                 "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d de los %d pares más similares son los mismos."
+            ],
+            "The two models disagree about the order of the pairs (Spearman %.2f): the conclusions about specific pairs depend on the model.": [
+                "Los dos modelos discrepan en el orden de los pares (Spearman %.2f): las conclusiones sobre pares concretos dependen del modelo."
             ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
@@ -1258,6 +1336,9 @@
             ],
             "This comparison needs at least two factors, each with items.": [
                 "Esta comparación necesita al menos dos factores, cada uno con ítems."
+            ],
+            "This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.": [
+                "Este diagrama usa el modelo con un factor de segundo orden, así que sus residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
             ],
             "This model is not hosted yet.": [
                 "Este modelo aún no está alojado."
@@ -1319,6 +1400,12 @@
             "Vector dimension:": [
                 "Dimensión del vector:"
             ],
+            "Very long items (more than 40 words): %s. Check that they ask a single thing.": [
+                "Ítems muy largos (más de 40 palabras): %s. Comprueba que preguntan una sola cosa."
+            ],
+            "Very short items (fewer than 3 words): %s. A short text gives little for the model to read.": [
+                "Ítems muy cortos (menos de 3 palabras): %s. Un texto corto da poco que leer al modelo."
+            ],
             "Warnings": [
                 "Advertencias"
             ],
@@ -1376,8 +1463,8 @@
             "What the table shows: for each item, whether respondents of different groups who have the same level on the rest of the scale answer it differently (differential item functioning, DIF). An ordinal logistic regression compares three models: the item on the rest score, then adding the group (uniform DIF) and then the interaction (non-uniform DIF); the chi-square tests the group and the interaction together (Zumbo, 1999; Swaminathan & Rogers, 1990; see references).": [
                 "Qué muestra la tabla: para cada ítem, si participantes de grupos distintos con el mismo nivel en el resto de la escala lo responden de forma distinta (funcionamiento diferencial del ítem, DIF). Una regresión logística ordinal compara tres modelos: el ítem sobre la puntuación del resto, luego añadiendo el grupo (DIF uniforme) y luego la interacción (DIF no uniforme); el chi-cuadrado prueba el grupo y la interacción juntos (Zumbo, 1999; Swaminathan y Rogers, 1990; ver referencias)."
             ],
-            "What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs.": [
-                "Qué muestra la tabla: grupos de ítems casi redundantes. Dos ítems se unen cuando su similitud es igual o superior a tu umbral, y un grupo es un conjunto de ítems conectados por esos vínculos, de modo que los ítems que se parecen a los mismos otros terminan juntos y no solo los pares sueltos."
+            "What the table shows: groups of items connected at your cutoff. Two items are linked when their similarity is at or above it, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs. A group is a connected set, not a set of interchangeable items: A may be linked to B and B to C without A and C being alike. The table gives the lowest similarity inside the group and the share of its pairs that reach the cutoff; only a group in which every pair reaches it (share 1) is a candidate for redundancy, to be confirmed by reading the items.": [
+                "Qué muestra la tabla: grupos de ítems conectados a tu umbral. Dos ítems se unen cuando su similitud es igual o superior a él, y un grupo es un conjunto de ítems conectados por esos vínculos, de modo que los ítems que se parecen a los mismos otros terminan juntos y no solo los pares sueltos. Un grupo es un conjunto conectado, no un conjunto de ítems intercambiables: A puede estar unido a B y B a C sin que A y C se parezcan. La tabla da la similitud más baja dentro del grupo y la proporción de sus pares que alcanzan el umbral; solo un grupo en el que todos los pares lo alcanzan (proporción 1) es candidato a redundancia, a confirmar leyendo los ítems."
             ],
             "What the table shows: how much the two models agree about the same items. The first table gives the Spearman correlation between the similarities of all the pairs in the two models and how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model.": [
                 "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera tabla da la correlación de Spearman entre las similitudes de todos los pares en los dos modelos y cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
@@ -1400,8 +1487,8 @@
             "What to do now. Compare the pairs and groups above with your data: the residual correlations of the factor model and the item-rest correlations show whether the similarity of the wording matters for the answers. If two items are near-redundant and ask about the same aspect, consider keeping the clearer one, and decide with the content of the items. Repeat the analysis with a second model and trust the conclusions that hold with both.": [
                 "Qué hacer ahora. Compara los pares y los grupos anteriores con tus datos: las correlaciones residuales del modelo factorial y las correlaciones ítem-resto muestran si la similitud de la redacción importa para las respuestas. Si dos ítems son casi redundantes y preguntan por el mismo aspecto, considera conservar el más claro y decide con el contenido de los ítems. Repite el análisis con un segundo modelo y confía en las conclusiones que se mantienen con ambos."
             ],
-            "Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
-                "Por qué ayuda: un grupo de tres o más ítems casi redundantes sugiere que una misma idea se pregunta varias veces, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
+            "Why it helps: a candidate group of three or more items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
+                "Por qué ayuda: un grupo candidato de tres o más ítems sugiere que una misma idea se pregunta varias veces, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
             ],
             "Why it helps: an item with a very high mean may duplicate the others, and one with a very low mean may be off topic or worded very differently from the rest of the scale. An item pool should cover the construct without redundant items (Clark & Watson, 1995; see references).": [
                 "Por qué ayuda: un ítem con una media muy alta puede duplicar a los demás, y uno con una media muy baja puede estar fuera de tema o redactado de forma muy distinta al resto de la escala. Un conjunto de ítems debe cubrir el constructo sin ítems redundantes (Clark y Watson, 1995; ver referencias)."
@@ -1444,6 +1531,9 @@
             ],
             "Within factors": [
                 "Dentro de los factores"
+            ],
+            "WLSMV, ordered categories": [
+                "WLSMV, categorías ordenadas"
             ],
             "Word overlap": [
                 "Solapamiento de palabras"

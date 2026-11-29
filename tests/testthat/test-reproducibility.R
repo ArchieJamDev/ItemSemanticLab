@@ -55,3 +55,26 @@ test_that("the warnings of the packages are collected for the notices", {
                     error = function(e) e)
     expect_true(inherits(res, "error") || is.character(res$warnings))
 })
+
+test_that("the Method paragraph tells what the run did and nothing else", {
+    lang <- function(x) x
+    base <- list(n = 12, model = "multilingual-e5-small", dim = 384L, edgemodelr = "0.7.0", prefix = "query: ",
+                 cutoff = NA_real_, cutoff_type = "cosine", cutoff_value = 0, seed = 1234L, wb = NULL,
+                 model2 = NULL, rho_models = NA_real_, cfa = NULL, dif_group = NULL)
+    plain <- ItemSemanticLab:::.is_method_text(lang, base)
+    expect_match(plain, "12 items", fixed = TRUE)
+    expect_match(plain, "without a cutoff", fixed = TRUE)
+    expect_false(grepl("lavaan", plain, fixed = TRUE))
+    full <- base
+    full$cutoff <- 0.88
+    full$wb <- list(within = 0.873, between = 0.856, p = 0.007)
+    full$model2 <- "LaBSE"; full$rho_models <- 0.61
+    full$cfa <- list(n = 300, factors = 4, scale = "ordinal", lavaan = "0.6-19", rho = 0.07, p = 0.282)
+    full$dif_group <- "sex"
+    text <- ItemSemanticLab:::.is_method_text(lang, full)
+    expect_match(text, "cosine cutoff of 0.88", fixed = TRUE)
+    expect_match(text, "p = .007", fixed = TRUE)
+    expect_match(text, "LaBSE", fixed = TRUE)
+    expect_match(text, "WLSMV", fixed = TRUE)
+    expect_match(text, "by sex", fixed = TRUE)
+})

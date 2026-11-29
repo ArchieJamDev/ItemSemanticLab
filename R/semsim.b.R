@@ -129,6 +129,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # resultados.
         .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL, psy = NULL) {
             txt <- function(section, k) .is_text(lang, section, k)
+            . <- lang$tr
+            opt <- self$options
             n <- length(labels)
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
@@ -148,10 +150,27 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                                 wb$within, wb$between, .is_fmt_p(wb$p)))
             if (length(atypical) > 0)
                 findings <- c(findings, sprintf(txt("key", "f_atypical"), paste(atypical, collapse = ", ")))
-            if (!is.na(cutoff))
+            # The cutoff, always stated with how many pairs it keeps: a cutoff that keeps
+            # (almost) every pair or none does not tell the pairs apart.
+            # ES: El umbral, siempre dicho con cuántos pares conserva: un umbral que conserva
+            # (casi) todos los pares o ninguno no distingue los pares.
+            n_pairs <- length(sims)
+            n_pass <- if (!is.na(cutoff)) sum(sims >= cutoff) else NA_integer_
+            findings <- c(findings, if (is.na(cutoff)) txt("key", "f_cutoff_none")
+                          else if (identical(opt$cutoffType, "top"))
+                              sprintf(txt("key", "f_cutoff_top"), format(opt$cutoffValue), sprintf("%.3f", cutoff), n_pass, n_pairs)
+                          else sprintf(txt("key", "f_cutoff_cos"), sprintf("%.2f", cutoff), n_pass, n_pairs,
+                                       sprintf("%.0f %%", 100 * n_pass / n_pairs)))
+            if (!is.na(cutoff)) {
                 findings <- c(findings, if (length(groups) > 0)
                     sprintf(txt("key", "f_groups"), length(groups), paste(group_text(groups), collapse = "; "))
                     else txt("key", "f_nogroups"))
+                complete <- Filter(function(g) isTRUE(g$complete), groups)
+                # With a cutoff that keeps almost every pair the groups say nothing about redundancy.
+                # ES: Con un umbral que conserva casi todos los pares los grupos no dicen nada de redundancia.
+                if (length(complete) > 0 && n_pass < 0.9 * n_pairs)
+                    findings <- c(findings, sprintf(txt("key", "f_groups_complete"), paste(group_text(complete), collapse = "; ")))
+            }
             if (!is.null(cmp) && !is.na(cmp$rho))
                 findings <- c(findings, sprintf(
                     txt("key", if (cmp$rho >= 0.8) "f_compare_high" else "f_compare_low"),
@@ -170,14 +189,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     sprintf(txt("key", "f_dif"), paste(psy$dif, collapse = ", "))
                     else txt("key", "f_nodif"))
             fit_weak <- !is.null(psy$fit) && (isTRUE(psy$fit[["cfi"]] < 0.90) || isTRUE(psy$fit[["rmsea"]] > 0.08))
+            cutoff_all <- !is.na(cutoff) && n_pass >= 0.9 * n_pairs
+            cutoff_none <- !is.na(cutoff) && n_pass == 0
+            models_disagree <- !is.null(cmp) && !is.na(cmp$rho) && cmp$rho < 0.8
             uncertain <- c(if (is.null(cmp)) txt("key", "u_model"),
+                           if (cutoff_all) sprintf(txt("key", "u_cutoff_all"), n_pass, n_pairs),
+                           if (cutoff_none) txt("key", "u_cutoff_none"),
+                           if (models_disagree) sprintf(txt("key", "u_models"), cmp$rho),
+                           if (length(psy$warnings) > 0) txt("key", "u_warnings"),
                            if (fit_weak) sprintf(txt("key", "u_fit"), psy$fit[["cfi"]], psy$fit[["rmsea"]]),
                            if (isTRUE(psy$failed)) txt("key", "u_resid_failed"),
                            if (n < 10) txt("key", "u_small"),
                            if (is.null(wb)) txt("key", "u_notest"))
             self$results$keySummary$setContent(.is_key_block(
                 lang, list(findings = findings, uncertain = uncertain,
-                           warnings = txt("key", "w_reversed"))))
+                           warnings = c(txt("key", "w_reversed"), .is_check_texts(texts, labels, .)))))
 
             parts <- c(
                 sprintf(txt("interp", "what"), n, model$name, mean(sims),
@@ -507,7 +533,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
 
             if (isTRUE(self$options$showRepro))
-                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff)
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
 
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
@@ -537,7 +563,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
-        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff) {
+        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL) {
             . <- lang$tr
             opt <- self$options
             models <- list(list(path = ensured$path, prefix = prefix))
@@ -545,7 +571,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 models[[2]] <- list(path = ensured2$path, prefix = model2$prefix)
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
             seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
-            self$results$reproducibility$setContent(.is_repro_block(lang, seeds))
+            version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+            method <- .is_method_text(., list(
+                n = length(labels), model = model$name, dim = model$dim, edgemodelr = version("edgemodelr"),
+                prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
+                seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
+                cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
+                    list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
+                         rho = psy$link$rho, p = psy$link$p),
+                dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
+            self$results$reproducibility$setContent(paste0(.is_repro_block(lang, seeds), .is_method_block(lang, method)))
             self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
         },
 
@@ -640,12 +675,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
                         ltbl$addRow(rowKey = 1, values = list(
                             rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
-                            pairs = sum(!is.na(res)), flagged = sum(res >= cut, na.rm = TRUE),
+                            pairs = sum(!is.na(res)), flagged = sum(.is_residual_rule(res, cut)),
                             candidates = length(cand)))
                         ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
                                                     sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
                                                     format(cut)), init = FALSE)
-                        ord <- order(res, decreasing = TRUE, na.last = NA)
+                        ord <- order(abs(res), decreasing = TRUE, na.last = NA)
                         ptbl <- self$results$residualPairs
                         yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
                         for (j in seq_len(min(length(ord), max(1, opt$topN))))
@@ -663,6 +698,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             same = !is.na(same) & same, rho = if (!is.null(mt)) mt$rho, p = if (!is.null(mt)) mt$p,
                             cand = cand, cut = cut))
                         out$fit <- fit$fit
+                        out$n_fit <- fit$n
+                        out$n_factors <- fit$factors
                         out$warnings <- fit$warnings
                         out$candidates <- vapply(cand, pair_label, "")
                     }
@@ -762,20 +799,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             tbl <- self$results$groups
             if (is.na(cutoff)) {
                 tbl$addRow(rowKey = 1, values = list(
-                    members = .("Set a cutoff in the options to find groups of near-redundant items.")))
+                    members = .("Set a cutoff in the options to find groups of connected items.")))
                 return(invisible(NULL))
             }
             groups <- .is_redundant_groups(S, labels, cutoff)
+            all_pass <- mean(S[lower.tri(S)] >= cutoff) >= 0.9
+            if (all_pass)
+                tbl$setNote("cut", .("The cutoff keeps almost every pair, so these groups cannot be read as redundancy: raise the cutoff."), init = FALSE)
             for (g in seq_along(groups))
                 tbl$addRow(rowKey = g, values = list(
                     group = g, size = groups[[g]]$size,
                     members = paste(groups[[g]]$items, collapse = ", "),
-                    mean = groups[[g]]$mean))
+                    mean = groups[[g]]$mean, minSim = groups[[g]]$min, density = groups[[g]]$density,
+                    candidate = if (all_pass) "-" else if (groups[[g]]$complete) .("Yes") else .("No")))
             if (length(groups) == 0)
                 tbl$addRow(rowKey = 1, values = list(
                     members = .("No items are linked at this cutoff.")))
             else
-                tbl$setNote("how", .("Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff."))
+                tbl$setNote("how", .("Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff, not necessarily interchangeable ones. Only a group whose pairs all reach the cutoff (share 1) is a candidate for redundancy."))
         },
 
         # Heat map of the similarity matrix; reads only the saved state.
@@ -1017,11 +1058,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0,
                         label.padding = grid::unit(0.08, "lines"))
             }
+            model_note <- if (!is.null(state$second)) .("This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.") else ""
             note <- if (nrow(lay$arcs) == 0)
                 sprintf(.("No residual correlation reaches %s."), format(state$cut))
                     else if (nrow(lay$arcs) < n_res)
                 sprintf(.("Only the %d largest of the %d residual correlations that reach %s are drawn."), nrow(lay$arcs), n_res, format(state$cut))
                     else ""
+            note <- paste(note, model_note)
             caption <- paste(strwrap(paste(
                 .("Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual."),
                 note), width = 120), collapse = "\n")

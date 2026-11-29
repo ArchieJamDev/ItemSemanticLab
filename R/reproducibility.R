@@ -156,3 +156,49 @@
     .is_html_block(.("Reproducibility"),
                    paste0("<p style=\"", p_style, "\">", .is_html_escape(info), "</p>"), raw = TRUE)
 }
+# -----------------------------------------------------------------------------
+# .is_method_text()
+#
+# A paragraph for the Method section of a report, written from what the run did.
+# Input: i - list(n, model, dim, edgemodelr, prefix, cutoff (NA = none), cutoff_type,
+#   cutoff_value, seed, wb (within / between result or NULL), model2, rho_models,
+#   cfa (list(n, factors, scale, lavaan, rho, p) or NULL), dif_group (name or NULL)).
+# Output: one character string.
+# ES: Un párrafo para la sección de Método de un informe, escrito con lo que hizo la
+# ejecución.
+# -----------------------------------------------------------------------------
+.is_method_text <- function(., i) {
+    fmt_p <- function(p) .is_fmt_p(p)
+    parts <- sprintf(.("The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)%s."),
+                     i$n, i$model, as.integer(i$dim), i$edgemodelr,
+                     if (nzchar(i$prefix)) sprintf(.(", with the text prefix \"%s\""), i$prefix) else "")
+    parts <- c(parts, if (is.na(i$cutoff)) .("The pairs of items were ranked by similarity, without a cutoff.")
+                      else if (identical(i$cutoff_type, "top"))
+                          sprintf(.("The pairs of items were examined at the top %s %% of the pairs (cosine of %s or higher)."),
+                                  format(i$cutoff_value), sprintf("%.3f", i$cutoff))
+                      else sprintf(.("The pairs of items were examined at a cosine cutoff of %s."), sprintf("%.2f", i$cutoff)))
+    if (!is.null(i$wb))
+        parts <- c(parts, sprintf(.("The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s)."),
+                                  i$wb$within, i$wb$between, as.integer(i$seed), fmt_p(i$wb$p)))
+    if (!is.null(i$model2) && !is.na(i$rho_models))
+        parts <- c(parts, sprintf(.("The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f)."),
+                                  i$model, i$model2, i$rho_models))
+    if (!is.null(i$cfa))
+        parts <- c(parts, sprintf(.("A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s)."),
+                                  as.integer(i$cfa$factors), i$cfa$lavaan,
+                                  if (identical(i$cfa$scale, "ordinal")) .("WLSMV, ordered categories") else .("MLR, continuous items"),
+                                  as.integer(i$cfa$n), as.integer(i$seed), i$cfa$rho, fmt_p(i$cfa$p)))
+    if (!is.null(i$dif_group))
+        parts <- c(parts, sprintf(.("Differential item functioning by %s was assessed with ordinal logistic regression on the rest score, with Holm-adjusted p values and the change in Nagelkerke R-squared as the effect size."),
+                                  i$dif_group))
+    paste(parts, collapse = " ")
+}
+
+# The Html block with the Method paragraph.
+# ES: El bloque Html con el párrafo de Método.
+.is_method_block <- function(lang, text) {
+    . <- lang$tr
+    .is_html_block(.("Method paragraph"),
+                   paste0("<p style=\"margin: 0.15em 0 0.65em 0; line-height: 1.40;\">", .is_html_escape(text), "</p>"),
+                   raw = TRUE)
+}
