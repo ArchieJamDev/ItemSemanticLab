@@ -236,3 +236,29 @@ test_that("a slow result is computed once while its inputs do not change, and er
     expect_error(ns$.is_memo(bad, stop("boom")), "boom")
     expect_null(ns$.is_state$memo[[bad]])
 })
+
+test_that("the lines of the editor are linked by name with a colon, a period, a parenthesis, a tab or a hyphen", {
+    link <- ItemSemanticLab:::.is_link_items
+    vars <- c("A06", "A02", "R01r", "O03")
+    txt <- paste(c("R01r.\tCuando me doy cuenta: me dificulta.", "A06. Me siento confiado.",
+                   "O03) Siempre me fijo.", "A02 - Me siento confiado respecto."), collapse = "\n")
+    r <- link(txt, vars)
+    expect_length(r$problems, 0)
+    expect_equal(r$items$variable, vars)
+    expect_equal(r$items$how, rep("name", 4))
+    expect_equal(r$items$text[1:2], c("Me siento confiado.", "Me siento confiado respecto."))
+    expect_equal(r$items$text[3], "Cuando me doy cuenta: me dificulta.")
+    # the longest name wins: A0 does not take the line of A06
+    r2 <- link("A06. uno\nA0. dos", c("A0", "A06"))
+    expect_equal(r2$items$text, c("dos", "uno"))
+    # a text that starts with a word and a period is a text, not a name
+    r3 <- link("Hello. This is a text.\nAnother text", c("x1", "x2"))
+    expect_equal(r3$items$how, c("position", "position"))
+    # a name with a digit that is not a variable is reported
+    r4 <- link("Z9. unknown\nA06: known", c("A06", "A02"))
+    expect_equal(r4$problems$unknown, "Z9")
+    # no variables: the same names are the labels
+    p <- ItemSemanticLab:::.is_parse_items("R06.\tFirst\nR07) Second\nplain text", "Item %d")
+    expect_equal(p$id, c("R06", "R07", "Item 3"))
+    expect_equal(p$text, c("First", "Second", "plain text"))
+})

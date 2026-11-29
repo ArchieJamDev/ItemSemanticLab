@@ -579,16 +579,54 @@
     lines <- .is_lines(x)
     if (length(lines) == 0)
         return(empty)
-    has_id <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines)
+    split <- .is_split_line(lines)
+    has_id <- !is.na(split$name)
     id   <- sprintf(template, seq_along(lines))
     text <- lines
-    id[has_id]   <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[has_id])
-    text[has_id] <- sub("^[^[:space:]:]+[[:space:]]*:[[:space:]]*", "", lines[has_id])
+    id[has_id]   <- split$name[has_id]
+    text[has_id] <- split$text[has_id]
     data.frame(id = id, text = text, named = has_id, stringsAsFactors = FALSE)
 }
 
 # The non-empty, trimmed lines of the editor.
 # ES: Las líneas no vacías del editor, sin espacios en los extremos.
+# The names at the start of the lines of the editor. A line is named when it starts with
+#   name: text        (a colon, also after spaces: the form of the module)
+#   name. text        (a period, a semicolon or a closing parenthesis right after the name)
+#   name<TAB>text     (a tab after the name)
+# The last two forms, which come from a codebook or a spreadsheet, are accepted only when the name has
+# a digit (R06, q_90), so that a text that starts with a word and a period is not taken for a name.
+# Returns a data frame (name, text): `name` is NA for a line without a name.
+# ES: Los nombres al inicio de las líneas del editor. Una línea tiene nombre cuando empieza con
+#   nombre: texto, nombre. texto (punto, punto y coma o paréntesis de cierre pegado al nombre) o
+#   nombre<TAB>texto. Las dos últimas formas, que vienen de un libro de códigos o de una hoja de
+#   cálculo, se aceptan solo si el nombre lleva un dígito (R06, q_90), para que un texto que empieza
+#   con una palabra y un punto no se tome por un nombre.
+.is_split_line <- function(lines) {
+    name <- rep(NA_character_, length(lines))
+    text <- lines
+    colon <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines)
+    name[colon] <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[colon])
+    text[colon] <- sub("^[^[:space:]:]+[[:space:]]*:[[:space:]]*", "", lines[colon])
+    punct <- !colon & grepl("^[^[:space:]:.;)]*[0-9][^[:space:]:.;)]*([.;)]|\t)[[:space:]]*\\S", lines)
+    name[punct] <- sub("^([^[:space:]:.;)]+)([.;)]|\t).*$", "\\1", lines[punct])
+    text[punct] <- sub("^[^[:space:]:.;)]+([.;)]|\t)[[:space:]]*", "", lines[punct])
+    data.frame(name = name, text = text, stringsAsFactors = FALSE)
+}
+
+# The length of the separator (with the spaces after it) that follows the name of a variable at the
+# start of a line, or 0 when there is none or no text follows it. The separators are the ones of
+# .is_split_line() plus a hyphen between spaces.
+# ES: La longitud del separador (con los espacios que le siguen) que sigue al nombre de una variable
+# al inicio de una línea, o 0 si no hay o no queda texto después. Los separadores son los de
+# .is_split_line() más un guion entre espacios.
+.is_sep_length <- function(rest) {
+    m <- regexpr("^([[:space:]]*:|[.;)]|\t|[[:space:]]+-)[[:space:]]*", rest)
+    if (m > 0 && nzchar(trimws(substring(rest, attr(m, "match.length") + 1))))
+        as.integer(attr(m, "match.length"))
+    else 0L
+}
+
 .is_lines <- function(x) {
     if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(trimws(x)))
         return(character())
@@ -640,9 +678,10 @@
         for (v in longest_first) {
             if (startsWith(lines[i], v)) {
                 rest <- substring(lines[i], nchar(v) + 1)
-                if (grepl("^[[:space:]]*:[[:space:]]*\\S", rest)) {
+                k <- .is_sep_length(rest)
+                if (k > 0) {
                     matched[i] <- v
-                    body[i] <- sub("^[[:space:]]*:[[:space:]]*", "", rest)
+                    body[i] <- substring(rest, k + 1)
                     break
                 }
             }
@@ -651,8 +690,9 @@
 
     problems <- list()
     other <- which(is.na(matched))
-    looks_named <- grepl("^[^[:space:]:]+[[:space:]]*:[[:space:]]*\\S", lines[other])
-    unknown <- sub("^([^[:space:]:]+)[[:space:]]*:.*$", "\\1", lines[other][looks_named])
+    split <- .is_split_line(lines[other])
+    looks_named <- !is.na(split$name)
+    unknown <- split$name[looks_named]
     if (length(unknown) > 0)
         problems$unknown <- unique(unknown)
     named_ok <- matched[!is.na(matched)]

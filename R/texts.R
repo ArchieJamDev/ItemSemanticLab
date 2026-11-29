@@ -241,7 +241,7 @@
             .("How far to trust the numbers: every model has its own scale. Embedding spaces are not centred, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.")
         ),
         link = c(
-            .("What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable; by position means that the line had no name and took the next variable in the order of the factor boxes."),
+            .("What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable followed by a colon (A06: text) or by a period, a closing parenthesis, a tab or a hyphen between spaces (A06. text); by position means that the line had no name and took the next variable in the order of the factor boxes."),
             .("Why it matters: if one line is shifted, every item gets the wording of another item and the whole analysis describes the wrong items, with nothing else in the output to warn you. Read this table once for every new analysis."),
             .("If something does not fit, the module does not guess: it says which names are not among the items, which items have more than one text, which have none, or how many texts are left over.")
         ),
@@ -350,7 +350,7 @@
         cutoff_cosine = .("Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another."),
         cutoff_top = .("The cutoff is the cosine that leaves above it the top percent of all the pairs that you set. A relative cutoff is easier to compare across models, because it depends on the order of the pairs and not on the scale of the cosine."),
         h_link = .("Link of the texts to the variables: %s."),
-        link_name = .("Each line that starts with the name of a variable is linked to that variable, whatever its position, so the order of the lines does not matter."),
+        link_name = .("Each line that starts with the name of a variable, followed by a colon, a period, a closing parenthesis, a tab or a hyphen between spaces, is linked to that variable, whatever its position, so the order of the lines does not matter."),
         link_position = .("The lines without a name take the variables in the order of the factor boxes, factor by factor, so the lines must follow that same order."),
         link_mixed = .("The lines with a name are linked by name; the others take, in order, the variables that are still without a text, in the order of the factor boxes."),
         link_texts = .("No variable was placed in the factors, so each line is an item and its name is only a label. There are no factors and no comparison within and between factors."),

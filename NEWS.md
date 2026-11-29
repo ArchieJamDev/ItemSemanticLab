@@ -12,6 +12,13 @@ changes, so saved analyses are not affected.
   age), from the SAPA project. *CPC-12R synthetic responses*: 300 **simulated** respondents answering
   the 12 CPC-12R items, clearly marked as not real. The 70-item set stays texts only, because a
   factor model of 70 items takes many minutes to fit.
+* **The editor of the item texts accepts more forms of name.** A line is linked by name when it
+  starts with the name of the variable followed by a colon (`A06: text`), as before, or by a period,
+  a closing parenthesis, a tab or a hyphen between spaces (`A06. text`, `A06) text`, `A06<TAB>text`),
+  the forms that come from a codebook or a spreadsheet. Before, such lines were taken for texts
+  without name and linked by position, so a codebook pasted with `A06.` or `R01r.` at the start of
+  every line gave "These items have no text" although they had one. The names with a period or a
+  tab need a digit (`R06`, `q_90`), so a text that starts with a word and a period is still a text.
 * The title of the box for the path of a model of your own is shorter.
 * **The factor model and the DIF are kept.** Changing the options of the graphics no longer fits the factor
   model (or the DIF regressions) again: the result is kept while the data, the factors and the scale of
