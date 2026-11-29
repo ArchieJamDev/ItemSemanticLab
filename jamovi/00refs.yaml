@@ -248,6 +248,25 @@ refs:
         title: 'Principles and practice of structural equation modeling (4th ed.)'
         publisher: 'Guilford Press'
 
+    revelle_psych:
+        type: 'software'
+        author: 'Revelle, W.'
+        year: 2025
+        title: 'psych: Procedures for psychological, psychometric, and personality research'
+        publisher: 'Northwestern University'
+        url: https://CRAN.R-project.org/package=psych
+
+    lorenzo_seva_2006:
+        type: 'article'
+        author: 'Lorenzo-Seva, U., & ten Berge, J. M. F.'
+        year: 2006
+        title: 'Tucker''s congruence coefficient as a meaningful index of factor similarity'
+        publisher: 'Methodology'
+        volume: '2'
+        issue: '2'
+        pages: '57-64'
+        url: https://doi.org/10.1027/1614-2241.2.2.57
+
     zumbo_1999:
         type: 'book'
         author: 'Zumbo, B. D.'

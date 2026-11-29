@@ -16,6 +16,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             itemsText = "",
             showLink = TRUE,
             topN = 10,
+            showSfa = FALSE,
+            sfaFactors = 0,
             maxMatrix = 30,
             cutoffType = "cosine",
             cutoffValue = 0,
@@ -133,6 +135,16 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=1,
                 max=200,
                 default=10)
+            private$..showSfa <- jmvcore::OptionBool$new(
+                "showSfa",
+                showSfa,
+                default=FALSE)
+            private$..sfaFactors <- jmvcore::OptionInteger$new(
+                "sfaFactors",
+                sfaFactors,
+                min=0,
+                max=20,
+                default=0)
             private$..maxMatrix <- jmvcore::OptionInteger$new(
                 "maxMatrix",
                 maxMatrix,
@@ -372,6 +384,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..itemsText)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
+            self$.addOption(private$..showSfa)
+            self$.addOption(private$..sfaFactors)
             self$.addOption(private$..maxMatrix)
             self$.addOption(private$..cutoffType)
             self$.addOption(private$..cutoffValue)
@@ -425,6 +439,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         itemsText = function() private$..itemsText$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
+        showSfa = function() private$..showSfa$value,
+        sfaFactors = function() private$..sfaFactors$value,
         maxMatrix = function() private$..maxMatrix$value,
         cutoffType = function() private$..cutoffType$value,
         cutoffValue = function() private$..cutoffValue$value,
@@ -477,6 +493,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..itemsText = NA,
         ..showLink = NA,
         ..topN = NA,
+        ..showSfa = NA,
+        ..sfaFactors = NA,
         ..maxMatrix = NA,
         ..cutoffType = NA,
         ..cutoffValue = NA,
@@ -560,6 +578,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         modelScatter = function() private$.items[["modelScatter"]],
         guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
+        guideSfa = function() private$.items[["guideSfa"]],
+        sfaFit = function() private$.items[["sfaFit"]],
+        sfaEigen = function() private$.items[["sfaEigen"]],
+        sfaLoadings = function() private$.items[["sfaLoadings"]],
+        sfaCongruence = function() private$.items[["sfaCongruence"]],
         guideHeat = function() private$.items[["guideHeat"]],
         heatmap = function() private$.items[["heatmap"]],
         guideDendro = function() private$.items[["guideDendro"]],
@@ -1317,6 +1340,132 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideSfa",
+                title="How to read the semantic factor analysis",
+                visible="(showGuides && showSfa)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaFit",
+                title="Semantic Factor Analysis",
+                rows=0,
+                visible="(showSfa)",
+                refs=list(
+                    "revelle_psych",
+                    "arnulf_2014"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "sfaFactors"),
+                columns=list(
+                    list(
+                        `name`="nfactors", 
+                        `title`="Semantic factors", 
+                        `type`="integer"),
+                    list(
+                        `name`="ufactors", 
+                        `title`="Factors you defined", 
+                        `type`="integer"),
+                    list(
+                        `name`="kmo", 
+                        `title`="KMO", 
+                        `type`="number"),
+                    list(
+                        `name`="rmsr", 
+                        `title`="RMSR", 
+                        `type`="number"),
+                    list(
+                        `name`="varexp", 
+                        `title`="Variance explained", 
+                        `type`="number"),
+                    list(
+                        `name`="agree", 
+                        `title`="Items on the factor matching yours", 
+                        `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaEigen",
+                title="Eigenvalues of the similarity matrix",
+                rows=0,
+                visible="(showSfa)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "sfaFactors"),
+                columns=list(
+                    list(
+                        `name`="k", 
+                        `title`="Component", 
+                        `type`="integer"),
+                    list(
+                        `name`="eigen", 
+                        `title`="Eigenvalue", 
+                        `type`="number"),
+                    list(
+                        `name`="share", 
+                        `title`="Share of the total", 
+                        `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaLoadings",
+                title="Semantic loadings",
+                rows=0,
+                visible="(showSfa)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "sfaFactors"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Your factor", 
+                        `type`="text"),
+                    list(
+                        `name`="assigned", 
+                        `title`="Highest semantic factor", 
+                        `type`="text"),
+                    list(
+                        `name`="top", 
+                        `title`="Highest loading", 
+                        `type`="number"),
+                    list(
+                        `name`="matches", 
+                        `title`="Matches your factor", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaCongruence",
+                title="Congruence between your factors and the semantic factors",
+                rows=0,
+                visible="(showSfa)",
+                refs=list(
+                    "lorenzo_seva_2006"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "sfaFactors"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Your factor", 
+                        `type`="text"),
+                    list(
+                        `name`="matched", 
+                        `title`="Matched semantic factor", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="guideHeat",
                 title="How to read the heat map",
                 visible="(showGuides)"))
@@ -1495,6 +1644,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param itemsText .
 #' @param showLink .
 #' @param topN .
+#' @param showSfa .
+#' @param sfaFactors .
 #' @param maxMatrix .
 #' @param cutoffType .
 #' @param cutoffValue .
@@ -1574,6 +1725,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$modelScatter} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideSfa} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$sfaFit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$sfaEigen} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$sfaLoadings} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$sfaCongruence} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDendro} \tab \tab \tab \tab \tab a html \cr
@@ -1606,6 +1762,8 @@ semsim <- function(
     itemsText = "",
     showLink = TRUE,
     topN = 10,
+    showSfa = FALSE,
+    sfaFactors = 0,
     maxMatrix = 30,
     cutoffType = "cosine",
     cutoffValue = 0,
@@ -1670,6 +1828,8 @@ semsim <- function(
         itemsText = itemsText,
         showLink = showLink,
         topN = topN,
+        showSfa = showSfa,
+        sfaFactors = sfaFactors,
         maxMatrix = maxMatrix,
         cutoffType = cutoffType,
         cutoffValue = cutoffValue,

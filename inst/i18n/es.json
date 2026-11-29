@@ -44,6 +44,9 @@
             "A language-agnostic model that maps 109 languages to one shared space; it was built to match sentences with their translations, so it suits the comparison of two language versions of a scale. It needs no prefix.": [
                 "Un modelo independiente del idioma que lleva 109 idiomas a un mismo espacio; se construyó para emparejar oraciones con sus traducciones, así que sirve para comparar dos versiones de una escala en distintos idiomas. No necesita prefijo."
             ],
+            "A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model.": [
+                "Un análisis factorial semántico con %d factores coloca %s de los ítems en el factor semántico que corresponde a su propio factor. Describe lo que reproduce la redacción por sí sola y depende del modelo."
+            ],
             "A single factor is used, as for a scale that is not dimensional. No comparison within and between factors is possible, and the pairs are not marked as within or between.": [
                 "Se usa un solo factor, como en una escala no dimensional. No es posible comparar dentro y entre factores, y los pares no se marcan como dentro o entre."
             ],
@@ -109,6 +112,9 @@
             ],
             "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual.": [
                 "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
+            ],
+            "At least four items are needed for a factor analysis.": [
+                "Se necesitan al menos cuatro ítems para un análisis factorial."
             ],
             "Atypical": [
                 "Atípico"
@@ -221,6 +227,9 @@
             "Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.": [
                 "Error de lectura frecuente: un grupo describe la redacción; no es una recomendación de eliminar ítems. Decide con el contenido de los ítems y con los resultados psicométricos."
             ],
+            "Common misreading: a semantic factor is not a psychological factor, and a low match does not show that your model is wrong. Items of opposite poles, such as positive and negative wordings of one trait, are close in meaning and can fall together, and the result depends on the model, so compare it with another one (Arnulf et al., 2014; see references).": [
+                "Error de lectura frecuente: un factor semántico no es un factor psicológico, y una coincidencia baja no demuestra que tu modelo esté equivocado. Los ítems de polos opuestos, como las redacciones positiva y negativa de un mismo rasgo, se parecen en significado y pueden caer juntos, y el resultado depende del modelo, así que compáralo con otro (Arnulf et al., 2014; véanse las referencias)."
+            ],
             "Common misreading: a similar pair of items is not proof that their answers correlate. Check it against your data, for example with the residual correlations of the factor model.": [
                 "Error de lectura frecuente: un par de ítems similares no es una prueba de que sus respuestas se correlacionen. Compruébalo con tus datos, por ejemplo con las correlaciones residuales del modelo factorial."
             ],
@@ -256,6 +265,12 @@
             ],
             "Compare with a second model": [
                 "Comparar con un segundo modelo"
+            ],
+            "Component": [
+                "Componente"
+            ],
+            "Congruence between your factors and the semantic factors": [
+                "Congruencia entre tus factores y los factores semánticos"
             ],
             "context reused": [
                 "contexto reutilizado"
@@ -304,6 +319,9 @@
             ],
             "Decimals of the values": [
                 "Decimales de los valores"
+            ],
+            "Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.": [
+                "Define los factores en la caja Factores, o fija el número de factores semánticos, para ejecutar el análisis."
             ],
             "df": [
                 "gl"
@@ -362,6 +380,12 @@
             "Each line that starts with the name of a variable is linked to that variable, whatever its position, so the order of the lines does not matter.": [
                 "Cada línea que empieza con el nombre de una variable queda unida a esa variable, sea cual sea su posición, así que el orden de las líneas no importa."
             ],
+            "Eigenvalue": [
+                "Valor propio"
+            ],
+            "Eigenvalues of the similarity matrix": [
+                "Valores propios de la matriz de similitud"
+            ],
             "Embeddings reused from this session (%s).": [
                 "Incrustaciones reutilizadas de esta sesión (%s)."
             ],
@@ -373,6 +397,9 @@
             ],
             "Equivalent R code (the calculations of this run with direct calls to edgemodelr and lavaan, with its current options):": [
                 "Código R equivalente (los cálculos de esta ejecución con llamadas directas a edgemodelr y lavaan, con sus opciones actuales):"
+            ],
+            "Exploratory factor analysis of the cosine matrix (minimum residual, oblimin). RMSR is the root mean square of the residuals between the matrix and the model. The result depends on the embedding model and does not replace an analysis with responses.": [
+                "Análisis factorial exploratorio de la matriz de cosenos (mínimo residuo, oblimin). El RMSR es la raíz del promedio de los cuadrados de los residuos entre la matriz y el modelo. El resultado depende del modelo de incrustaciones y no sustituye a un análisis con respuestas."
             ],
             "Factor": [
                 "Factor"
@@ -391,6 +418,9 @@
             ],
             "Factors and Items": [
                 "Factores e ítems"
+            ],
+            "Factors you defined": [
+                "Factores que definiste"
             ],
             "Factors: %s.": [
                 "Factores: %s."
@@ -431,6 +461,12 @@
             "Hierarchical clustering of the items": [
                 "Agrupamiento jerárquico de los ítems"
             ],
+            "Highest loading": [
+                "Carga más alta"
+            ],
+            "Highest semantic factor": [
+                "Factor semántico más alto"
+            ],
             "Highest similarity": [
                 "Similitud más alta"
             ],
@@ -460,6 +496,9 @@
             ],
             "How to read it: points that rise along one line mean that both models order the pairs alike. The named pairs are those whose position changes most between the two models: read them with care, because their similarity depends on the model.": [
                 "Cómo leerlo: los puntos que suben a lo largo de una línea significan que ambos modelos ordenan los pares de forma parecida. Los pares nombrados son aquellos cuya posición más cambia entre los dos modelos: léelos con cuidado, porque su similitud depende del modelo."
+            ],
+            "How to read it: the congruence coefficient of Tucker compares the pattern of loadings of a semantic factor with the items of one of your factors; values near 1 mean the same pattern, and about .85 to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006; see references). Each of your factors is matched with the semantic factor it resembles most, and the share of items on the matching factor says how much of your structure the wording alone reproduces.": [
+                "Cómo leerlo: el coeficiente de congruencia de Tucker compara el patrón de cargas de un factor semántico con los ítems de uno de tus factores; los valores cercanos a 1 indican el mismo patrón, y entre .85 y .94 una similitud aceptable (Lorenzo-Seva y ten Berge, 2006; véanse las referencias). Cada uno de tus factores se empareja con el factor semántico al que más se parece, y la proporción de ítems en el factor que coincide dice cuánto de tu estructura reproduce la redacción por sí sola."
             ],
             "How to read the comparison between models": [
                 "Cómo leer la comparación entre modelos"
@@ -502,6 +541,9 @@
             ],
             "How to read the residual correlations": [
                 "Cómo leer las correlaciones residuales"
+            ],
+            "How to read the semantic factor analysis": [
+                "Cómo leer el análisis factorial semántico"
             ],
             "How to read the similarity matrix": [
                 "Cómo leer la matriz de similitud"
@@ -578,6 +620,9 @@
             "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording of the items reflects, to some extent, the proposed factors.": [
                 "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción de los ítems refleja, hasta cierto punto, los factores propuestos."
             ],
+            "Items on the factor matching yours": [
+                "Ítems en el factor que coincide con el tuyo"
+            ],
             "Items shown in the matrix table": [
                 "Ítems mostrados en la tabla de la matriz"
             ],
@@ -616,6 +661,9 @@
             ],
             "Key findings": [
                 "Hallazgos clave"
+            ],
+            "KMO": [
+                "KMO"
             ],
             "Label colour": [
                 "Color de las etiquetas"
@@ -671,6 +719,9 @@
             "Linked": [
                 "Vinculado"
             ],
+            "Loadings of the items on the semantic factors (the factors are numbered in the order of the analysis, not by size). The highest loading is the one that decides the semantic factor of each item.": [
+                "Cargas de los ítems en los factores semánticos (los factores se numeran en el orden del análisis, no por tamaño). La carga más alta es la que decide el factor semántico de cada ítem."
+            ],
             "Low-resource languages may perform worse (its authors).": [
                 "En idiomas con pocos recursos puede rendir peor (sus autores)."
             ],
@@ -682,6 +733,12 @@
             ],
             "Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.": [
                 "Muchos pares superan el umbral: súbelo, o usa la opción de ocultar las líneas más débiles, para ver solo las más fuertes."
+            ],
+            "Matched semantic factor": [
+                "Factor semántico emparejado"
+            ],
+            "Matches your factor": [
+                "Coincide con tu factor"
             ],
             "Maximum line width": [
                 "Grosor máximo de línea"
@@ -860,6 +917,9 @@
             "Number of pairs to list": [
                 "Número de pares a listar"
             ],
+            "Number of semantic factors (0 = those you defined)": [
+                "Número de factores semánticos (0 = los que definiste)"
+            ],
             "Of them, in both models": [
                 "De ellos, en ambos modelos"
             ],
@@ -874,6 +934,9 @@
             ],
             "One network with all the items": [
                 "Una red con todos los ítems"
+            ],
+            "Only for orientation: no rule for the number of factors is applied automatically, because the rules designed for responses are not reliable with matrices of embeddings. A first eigenvalue much larger than the rest is typical of embeddings, since all the texts share much of their meaning.": [
+                "Solo como orientación: no se aplica ninguna regla automática para el número de factores, porque las reglas pensadas para respuestas no son fiables con matrices de incrustaciones. Un primer valor propio mucho mayor que los demás es típico de las incrustaciones, porque todos los textos comparten buena parte de su significado."
             ],
             "Only the %d largest of the %d residual correlations that reach %s are drawn.": [
                 "Solo se dibujan las %d correlaciones residuales más grandes de las %d que llegan a %s."
@@ -992,6 +1055,9 @@
             "RMSEA": [
                 "RMSEA"
             ],
+            "RMSR": [
+                "RMSR"
+            ],
             "Same factor": [
                 "Mismo factor"
             ],
@@ -1013,6 +1079,18 @@
             "Seed: %s.": [
                 "Semilla: %s."
             ],
+            "Semantic factor analysis": [
+                "Análisis factorial semántico"
+            ],
+            "Semantic Factor Analysis": [
+                "Análisis factorial semántico"
+            ],
+            "Semantic factors": [
+                "Factores semánticos"
+            ],
+            "Semantic loadings": [
+                "Cargas semánticas"
+            ],
             "Semantic Model": [
                 "Modelo Semántico"
             ],
@@ -1030,6 +1108,9 @@
             ],
             "Share of pairs at the cutoff": [
                 "Proporción de pares que alcanzan el umbral"
+            ],
+            "Share of the total": [
+                "Proporción del total"
             ],
             "Shared words": [
                 "Palabras compartidas"
@@ -1133,6 +1214,9 @@
             "The comparison within and between factors was not possible: it needs at least two factors, each with items.": [
                 "No fue posible la comparación dentro y entre factores: necesita al menos dos factores, cada uno con ítems."
             ],
+            "The congruence needs two or more factors defined in the Factors box.": [
+                "La congruencia necesita dos o más factores definidos en la caja Factores."
+            ],
             "The correlation is not computable: it needs at least three pairs with different similarities.": [
                 "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
             ],
@@ -1165,6 +1249,9 @@
             ],
             "The downloaded file could not be renamed.": [
                 "No se pudo renombrar el archivo descargado."
+            ],
+            "The factor analysis could not be computed: %s": [
+                "No se pudo calcular el análisis factorial: %s"
             ],
             "The factor model could not be fitted": [
                 "No se pudo ajustar el modelo factorial"
@@ -1229,6 +1316,12 @@
             "The most similar pair is %s and %s (cosine %.2f).": [
                 "El par más similar es %s y %s (coseno %.2f)."
             ],
+            "The number of factors is yours to choose; by default it is the number of factors you defined. No rule is applied automatically: the retention rules designed for responses are not reliable with matrices of embeddings (in tests of this module, a parallel analysis on the same 70 items gave from 1 to 19 factors depending on the model and the reference). The eigenvalues are shown only as an orientation.": [
+                "El número de factores lo eliges tú; por omisión es el número de factores que definiste. No se aplica ninguna regla automática: las reglas de retención pensadas para respuestas no son fiables con matrices de incrustaciones (en pruebas de este módulo, un análisis paralelo con los mismos 70 ítems dio de 1 a 19 factores según el modelo y la referencia). Los valores propios se muestran solo como orientación."
+            ],
+            "The number of semantic factors must be at least 1 and no more than half the number of items.": [
+                "El número de factores semánticos debe ser al menos 1 y no más de la mitad del número de ítems."
+            ],
             "The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid.": [
                 "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
             ],
@@ -1279,6 +1372,9 @@
             ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
+            ],
+            "There are fewer semantic factors than factors you defined, so the factors cannot be matched one to one.": [
+                "Hay menos factores semánticos que factores definidos por ti, así que los factores no se pueden emparejar uno a uno."
             ],
             "There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s).": [
                 "No hay evidencia en tus datos de que los pares con redacción más similar tengan correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
@@ -1346,6 +1442,9 @@
             "Triangle": [
                 "Triángulo"
             ],
+            "Tucker's congruence between the loadings of each semantic factor and the items of each of your factors: near 1 means the same pattern. Each of your factors is matched with the semantic factor it resembles most, without using one semantic factor twice.": [
+                "Congruencia de Tucker entre las cargas de cada factor semántico y los ítems de cada uno de tus factores: cerca de 1 indica el mismo patrón. Cada uno de tus factores se empareja con el factor semántico al que más se parece, sin usar dos veces el mismo factor semántico."
+            ],
             "Values on the lines of the model diagram": [
                 "Valores en las líneas del diagrama del modelo"
             ],
@@ -1354,6 +1453,9 @@
             ],
             "Variable": [
                 "Variable"
+            ],
+            "Variance explained": [
+                "Varianza explicada"
             ],
             "Vector dimension": [
                 "Dimensión del vector"
@@ -1369,6 +1471,9 @@
             ],
             "Warnings": [
                 "Advertencias"
+            ],
+            "Warnings of the factor analysis:": [
+                "Avisos del análisis factorial:"
             ],
             "What each cell is: the cosine similarity between the wording of the item in the row and that of the item in the column. It is 1 on the diagonal (an item with itself) and the matrix is symmetric.": [
                 "Qué es cada celda: la similitud coseno entre la redacción del ítem de la fila y la del ítem de la columna. Vale 1 en la diagonal (un ítem consigo mismo) y la matriz es simétrica."
@@ -1435,6 +1540,9 @@
             ],
             "What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model; the second, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged; the third lists the pairs with the highest residual correlation.": [
                 "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo; la segunda, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan; la tercera lista los pares con mayor correlación residual."
+            ],
+            "What the tables show: an exploratory factor analysis of the cosine matrix between the items, with no responses from anyone, done with the minimum residual method and an oblique (oblimin) rotation (Revelle, psych; see references). It asks which groups of items the wording itself separates, and each item gets a loading on every semantic factor, so the semantic factors can be compared with the factors you defined.": [
+                "Qué muestran las tablas: un análisis factorial exploratorio de la matriz de cosenos entre los ítems, sin respuestas de nadie, hecho con el método de mínimo residuo y una rotación oblicua (oblimin) (Revelle, psych; véanse las referencias). Pregunta qué grupos de ítems separa la propia redacción, y cada ítem recibe una carga en cada factor semántico, de modo que los factores semánticos se pueden comparar con los factores que definiste."
             ],
             "What this analysis does": [
                 "Qué hace este análisis"
@@ -1510,6 +1618,9 @@
             ],
             "your cutoff": [
                 "tu umbral"
+            ],
+            "Your factor": [
+                "Tu factor"
             ],
             "z of the mean": [
                 "z de la media"

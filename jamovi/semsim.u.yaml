@@ -134,6 +134,20 @@ children:
             name: residualCut
             format: number
   - type: CollapseBox
+    label: Semantic Factor Analysis
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showSfa
+          - type: TextBox
+            name: sfaFactors
+            format: number
+            enable: (showSfa)
+  - type: CollapseBox
     label: Plot Options
     collapsed: true
     stretchFactor: 1

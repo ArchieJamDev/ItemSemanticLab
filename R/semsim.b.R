@@ -113,7 +113,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               c("guideMatrix", "matrix"), c("guideSummary", "summary"),
                               c("guidePairs", "pairs"), c("guideWithin", "within"),
                               c("guideGroups", "groups"), c("guideHeat", "heat"),
-                              c("guideDendro", "dendro"), c("guideCompare", "compare"),
+                              c("guideDendro", "dendro"), c("guideCompare", "compare"), c("guideSfa", "sfa"),
                               c("guideResiduals", "residuals"), c("guideDif", "dif"),
                               c("guideNetwork", "network"),
                               c("guideFitted", "fitted"), c("guideScatter", "scatter"),
@@ -127,7 +127,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Los hallazgos clave y la interpretación aplicada (cuatro preguntas: qué
         # ocurrió, por qué, qué significa, qué hacer ahora), escritos desde los
         # resultados.
-        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL, psy = NULL) {
+        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL, psy = NULL, sfa = NULL) {
             txt <- function(section, k) .is_text(lang, section, k)
             . <- lang$tr
             opt <- self$options
@@ -175,6 +175,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 findings <- c(findings, sprintf(
                     txt("key", if (cmp$rho >= 0.8) "f_compare_high" else "f_compare_low"),
                     model$name, model2$name, cmp$rho, cmp$top_shared, cmp$top_k))
+            if (!is.null(sfa) && !is.null(sfa$loadings) && is.finite(sfa$agree))
+                findings <- c(findings, sprintf(txt("key", "f_sfa"), sfa$nfactors, sprintf("%.0f %%", 100 * sfa$agree)))
             if (!is.null(psy$link)) {
                 findings <- c(findings, sprintf(
                     txt("key", if (psy$link$rho > 0 && psy$link$p < 0.05) "f_resid_pos" else "f_resid_no"),
@@ -325,7 +327,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
             # restauró de una ejecución anterior no deben añadirse dos veces.
             for (nm in c("modelsInfo", "status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
-                         "compareItems", "residualFit", "residualLink", "residualPairs", "dif"))
+                         "compareItems", "residualFit", "residualLink", "residualPairs", "dif",
+                         "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model)
@@ -486,6 +489,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillPairs(S, labels, factor_cmp, texts, cutoff, .)
             wb <- private$.fillWithinBetween(S, factor_cmp, .)
             private$.fillGroups(S, labels, cutoff, .)
+            sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, .)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
@@ -530,7 +534,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     v1 = v1, v2 = v2, rho = cmp$rho, name1 = model$name, name2 = model2$name,
                     worst = worst, pair = paste(labels[idx2[, 2]], labels[idx2[, 1]], sep = " \u2013 ")))
             }
-            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
+            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy, sfa)
 
             if (isTRUE(self$options$showRepro))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
@@ -791,6 +795,83 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 p = wb$p, nWithin = wb$n_within, nBetween = wb$n_between))
             tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
             invisible(wb)
+        },
+
+        # Semantic factor analysis: exploratory factor analysis of the cosine matrix.
+        # ES: Análisis factorial semántico: análisis factorial exploratorio de la matriz de cosenos.
+        .fillSfa = function(S, labels, factor, .) {
+            fit <- self$results$sfaFit
+            n_user <- length(unique(stats::na.omit(factor)))
+            k <- if (self$options$sfaFactors > 0) self$options$sfaFactors else n_user
+            reason <- NULL
+            if (k < 1) {
+                reason <- .("Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.")
+            } else {
+                Sn <- S; dimnames(Sn) <- list(labels, labels)
+                sfa <- .is_sfa(Sn, factor, k)
+                if (is.null(sfa$loadings))
+                    reason <- switch(attr(sfa, "reason"),
+                        few_items = .("At least four items are needed for a factor analysis."),
+                        nfactors = .("The number of semantic factors must be at least 1 and no more than half the number of items."),
+                        sprintf(.("The factor analysis could not be computed: %s"), attr(sfa, "detail")))
+            }
+            if (!is.null(reason)) {
+                fit$addRow(rowKey = 1, values = list(nfactors = NA_integer_, ufactors = n_user))
+                fit$setNote("na", reason, init = FALSE)
+                return(invisible(NULL))
+            }
+            fit$addRow(rowKey = 1, values = list(
+                nfactors = sfa$nfactors, ufactors = n_user, kmo = sfa$kmo, rmsr = sfa$rmsr,
+                varexp = sfa$varexp, agree = sfa$agree))
+            fit$setNote("how", .("Exploratory factor analysis of the cosine matrix (minimum residual, oblimin). RMSR is the root mean square of the residuals between the matrix and the model. The result depends on the embedding model and does not replace an analysis with responses."), init = FALSE)
+            if (is.na(sfa$agree) && n_user >= 2)
+                fit$setNote("match", .("There are fewer semantic factors than factors you defined, so the factors cannot be matched one to one."), init = FALSE)
+            if (length(sfa$warnings) > 0)
+                fit$setNote("warn", paste(c(.("Warnings of the factor analysis:"), sfa$warnings), collapse = " "), init = FALSE)
+
+            ev <- self$results$sfaEigen
+            show <- seq_len(min(10, length(sfa$eigen)))
+            for (i in show)
+                ev$addRow(rowKey = i, values = list(k = i, eigen = sfa$eigen[i], share = sfa$eigen[i] / sum(sfa$eigen)))
+            ev$setNote("how", .("Only for orientation: no rule for the number of factors is applied automatically, because the rules designed for responses are not reliable with matrices of embeddings. A first eigenvalue much larger than the rest is typical of embeddings, since all the texts share much of their meaning."), init = FALSE)
+
+            lo <- self$results$sfaLoadings
+            have <- vapply(lo$columns, function(col) col$name, character(1))
+            for (j in seq_len(sfa$nfactors)) {
+                nm <- paste0("s", j)
+                if (!nm %in% have)
+                    lo$addColumn(name = nm, title = colnames(sfa$loadings)[j], type = "number")
+            }
+            expected <- if (!is.null(sfa$match)) colnames(sfa$loadings)[sfa$match[factor]] else rep(NA_character_, length(labels))
+            for (i in seq_along(labels)) {
+                vals <- as.list(sfa$loadings[i, ]); names(vals) <- paste0("s", seq_len(sfa$nfactors))
+                lo$addRow(rowKey = i, values = c(list(
+                    item = labels[i], factor = if (is.na(factor[i])) "-" else factor[i],
+                    assigned = sfa$assigned[i], top = sfa$top[i],
+                    matches = if (is.na(expected[i])) "-" else if (identical(sfa$assigned[i], expected[i])) .("Yes") else .("No")), vals))
+            }
+            lo$setNote("how", .("Loadings of the items on the semantic factors (the factors are numbered in the order of the analysis, not by size). The highest loading is the one that decides the semantic factor of each item."), init = FALSE)
+
+            cg <- self$results$sfaCongruence
+            if (!is.null(sfa$congruence)) {
+                have <- vapply(cg$columns, function(col) col$name, character(1))
+                for (j in seq_len(sfa$nfactors)) {
+                    nm <- paste0("s", j)
+                    if (!nm %in% have)
+                        cg$addColumn(name = nm, title = colnames(sfa$loadings)[j], type = "number")
+                }
+                for (i in seq_len(nrow(sfa$congruence))) {
+                    vals <- as.list(sfa$congruence[i, ]); names(vals) <- paste0("s", seq_len(sfa$nfactors))
+                    cg$addRow(rowKey = i, values = c(list(
+                        factor = rownames(sfa$congruence)[i],
+                        matched = if (is.na(sfa$match[i])) "-" else colnames(sfa$loadings)[sfa$match[i]]), vals))
+                }
+                cg$setNote("how", .("Tucker's congruence between the loadings of each semantic factor and the items of each of your factors: near 1 means the same pattern. Each of your factors is matched with the semantic factor it resembles most, without using one semantic factor twice."), init = FALSE)
+            } else {
+                cg$addRow(rowKey = 1, values = list(factor = "-"))
+                cg$setNote("na", .("The congruence needs two or more factors defined in the Factors box."), init = FALSE)
+            }
+            sfa
         },
 
         # Groups of near-redundant items at the user's cutoff.

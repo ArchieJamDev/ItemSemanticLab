@@ -69,7 +69,7 @@ run_analysis <- function(second) {
         allowDownload = TRUE, run = TRUE, groupVar = "sex",
         cutoffType = "cosine", cutoffValue = 0.88,
         showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
-        showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both",
+        showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both", showSfa = TRUE,
         secondOrder = second, showGuides = TRUE, showChoicesGuide = TRUE, residualCut = 0.05)
     analysis <- ns$semsimClass$new(options = options, data = responses)
     analysis$run()
@@ -85,6 +85,7 @@ check("the pairs table has rows", nrow(as.data.frame(res$pairs)) > 0)
 check("the comparison between models was computed", !is.na(as.data.frame(res$modelCompare)$rho))
 check("the factor model was fitted", !is.na(as.data.frame(res$residualFit)$cfi))
 check("the link with the residuals was computed", !is.na(as.data.frame(res$residualLink)$rho))
+check("the semantic factor analysis was computed", as.data.frame(res$sfaFit)$nfactors == 4 && nrow(as.data.frame(res$sfaLoadings)) == 12 && nrow(as.data.frame(res$sfaCongruence)) == 4)
 check("the reproducibility code is valid R", {
     code <- res$reproducibilityCode$content
     nchar(code) > 200 && !inherits(try(parse(text = code), silent = TRUE), "try-error")

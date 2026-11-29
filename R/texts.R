@@ -195,6 +195,7 @@
         within  = .("How to read the comparison within and between factors"),
         groups  = .("How to read the groups of items connected at the cutoff"),
         compare = .("How to read the comparison between models"),
+        sfa = .("How to read the semantic factor analysis"),
         network = .("How to read the network of the items"),
         fitted = .("How to read the diagram of the factor model"),
         scatter = .("How to read the plot of similarity and residuals"),
@@ -292,6 +293,12 @@
             .("How to read it: a high correlation, for example above .80, means that the two models order the pairs in nearly the same way and the conclusions are likely to hold with either. A low one means that the result depends on the model; look at the items with the lowest agreement before trusting anything about them. There is no universal threshold: it depends on the number of items and on how different the models are."),
             .("Common misreading: agreement between models is not a proof that the similarity is right, since models trained on similar data can share the same biases. It only shows that the result does not depend on one particular model.")
         ),
+        sfa = c(
+            .("What the tables show: an exploratory factor analysis of the cosine matrix between the items, with no responses from anyone, done with the minimum residual method and an oblique (oblimin) rotation (Revelle, psych; see references). It asks which groups of items the wording itself separates, and each item gets a loading on every semantic factor, so the semantic factors can be compared with the factors you defined."),
+            .("The number of factors is yours to choose; by default it is the number of factors you defined. No rule is applied automatically: the retention rules designed for responses are not reliable with matrices of embeddings (in tests of this module, a parallel analysis on the same 70 items gave from 1 to 19 factors depending on the model and the reference). The eigenvalues are shown only as an orientation."),
+            .("How to read it: the congruence coefficient of Tucker compares the pattern of loadings of a semantic factor with the items of one of your factors; values near 1 mean the same pattern, and about .85 to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006; see references). Each of your factors is matched with the semantic factor it resembles most, and the share of items on the matching factor says how much of your structure the wording alone reproduces."),
+            .("Common misreading: a semantic factor is not a psychological factor, and a low match does not show that your model is wrong. Items of opposite poles, such as positive and negative wordings of one trait, are close in meaning and can fall together, and the result depends on the model, so compare it with another one (Arnulf et al., 2014; see references).")
+        ),
         heat = c(
             .("What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi."),
             .("The items are ordered like the dendrogram (if you left that option on), so blocks of similar items appear along the diagonal. A dark block is a set of items that resemble each other; a pale row is an item that resembles the others little."),
@@ -358,6 +365,7 @@
         f_candidates = .("Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s."),
         f_nocandidates = .("No pair is both similar in wording and has a residual correlation of at least %.2f."),
         f_dif = .("Items with a moderate or large DIF effect and a significant adjusted p: %s."),
+        f_sfa = .("A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model."),
         f_nodif = .("No item shows a moderate or large DIF effect with a significant adjusted p."),
         u_fit = .("The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model."),
         u_resid_failed = .("The residual correlations could not be computed (see their table)."),

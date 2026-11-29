@@ -123,6 +123,20 @@ options:
       max: 200
       default: 10
 
+    # Semantic factor analysis (exploratory factor analysis of the cosine matrix).
+    - name: showSfa
+      title: Semantic factor analysis
+      type: Bool
+      default: false
+
+    # Number of semantic factors; 0 means as many as the factors defined in the Factors box.
+    - name: sfaFactors
+      title: Number of semantic factors (0 = those you defined)
+      type: Integer
+      min: 0
+      max: 20
+      default: 0
+
     # Largest number of items shown in the matrix table (the other results use all the items).
     - name: maxMatrix
       title: Items shown in the matrix table

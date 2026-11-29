@@ -107,6 +107,13 @@ still have to be checked in the books themselves.
 
 ## Statistical methods
 
+- Lorenzo-Seva, U., & ten Berge, J. M. F. (2006). Tucker's congruence coefficient as a
+  meaningful index of factor similarity. *Methodology, 2*(2), 57-64.
+  https://doi.org/10.1027/1614-2241.2.2.57
+- Revelle, W. (2025). *psych: Procedures for psychological, psychometric, and
+  personality research* [R package]. Northwestern University.
+  https://CRAN.R-project.org/package=psych
+
 - Holm, S. (1979). A simple sequentially rejective multiple test procedure.
   *Scandinavian Journal of Statistics, 6*(2), 65-70.
 - Mantel, N. (1967). The detection of disease clustering and a generalized

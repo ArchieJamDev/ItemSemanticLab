@@ -674,6 +674,116 @@ items:
           title: Candidate for redundancy
           type: text
 
+    - name: guideSfa
+      title: How to read the semantic factor analysis
+      type: Html
+      visible: (showGuides && showSfa)
+
+    - name: sfaFit
+      title: Semantic Factor Analysis
+      type: Table
+      rows: 0
+      visible: (showSfa)
+      refs:
+        - revelle_psych
+        - arnulf_2014
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - sfaFactors
+      columns:
+        - name: nfactors
+          title: Semantic factors
+          type: integer
+        - name: ufactors
+          title: Factors you defined
+          type: integer
+        - name: kmo
+          title: KMO
+          type: number
+        - name: rmsr
+          title: RMSR
+          type: number
+        - name: varexp
+          title: Variance explained
+          type: number
+        - name: agree
+          title: Items on the factor matching yours
+          type: number
+
+    - name: sfaEigen
+      title: Eigenvalues of the similarity matrix
+      type: Table
+      rows: 0
+      visible: (showSfa)
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - sfaFactors
+      columns:
+        - name: k
+          title: Component
+          type: integer
+        - name: eigen
+          title: Eigenvalue
+          type: number
+        - name: share
+          title: Share of the total
+          type: number
+
+    - name: sfaLoadings
+      title: Semantic loadings
+      type: Table
+      rows: 0
+      visible: (showSfa)
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - sfaFactors
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Your factor
+          type: text
+        - name: assigned
+          title: Highest semantic factor
+          type: text
+        - name: top
+          title: Highest loading
+          type: number
+        - name: matches
+          title: Matches your factor
+          type: text
+
+    - name: sfaCongruence
+      title: Congruence between your factors and the semantic factors
+      type: Table
+      rows: 0
+      visible: (showSfa)
+      refs:
+        - lorenzo_seva_2006
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - sfaFactors
+      columns:
+        - name: factor
+          title: Your factor
+          type: text
+        - name: matched
+          title: Matched semantic factor
+          type: text
+
     - name: guideHeat
       title: How to read the heat map
       type: Html

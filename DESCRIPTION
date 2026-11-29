@@ -17,6 +17,7 @@ Imports:
     edgemodelr (>= 0.7.0),
     lavaan,
     MASS,
+    psych,
     digest,
     ggplot2,
     grDevices,
