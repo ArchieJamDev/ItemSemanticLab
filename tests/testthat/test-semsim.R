@@ -23,9 +23,9 @@ test_that("the status table names the chosen model", {
     expect_equal(as.data.frame(res$status)$model, "LaBSE")
 })
 
-test_that("a model that is not hosted yet says so when downloading is allowed", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "bgem3",
-                                   allowDownload = TRUE, run = FALSE)
-    expect_match(as.data.frame(res$status)$state, "not hosted")
+test_that("every model of the catalog has a download address in the models repository", {
+    models <- ItemSemanticLab:::.is_models_table()
+    expect_false(anyNA(models$url))
+    expect_true(all(startsWith(models$url, "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/")))
+    expect_equal(basename(models$url), models$file)
 })

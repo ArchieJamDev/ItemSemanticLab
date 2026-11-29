@@ -39,8 +39,10 @@ test_that("a model that is not cached and not allowed to download reports it", {
     model <- ItemSemanticLab:::.is_model("e5small")
     res <- ItemSemanticLab:::.is_ensure_model(model, folder, FALSE, FALSE)
     expect_equal(res$code, "missing")
-    res <- ItemSemanticLab:::.is_ensure_model(ItemSemanticLab:::.is_model("minilm"),
-                                              folder, TRUE, FALSE)
+    # A model without a download address says so (nothing is downloaded in the tests).
+    unhosted <- ItemSemanticLab:::.is_model("minilm")
+    unhosted$url <- NA_character_
+    res <- ItemSemanticLab:::.is_ensure_model(unhosted, folder, TRUE, FALSE)
     expect_equal(res$code, "not_hosted")
 })
 

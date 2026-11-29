@@ -1,4 +1,4 @@
-# ItemSemanticLab 0.1.0 (in development)
+# ItemSemanticLab 1.0.0
 
 Repository reorganized as a Lab-suite module: the repository root is now the
 module (documentation, metadata and folder layout follow MokkenLab, EGAnetLab,

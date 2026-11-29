@@ -72,6 +72,17 @@
         "</p>\n")
 }
 
+# What the model is for, from its model card (checked against the card of each one).
+# ES: Para qué sirve el modelo, según su ficha (comprobado con la ficha de cada uno).
+.is_model_description <- function(id, .) {
+    switch(id,
+        e5small = .("A small multilingual model for about 100 languages, trained from a compact multilingual encoder for text retrieval; its authors warn that low-resource languages may perform worse. It was trained with a prefix before every text (\"query: \"), which the module adds for you."),
+        minilm = .("A small multilingual model trained on paraphrase data, which maps sentences to a 384-dimensional space; its card lists around fifty languages. It is light and fast, with less capacity than the larger models."),
+        labse = .("A language-agnostic model that maps 109 languages to one shared space; it was built to match sentences with their translations, so it suits the comparison of two language versions of a scale. It needs no prefix."),
+        bgem3 = .("The largest model of the list: more than 100 languages and texts of up to 8192 tokens. Its card also describes sparse and multi-vector retrieval; the module only uses the dense vectors. It is the slowest and uses the most memory."),
+        "")
+}
+
 .is_model_info_html <- function(model, .) {
     esc <- .is_html_escape
     prefix <- if (nzchar(model$prefix)) esc(model$prefix) else .("none")
@@ -84,7 +95,9 @@
         sprintf("<li><b>%s</b> %d</li>", .("Vector dimension:"), as.integer(model$dim)),
         sprintf("<li><b>%s</b> %s</li>", .("Licence:"), esc(model$license)),
         sprintf("<li><b>%s</b> %s</li>", .("Text prefix:"), prefix))
-    paste0("<ul>", paste(rows, collapse = ""), "</ul>")
+    desc <- .is_model_description(model$id, .)
+    paste0("<ul>", paste(rows, collapse = ""), "</ul>",
+           if (nzchar(desc)) paste0("<p>", esc(desc), "</p>"))
 }
 
 # -----------------------------------------------------------------------------
