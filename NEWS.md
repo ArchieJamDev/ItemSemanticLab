@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.0.3
+# ItemSemanticLab 1.0.3 (released 2026-11-29, DOI 10.5281/zenodo.24662379)
 
 Example data and a guide to try the module, found while checking the repository against the
 pre-submission list of the jamovi Library. The results are the same as in 1.0.2 and no option

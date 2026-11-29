@@ -178,11 +178,11 @@ Ho3) I can think of many ways to reach my current goals.
 
 ## How to cite
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657330.svg)](https://doi.org/10.5281/zenodo.24657330)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662379.svg)](https://doi.org/10.5281/zenodo.24662379)
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
 of scale items* (Version 1.0.3) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24657330
+https://doi.org/10.5281/zenodo.24662379
 
 The DOI above is the one of version 1.0.3; the DOI of all the versions, which always
 points to the latest one, is [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).

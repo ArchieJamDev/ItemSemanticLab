@@ -14,10 +14,10 @@ repository-code: "https://github.com/ArchieJamDev/ItemSemanticLab"
 license: "GPL-3.0-or-later"
 version: "1.0.3"
 date-released: "2026-11-29"
-doi: "10.5281/zenodo.24657330"
+doi: "10.5281/zenodo.24662379"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24657330"
+    value: "10.5281/zenodo.24662379"
     description: "This version (1.0.3), archived in Zenodo."
   - type: doi
     value: "10.5281/zenodo.24652634"
