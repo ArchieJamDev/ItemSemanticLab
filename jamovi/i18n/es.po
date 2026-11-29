@@ -169,7 +169,11 @@ msgid ""
 "factor or of the scale, as chosen). Arcs: cosine of the pairs at or above "
 "the cutoff. Thicker and darker lines = closer in meaning. Similarity of the "
 "wording, not a fitted model."
-msgstr "Flechas desde un factor: coseno medio del ítem con los demás ítems (de su factor o de la escala, según elijas). Arcos: coseno de los pares iguales o superiores al umbral. Líneas más gruesas y oscuras = más cerca en significado. Similitud de la redacción, no un modelo ajustado."
+msgstr ""
+"Flechas desde un factor: coseno medio del ítem con los demás ítems (de su "
+"factor o de la escala, según elijas). Arcos: coseno de los pares iguales o "
+"superiores al umbral. Líneas más gruesas y oscuras = más cerca en "
+"significado. Similitud de la redacción, no un modelo ajustado."
 
 #: semsim/results/summary.columns.title
 msgid "Atypical"
@@ -233,6 +237,10 @@ msgstr ""
 #: semsim/options/compareModel/bgem3.title
 msgid "bge-m3 (605 MB)"
 msgstr "bge-m3 (605 MB)"
+
+#: semsim/options/networkScope/both.title
+msgid "Both"
+msgstr "Ambas"
 
 #: R/semsim.b.R
 msgid "By its own name"
@@ -379,14 +387,6 @@ msgstr ""
 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va "
 "de la similitud más baja a la más alta encontrada), de modo que el mismo "
 "color significa un coseno distinto con otros ítems o con otro modelo."
-
-#: R/texts.R
-msgid ""
-"Common misreading: the distances on the map are approximate, because two "
-"dimensions cannot hold all the distances between the items, and the axes "
-"have no meaning; read the lines and the sizes, not the exact positions. A "
-"cluster in this map is a cluster of wording, not of answers."
-msgstr "Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
 
 #: R/texts.R
 msgid ""
@@ -1070,6 +1070,18 @@ msgstr "multilingual-e5-small (126 MB)"
 msgid "multilingual-MiniLM-L12 (126 MB)"
 msgstr "multilingual-MiniLM-L12 (126 MB)"
 
+#: semsim/results/semNetworkFactors.title
+msgid "Network of each factor"
+msgstr "Red de cada factor"
+
+#: semsim/results/semNetworkFactors.template.title
+msgid "Network of the factor"
+msgstr "Red del factor"
+
+#: R/semsim.b.R
+msgid "Network of the factor %s"
+msgstr "Red del factor %s"
+
 #: semsim/results/semNetwork.title
 msgid "Network of the items"
 msgstr "Red de los ítems"
@@ -1077,6 +1089,10 @@ msgstr "Red de los ítems"
 #: semsim/options/showNetwork.title
 msgid "Network of the items (style of a network plot)"
 msgstr "Red de los ítems (estilo de un gráfico de red)"
+
+#: semsim/options/networkScope.title
+msgid "Network to draw (by factor needs two or more factors)"
+msgstr "Red que dibujar (por factor necesita dos o más factores)"
 
 #: R/semsim.b.R
 msgid "new load"
@@ -1170,7 +1186,11 @@ msgid ""
 "Nodes: items, placed by closeness in meaning; size = mean cosine with all "
 "the other items. Lines: pairs at or above the cutoff, thicker = closer in "
 "meaning. Similarity of the wording, not of the answers."
-msgstr "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado. Similitud de la redacción, no de las respuestas."
+msgstr ""
+"Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno "
+"medio con todos los demás ítems. Líneas: pares iguales o superiores al "
+"umbral, más gruesas = más cerca en significado. Similitud de la redacción, "
+"no de las respuestas."
 
 #: R/semsim.b.R
 #: R/texts.R
@@ -1200,6 +1220,14 @@ msgstr "Número de pares a listar"
 #: R/semsim.b.R
 msgid "one"
 msgstr "uno"
+
+#: semsim/options/networkScope/byFactor.title
+msgid "One network for each factor"
+msgstr "Una red para cada factor"
+
+#: semsim/options/networkScope/general.title
+msgid "One network with all the items"
+msgstr "Una red con todos los ítems"
 
 #: semsim/options/orderByClusters.title
 msgid "Order the heat map by clusters"
@@ -1465,7 +1493,14 @@ msgid ""
 "the closer in meaning. The curved arcs under the items join the pairs at or "
 "above your cutoff (or, with no cutoff, the 10 % most similar pairs); the "
 "thicker and darker the arc, the closer in meaning."
-msgstr "La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los demás ítems de su factor (o con todos los demás ítems de la escala, si eliges eso): un valor alto significa que el ítem está redactado como ellos, y uno bajo que se aparta de ellos. Cuanto más gruesa y oscura es una flecha o un arco, más cerca en significado. Los arcos curvos bajo los ítems unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesos y oscuros, más cerca en significado."
+msgstr ""
+"La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los "
+"demás ítems de su factor (o con todos los demás ítems de la escala, si "
+"eliges eso): un valor alto significa que el ítem está redactado como ellos, "
+"y uno bajo que se aparta de ellos. Cuanto más gruesa y oscura es una flecha "
+"o un arco, más cerca en significado. Los arcos curvos bajo los ítems unen "
+"los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares "
+"más similares); cuanto más gruesos y oscuros, más cerca en significado."
 
 #: R/texts.R
 msgid "The cached model could not be deleted (is it in use?)."
@@ -1745,7 +1780,12 @@ msgid ""
 "from it; the colour is the factor you gave the item. Items of one colour "
 "that form a clump are worded alike; a node of one colour sitting inside the "
 "clump of another is worded like the other factor."
-msgstr "El tamaño de un nodo es el coseno medio del ítem con todos los demás, así que un nodo grande está redactado como el resto de la escala y uno pequeño se aparta de ella; el color es el factor que diste al ítem. Los ítems de un mismo color que forman un grupo están redactados de forma parecida; un nodo de un color dentro del grupo de otro está redactado como el otro factor."
+msgstr ""
+"El tamaño de un nodo es el coseno medio del ítem con todos los demás, así "
+"que un nodo grande está redactado como el resto de la escala y uno pequeño "
+"se aparta de ella; el color es el factor que diste al ítem. Los ítems de un "
+"mismo color que forman un grupo están redactados de forma parecida; un nodo "
+"de un color dentro del grupo de otro está redactado como el otro factor."
 
 #: R/semsim.b.R
 msgid "the top quarter of the pairs"
@@ -2010,7 +2050,15 @@ msgid ""
 "pairs); the thicker and darker the line, the closer in meaning. This is the "
 "way of drawing used by the network plots of EGAnet, here with the similarity "
 "of the wording instead of partial correlations of the answers."
-msgstr "Qué muestra la red: cada ítem es un nodo, y los ítems cercanos en significado se ubican cerca (un mapa de dos dimensiones hecho con 1 menos el coseno, con escalamiento multidimensional clásico). Las líneas unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesa y oscura la línea, más cerca en significado. Es la forma de dibujar de los gráficos de red de EGAnet, aquí con la similitud de la redacción en lugar de correlaciones parciales de las respuestas."
+msgstr ""
+"Qué muestra la red: cada ítem es un nodo, y los ítems cercanos en "
+"significado se ubican cerca (un mapa de dos dimensiones hecho con 1 menos el "
+"coseno, con escalamiento multidimensional clásico). Las líneas unen los "
+"pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más "
+"similares); cuanto más gruesa y oscura la línea, más cerca en significado. "
+"Es la forma de dibujar de los gráficos de red de EGAnet, aquí con la "
+"similitud de la redacción en lugar de correlaciones parciales de las "
+"respuestas."
 
 #: R/texts.R
 msgid ""
@@ -2304,6 +2352,19 @@ msgid ""
 msgstr ""
 "Con menos de 10 ítems no se aplica la marca de atípico: la z de la media es "
 "inestable. Es una descripción, no una prueba."
+
+#: R/texts.R
+msgid ""
+"With two or more factors you can draw one network with all the items, one "
+"network for each factor, or both; a factor needs at least three items to "
+"have a network of its own. The network of a factor shows how its items are "
+"arranged among themselves, with the same cutoff, so an item that sits far "
+"from the others in its factor network is worded differently from them. "
+"Common misreading: the distances on the map are approximate, because two "
+"dimensions cannot hold all the distances between the items, and the axes "
+"have no meaning; read the lines and the sizes, not the exact positions. A "
+"cluster in this map is a cluster of wording, not of answers."
+msgstr "Con dos o más factores puedes dibujar una red con todos los ítems, una red para cada factor, o ambas; un factor necesita al menos tres ítems para tener red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, con el mismo umbral, así que un ítem que queda lejos de los demás en la red de su factor está redactado de forma distinta. Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
 
 #: R/semsim.b.R
 msgid "Within"

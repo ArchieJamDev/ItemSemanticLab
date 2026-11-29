@@ -29,6 +29,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             secondOrder = FALSE,
             diagramReference = "factor",
             showNetwork = FALSE,
+            networkScope = "general",
             showKeySummary = TRUE,
             showChoicesGuide = FALSE,
             showGuides = FALSE,
@@ -176,6 +177,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showNetwork",
                 showNetwork,
                 default=FALSE)
+            private$..networkScope <- jmvcore::OptionList$new(
+                "networkScope",
+                networkScope,
+                options=list(
+                    "general",
+                    "byFactor",
+                    "both"),
+                default="general")
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
@@ -214,6 +223,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..secondOrder)
             self$.addOption(private$..diagramReference)
             self$.addOption(private$..showNetwork)
+            self$.addOption(private$..networkScope)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
             self$.addOption(private$..showGuides)
@@ -242,6 +252,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         secondOrder = function() private$..secondOrder$value,
         diagramReference = function() private$..diagramReference$value,
         showNetwork = function() private$..showNetwork$value,
+        networkScope = function() private$..networkScope$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
         showGuides = function() private$..showGuides$value,
@@ -269,6 +280,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..secondOrder = NA,
         ..diagramReference = NA,
         ..showNetwork = NA,
+        ..networkScope = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
         ..showGuides = NA,
@@ -314,6 +326,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         semDiagram = function() private$.items[["semDiagram"]],
         guideNetwork = function() private$.items[["guideNetwork"]],
         semNetwork = function() private$.items[["semNetwork"]],
+        semNetworkFactors = function() private$.items[["semNetworkFactors"]],
         interpretation = function() private$.items[["interpretation"]],
         info = function() private$.items[["info"]]),
     private = list(),
@@ -885,7 +898,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=640,
                 height=520,
                 renderFun=".semnetwork",
-                visible="(showNetwork)",
+                visible="(showNetwork && (networkScope:general || networkScope:both))",
                 clearWith=list(
                     "model",
                     "prefix",
@@ -893,6 +906,25 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "cutoffType",
                     "cutoffValue")))
+            self$add(jmvcore::Array$new(
+                options=options,
+                name="semNetworkFactors",
+                title="Network of each factor",
+                items=0,
+                visible="(showNetwork && (networkScope:byFactor || networkScope:both))",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "itemsText",
+                    "factors",
+                    "cutoffType",
+                    "cutoffValue"),
+                template=jmvcore::Image$new(
+                    options=options,
+                    title="Network of the factor",
+                    width=560,
+                    height=460,
+                    renderFun=".semnetwork")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
@@ -964,6 +996,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param secondOrder .
 #' @param diagramReference .
 #' @param showNetwork .
+#' @param networkScope .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
 #' @param showGuides .
@@ -1005,6 +1038,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$semDiagram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideNetwork} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
@@ -1041,6 +1075,7 @@ semsim <- function(
     secondOrder = FALSE,
     diagramReference = "factor",
     showNetwork = FALSE,
+    networkScope = "general",
     showKeySummary = TRUE,
     showChoicesGuide = FALSE,
     showGuides = FALSE,
@@ -1080,6 +1115,7 @@ semsim <- function(
         secondOrder = secondOrder,
         diagramReference = diagramReference,
         showNetwork = showNetwork,
+        networkScope = networkScope,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
         showGuides = showGuides,

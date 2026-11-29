@@ -520,7 +520,7 @@ items:
       width: 640
       height: 520
       renderFun: .semnetwork
-      visible: (showNetwork)
+      visible: (showNetwork && (networkScope:general || networkScope:both))
       clearWith:
         - model
         - prefix
@@ -528,6 +528,25 @@ items:
         - factors
         - cutoffType
         - cutoffValue
+
+    - name: semNetworkFactors
+      title: Network of each factor
+      type: Array
+      items: 0
+      visible: (showNetwork && (networkScope:byFactor || networkScope:both))
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - factors
+        - cutoffType
+        - cutoffValue
+      template:
+          title: Network of the factor
+          type: Image
+          width: 560
+          height: 460
+          renderFun: .semnetwork
 
     - name: interpretation
       title: Applied interpretation

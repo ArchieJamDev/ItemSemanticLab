@@ -224,6 +224,20 @@ options:
       type: Bool
       default: false
 
+    # With two or more factors the user chooses which network to draw.
+    # ES: Con dos o más factores el usuario elige qué red dibujar.
+    - name: networkScope
+      title: Network to draw (by factor needs two or more factors)
+      type: List
+      options:
+        - title: One network with all the items
+          name:  general
+        - title: One network for each factor
+          name:  byFactor
+        - title: Both
+          name:  both
+      default: general
+
     - name: showKeySummary
       title: Key findings
       type: Bool

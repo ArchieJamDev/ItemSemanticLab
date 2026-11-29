@@ -110,6 +110,9 @@
             "bge-m3 (605 MB)": [
                 "bge-m3 (605 MB)"
             ],
+            "Both": [
+                "Ambas"
+            ],
             "By its own name": [
                 "Por su propio nombre"
             ],
@@ -172,9 +175,6 @@
             ],
             "Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.": [
                 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va de la similitud más baja a la más alta encontrada), de modo que el mismo color significa un coseno distinto con otros ítems o con otro modelo."
-            ],
-            "Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.": [
-                "Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
             ],
             "Common misreading: the length of the item matters. Very short or very long items can differ from the rest partly because of their length, which is why the number of words is shown.": [
                 "Error de lectura frecuente: la longitud del ítem importa. Los ítems muy cortos o muy largos pueden diferir del resto en parte por su longitud, por eso se muestra el número de palabras."
@@ -521,11 +521,23 @@
             "multilingual-MiniLM-L12 (126 MB)": [
                 "multilingual-MiniLM-L12 (126 MB)"
             ],
+            "Network of each factor": [
+                "Red de cada factor"
+            ],
+            "Network of the factor": [
+                "Red del factor"
+            ],
+            "Network of the factor %s": [
+                "Red del factor %s"
+            ],
             "Network of the items": [
                 "Red de los ítems"
             ],
             "Network of the items (style of a network plot)": [
                 "Red de los ítems (estilo de un gráfico de red)"
+            ],
+            "Network to draw (by factor needs two or more factors)": [
+                "Red que dibujar (por factor necesita dos o más factores)"
             ],
             "new load": [
                 "carga nueva"
@@ -595,6 +607,12 @@
             ],
             "one": [
                 "uno"
+            ],
+            "One network for each factor": [
+                "Una red para cada factor"
+            ],
+            "One network with all the items": [
+                "Una red con todos los ítems"
             ],
             "Order the heat map by clusters": [
                 "Ordenar el mapa de calor por grupos"
@@ -1030,6 +1048,9 @@
             ],
             "With fewer than 10 items the atypical flag is not applied: the z of the mean is unstable. It is a description, not a test.": [
                 "Con menos de 10 ítems no se aplica la marca de atípico: la z de la media es inestable. Es una descripción, no una prueba."
+            ],
+            "With two or more factors you can draw one network with all the items, one network for each factor, or both; a factor needs at least three items to have a network of its own. The network of a factor shows how its items are arranged among themselves, with the same cutoff, so an item that sits far from the others in its factor network is worded differently from them. Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.": [
+                "Con dos o más factores puedes dibujar una red con todos los ítems, una red para cada factor, o ambas; un factor necesita al menos tres ítems para tener red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, con el mismo umbral, así que un ítem que queda lejos de los demás en la red de su factor está redactado de forma distinta. Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
             ],
             "Within": [
                 "Dentro"

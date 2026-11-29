@@ -141,6 +141,9 @@ children:
             enable: (showDiagram)
           - type: CheckBox
             name: showNetwork
+          - type: ComboBox
+            name: networkScope
+            enable: (showNetwork)
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox

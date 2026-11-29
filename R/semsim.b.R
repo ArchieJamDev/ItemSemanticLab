@@ -442,6 +442,25 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$semNetwork$setState(list(
                 S = S, labels = labels, factor = factor, cutoff = cutoff))
 
+            # One network for each factor (needs two or more factors, and three items
+            # in a factor for a network of its own).
+            # ES: Una red por factor (necesita dos o más factores, y tres ítems en un
+            # factor para tener red propia).
+            arr <- self$results$semNetworkFactors
+            arr$clear()
+            levels_f <- unique(stats::na.omit(factor))
+            if (length(levels_f) >= 2)
+                for (f in levels_f) {
+                    idx <- which(factor == f)
+                    if (length(idx) < 3)
+                        next
+                    arr$addItem(key = f)
+                    item <- arr$get(key = f)
+                    item$setTitle(sprintf(.("Network of the factor %s"), f))
+                    item$setState(list(S = S[idx, idx, drop = FALSE], labels = labels[idx],
+                                       factor = factor[idx], cutoff = cutoff, only = f))
+                }
+
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
             private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
 
@@ -862,6 +881,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
+                              title = if (!is.null(state$only)) state$only,
                               caption = paste(strwrap(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +

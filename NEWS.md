@@ -24,7 +24,8 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   and the arrows can compare each item with its factor or with the whole scale.
 * Network of the items, in the style of a network plot: nodes placed by closeness in
   meaning, sized by their mean cosine and coloured by factor, with the pairs above the
-  cutoff as lines whose width follows the cosine.
+  cutoff as lines whose width follows the cosine. With two or more factors you choose one
+  network with all the items, one network for each factor, or both.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the
