@@ -27,6 +27,7 @@ differential item functioning (DIF).
 - [Local models](#local-models)
 - [Example datasets](#example-datasets)
 - [For developers](#for-developers)
+- [How to cite](#how-to-cite)
 - [License & author](#license--author)
 - [Resumen en español](#resumen-en-español)
 
@@ -95,6 +96,20 @@ No response data are stored here, only item texts.
 - CPC-12R: Dudasova, L., Prochazka, J., Vaculik, M., & Lorenz, T. (2021). *PLoS ONE,
   16*(3), e0247114. Lorenz, T., Hagitte, L., & Prasath, P. R. (2022). *Frontiers in
   Psychology, 13*, 1075031.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652635.svg)](https://doi.org/10.5281/zenodo.24652635)
+
+De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
+of scale items* (Version 1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24652635
+
+The DOI above is the one of version 1.0.0; the DOI of all the versions, which always
+points to the latest one, is [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
+Cite also the embedding models and the methods that you use, as listed in
+[`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
+give the same reference.
 
 ## License & author
 

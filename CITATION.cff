@@ -12,7 +12,16 @@ authors:
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/ItemSemanticLab"
 license: "GPL-3.0-or-later"
-version: "0.1.0"
+version: "1.0.0"
+date-released: "2026-11-29"
+doi: "10.5281/zenodo.24652635"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24652635"
+    description: "This version (1.0.0), archived in Zenodo."
+  - type: doi
+    value: "10.5281/zenodo.24652634"
+    description: "All versions: the DOI that always points to the latest one."
 abstract: >
   ItemSemanticLab is an open-source jamovi module that computes the semantic
   similarity of scale items with sentence-embedding models that run locally,
