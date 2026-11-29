@@ -138,6 +138,9 @@
         compare = .("How to read the comparison between models"),
         diagram = .("How to read the semantic diagram"),
         network = .("How to read the network of the items"),
+        fitted = .("How to read the diagram of the factor model"),
+        scatter = .("How to read the plot of similarity and residuals"),
+        modelscatter = .("How to read the plot of one model against the other"),
         residuals = .("How to read the residual correlations"),
         dif     = .("How to read the differential item functioning"),
         heat    = .("How to read the heat map"),
@@ -188,6 +191,22 @@
             .("Why it helps: a group of three or more near-redundant items suggests that one idea is being asked several times, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references)."),
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
+        ),
+        fitted = c(
+            .("What the diagram shows: the factor model fitted to your data (the one of the table of residual correlations), drawn as a path diagram: ellipses are factors, rectangles are items, the arrows carry the standardized loadings and the double arrows between factors their correlations (Rosseel, 2012; Kline, 2016; see references). With a second-order factor, the factors hang from it and carry its loadings; that needs at least three factors."),
+            .("The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The colour of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references)."),
+            .("A thicker arrow is a larger loading. There is no universal limit for a good loading, so compare the items with each other and read the loadings together with the fit of the model."),
+            .("Common misreading: the colours show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).")
+        ),
+        scatter = c(
+            .("What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colours, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table."),
+            .("How to read it: if the wording drives the residuals, the points rise to the right, and the pairs in the upper right corner (similar and with a high residual) are the candidates, named in the plot. A flat cloud means that, in these data, the similarity of the wording says little about what the factors leave unexplained."),
+            .("Common misreading: a few pairs far from the trend can matter more than the correlation of all of them, so look at the named pairs and not only at the line. With few items there are few points and the trend is unstable.")
+        ),
+        modelscatter = c(
+            .("What the plot shows: every pair of items is a point; the horizontal axis is its cosine with the first model and the vertical axis its cosine with the second. The dashed line is the linear trend; the Spearman correlation of the table says how well the order of the pairs agrees."),
+            .("How to read it: points that rise along one line mean that both models order the pairs alike. The named pairs are those whose position changes most between the two models: read them with care, because their similarity depends on the model."),
+            .("Common misreading: a different scale is not a disagreement. A model whose cosines are all higher than those of the other shifts the points but not their order.")
         ),
         network = c(
             .("What the network shows: every item is a node, and items that are close in meaning are placed close together (a two-dimensional map made from 1 minus the cosine, with classical multidimensional scaling). The lines join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the line, the closer in meaning. This is the way of drawing used by the network plots of EGAnet, here with the similarity of the wording instead of partial correlations of the answers."),

@@ -372,6 +372,48 @@ items:
           title: Candidate for local dependence
           type: text
 
+    - name: guideFitted
+      title: How to read the diagram of the factor model
+      type: Html
+      visible: (showGuides && showFittedDiagram)
+
+    - name: cfaDiagram
+      title: Diagram of the factor model
+      type: Image
+      width: 760
+      height: 540
+      renderFun: .cfadiagram
+      visible: (showFittedDiagram)
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - factors
+        - itemScale
+        - residualCut
+        - secondOrder
+
+    - name: guideScatter
+      title: How to read the plot of similarity and residuals
+      type: Html
+      visible: (showGuides && showSimResidual)
+
+    - name: simResidualPlot
+      title: Similarity and residual correlation of the pairs
+      type: Image
+      width: 600
+      height: 460
+      renderFun: .simresidual
+      visible: (showSimResidual)
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - factors
+        - itemScale
+        - residualCut
+        - seed
+
     - name: guideDif
       title: How to read the differential item functioning
       type: Html
@@ -420,6 +462,24 @@ items:
         - name: size
           title: Size of the effect
           type: text
+
+    - name: guideModelScatter
+      title: How to read the plot of one model against the other
+      type: Html
+      visible: (showGuides && showModelScatter && !(compareModel:none))
+
+    - name: modelScatter
+      title: One model against the other
+      type: Image
+      width: 560
+      height: 460
+      renderFun: .modelscatter
+      visible: (showModelScatter && !(compareModel:none))
+      clearWith:
+        - model
+        - compareModel
+        - prefix
+        - itemsText
 
     - name: guideGroups
       title: How to read the groups of near-redundant items

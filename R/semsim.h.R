@@ -23,8 +23,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             groupVar = NULL,
             showResiduals = FALSE,
             showDif = FALSE,
+            showFittedDiagram = FALSE,
+            showSimResidual = FALSE,
             itemScale = "ordinal",
             residualCut = 0.1,
+            showModelScatter = FALSE,
             showDiagram = FALSE,
             secondOrder = FALSE,
             diagramReference = "factor",
@@ -145,6 +148,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showDif",
                 showDif,
                 default=FALSE)
+            private$..showFittedDiagram <- jmvcore::OptionBool$new(
+                "showFittedDiagram",
+                showFittedDiagram,
+                default=FALSE)
+            private$..showSimResidual <- jmvcore::OptionBool$new(
+                "showSimResidual",
+                showSimResidual,
+                default=FALSE)
             private$..itemScale <- jmvcore::OptionList$new(
                 "itemScale",
                 itemScale,
@@ -158,6 +169,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.1)
+            private$..showModelScatter <- jmvcore::OptionBool$new(
+                "showModelScatter",
+                showModelScatter,
+                default=FALSE)
             private$..showDiagram <- jmvcore::OptionBool$new(
                 "showDiagram",
                 showDiagram,
@@ -217,8 +232,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..groupVar)
             self$.addOption(private$..showResiduals)
             self$.addOption(private$..showDif)
+            self$.addOption(private$..showFittedDiagram)
+            self$.addOption(private$..showSimResidual)
             self$.addOption(private$..itemScale)
             self$.addOption(private$..residualCut)
+            self$.addOption(private$..showModelScatter)
             self$.addOption(private$..showDiagram)
             self$.addOption(private$..secondOrder)
             self$.addOption(private$..diagramReference)
@@ -246,8 +264,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         groupVar = function() private$..groupVar$value,
         showResiduals = function() private$..showResiduals$value,
         showDif = function() private$..showDif$value,
+        showFittedDiagram = function() private$..showFittedDiagram$value,
+        showSimResidual = function() private$..showSimResidual$value,
         itemScale = function() private$..itemScale$value,
         residualCut = function() private$..residualCut$value,
+        showModelScatter = function() private$..showModelScatter$value,
         showDiagram = function() private$..showDiagram$value,
         secondOrder = function() private$..secondOrder$value,
         diagramReference = function() private$..diagramReference$value,
@@ -274,8 +295,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..groupVar = NA,
         ..showResiduals = NA,
         ..showDif = NA,
+        ..showFittedDiagram = NA,
+        ..showSimResidual = NA,
         ..itemScale = NA,
         ..residualCut = NA,
+        ..showModelScatter = NA,
         ..showDiagram = NA,
         ..secondOrder = NA,
         ..diagramReference = NA,
@@ -314,8 +338,14 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         guideResiduals = function() private$.items[["guideResiduals"]],
         residualSummary = function() private$.items[["residualSummary"]],
         residualPairs = function() private$.items[["residualPairs"]],
+        guideFitted = function() private$.items[["guideFitted"]],
+        cfaDiagram = function() private$.items[["cfaDiagram"]],
+        guideScatter = function() private$.items[["guideScatter"]],
+        simResidualPlot = function() private$.items[["simResidualPlot"]],
         guideDif = function() private$.items[["guideDif"]],
         dif = function() private$.items[["dif"]],
+        guideModelScatter = function() private$.items[["guideModelScatter"]],
+        modelScatter = function() private$.items[["modelScatter"]],
         guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
         guideHeat = function() private$.items[["guideHeat"]],
@@ -739,6 +769,48 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideFitted",
+                title="How to read the diagram of the factor model",
+                visible="(showGuides && showFittedDiagram)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="cfaDiagram",
+                title="Diagram of the factor model",
+                width=760,
+                height=540,
+                renderFun=".cfadiagram",
+                visible="(showFittedDiagram)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "itemsText",
+                    "factors",
+                    "itemScale",
+                    "residualCut",
+                    "secondOrder")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideScatter",
+                title="How to read the plot of similarity and residuals",
+                visible="(showGuides && showSimResidual)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="simResidualPlot",
+                title="Similarity and residual correlation of the pairs",
+                width=600,
+                height=460,
+                renderFun=".simresidual",
+                visible="(showSimResidual)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "itemsText",
+                    "factors",
+                    "itemScale",
+                    "residualCut",
+                    "seed")))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="guideDif",
                 title="How to read the differential item functioning",
                 visible="(showGuides && showDif)"))
@@ -794,6 +866,24 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="size", 
                         `title`="Size of the effect", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideModelScatter",
+                title="How to read the plot of one model against the other",
+                visible="(showGuides && showModelScatter && !(compareModel:none))"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="modelScatter",
+                title="One model against the other",
+                width=560,
+                height=460,
+                renderFun=".modelscatter",
+                visible="(showModelScatter && !(compareModel:none))",
+                clearWith=list(
+                    "model",
+                    "compareModel",
+                    "prefix",
+                    "itemsText")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideGroups",
@@ -990,8 +1080,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param groupVar .
 #' @param showResiduals .
 #' @param showDif .
+#' @param showFittedDiagram .
+#' @param showSimResidual .
 #' @param itemScale .
 #' @param residualCut .
+#' @param showModelScatter .
 #' @param showDiagram .
 #' @param secondOrder .
 #' @param diagramReference .
@@ -1026,8 +1119,14 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$residualSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideFitted} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$cfaDiagram} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideScatter} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$simResidualPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDif} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dif} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideModelScatter} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$modelScatter} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
@@ -1069,8 +1168,11 @@ semsim <- function(
     groupVar = NULL,
     showResiduals = FALSE,
     showDif = FALSE,
+    showFittedDiagram = FALSE,
+    showSimResidual = FALSE,
     itemScale = "ordinal",
     residualCut = 0.1,
+    showModelScatter = FALSE,
     showDiagram = FALSE,
     secondOrder = FALSE,
     diagramReference = "factor",
@@ -1109,8 +1211,11 @@ semsim <- function(
         groupVar = groupVar,
         showResiduals = showResiduals,
         showDif = showDif,
+        showFittedDiagram = showFittedDiagram,
+        showSimResidual = showSimResidual,
         itemScale = itemScale,
         residualCut = residualCut,
+        showModelScatter = showModelScatter,
         showDiagram = showDiagram,
         secondOrder = secondOrder,
         diagramReference = diagramReference,

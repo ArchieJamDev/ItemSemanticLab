@@ -44,6 +44,9 @@
             "A summary of the results below, each line naming what it comes from. Read the sections for the details and the reasons.": [
                 "Un resumen de los resultados que siguen; cada línea indica de dónde sale. Lee las secciones para ver los detalles y las razones."
             ],
+            "A thicker arrow is a larger loading. There is no universal limit for a good loading, so compare the items with each other and read the loadings together with the fit of the model.": [
+                "Una flecha más gruesa es una carga mayor. No hay un límite universal para una buena carga, así que compara los ítems entre sí y lee las cargas junto con el ajuste del modelo."
+            ],
             "About the chosen model": [
                 "Acerca del modelo elegido"
             ],
@@ -82,6 +85,9 @@
             ],
             "Arrows from a factor: mean cosine of the item with the other items (of its factor or of the scale, as chosen). Arcs: cosine of the pairs at or above the cutoff. Thicker and darker lines = closer in meaning. Similarity of the wording, not a fitted model.": [
                 "Flechas desde un factor: coseno medio del ítem con los demás ítems (de su factor o de la escala, según elijas). Arcos: coseno de los pares iguales o superiores al umbral. Líneas más gruesas y oscuras = más cerca en significado. Similitud de la redacción, no un modelo ajustado."
+            ],
+            "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual.": [
+                "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
             ],
             "Atypical": [
                 "Atípico"
@@ -155,6 +161,12 @@
             "Chi-square": [
                 "Chi-cuadrado"
             ],
+            "Common misreading: a different scale is not a disagreement. A model whose cosines are all higher than those of the other shifts the points but not their order.": [
+                "Error de lectura frecuente: una escala distinta no es un desacuerdo. Un modelo cuyos cosenos son todos más altos que los del otro desplaza los puntos, pero no su orden."
+            ],
+            "Common misreading: a few pairs far from the trend can matter more than the correlation of all of them, so look at the named pairs and not only at the line. With few items there are few points and the trend is unstable.": [
+                "Error de lectura frecuente: unos pocos pares alejados de la tendencia pueden importar más que la correlación de todos, así que mira los pares nombrados y no solo la línea. Con pocos ítems hay pocos puntos y la tendencia es inestable."
+            ],
             "Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.": [
                 "Error de lectura frecuente: un grupo describe la redacción; no es una recomendación de eliminar ítems. Decide con el contenido de los ítems y con los resultados psicométricos."
             ],
@@ -175,6 +187,9 @@
             ],
             "Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.": [
                 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va de la similitud más baja a la más alta encontrada), de modo que el mismo color significa un coseno distinto con otros ítems o con otro modelo."
+            ],
+            "Common misreading: the colours show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).": [
+                "Error de lectura frecuente: los colores muestran la redacción, no la causa del residuo, y los residuos solo significan algo si el modelo factorial ajusta razonablemente (ver las medidas de ajuste de la tabla)."
             ],
             "Common misreading: the length of the item matters. Very short or very long items can differ from the rest partly because of their length, which is why the number of words is shown.": [
                 "Error de lectura frecuente: la longitud del ítem importa. Los ítems muy cortos o muy largos pueden diferir del resto en parte por su longitud, por eso se muestra el número de palabras."
@@ -212,6 +227,9 @@
             "cosine value": [
                 "valor del coseno"
             ],
+            "Cosine with %s": [
+                "Coseno con %s"
+            ],
             "CPC-12R items, English and German (12 items)": [
                 "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
             ],
@@ -230,8 +248,17 @@
             "df": [
                 "gl"
             ],
+            "Diagram of the factor model": [
+                "Diagrama del modelo factorial"
+            ],
+            "Diagram of the factor model with residuals and similarity": [
+                "Diagrama del modelo factorial con residuos y similitud"
+            ],
             "Difference": [
                 "Diferencia"
+            ],
+            "Different factors": [
+                "Factores distintos"
             ],
             "Differential item functioning by group": [
                 "Funcionamiento diferencial de los ítems por grupo"
@@ -350,6 +377,12 @@
             "How to read it: higher means closer in meaning, but the scale depends on the model, so read each value against the rest of the matrix and not against a fixed benchmark. A value of .85 does not mean 85% agreement or 85% shared meaning.": [
                 "Cómo leerla: más alto significa más cerca en significado, pero la escala depende del modelo, así que lee cada valor frente al resto de la matriz y no frente a un valor de referencia fijo. Un valor de .85 no significa 85 % de acuerdo ni 85 % de significado compartido."
             ],
+            "How to read it: if the wording drives the residuals, the points rise to the right, and the pairs in the upper right corner (similar and with a high residual) are the candidates, named in the plot. A flat cloud means that, in these data, the similarity of the wording says little about what the factors leave unexplained.": [
+                "Cómo leerlo: si la redacción explica los residuos, los puntos suben hacia la derecha, y los pares de la esquina superior derecha (similares y con residuo alto) son los candidatos, nombrados en el gráfico. Una nube plana significa que, en estos datos, la similitud de la redacción dice poco de lo que los factores dejan sin explicar."
+            ],
+            "How to read it: points that rise along one line mean that both models order the pairs alike. The named pairs are those whose position changes most between the two models: read them with care, because their similarity depends on the model.": [
+                "Cómo leerlo: los puntos que suben a lo largo de una línea significan que ambos modelos ordenan los pares de forma parecida. Los pares nombrados son aquellos cuya posición más cambia entre los dos modelos: léelos con cuidado, porque su similitud depende del modelo."
+            ],
             "How to read the comparison between models": [
                 "Cómo leer la comparación entre modelos"
             ],
@@ -358,6 +391,9 @@
             ],
             "How to read the dendrogram": [
                 "Cómo leer el dendrograma"
+            ],
+            "How to read the diagram of the factor model": [
+                "Cómo leer el diagrama del modelo factorial"
             ],
             "How to read the differential item functioning": [
                 "Cómo leer el funcionamiento diferencial de los ítems"
@@ -379,6 +415,12 @@
             ],
             "How to read the pairs": [
                 "Cómo leer los pares"
+            ],
+            "How to read the plot of one model against the other": [
+                "Cómo leer el gráfico de un modelo frente al otro"
+            ],
+            "How to read the plot of similarity and residuals": [
+                "Cómo leer el gráfico de similitud y residuos"
             ],
             "How to read the residual correlations": [
                 "Cómo leer las correlaciones residuales"
@@ -575,6 +617,9 @@
             "No points of uncertainty were detected.": [
                 "No se detectaron puntos de incertidumbre."
             ],
+            "No residual correlation reaches %s.": [
+                "Ninguna correlación residual llega a %s."
+            ],
             "No variable was placed in the factors, so each line is an item and its name is only a label. There are no factors and no comparison within and between factors.": [
                 "No se colocó ninguna variable en los factores, así que cada línea es un ítem y su nombre es solo una etiqueta. No hay factores ni comparación dentro y entre factores."
             ],
@@ -608,6 +653,9 @@
             "one": [
                 "uno"
             ],
+            "One model against the other": [
+                "Un modelo frente al otro"
+            ],
             "One network for each factor": [
                 "Una red para cada factor"
             ],
@@ -635,6 +683,9 @@
             "Pair": [
                 "Par"
             ],
+            "Pairs": [
+                "Pares"
+            ],
             "Pairs (within / between)": [
                 "Pares (dentro / entre)"
             ],
@@ -652,6 +703,12 @@
             ],
             "Place a grouping variable in its box to compute this table.": [
                 "Coloca una variable de agrupación en su caja para calcular esta tabla."
+            ],
+            "Plot of one model against the other": [
+                "Gráfico de un modelo frente al otro"
+            ],
+            "Plot of the similarity against the residual correlation": [
+                "Gráfico de la similitud frente a la correlación residual"
             ],
             "Points of uncertainty": [
                 "Puntos de incertidumbre"
@@ -688,6 +745,9 @@
             ],
             "Response scale of the items": [
                 "Escala de respuesta de los ítems"
+            ],
+            "Same factor": [
+                "Mismo factor"
             ],
             "Second order": [
                 "Segundo orden"
@@ -731,11 +791,17 @@
             "Similarity": [
                 "Similitud"
             ],
+            "Similarity and residual correlation of the pairs": [
+                "Similitud y correlación residual de los pares"
+            ],
             "Similarity is not agreement: an item and its negation are very close in meaning, so reversed items need special care when the similarity is compared with correlations.": [
                 "La similitud no es acuerdo: un ítem y su negación están muy cerca en significado, de modo que los ítems invertidos requieren un cuidado especial cuando la similitud se compara con correlaciones."
             ],
             "Similarity of each item with": [
                 "Similitud de cada ítem con"
+            ],
+            "Similarity of the wording (cosine)": [
+                "Similitud de la redacción (coseno)"
             ],
             "Similarity within and between factors": [
                 "Similitud dentro y entre factores"
@@ -751,6 +817,12 @@
             ],
             "Size of the effect: the change in Nagelkerke R-squared is classified as negligible (A, below .035), moderate (B, from .035 to .07) or large (C, above .07), because with many respondents a tiny difference can be significant (Jodoin & Gierl, 2001; see references). The p values are adjusted across the items with Holm's method (Holm, 1979; see references).": [
                 "Tamaño del efecto: el cambio en el R² de Nagelkerke se clasifica como despreciable (A, menos de .035), moderado (B, de .035 a .07) o grande (C, más de .07), porque con muchos participantes una diferencia diminuta puede ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
+            ],
+            "Spearman %.2f": [
+                "Spearman %.2f"
+            ],
+            "Spearman %.2f, permutation p %s": [
+                "Spearman %.2f, p de permutación %s"
             ],
             "Spearman correlation between similarity and residual correlation": [
                 "Correlación de Spearman entre la similitud y la correlación residual"
@@ -796,6 +868,9 @@
             ],
             "The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. You can give a value of the cosine or the top percent of all the pairs.": [
                 "El umbral lo fijas tú: no hay un valor universal, porque la escala del coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje superior de todos los pares."
+            ],
+            "The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The colour of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references).": [
+                "Los arcos discontinuos bajo los ítems son las correlaciones residuales iguales o superiores al valor que elegiste: lo que el modelo deja sin explicar entre dos ítems. El color de un arco es la similitud de la redacción del par, así que un arco grueso y oscuro es un par que los factores dejan sin explicar y cuya redacción es parecida, un candidato a dependencia local (Yen, 1993; ver referencias)."
             ],
             "The data of the items could not be read.": [
                 "No se pudieron leer los datos de los ítems."
@@ -971,6 +1046,9 @@
             "What the button does.": [
                 "Qué hace el botón."
             ],
+            "What the diagram shows: the factor model fitted to your data (the one of the table of residual correlations), drawn as a path diagram: ellipses are factors, rectangles are items, the arrows carry the standardized loadings and the double arrows between factors their correlations (Rosseel, 2012; Kline, 2016; see references). With a second-order factor, the factors hang from it and carry its loadings; that needs at least three factors.": [
+                "Qué muestra el diagrama: el modelo factorial ajustado a tus datos (el de la tabla de correlaciones residuales), dibujado como un diagrama de trayectorias: las elipses son factores, los rectángulos son ítems, las flechas llevan las cargas estandarizadas y las flechas dobles entre factores sus correlaciones (Rosseel, 2012; Kline, 2016; ver referencias). Con un factor de segundo orden, los factores cuelgan de él y llevan sus cargas; eso necesita al menos tres factores."
+            ],
             "What the diagram shows: the factors you defined, drawn as in the path diagram of a factor model (factors as ellipses, items as rectangles under their factor; Kline, 2016; see references), but with the similarity of the wording instead of estimated coefficients. It is a map of the wording, not a fitted model.": [
                 "Qué muestra el diagrama: los factores que definiste, dibujados como en el diagrama de trayectorias de un modelo factorial (factores como elipses, ítems como rectángulos bajo su factor; Kline, 2016; ver referencias), pero con la similitud de la redacción en lugar de coeficientes estimados. Es un mapa de la redacción, no un modelo ajustado."
             ],
@@ -982,6 +1060,12 @@
             ],
             "What the plot shows: a hierarchical clustering of the items (average linkage on the distance 1 minus the cosine; Kaufman & Rousseeuw, 1990; see references). Items that join low are close in meaning, and the height at which two branches join is the distance between the two groups.": [
                 "Qué muestra el gráfico: un agrupamiento jerárquico de los ítems (enlace promedio sobre la distancia 1 menos el coseno; Kaufman y Rousseeuw, 1990; ver referencias). Los ítems que se unen abajo están cerca en significado, y la altura a la que se unen dos ramas es la distancia entre los dos grupos."
+            ],
+            "What the plot shows: every pair of items is a point; the horizontal axis is its cosine with the first model and the vertical axis its cosine with the second. The dashed line is the linear trend; the Spearman correlation of the table says how well the order of the pairs agrees.": [
+                "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es su coseno con el primer modelo y el vertical su coseno con el segundo. La línea discontinua es la tendencia lineal; la correlación de Spearman de la tabla dice qué tan bien coincide el orden de los pares."
+            ],
+            "What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colours, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table.": [
+                "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es la similitud de la redacción y el vertical la correlación residual del par en el modelo factorial. Los pares del mismo factor y los de factores distintos tienen colores distintos, la línea discontinua es la tendencia lineal, y la correlación de Spearman y el valor p de permutación son los de la tabla."
             ],
             "What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi.": [
                 "Qué muestra el gráfico: la matriz de similitud como colores; cuanto más oscura la celda, más cerca en significado están los dos ítems. Los colores siguen la paleta de jamovi."

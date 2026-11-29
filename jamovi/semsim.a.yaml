@@ -176,6 +176,16 @@ options:
       type: Bool
       default: false
 
+    - name: showFittedDiagram
+      title: Diagram of the factor model with residuals and similarity
+      type: Bool
+      default: false
+
+    - name: showSimResidual
+      title: Plot of the similarity against the residual correlation
+      type: Bool
+      default: false
+
     - name: itemScale
       title: Response scale of the items
       type: List
@@ -199,6 +209,11 @@ options:
     # ES: Contenido del informe. Los hallazgos clave están activados por defecto;
     # los bloques didácticos, no, para que la salida sea breve; el usuario los
     # marca para leer la metodología.
+    - name: showModelScatter
+      title: Plot of one model against the other
+      type: Bool
+      default: false
+
     - name: showDiagram
       title: Semantic diagram (path-diagram style)
       type: Bool

@@ -72,7 +72,7 @@
 # residuales, índices de ajuste, n y número de factores. Falla con un mensaje
 # que dice por qué.
 # -----------------------------------------------------------------------------
-.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE) {
+.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE) {
     if (!requireNamespace("lavaan", quietly = TRUE))
         stop("The package lavaan is not installed.", call. = FALSE)
     k <- length(labels)
@@ -86,9 +86,14 @@
     fac <- unique(factor[use])
     if (any(table(factor[use]) < 2) || length(use) < 3)
         stop("Each factor needs at least two items (three in a single factor).", call. = FALSE)
-    model <-paste(vapply(seq_along(fac), function(j)
+    model <- paste(vapply(seq_along(fac), function(j)
         paste0("F", j, " =~ ", paste(paste0("v", use[factor[use] == fac[j]]), collapse = " + ")), ""),
         collapse = "\n")
+    # A second-order factor needs at least three first-order factors.
+    # ES: Un factor de segundo orden necesita al menos tres factores de primer orden.
+    second <- isTRUE(second) && length(fac) >= 3
+    if (second)
+        model <- paste0(model, "\nG =~ ", paste0("F", seq_along(fac), collapse = " + "))
     for (nm in names(d))
         d[[nm]] <- if (ordinal) ordered(d[[nm]]) else as.numeric(d[[nm]])
     fit <- withCallingHandlers(
@@ -109,9 +114,30 @@
                 return(unname(fm[[paste0(base, suffix)]]))
         NA_real_
     }
+    # The standardized solution, for the path diagram: loadings of the items, correlations
+    # between the factors (or loadings of the second-order factor).
+    # ES: La solución estandarizada, para el diagrama de trayectorias: cargas de los
+    # ítems, correlaciones entre factores (o cargas del factor de segundo orden).
+    std <- tryCatch(lavaan::standardizedSolution(fit), error = function(e) NULL)
+    loadings <- fcor <- second_o <- NULL
+    if (!is.null(std)) {
+        fn <- paste0("F", seq_along(fac))
+        lo <- std[std$op == "=~" & std$lhs %in% fn & startsWith(std$rhs, "v"), , drop = FALSE]
+        loadings <- data.frame(item = as.integer(sub("^v", "", lo$rhs)),
+                               factor = fac[match(lo$lhs, fn)], est = lo$est.std, stringsAsFactors = FALSE)
+        if (second) {
+            g <- std[std$op == "=~" & std$lhs == "G", , drop = FALSE]
+            second_o <- data.frame(factor = fac[match(g$rhs, fn)], est = g$est.std, stringsAsFactors = FALSE)
+        } else {
+            cv <- std[std$op == "~~" & std$lhs %in% fn & std$rhs %in% fn & std$lhs != std$rhs, , drop = FALSE]
+            if (nrow(cv) > 0)
+                fcor <- data.frame(fa = fac[match(cv$lhs, fn)], fb = fac[match(cv$rhs, fn)],
+                                   est = cv$est.std, stringsAsFactors = FALSE)
+        }
+    }
     list(R = R,
          fit = c(cfi = pick("cfi"), tli = pick("tli"), rmsea = pick("rmsea"), srmr = unname(fm[["srmr"]])),
-         n = nrow(d), factors = length(fac))
+         n = nrow(d), factors = length(fac), loadings = loadings, fcor = fcor, second = second_o)
 }
 
 # -----------------------------------------------------------------------------

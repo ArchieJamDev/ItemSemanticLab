@@ -26,6 +26,10 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   meaning, sized by their mean cosine and coloured by factor, with the pairs above the
   cutoff as lines whose width follows the cosine. With two or more factors you choose one
   network with all the items, one network for each factor, or both.
+* Diagram of the fitted factor model (standardized loadings, factor correlations or a
+  second-order factor) with the residual correlations as dashed arcs coloured by the
+  similarity of the wording; plot of the similarity against the residual correlation of
+  every pair; and plot of the similarities with one model against the other.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

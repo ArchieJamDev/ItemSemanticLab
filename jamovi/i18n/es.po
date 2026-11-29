@@ -112,6 +112,13 @@ msgstr ""
 "Un resumen de los resultados que siguen; cada línea indica de dónde sale. "
 "Lee las secciones para ver los detalles y las razones."
 
+#: R/texts.R
+msgid ""
+"A thicker arrow is a larger loading. There is no universal limit for a good "
+"loading, so compare the items with each other and read the loadings together "
+"with the fit of the model."
+msgstr "Una flecha más gruesa es una carga mayor. No hay un límite universal para una buena carga, así que compara los ítems entre sí y lee las cargas junto con el ajuste del modelo."
+
 #: semsim/results/modelInfo.title
 msgid "About the chosen model"
 msgstr "Acerca del modelo elegido"
@@ -174,6 +181,14 @@ msgstr ""
 "factor o de la escala, según elijas). Arcos: coseno de los pares iguales o "
 "superiores al umbral. Líneas más gruesas y oscuras = más cerca en "
 "significado. Similitud de la redacción, no un modelo ajustado."
+
+#: R/semsim.b.R
+msgid ""
+"Arrows: standardized loadings; double arrows: correlations between factors "
+"(or loadings of the second-order factor). Dashed arcs: residual correlations "
+"at or above the value chosen; colour = similarity of the wording of the "
+"pair, thickness = size of the residual."
+msgstr "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
 
 #: semsim/results/summary.columns.title
 msgid "Atypical"
@@ -316,6 +331,20 @@ msgstr "Chi-cuadrado"
 
 #: R/texts.R
 msgid ""
+"Common misreading: a different scale is not a disagreement. A model whose "
+"cosines are all higher than those of the other shifts the points but not "
+"their order."
+msgstr "Error de lectura frecuente: una escala distinta no es un desacuerdo. Un modelo cuyos cosenos son todos más altos que los del otro desplaza los puntos, pero no su orden."
+
+#: R/texts.R
+msgid ""
+"Common misreading: a few pairs far from the trend can matter more than the "
+"correlation of all of them, so look at the named pairs and not only at the "
+"line. With few items there are few points and the trend is unstable."
+msgstr "Error de lectura frecuente: unos pocos pares alejados de la tendencia pueden importar más que la correlación de todos, así que mira los pares nombrados y no solo la línea. Con pocos ítems hay pocos puntos y la tendencia es inestable."
+
+#: R/texts.R
+msgid ""
 "Common misreading: a group describes the wording, it is not a recommendation "
 "to delete items. Decide with the content of the items and with the "
 "psychometric results."
@@ -387,6 +416,13 @@ msgstr ""
 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va "
 "de la similitud más baja a la más alta encontrada), de modo que el mismo "
 "color significa un coseno distinto con otros ítems o con otro modelo."
+
+#: R/texts.R
+msgid ""
+"Common misreading: the colours show the wording, not the cause of the "
+"residual, and the residuals only mean something if the factor model fits "
+"reasonably (see the fit measures in the table)."
+msgstr "Error de lectura frecuente: los colores muestran la redacción, no la causa del residuo, y los residuos solo significan algo si el modelo factorial ajusta razonablemente (ver las medidas de ajuste de la tabla)."
 
 #: R/texts.R
 msgid ""
@@ -473,6 +509,10 @@ msgstr "Valor del coseno"
 msgid "cosine value"
 msgstr "valor del coseno"
 
+#: R/semsim.b.R
+msgid "Cosine with %s"
+msgstr "Coseno con %s"
+
 #: package/datasets/CPC-12Ritems,EnglishandGerman(12items).name
 msgid "CPC-12R items, English and German (12 items)"
 msgstr "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
@@ -497,9 +537,21 @@ msgstr "Datos"
 msgid "df"
 msgstr "gl"
 
+#: semsim/results/cfaDiagram.title
+msgid "Diagram of the factor model"
+msgstr "Diagrama del modelo factorial"
+
+#: semsim/options/showFittedDiagram.title
+msgid "Diagram of the factor model with residuals and similarity"
+msgstr "Diagrama del modelo factorial con residuos y similitud"
+
 #: semsim/results/withinBetween.columns.title
 msgid "Difference"
 msgstr "Diferencia"
+
+#: R/semsim.b.R
+msgid "Different factors"
+msgstr "Factores distintos"
 
 #: semsim/options/showDif.title
 #: semsim/results/dif.title
@@ -742,6 +794,23 @@ msgstr ""
 "acuerdo ni 85 % de significado compartido."
 
 #: R/texts.R
+msgid ""
+"How to read it: if the wording drives the residuals, the points rise to the "
+"right, and the pairs in the upper right corner (similar and with a high "
+"residual) are the candidates, named in the plot. A flat cloud means that, in "
+"these data, the similarity of the wording says little about what the factors "
+"leave unexplained."
+msgstr "Cómo leerlo: si la redacción explica los residuos, los puntos suben hacia la derecha, y los pares de la esquina superior derecha (similares y con residuo alto) son los candidatos, nombrados en el gráfico. Una nube plana significa que, en estos datos, la similitud de la redacción dice poco de lo que los factores dejan sin explicar."
+
+#: R/texts.R
+msgid ""
+"How to read it: points that rise along one line mean that both models order "
+"the pairs alike. The named pairs are those whose position changes most "
+"between the two models: read them with care, because their similarity "
+"depends on the model."
+msgstr "Cómo leerlo: los puntos que suben a lo largo de una línea significan que ambos modelos ordenan los pares de forma parecida. Los pares nombrados son aquellos cuya posición más cambia entre los dos modelos: léelos con cuidado, porque su similitud depende del modelo."
+
+#: R/texts.R
 #: semsim/results/guideCompare.title
 msgid "How to read the comparison between models"
 msgstr "Cómo leer la comparación entre modelos"
@@ -755,6 +824,11 @@ msgstr "Cómo leer la comparación dentro y entre factores"
 #: semsim/results/guideDendro.title
 msgid "How to read the dendrogram"
 msgstr "Cómo leer el dendrograma"
+
+#: R/texts.R
+#: semsim/results/guideFitted.title
+msgid "How to read the diagram of the factor model"
+msgstr "Cómo leer el diagrama del modelo factorial"
 
 #: R/texts.R
 #: semsim/results/guideDif.title
@@ -790,6 +864,16 @@ msgstr "Cómo leer la red de los ítems"
 #: semsim/results/guidePairs.title
 msgid "How to read the pairs"
 msgstr "Cómo leer los pares"
+
+#: R/texts.R
+#: semsim/results/guideModelScatter.title
+msgid "How to read the plot of one model against the other"
+msgstr "Cómo leer el gráfico de un modelo frente al otro"
+
+#: R/texts.R
+#: semsim/results/guideScatter.title
+msgid "How to read the plot of similarity and residuals"
+msgstr "Cómo leer el gráfico de similitud y residuos"
 
 #: R/texts.R
 #: semsim/results/guideResiduals.title
@@ -1163,6 +1247,10 @@ msgstr ""
 msgid "No points of uncertainty were detected."
 msgstr "No se detectaron puntos de incertidumbre."
 
+#: R/semsim.b.R
+msgid "No residual correlation reaches %s."
+msgstr "Ninguna correlación residual llega a %s."
+
 #: R/texts.R
 msgid ""
 "No variable was placed in the factors, so each line is an item and its name "
@@ -1221,6 +1309,10 @@ msgstr "Número de pares a listar"
 msgid "one"
 msgstr "uno"
 
+#: semsim/results/modelScatter.title
+msgid "One model against the other"
+msgstr "Un modelo frente al otro"
+
 #: semsim/options/networkScope/byFactor.title
 msgid "One network for each factor"
 msgstr "Una red para cada factor"
@@ -1257,6 +1349,10 @@ msgstr "p (permutación)"
 msgid "Pair"
 msgstr "Par"
 
+#: R/semsim.b.R
+msgid "Pairs"
+msgstr "Pares"
+
 #: semsim/results/withinBetween.columns.title
 msgid "Pairs (within / between)"
 msgstr "Pares (dentro / entre)"
@@ -1291,6 +1387,14 @@ msgstr "Pares con una correlación residual de al menos %s"
 msgid "Place a grouping variable in its box to compute this table."
 msgstr "Coloca una variable de agrupación en su caja para calcular esta tabla."
 
+#: semsim/options/showModelScatter.title
+msgid "Plot of one model against the other"
+msgstr "Gráfico de un modelo frente al otro"
+
+#: semsim/options/showSimResidual.title
+msgid "Plot of the similarity against the residual correlation"
+msgstr "Gráfico de la similitud frente a la correlación residual"
+
 #: R/texts.R
 msgid "Points of uncertainty"
 msgstr "Puntos de incertidumbre"
@@ -1315,6 +1419,7 @@ msgstr "Los identificadores repetidos se hicieron únicos."
 msgid "Report content"
 msgstr "Contenido del informe"
 
+#: R/semsim.b.R
 #: semsim/results/residualPairs.columns.title
 msgid "Residual correlation"
 msgstr "Correlación residual"
@@ -1338,6 +1443,10 @@ msgstr "Participantes usados"
 #: semsim/options/itemScale.title
 msgid "Response scale of the items"
 msgstr "Escala de respuesta de los ítems"
+
+#: R/semsim.b.R
+msgid "Same factor"
+msgstr "Mismo factor"
 
 #: R/semsim.b.R
 msgid "Second order"
@@ -1402,11 +1511,16 @@ msgstr ""
 msgid "Show the link table"
 msgstr "Mostrar la tabla de vínculo"
 
+#: R/semsim.b.R
 #: package/analyses/semsim.menuSubgroup
 #: semsim/results/pairs.columns.title
 #: semsim/results/residualPairs.columns.title
 msgid "Similarity"
 msgstr "Similitud"
+
+#: semsim/results/simResidualPlot.title
+msgid "Similarity and residual correlation of the pairs"
+msgstr "Similitud y correlación residual de los pares"
 
 #: R/texts.R
 msgid ""
@@ -1421,6 +1535,10 @@ msgstr ""
 #: semsim/options/diagramReference.title
 msgid "Similarity of each item with"
 msgstr "Similitud de cada ítem con"
+
+#: R/semsim.b.R
+msgid "Similarity of the wording (cosine)"
+msgstr "Similitud de la redacción (coseno)"
 
 #: semsim/results/withinBetween.title
 msgid "Similarity within and between factors"
@@ -1455,6 +1573,14 @@ msgstr ""
 "más de .07), porque con muchos participantes una diferencia diminuta puede "
 "ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se "
 "ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
+
+#: R/semsim.b.R
+msgid "Spearman %.2f"
+msgstr "Spearman %.2f"
+
+#: R/semsim.b.R
+msgid "Spearman %.2f, permutation p %s"
+msgstr "Spearman %.2f, p de permutación %s"
 
 #: R/semsim.b.R
 msgid "Spearman correlation between similarity and residual correlation"
@@ -1561,6 +1687,16 @@ msgstr ""
 "El umbral lo fijas tú: no hay un valor universal, porque la escala del "
 "coseno depende del modelo. Puedes dar un valor del coseno o el porcentaje "
 "superior de todos los pares."
+
+#: R/texts.R
+msgid ""
+"The dashed arcs under the items are the residual correlations at or above "
+"the value you chose: what the model leaves unexplained between two items. "
+"The colour of an arc is the similarity of the wording of the pair, so a "
+"thick, dark arc is a pair that the factors leave unexplained and whose "
+"wording is alike, a candidate for local dependence (Yen, 1993; see "
+"references)."
+msgstr "Los arcos discontinuos bajo los ítems son las correlaciones residuales iguales o superiores al valor que elegiste: lo que el modelo deja sin explicar entre dos ítems. El color de un arco es la similitud de la redacción del par, así que un arco grueso y oscuro es un par que los factores dejan sin explicar y cuya redacción es parecida, un candidato a dependencia local (Yen, 1993; ver referencias)."
 
 #: R/semsim.b.R
 msgid "The data of the items could not be read."
@@ -2014,6 +2150,16 @@ msgstr "Qué hace el botón."
 
 #: R/texts.R
 msgid ""
+"What the diagram shows: the factor model fitted to your data (the one of the "
+"table of residual correlations), drawn as a path diagram: ellipses are "
+"factors, rectangles are items, the arrows carry the standardized loadings "
+"and the double arrows between factors their correlations (Rosseel, 2012; "
+"Kline, 2016; see references). With a second-order factor, the factors hang "
+"from it and carry its loadings; that needs at least three factors."
+msgstr "Qué muestra el diagrama: el modelo factorial ajustado a tus datos (el de la tabla de correlaciones residuales), dibujado como un diagrama de trayectorias: las elipses son factores, los rectángulos son ítems, las flechas llevan las cargas estandarizadas y las flechas dobles entre factores sus correlaciones (Rosseel, 2012; Kline, 2016; ver referencias). Con un factor de segundo orden, los factores cuelgan de él y llevan sus cargas; eso necesita al menos tres factores."
+
+#: R/texts.R
+msgid ""
 "What the diagram shows: the factors you defined, drawn as in the path "
 "diagram of a factor model (factors as ellipses, items as rectangles under "
 "their factor; Kline, 2016; see references), but with the similarity of the "
@@ -2071,6 +2217,24 @@ msgstr ""
 "promedio sobre la distancia 1 menos el coseno; Kaufman y Rousseeuw, 1990; "
 "ver referencias). Los ítems que se unen abajo están cerca en significado, y "
 "la altura a la que se unen dos ramas es la distancia entre los dos grupos."
+
+#: R/texts.R
+msgid ""
+"What the plot shows: every pair of items is a point; the horizontal axis is "
+"its cosine with the first model and the vertical axis its cosine with the "
+"second. The dashed line is the linear trend; the Spearman correlation of the "
+"table says how well the order of the pairs agrees."
+msgstr "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es su coseno con el primer modelo y el vertical su coseno con el segundo. La línea discontinua es la tendencia lineal; la correlación de Spearman de la tabla dice qué tan bien coincide el orden de los pares."
+
+#: R/texts.R
+msgid ""
+"What the plot shows: every pair of items is a point; the horizontal axis is "
+"the similarity of the wording and the vertical axis the residual correlation "
+"of the pair in the factor model. Pairs from the same factor and pairs from "
+"different factors have different colours, the dashed line is the linear "
+"trend, and the Spearman correlation and the permutation p value are the ones "
+"of the table."
+msgstr "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es la similitud de la redacción y el vertical la correlación residual del par en el modelo factorial. Los pares del mismo factor y los de factores distintos tienen colores distintos, la línea discontinua es la tendencia lineal, y la correlación de Spearman y el valor p de permutación son los de la tabla."
 
 #: R/texts.R
 msgid ""
@@ -2364,7 +2528,16 @@ msgid ""
 "dimensions cannot hold all the distances between the items, and the axes "
 "have no meaning; read the lines and the sizes, not the exact positions. A "
 "cluster in this map is a cluster of wording, not of answers."
-msgstr "Con dos o más factores puedes dibujar una red con todos los ítems, una red para cada factor, o ambas; un factor necesita al menos tres ítems para tener red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, con el mismo umbral, así que un ítem que queda lejos de los demás en la red de su factor está redactado de forma distinta. Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
+msgstr ""
+"Con dos o más factores puedes dibujar una red con todos los ítems, una red "
+"para cada factor, o ambas; un factor necesita al menos tres ítems para tener "
+"red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, "
+"con el mismo umbral, así que un ítem que queda lejos de los demás en la red "
+"de su factor está redactado de forma distinta. Error de lectura frecuente: "
+"las distancias del mapa son aproximadas, porque dos dimensiones no pueden "
+"contener todas las distancias entre los ítems, y los ejes no tienen "
+"significado; lee las líneas y los tamaños, no las posiciones exactas. Un "
+"conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
 
 #: R/semsim.b.R
 msgid "Within"

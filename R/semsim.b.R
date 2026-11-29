@@ -93,7 +93,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               c("guideGroups", "groups"), c("guideHeat", "heat"),
                               c("guideDendro", "dendro"), c("guideCompare", "compare"),
                               c("guideResiduals", "residuals"), c("guideDif", "dif"),
-                              c("guideDiagram", "diagram"), c("guideNetwork", "network")))
+                              c("guideDiagram", "diagram"), c("guideNetwork", "network"),
+                              c("guideFitted", "fitted"), c("guideScatter", "scatter"),
+                              c("guideModelScatter", "modelscatter")))
                 res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
             res$choicesGuide$setContent(.is_choices_block(lang, private$.choices(lang)))
         },
@@ -462,6 +464,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 }
 
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
+            if (!is.null(cmp)) {
+                lo <- lower.tri(S)
+                idx2 <- which(lo, arr.ind = TRUE)
+                v1 <- S[lo]; v2 <- S2[lo]
+                rank_diff <- abs(rank(v1) - rank(v2))
+                worst <- order(rank_diff, decreasing = TRUE)[seq_len(min(5, length(v1)))]
+                self$results$modelScatter$setState(list(
+                    v1 = v1, v2 = v2, rho = cmp$rho, name1 = model$name, name2 = model2$name,
+                    worst = worst, pair = paste(labels[idx2[, 2]], labels[idx2[, 1]], sep = " \u2013 ")))
+            }
             private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
 
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
@@ -533,7 +545,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .fillPsychometrics = function(S, labels, items, factor, cutoff, .) {
             opt <- self$options
             out <- list()
-            if (!isTRUE(opt$showResiduals) && !isTRUE(opt$showDif))
+            want_cfa <- isTRUE(opt$showResiduals) || isTRUE(opt$showFittedDiagram) || isTRUE(opt$showSimResidual)
+            if (!want_cfa && !isTRUE(opt$showDif))
                 return(out)
             say <- function(tbl, text, key = "item") {
                 vals <- list(text); names(vals) <- key
@@ -547,13 +560,20 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             sims <- S[lower.tri(S)]
             idx <- which(lower.tri(S), arr.ind = TRUE)
 
-            if (isTRUE(opt$showResiduals)) {
+            if (want_cfa) {
                 tbl <- self$results$residualSummary
                 if (!is.null(no_data)) {
                     say(tbl, no_data, "what"); out$failed <- TRUE
                 } else {
                     fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal")),
                                     error = function(e) e)
+                    fit_diag <- fit
+                    # The diagram uses a second-order model only when it is asked for.
+                    if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
+                        fit$factors >= 3)
+                        fit_diag <- tryCatch(.is_cfa_residuals(data, labels, factor,
+                                                               ordinal = identical(opt$itemScale, "ordinal"), second = TRUE),
+                                             error = function(e) fit)
                     if (inherits(fit, "error")) {
                         tbl$addRow(rowKey = 1, values = list(what = .("The factor model could not be fitted"),
                                                              value = conditionMessage(fit)))
@@ -594,6 +614,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                 candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
                         out$link <- mt
                         out$cut <- cut
+                        self$results$cfaDiagram$setState(list(
+                            S = S, labels = labels, factor = factor, R = fit_diag$R, cut = cut,
+                            loadings = fit_diag$loadings, fcor = fit_diag$fcor, second = fit_diag$second))
+                        same <- factor[idx[, 2]] == factor[idx[, 1]]
+                        self$results$simResidualPlot$setState(list(
+                            sim = sims, res = res, pair = vapply(seq_along(sims), pair_label, ""),
+                            same = !is.na(same) & same, rho = if (!is.null(mt)) mt$rho, p = if (!is.null(mt)) mt$p,
+                            cand = cand, cut = cut))
                         out$fit <- fit$fit
                         out$candidates <- vapply(cand, pair_label, "")
                     }
@@ -844,6 +872,170 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
                                axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
                                plot.caption = ggplot2::element_text(hjust = 0, size = 8))
+            print(g)
+            TRUE
+        },
+
+        # Diagram of the fitted factor model, with the residual correlations coloured by the
+        # similarity of the wording; reads only the saved state.
+        # ES: Diagrama del modelo factorial ajustado, con las correlaciones residuales
+        # coloreadas por la similitud de la redacción; lee solo el estado.
+        .cfadiagram = function(image, ggtheme, theme, ...) {
+            state <- image$state
+            if (is.null(state))
+                return(FALSE)
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            lay <- .is_fit_layout(state$S, state$labels, state$factor, state$R,
+                                  state$loadings, state$fcor, state$second, state$cut)
+            if (is.null(lay))
+                return(FALSE)
+            pal <- .is_global_palette(1)
+            lab <- function(v) sprintf("%.2f", v)
+            w <- function(v) 0.4 + 2.2 * pmin(abs(v), 1)
+            arrow_end <- grid::arrow(length = grid::unit(0.09, "inches"))
+            g <- ggplot2::ggplot() + ggplot2::coord_cartesian(clip = "off")
+
+            if (nrow(lay$arcs) > 0) {
+                arcs <- do.call(rbind, lapply(seq_len(nrow(lay$arcs)), function(k) {
+                    xi <- lay$items$x[lay$arcs$i[k]]; xj <- lay$items$x[lay$arcs$j[k]]
+                    d <- .is_bezier(c(xi, -0.35), c((xi + xj) / 2, -0.35 - 0.32 * abs(xj - xi)), c(xj, -0.35))
+                    d$id <- k; d$sim <- lay$arcs$sim[k]; d$lw <- min(3, 0.5 + 8 * abs(lay$arcs$res[k])); d
+                }))
+                g <- g + ggplot2::geom_path(data = arcs, ggplot2::aes(x = x, y = y, group = id, colour = sim, linewidth = lw),
+                                            linetype = "dashed", lineend = "round")
+                if (nrow(lay$arcs) <= 10)
+                    g <- g + ggplot2::geom_text(
+                        data = data.frame(
+                            x = (lay$items$x[lay$arcs$i] + lay$items$x[lay$arcs$j]) / 2,
+                            y = -0.35 - 0.16 * abs(lay$items$x[lay$arcs$j] - lay$items$x[lay$arcs$i]) - 0.12,
+                            label = lab(lay$arcs$res)),
+                        ggplot2::aes(x = x, y = y, label = label), size = 3)
+            }
+            g <- g + ggplot2::geom_rect(data = lay$items, ggplot2::aes(xmin = x - 0.4, xmax = x + 0.4, ymin = -0.35, ymax = 0.35),
+                                        fill = "white", colour = "grey20") +
+                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = 3.4)
+            for (k in seq_len(nrow(lay$factors))) {
+                e <- .is_ellipse(lay$factors$x[k], lay$factors$y[k], lay$factors$rx[k], lay$factors$ry[k])
+                g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20")
+            }
+            g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = 3.6)
+            if (nrow(lay$loadings) > 0) {
+                l <- lay$loadings
+                l$lw <- w(l$label)
+                g <- g + ggplot2::geom_segment(data = l, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
+                                               arrow = arrow_end, colour = "grey30") +
+                    ggplot2::geom_label(
+                        data = data.frame(x = l$x + 0.55 * (l$xend - l$x), y = l$y + 0.55 * (l$yend - l$y), label = lab(l$label)),
+                        ggplot2::aes(x = x, y = y, label = label), size = 2.8, label.size = 0,
+                        label.padding = grid::unit(0.08, "lines"))
+            }
+            if (!is.null(lay$links) && nrow(lay$links) > 0) {
+                fa <- lay$factors_all
+                for (k in seq_len(nrow(lay$links))) {
+                    xa <- fa$x[lay$links$a[k]]; xb <- fa$x[lay$links$b[k]]
+                    d <- .is_bezier(c(xa, 2.8), c((xa + xb) / 2, 2.8 + 0.30 * abs(xb - xa) + 0.2), c(xb, 2.8))
+                    d$lw <- w(lay$links$est[k])
+                    g <- g + ggplot2::geom_path(data = d, ggplot2::aes(x = x, y = y, linewidth = lw), colour = "grey30",
+                                                arrow = grid::arrow(length = grid::unit(0.09, "inches"), ends = "both")) +
+                        ggplot2::geom_label(
+                            data = data.frame(x = (xa + xb) / 2, y = 2.8 + 0.15 * abs(xb - xa) + 0.2, label = lab(lay$links$est[k])),
+                            ggplot2::aes(x = x, y = y, label = label), size = 2.8, label.size = 0,
+                            label.padding = grid::unit(0.08, "lines"))
+                }
+            }
+            if (!is.null(lay$top)) {
+                e <- .is_ellipse(lay$top$node$x, lay$top$node$y, lay$top$node$rx, lay$top$node$ry)
+                te <- lay$top$edges
+                te$lw <- w(te$label)
+                g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20") +
+                    ggplot2::geom_text(data = data.frame(x = lay$top$node$x, y = lay$top$node$y, label = .("Second order")),
+                                       ggplot2::aes(x = x, y = y, label = label), size = 3.6) +
+                    ggplot2::geom_segment(data = te, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
+                                          arrow = arrow_end, colour = "grey30") +
+                    ggplot2::geom_label(
+                        data = data.frame(x = te$x + 0.5 * (te$xend - te$x), y = te$y + 0.5 * (te$yend - te$y), label = lab(te$label)),
+                        ggplot2::aes(x = x, y = y, label = label), size = 2.8, label.size = 0,
+                        label.padding = grid::unit(0.08, "lines"))
+            }
+            note <- if (nrow(lay$arcs) == 0)
+                sprintf(.("No residual correlation reaches %s."), format(state$cut)) else ""
+            caption <- paste(strwrap(paste(
+                .("Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual."),
+                note), width = 120), collapse = "\n")
+            g <- g + ggtheme +
+                ggplot2::scale_linewidth_identity() +
+                ggplot2::scale_colour_gradient(low = "grey75", high = pal[1], name = .("Similarity")) +
+                ggplot2::labs(x = NULL, y = NULL, caption = caption) +
+                ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+                               axis.line = ggplot2::element_blank(), panel.grid = ggplot2::element_blank(),
+                               plot.caption = ggplot2::element_text(hjust = 0, size = 8))
+            print(g)
+            TRUE
+        },
+
+        # Plot of the similarity against the residual correlation of every pair.
+        # ES: Gráfico de la similitud frente a la correlación residual de cada par.
+        .simresidual = function(image, ggtheme, theme, ...) {
+            state <- image$state
+            if (is.null(state))
+                return(FALSE)
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            df <- data.frame(sim = state$sim, res = state$res, pair = state$pair, same = state$same,
+                             stringsAsFactors = FALSE)
+            keep <- !is.na(df$res)
+            df <- df[keep, , drop = FALSE]
+            if (nrow(df) < 3)
+                return(FALSE)
+            named <- which(keep)[seq_len(nrow(df))] %in% state$cand
+            if (!any(named))
+                named <- seq_len(nrow(df)) %in% order(df$res, decreasing = TRUE)[seq_len(min(3, nrow(df)))]
+            use_types <- any(df$same) && !all(df$same)
+            df$type <- if (use_types) ifelse(df$same, .("Same factor"), .("Different factors")) else .("Pairs")
+            cols <- .is_global_palette(2)
+            sub <- if (!is.null(state$rho))
+                sprintf(.("Spearman %.2f, permutation p %s"), state$rho, sub("^= ", "", .is_fmt_p(state$p))) else NULL
+            g <- ggplot2::ggplot(df, ggplot2::aes(x = sim, y = res)) +
+                ggplot2::geom_hline(yintercept = 0, colour = "grey75") +
+                ggplot2::geom_hline(yintercept = state$cut, linetype = "dotted", colour = "grey50") +
+                ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey30",
+                                     linetype = "dashed", linewidth = 0.6) +
+                ggplot2::geom_point(ggplot2::aes(colour = type), size = 2.4, alpha = 0.85) +
+                ggplot2::geom_text(data = df[named, , drop = FALSE], ggplot2::aes(label = pair),
+                                   size = 3, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
+                ggplot2::labs(x = .("Similarity of the wording (cosine)"), y = .("Residual correlation"),
+                              subtitle = sub, colour = NULL) +
+                ggtheme +
+                ggplot2::scale_colour_manual(values = if (use_types) cols else cols[1])
+            if (!use_types)
+                g <- g + ggplot2::guides(colour = "none")
+            print(g)
+            TRUE
+        },
+
+        # Plot of the similarities of the pairs with one model against the other.
+        # ES: Gráfico de las similitudes de los pares con un modelo frente al otro.
+        .modelscatter = function(image, ggtheme, theme, ...) {
+            state <- image$state
+            if (is.null(state))
+                return(FALSE)
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            df <- data.frame(v1 = state$v1, v2 = state$v2, pair = state$pair, stringsAsFactors = FALSE)
+            if (nrow(df) < 3)
+                return(FALSE)
+            sub <- if (!is.na(state$rho)) sprintf(.("Spearman %.2f"), state$rho) else NULL
+            pal <- .is_global_palette(1)
+            g <- ggplot2::ggplot(df, ggplot2::aes(x = v1, y = v2)) +
+                ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey30",
+                                     linetype = "dashed", linewidth = 0.6) +
+                ggplot2::geom_point(colour = pal[1], size = 2.4, alpha = 0.85) +
+                ggplot2::geom_text(data = df[state$worst, , drop = FALSE], ggplot2::aes(label = pair),
+                                   size = 3, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
+                ggplot2::labs(x = sprintf(.("Cosine with %s"), state$name1), y = sprintf(.("Cosine with %s"), state$name2),
+                              subtitle = sub) +
+                ggtheme
             print(g)
             TRUE
         },

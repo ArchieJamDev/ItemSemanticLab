@@ -118,6 +118,10 @@ children:
             name: showResiduals
           - type: CheckBox
             name: showDif
+          - type: CheckBox
+            name: showFittedDiagram
+          - type: CheckBox
+            name: showSimResidual
           - type: ComboBox
             name: itemScale
           - type: TextBox
@@ -131,6 +135,8 @@ children:
       - type: LayoutBox
         margin: large
         children:
+          - type: CheckBox
+            name: showModelScatter
           - type: CheckBox
             name: showDiagram
           - type: CheckBox

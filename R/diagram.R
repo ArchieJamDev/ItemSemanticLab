@@ -172,3 +172,48 @@
     edges$xend <- nodes$x[edges$j]; edges$yend <- nodes$y[edges$j]
     list(nodes = nodes, edges = edges)
 }
+
+# -----------------------------------------------------------------------------
+# .is_fit_layout()
+#
+# The geometry of the diagram of the fitted factor model: the same shapes as the
+# semantic diagram, but the arrows carry the standardized loadings, the double
+# arrows between factors their correlations (or, with a second-order factor, its
+# loadings), and the dashed arcs under the items the residual correlations at or
+# above `cut`; the colour of an arc is the similarity of the wording of its pair.
+#
+# ES: La geometría del diagrama del modelo factorial ajustado: las mismas formas que
+# el diagrama semántico, pero las flechas llevan las cargas estandarizadas, las
+# flechas dobles entre factores sus correlaciones (o, con factor de segundo orden,
+# sus cargas) y los arcos discontinuos bajo los ítems las correlaciones residuales
+# iguales o superiores a `cut`; el color del arco es la similitud de la redacción
+# del par.
+# -----------------------------------------------------------------------------
+.is_fit_layout <- function(S, labels, factor, R, loadings, fcor, second_o, cut) {
+    base <- .is_diagram_layout(S, labels, factor, cutoff = Inf, second = !is.null(second_o))
+    if (is.null(base) || is.null(loadings) || nrow(base$factors) == 0)
+        return(NULL)
+    f_x <- stats::setNames(base$factors$x, base$factors$group)
+    items <- base$items
+    ld <- loadings[loadings$item %in% seq_len(nrow(items)), , drop = FALSE]
+    ld <- data.frame(x = f_x[ld$factor], y = 2.3 - 0.5, xend = items$x[ld$item], yend = 0.38,
+                     label = ld$est, stringsAsFactors = FALSE)
+    pairs <- which(lower.tri(R), arr.ind = TRUE)
+    res <- R[pairs]
+    keep <- which(!is.na(res) & abs(res) >= cut)
+    arcs <- data.frame(i = pairs[keep, 2], j = pairs[keep, 1], res = res[keep], sim = S[pairs][keep])
+    links <- NULL
+    if (!is.null(fcor) && nrow(fcor) > 0) {
+        fa <- base$factors_all
+        links <- data.frame(a = match(fcor$fa, fa$group), b = match(fcor$fb, fa$group), est = fcor$est)
+        links <- links[stats::complete.cases(links) & links$a < links$b, , drop = FALSE]
+    }
+    top <- NULL
+    if (!is.null(second_o) && !is.null(base$top)) {
+        edges <- base$top$edges
+        edges$label <- second_o$est[match(base$factors$group, second_o$factor)]
+        top <- list(node = base$top$node, edges = edges)
+    }
+    list(items = items, factors = base$factors, factors_all = base$factors_all, loadings = ld,
+         arcs = arcs, links = links, top = top)
+}
