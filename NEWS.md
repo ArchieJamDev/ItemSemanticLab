@@ -24,11 +24,16 @@ changes, so saved analyses are not affected.
   the forms of name in the empty editor, and a section in the README.
 * The title of the box for the path of a model of your own is shorter, and the path no longer appears twice
   in the panel (the option had no control of its own and the compiler added a second box under the button).
+* **The button "Add New Factor" is above the names of the factors and the icons of the type of variable.**
+  jamovi paints that button at a stacking level (10) below the name box of a factor (98) and the icons of
+  its list, so they covered it when the list was long or a factor was added. The button goes above them in
+  the list of factors of this module only.
 * **The tables "Agreement between the two models" appeared empty when no second model was chosen:** the
   condition that hides them was evaluated as true. They (and the guide and the scatter plot of the two
   models) now show only with a second model.
 * **The equivalent R code keeps its lines in the PDF export** of the results (it came out in a single line);
-  it is shown as html with a line break after every line, and copying it from jamovi gives the code back.
+  it is shown as a list without bullets with one item for each line (the PDF export ignores line breaks but
+  keeps the items of a list apart), and copying it from jamovi gives the code back.
 * **The diagram of the fitted factor model grows with the number of items:** its width follows them, and with
   more than 12 items the values of neighbouring arrows are placed at alternate heights, so that 25 items are
   readable.

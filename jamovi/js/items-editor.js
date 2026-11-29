@@ -52,6 +52,16 @@ const PLACEHOLDER =
     '...';
 
 const css = `
+/* The "Add New Factor" button is a sticky cell at the bottom of the list of factors with a stacking
+   level (10) below that of the items of the list (111), so the name of a factor and the icons of
+   the type of variable were painted over it. The button goes above them in this list only.
+   ES: El botón «Agregar un factor» es una celda pegajosa al fondo de la lista de factores con un
+   nivel de apilamiento (10) menor que el de los ítems de la lista (111), así que el nombre de un
+   factor y los iconos del tipo de variable se pintaban encima. El botón pasa por encima, solo en
+   esta lista. */
+.isl-factors .silky-option-list-filler {
+    z-index: 200 !important;
+}
 .isl-editor-box {
     margin-bottom: 6px;
     flex-grow: 1;
@@ -298,6 +308,12 @@ const events = {
     loaded: safely('loaded', function(ui) {
 
         syncPath(ui);
+        try {
+            ui.factors.el.classList.add('isl-factors');
+        }
+        catch (e) {
+            console.error('ItemSemanticLab: could not mark the list of factors', e);
+        }
 
         let $contents = ui.itemsEditor.el;
         let $placeholder = $contents.querySelector('.isl-placeholder');

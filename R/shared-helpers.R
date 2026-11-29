@@ -136,20 +136,23 @@
     else NULL
 }
 # .is_code_html(): R code as html that keeps its lines and its indentation also in the PDF export of the
-# results, which ignores the line breaks of a preformatted block: every line ends in <br> and the
-# leading spaces are non-breaking spaces. Copying it from jamovi gives the code back, line by line.
+# results, which ignores <br> and the line breaks of a preformatted block but keeps the items of a list on
+# separate lines (the technical information uses the same device): every line is an item of a list
+# without bullets and the leading spaces are non-breaking spaces. Copying it from jamovi gives the code
+# back, line by line.
 # ES: .is_code_html(): código R como html que conserva sus líneas y su sangría también en la exportación
-# a PDF de los resultados, que ignora los saltos de línea de un bloque preformateado: cada línea termina
-# en <br> y los espacios iniciales son espacios duros. Al copiarlo desde jamovi se recupera el código,
-# línea por línea.
+# a PDF de los resultados, que ignora <br> y los saltos de línea de un bloque preformateado pero mantiene
+# en líneas separadas los elementos de una lista (la información técnica usa el mismo recurso): cada línea
+# es un elemento de una lista sin viñetas y los espacios iniciales son espacios duros. Al copiarlo desde
+# jamovi se recupera el código, línea por línea.
 .is_code_html <- function(code) {
     lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
     lines <- vapply(lines, function(l) {
         lead <- nchar(sub("^( *).*$", "\\1", l))
         paste0(strrep("&nbsp;", lead), .is_html_escape(substring(l, lead + 1)))
     }, "")
-    paste0("<div style=\"font-family: Consolas, 'Courier New', monospace; font-size: 90%;\">",
-           paste(lines, collapse = "<br>\n"), "</div>")
+    paste0("<ul style=\"list-style: none; font-family: Consolas, 'Courier New', monospace; font-size: 85%; margin: 0; padding-left: 0;\">",
+           paste0("<li>", lines, "</li>", collapse = "\n"), "</ul>")
 }
 
 # .is_permute(): the draws of a permutation test, in the same order as replicate() would
