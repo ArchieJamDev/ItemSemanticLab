@@ -122,6 +122,20 @@ again <- ns$semsimClass$new(options = options, data = responses)
 again$run()
 check("results come back from memory without pressing the button", nrow(as.data.frame(again$results$sim)) == 12)
 
+# A model file of the user: the same file as the catalog model must give the same matrix.
+# ES: Un archivo de modelo del usuario: el mismo archivo que un modelo del catálogo debe dar la misma matriz.
+own_path <- file.path(folder, ns$.is_model("e5small")$file)
+own <- ns$semsimClass$new(options = ns$semsimOptions$new(
+    factors = factors, itemsText = texts, model = "custom", customPath = own_path,
+    customPrefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE), data = responses)
+own$run()
+S_own <- as.matrix(as.data.frame(own$results$sim)[, -1])
+S_cat <- as.matrix(as.data.frame(an$results$sim)[, -1])
+check("a model file of the user gives the same matrix as the catalog model",
+      isTRUE(all.equal(unname(S_own), unname(S_cat), tolerance = 1e-6)))
+check("the technical information holds the SHA-256 of the file",
+      grepl(substr(ns$.is_sha256(own_path), 1, 16), paste(as.character(own$results$info$content), collapse = " "), fixed = TRUE))
+
 if (length(failures) > 0) {
     cat("\nFailed checks:\n"); cat(paste0(" - ", failures), sep = "\n")
     quit(status = 1)

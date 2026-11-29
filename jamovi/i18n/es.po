@@ -93,10 +93,26 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"A large model needs much memory and time: the module calculates with the "
+"processor, without a graphics card, and the texts are embedded one by one."
+msgstr "Un modelo grande necesita mucha memoria y tiempo: el módulo calcula con el procesador, sin tarjeta gráfica, y los textos se procesan uno a uno."
+
+#: R/texts.R
+msgid ""
+"A model file that you provide. The module did not choose it, has not tested "
+"it and cannot verify its origin, its licence or its quality: you are "
+"responsible for using a GGUF model made to produce text embeddings."
+msgstr "Un archivo de modelo que aportas tú. El módulo no lo eligió, no lo ha probado y no puede verificar su origen, su licencia ni su calidad: eres responsable de usar un modelo GGUF hecho para producir incrustaciones de texto."
+
+#: R/texts.R
+msgid ""
 "A semantic factor analysis with %d factors puts %s of the items on the "
 "semantic factor that matches their own factor. It describes what the wording "
 "alone reproduces and depends on the model."
-msgstr "Un análisis factorial semántico con %d factores coloca %s de los ítems en el factor semántico que corresponde a su propio factor. Describe lo que reproduce la redacción por sí sola y depende del modelo."
+msgstr ""
+"Un análisis factorial semántico con %d factores coloca %s de los ítems en el "
+"factor semántico que corresponde a su propio factor. Describe lo que "
+"reproduce la redacción por sí sola y depende del modelo."
 
 #: R/texts.R
 msgid ""
@@ -458,7 +474,13 @@ msgid ""
 "such as positive and negative wordings of one trait, are close in meaning "
 "and can fall together, and the result depends on the model, so compare it "
 "with another one (Arnulf et al., 2014; see references)."
-msgstr "Error de lectura frecuente: un factor semántico no es un factor psicológico, y una coincidencia baja no demuestra que tu modelo esté equivocado. Los ítems de polos opuestos, como las redacciones positiva y negativa de un mismo rasgo, se parecen en significado y pueden caer juntos, y el resultado depende del modelo, así que compáralo con otro (Arnulf et al., 2014; véanse las referencias)."
+msgstr ""
+"Error de lectura frecuente: un factor semántico no es un factor psicológico, "
+"y una coincidencia baja no demuestra que tu modelo esté equivocado. Los "
+"ítems de polos opuestos, como las redacciones positiva y negativa de un "
+"mismo rasgo, se parecen en significado y pueden caer juntos, y el resultado "
+"depende del modelo, así que compáralo con otro (Arnulf et al., 2014; véanse "
+"las referencias)."
 
 #: R/texts.R
 msgid ""
@@ -666,7 +688,9 @@ msgstr "Decimales de los valores"
 msgid ""
 "Define the factors in the Factors box, or set the number of semantic "
 "factors, to run the analysis."
-msgstr "Define los factores en la caja Factores, o fija el número de factores semánticos, para ejecutar el análisis."
+msgstr ""
+"Define los factores en la caja Factores, o fija el número de factores "
+"semánticos, para ejecutar el análisis."
 
 #: semsim/results/dif.columns.title
 msgid "df"
@@ -794,7 +818,11 @@ msgid ""
 "oblimin). RMSR is the root mean square of the residuals between the matrix "
 "and the model. The result depends on the embedding model and does not "
 "replace an analysis with responses."
-msgstr "Análisis factorial exploratorio de la matriz de cosenos (mínimo residuo, oblimin). El RMSR es la raíz del promedio de los cuadrados de los residuos entre la matriz y el modelo. El resultado depende del modelo de incrustaciones y no sustituye a un análisis con respuestas."
+msgstr ""
+"Análisis factorial exploratorio de la matriz de cosenos (mínimo residuo, "
+"oblimin). El RMSR es la raíz del promedio de los cuadrados de los residuos "
+"entre la matriz y el modelo. El resultado depende del modelo de "
+"incrustaciones y no sustituye a un análisis con respuestas."
 
 #: R/semsim.b.R
 #: semsim/results/link.columns.title
@@ -832,6 +860,14 @@ msgid "Factors: %s."
 msgstr "Factores: %s."
 
 #: R/texts.R
+msgid "File size:"
+msgstr "Tamaño del archivo:"
+
+#: R/texts.R
+msgid "File:"
+msgstr "Archivo:"
+
+#: R/texts.R
 msgid "Findings"
 msgstr "Hallazgos"
 
@@ -846,6 +882,10 @@ msgstr "Carpeta"
 #: R/shared-helpers.R
 msgid "Forced download: the cached model will be replaced."
 msgstr "Descarga forzada: se reemplazará el modelo en caché."
+
+#: semsim/options/customPath.title
+msgid "Full path of your model file (.gguf)"
+msgstr "Ruta completa del archivo de tu modelo (.gguf)"
 
 #: semsim/results/groups.columns.title
 msgid "Group"
@@ -1025,7 +1065,14 @@ msgid ""
 "matched with the semantic factor it resembles most, and the share of items "
 "on the matching factor says how much of your structure the wording alone "
 "reproduces."
-msgstr "Cómo leerlo: el coeficiente de congruencia de Tucker compara el patrón de cargas de un factor semántico con los ítems de uno de tus factores; los valores cercanos a 1 indican el mismo patrón, y entre .85 y .94 una similitud aceptable (Lorenzo-Seva y ten Berge, 2006; véanse las referencias). Cada uno de tus factores se empareja con el factor semántico al que más se parece, y la proporción de ítems en el factor que coincide dice cuánto de tu estructura reproduce la redacción por sí sola."
+msgstr ""
+"Cómo leerlo: el coeficiente de congruencia de Tucker compara el patrón de "
+"cargas de un factor semántico con los ítems de uno de tus factores; los "
+"valores cercanos a 1 indican el mismo patrón, y entre .85 y .94 una "
+"similitud aceptable (Lorenzo-Seva y ten Berge, 2006; véanse las "
+"referencias). Cada uno de tus factores se empareja con el factor semántico "
+"al que más se parece, y la proporción de ítems en el factor que coincide "
+"dice cuánto de tu estructura reproduce la redacción por sí sola."
 
 #: R/texts.R
 #: semsim/results/guideCompare.title
@@ -1156,6 +1203,13 @@ msgstr "Información sobre los modelos de la lista"
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).name
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
 msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
+
+#: R/texts.R
+msgid ""
+"It must be a GGUF model made to produce embeddings (a text-embedding model); "
+"a chat or generation model gives meaningless similarities and the module "
+"cannot always tell."
+msgstr "Debe ser un modelo GGUF hecho para producir incrustaciones (un modelo de incrustación de texto); un modelo de chat o de generación da similitudes sin sentido y el módulo no siempre puede distinguirlo."
 
 #: R/texts.R
 msgid "It needs no prefix."
@@ -1363,6 +1417,12 @@ msgstr ""
 "usan aquí, solo sus vectores densos."
 
 #: R/texts.R
+msgid ""
+"Its licence and origin are yours to check before you report or publish "
+"results."
+msgstr "Su licencia y su origen te toca comprobarlos antes de informar o publicar resultados."
+
+#: R/texts.R
 #: semsim/options/showKeySummary.title
 #: semsim/results/keySummary.title
 msgid "Key findings"
@@ -1371,6 +1431,10 @@ msgstr "Hallazgos clave"
 #: semsim/results/sfaFit.columns.title
 msgid "KMO"
 msgstr "KMO"
+
+#: R/texts.R
+msgid "known after the calculation"
+msgstr "se conoce tras el cálculo"
 
 #: semsim/options/labelColor.title
 msgid "Label colour"
@@ -1388,6 +1452,13 @@ msgstr "LaBSE (489 MB)"
 #: semsim/results/modelsInfo.columns.title
 msgid "Languages"
 msgstr "Idiomas"
+
+#: R/texts.R
+msgid ""
+"Large file (%.1f GB): loading it can take minutes and needs about that much "
+"free memory; if jamovi closes or becomes very slow, the computer ran out of "
+"memory."
+msgstr "Archivo grande (%.1f GB): cargarlo puede tardar minutos y necesita más o menos esa memoria libre; si jamovi se cierra o se vuelve muy lento, el equipo se quedó sin memoria."
 
 #: R/texts.R
 msgid "Larger (489 MB) and slower than the small models."
@@ -1461,7 +1532,10 @@ msgid ""
 "Loadings of the items on the semantic factors (the factors are numbered in "
 "the order of the analysis, not by size). The highest loading is the one that "
 "decides the semantic factor of each item."
-msgstr "Cargas de los ítems en los factores semánticos (los factores se numeran en el orden del análisis, no por tamaño). La carga más alta es la que decide el factor semántico de cada ítem."
+msgstr ""
+"Cargas de los ítems en los factores semánticos (los factores se numeran en "
+"el orden del análisis, no por tamaño). La carga más alta es la que decide el "
+"factor semántico de cada ítem."
 
 #: R/texts.R
 msgid "Low-resource languages may perform worse (its authors)."
@@ -1770,6 +1844,10 @@ msgstr "no calculable"
 msgid "Not downloaded. Tick \"Allow downloading the model\"."
 msgstr "No descargado. Marca «Permitir descargar el modelo»."
 
+#: R/texts.R
+msgid "not verified by the module"
+msgstr "no verificada por el módulo"
+
 #: semsim/options/topN.title
 msgid "Number of pairs to list"
 msgstr "Número de pares a listar"
@@ -1798,13 +1876,25 @@ msgstr "Una red para cada factor"
 msgid "One network with all the items"
 msgstr "Una red con todos los ítems"
 
+#: R/texts.R
+msgid ""
+"One of the models is a file that you provided: the module has not tested it "
+"or verified its origin, so check that it is a text-embedding model and "
+"compare the result with a model of the list."
+msgstr "Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha probado ni ha verificado su origen, así que comprueba que sea un modelo de incrustación de texto y compara el resultado con un modelo de la lista."
+
 #: R/semsim.b.R
 msgid ""
 "Only for orientation: no rule for the number of factors is applied "
 "automatically, because the rules designed for responses are not reliable "
 "with matrices of embeddings. A first eigenvalue much larger than the rest is "
 "typical of embeddings, since all the texts share much of their meaning."
-msgstr "Solo como orientación: no se aplica ninguna regla automática para el número de factores, porque las reglas pensadas para respuestas no son fiables con matrices de incrustaciones. Un primer valor propio mucho mayor que los demás es típico de las incrustaciones, porque todos los textos comparten buena parte de su significado."
+msgstr ""
+"Solo como orientación: no se aplica ninguna regla automática para el número "
+"de factores, porque las reglas pensadas para respuestas no son fiables con "
+"matrices de incrustaciones. Un primer valor propio mucho mayor que los demás "
+"es típico de las incrustaciones, porque todos los textos comparten buena "
+"parte de su significado."
 
 #: R/semsim.b.R
 msgid "Only the %d largest of the %d residual correlations that reach %s are drawn."
@@ -1831,6 +1921,14 @@ msgstr "Categorías ordenadas (WLSMV)"
 #: R/texts.R
 msgid "Origin:"
 msgstr "Origen:"
+
+#: R/semsim.b.R
+msgid "Own model file: %s (%s); SHA-256: %s"
+msgstr "Archivo del modelo propio: %s (%s); SHA-256: %s"
+
+#: R/semsim.b.R
+msgid "Own model: the file was not verified by the module."
+msgstr "Modelo propio: el módulo no verificó el archivo."
 
 #: semsim/results/dif.columns.title
 msgid "p (Holm)"
@@ -2195,6 +2293,10 @@ msgstr "Información técnica"
 msgid "Text"
 msgstr "Texto"
 
+#: semsim/options/customPrefix.title
+msgid "Text prefix of your model (if it asks for one)"
+msgstr "Prefijo de texto de tu modelo (si lo pide)"
+
 #: R/texts.R
 msgid "Text prefix:"
 msgstr "Prefijo del texto:"
@@ -2358,6 +2460,24 @@ msgid ""
 msgstr ""
 "El modelo factorial produjo advertencias (ver los avisos al inicio de los "
 "resultados): lee las correlaciones residuales con cuidado."
+
+#: R/semsim.b.R
+msgid "The file could not be used as an embedding model: %s"
+msgstr "El archivo no se pudo usar como modelo de incrustación: %s"
+
+#: R/texts.R
+msgid "The file does not exist at that path."
+msgstr "El archivo no existe en esa ruta."
+
+#: R/texts.R
+msgid "The file is not a .gguf file."
+msgstr "El archivo no es un archivo .gguf."
+
+#: R/semsim.b.R
+msgid ""
+"The file loaded but its vectors are not valid embeddings: use a GGUF model "
+"made to produce text embeddings."
+msgstr "El archivo se cargó pero sus vectores no son incrustaciones válidas: usa un modelo GGUF hecho para producir incrustaciones de texto."
 
 #: R/texts.R
 msgid ""
@@ -2527,6 +2647,13 @@ msgstr ""
 "que sepas que otro prefijo conviene a tus textos."
 
 #: R/texts.R
+msgid ""
+"The module uses a fixed version of the library that runs the models "
+"(edgemodelr): a model with an architecture newer than that library may not "
+"load."
+msgstr "El módulo usa una versión fija de la biblioteca que ejecuta los modelos (edgemodelr): un modelo con una arquitectura más nueva que esa biblioteca puede no cargarse."
+
+#: R/texts.R
 msgid "The most similar pair is %s and %s (cosine %.2f)."
 msgstr "El par más similar es %s y %s (coseno %.2f)."
 
@@ -2538,13 +2665,21 @@ msgid ""
 "tests of this module, a parallel analysis on the same 70 items gave from 1 "
 "to 19 factors depending on the model and the reference). The eigenvalues are "
 "shown only as an orientation."
-msgstr "El número de factores lo eliges tú; por omisión es el número de factores que definiste. No se aplica ninguna regla automática: las reglas de retención pensadas para respuestas no son fiables con matrices de incrustaciones (en pruebas de este módulo, un análisis paralelo con los mismos 70 ítems dio de 1 a 19 factores según el modelo y la referencia). Los valores propios se muestran solo como orientación."
+msgstr ""
+"El número de factores lo eliges tú; por omisión es el número de factores que "
+"definiste. No se aplica ninguna regla automática: las reglas de retención "
+"pensadas para respuestas no son fiables con matrices de incrustaciones (en "
+"pruebas de este módulo, un análisis paralelo con los mismos 70 ítems dio de "
+"1 a 19 factores según el modelo y la referencia). Los valores propios se "
+"muestran solo como orientación."
 
 #: R/semsim.b.R
 msgid ""
 "The number of semantic factors must be at least 1 and no more than half the "
 "number of items."
-msgstr "El número de factores semánticos debe ser al menos 1 y no más de la mitad del número de ítems."
+msgstr ""
+"El número de factores semánticos debe ser al menos 1 y no más de la mitad "
+"del número de ítems."
 
 #: R/semsim.b.R
 msgid ""
@@ -2589,6 +2724,12 @@ msgstr ""
 #: R/semsim.b.R
 msgid "The results are not calculated yet."
 msgstr "Los resultados aún no están calculados."
+
+#: R/texts.R
+msgid ""
+"The results are not comparable with those of another model; to know whether "
+"a conclusion depends on the model, compare it with a second one."
+msgstr "Los resultados no son comparables con los de otro modelo; para saber si una conclusión depende del modelo, compárala con un segundo modelo."
 
 #: R/texts.R
 msgid ""
@@ -2683,7 +2824,9 @@ msgstr ""
 msgid ""
 "There are fewer semantic factors than factors you defined, so the factors "
 "cannot be matched one to one."
-msgstr "Hay menos factores semánticos que factores definidos por ti, así que los factores no se pueden emparejar uno a uno."
+msgstr ""
+"Hay menos factores semánticos que factores definidos por ti, así que los "
+"factores no se pueden emparejar uno a uno."
 
 #: R/texts.R
 msgid ""
@@ -2764,6 +2907,12 @@ msgstr ""
 msgid "To download again, also tick \"Allow downloading the model\"."
 msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»."
 
+#: R/texts.R
+msgid ""
+"To repeat the analysis, keep the same file: the record of reproducibility "
+"notes its path, size and SHA-256."
+msgstr "Para repetir el análisis, conserva el mismo archivo: el registro de reproducibilidad anota su ruta, su tamaño y su SHA-256."
+
 #: semsim/options/legendPosition/top.title
 msgid "Top"
 msgstr "Arriba"
@@ -2810,7 +2959,17 @@ msgid ""
 "items of each of your factors: near 1 means the same pattern. Each of your "
 "factors is matched with the semantic factor it resembles most, without using "
 "one semantic factor twice."
-msgstr "Congruencia de Tucker entre las cargas de cada factor semántico y los ítems de cada uno de tus factores: cerca de 1 indica el mismo patrón. Cada uno de tus factores se empareja con el factor semántico al que más se parece, sin usar dos veces el mismo factor semántico."
+msgstr ""
+"Congruencia de Tucker entre las cargas de cada factor semántico y los ítems "
+"de cada uno de tus factores: cerca de 1 indica el mismo patrón. Cada uno de "
+"tus factores se empareja con el factor semántico al que más se parece, sin "
+"usar dos veces el mismo factor semántico."
+
+#: R/texts.R
+msgid ""
+"Use the text prefix that the model's card asks for (for example \"query: "
+"\"); without it the quality can drop."
+msgstr "Usa el prefijo de texto que pide la ficha del modelo (por ejemplo «query: »); sin él la calidad puede bajar."
 
 #: semsim/options/showEdgeLabels.title
 msgid "Values on the lines of the model diagram"
@@ -3182,7 +3341,13 @@ msgid ""
 "references). It asks which groups of items the wording itself separates, and "
 "each item gets a loading on every semantic factor, so the semantic factors "
 "can be compared with the factors you defined."
-msgstr "Qué muestran las tablas: un análisis factorial exploratorio de la matriz de cosenos entre los ítems, sin respuestas de nadie, hecho con el método de mínimo residuo y una rotación oblicua (oblimin) (Revelle, psych; véanse las referencias). Pregunta qué grupos de ítems separa la propia redacción, y cada ítem recibe una carga en cada factor semántico, de modo que los factores semánticos se pueden comparar con los factores que definiste."
+msgstr ""
+"Qué muestran las tablas: un análisis factorial exploratorio de la matriz de "
+"cosenos entre los ítems, sin respuestas de nadie, hecho con el método de "
+"mínimo residuo y una rotación oblicua (oblimin) (Revelle, psych; véanse las "
+"referencias). Pregunta qué grupos de ítems separa la propia redacción, y "
+"cada ítem recibe una carga en cada factor semántico, de modo que los "
+"factores semánticos se pueden comparar con los factores que definiste."
 
 #: R/texts.R
 #: semsim/results/guideIntro.title
@@ -3391,6 +3556,10 @@ msgstr "Palabras"
 msgid "Write at least two items in the editor, one per line, as \"name: text\"."
 msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."
 
+#: R/texts.R
+msgid "Write the full path of the .gguf file of your model."
+msgstr "Escribe la ruta completa del archivo .gguf de tu modelo."
+
 #: R/semsim.b.R
 msgid "Yes"
 msgstr "Sí"
@@ -3421,6 +3590,15 @@ msgstr "tu umbral"
 #: semsim/results/sfaCongruence.columns.title
 msgid "Your factor"
 msgstr "Tu factor"
+
+#: R/texts.R
+msgid "Your file"
+msgstr "Tu archivo"
+
+#: semsim/options/model/custom.title
+#: semsim/options/compareModel/custom.title
+msgid "Your own model (.gguf file)"
+msgstr "Tu propio modelo (archivo .gguf)"
 
 #: semsim/results/summary.columns.title
 msgid "z of the mean"

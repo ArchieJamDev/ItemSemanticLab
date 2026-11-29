@@ -49,6 +49,10 @@
         delete_error   = .("The cached model could not be deleted (is it in use?)."),
         rename_error   = .("The downloaded file could not be renamed."),
         needs_allow    = .("To download again, also tick \"Allow downloading the model\"."),
+        custom         = .("Your file"),
+        custom_empty   = .("Write the full path of the .gguf file of your model."),
+        custom_missing = .("The file does not exist at that path."),
+        custom_ext     = .("The file is not a .gguf file."),
         code)
 }
 
@@ -80,6 +84,7 @@
         minilm = .("A small multilingual model trained on paraphrase data, which maps sentences to a 384-dimensional space; its card lists around fifty languages. It is light and fast, with less capacity than the larger models."),
         labse = .("A language-agnostic model that maps 109 languages to one shared space; it was built to match sentences with their translations, so it suits the comparison of two language versions of a scale. It needs no prefix."),
         bgem3 = .("The largest model of the list: more than 100 languages and texts of up to 8192 tokens. Its card also describes sparse and multi-vector retrieval; the module only uses the dense vectors. It is the slowest and uses the most memory."),
+        custom = .("A model file that you provide. The module did not choose it, has not tested it and cannot verify its origin, its licence or its quality: you are responsible for using a GGUF model made to produce text embeddings."),
         "")
 }
 
@@ -127,6 +132,13 @@
                    .("Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.")),
         labse = c(.("Larger (489 MB) and slower than the small models."),
                   .("It was built to pair translations, so when you compare items of a single language check it against a second model.")),
+        custom = c(.("It must be a GGUF model made to produce embeddings (a text-embedding model); a chat or generation model gives meaningless similarities and the module cannot always tell."),
+                   .("The module uses a fixed version of the library that runs the models (edgemodelr): a model with an architecture newer than that library may not load."),
+                   .("A large model needs much memory and time: the module calculates with the processor, without a graphics card, and the texts are embedded one by one."),
+                   .("Use the text prefix that the model's card asks for (for example \"query: \"); without it the quality can drop."),
+                   .("Its licence and origin are yours to check before you report or publish results."),
+                   .("The results are not comparable with those of another model; to know whether a conclusion depends on the model, compare it with a second one."),
+                   .("To repeat the analysis, keep the same file: the record of reproducibility notes its path, size and SHA-256.")),
         bgem3 = c(.("The largest download (605 MB), the slowest model and the one that uses the most memory."),
                   .("Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.")),
         character(0))
@@ -139,18 +151,24 @@
 .is_model_info_html <- function(model, ., role = NULL) {
     esc <- .is_html_escape
     prefix <- if (nzchar(model$prefix)) esc(model$prefix) else .("none")
+    own <- isTRUE(model$custom)
     rows <- c(
         sprintf("<li><b>%s</b> %s</li>", .("Model:"), esc(model$name)),
-        sprintf("<li><b>%s</b> %s (%s)</li>", .("Origin:"), esc(model$hf_id),
+        if (own) sprintf("<li><b>%s</b> %s</li>", .("File:"), esc(model$hf_id))
+        else sprintf("<li><b>%s</b> %s (%s)</li>", .("Origin:"), esc(model$hf_id),
                 esc(substr(model$hf_commit, 1, 7))),
-        sprintf("<li><b>%s</b> %s</li>", .("Download size:"),
-                sprintf("%.1f MB", model$size_mb)),
-        sprintf("<li><b>%s</b> %d</li>", .("Vector dimension:"), as.integer(model$dim)),
-        sprintf("<li><b>%s</b> %s</li>", .("Licence:"), esc(model$license)),
+        sprintf("<li><b>%s</b> %s</li>", if (own) .("File size:") else .("Download size:"),
+                if (is.na(model$size_mb)) "-" else sprintf("%.1f MB", model$size_mb)),
+        sprintf("<li><b>%s</b> %s</li>", .("Vector dimension:"),
+                if (is.na(model$dim)) .("known after the calculation") else as.integer(model$dim)),
+        sprintf("<li><b>%s</b> %s</li>", .("Licence:"),
+                if (own) .("not verified by the module") else esc(model$license)),
         sprintf("<li><b>%s</b> %s</li>", .("Text prefix:"), prefix))
     desc <- .is_model_description(model$id, .)
     pros <- .is_model_pros(model$id, .)
     cons <- .is_model_cons(model$id, .)
+    if (own && isTRUE(model$size_mb > 1500))
+        cons <- c(sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), model$size_mb / 1024), cons)
     list_of <- function(x) paste0("<ul>", paste0("<li>", esc(x), "</li>", collapse = ""), "</ul>")
     paste0(if (!is.null(role)) paste0("<p style=\"margin: 0.9em 0 0.2em 0;\"><b>", esc(role), ": ", esc(model$name), "</b></p>"),
            "<ul>", paste(rows, collapse = ""), "</ul>",
@@ -356,6 +374,7 @@
         u_cutoff_all = .("The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it."),
         u_cutoff_none = .("No pair reaches the cutoff: lower it to see the most similar pairs."),
         u_models = .("The two models disagree about the order of the pairs (Spearman %.2f): the conclusions about specific pairs depend on the model."),
+        u_custom = .("One of the models is a file that you provided: the module has not tested it or verified its origin, so check that it is a text-embedding model and compare the result with a model of the list."),
         u_warnings = .("The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care."),
         f_nogroups = .("No items are linked at the cutoff you set."),
         f_compare_high = .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same."),

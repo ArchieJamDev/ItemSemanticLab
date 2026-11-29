@@ -11,6 +11,7 @@ Corrections after an independent review of the 1.0.0 output, and checks of the i
 * The table of the models of the list no longer has the long free-text column (the model cards already say what each is useful for), so it fits on the screen.
 * The matrix table shows at most 30 items by default (option "Items shown in the matrix table"), with a note when it is cut; the heat map and all the other results use every item.
 * A new optional section, Semantic Factor Analysis, runs an exploratory factor analysis of the cosine matrix with the psych package (no responses and no Python): semantic loadings, eigenvalues, fit (KMO, RMSR, variance) and the congruence of Tucker between the semantic factors and the factors you defined. The number of factors is chosen by the user, because the retention rules designed for responses are not reliable with embeddings.
+* A model of your own: the list of models has the option "Your own model (.gguf file)", with a box for the full path of the file and one for its text prefix. The module checks the file, does not download or delete anything, shows a card with warnings (not verified, architectures that may not load, memory, licence), adds a warning to the key findings and writes the path, size and SHA-256 of the file in the technical information.
 * A Method paragraph, ready to copy, is written from what the run did and added to the reproducibility record.
 
 Repository reorganized as a Lab-suite module: the repository root is now the

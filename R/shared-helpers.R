@@ -50,6 +50,7 @@
 # pequeña en memoria de matrices de incrustaciones.
 .is_state <- new.env(parent = emptyenv())
 .is_state$forced <- list()
+.is_state$sha <- list()
 .is_state$cache  <- list()
 
 # -----------------------------------------------------------------------------
@@ -247,7 +248,27 @@
                     colClasses = c(prefix = "character"))
 }
 
-.is_model <- function(id) {
+# A model file that the user provides. Its identity for the cache is the path, the size and
+# the modification time (the SHA-256 of a large file is computed only for the record).
+# ES: Un archivo de modelo que aporta el usuario. Su identidad para la caché es la ruta, el
+# tamaño y la fecha de modificación (el SHA-256 de un archivo grande se calcula solo para el
+# registro).
+.is_custom_model <- function(path = "", prefix = "") {
+    path <- trimws(gsub("^[\"']|[\"']$", "", trimws(path)))
+    have <- nzchar(path) && file.exists(path) && !dir.exists(path)
+    info <- if (have) file.info(path) else NULL
+    list(id = "custom", name = if (nzchar(path)) basename(path) else "Your own model",
+         hf_id = path, hf_commit = "", file = basename(path),
+         size_mb = if (have) info$size / 1024^2 else NA_real_,
+         sha256 = digest::digest(list(normalizePath(path, winslash = "/", mustWork = FALSE),
+                                      if (have) info$size, if (have) as.numeric(info$mtime))),
+         license = NA_character_, prefix = if (is.null(prefix) || is.na(prefix)) "" else prefix,
+         dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
+}
+
+.is_model <- function(id, path = "", prefix = "") {
+    if (identical(id, "custom"))
+        return(.is_custom_model(path, prefix))
     models <- .is_models_table()
     row <- models[models$id == id, , drop = FALSE]
     if (nrow(row) != 1)
@@ -344,6 +365,16 @@
                              checkpoint = function() NULL,
                              note = function(...) NULL,
                              . = identity) {
+
+    # A model file of the user: nothing is downloaded and nothing is deleted.
+    # ES: Un archivo de modelo del usuario: no se descarga ni se borra nada.
+    if (isTRUE(model$custom)) {
+        code <- if (!nzchar(model$path)) "custom_empty"
+                else if (dir.exists(model$path) || !file.exists(model$path)) "custom_missing"
+                else if (!grepl("\\.gguf$", model$path, ignore.case = TRUE)) "custom_ext"
+                else "custom"
+        return(list(code = code, path = model$path))
+    }
 
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     path <- file.path(folder, model$file)

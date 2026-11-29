@@ -158,3 +158,22 @@ test_that("every model of the catalog has facts for the models table", {
     }
     expect_equal(ItemSemanticLab:::.is_model_facts("bgem3", lang)$tokens, 8192L)
 })
+
+test_that("a model file of the user is checked without downloading anything", {
+    ns <- asNamespace("ItemSemanticLab")
+    none <- ns$.is_model("custom", "", "")
+    expect_true(none$custom)
+    expect_equal(ns$.is_ensure_model(none, tempdir(), FALSE, FALSE)$code, "custom_empty")
+    gone <- ns$.is_model("custom", file.path(tempdir(), "nothing.gguf"), "")
+    expect_equal(ns$.is_ensure_model(gone, tempdir(), FALSE, FALSE)$code, "custom_missing")
+    txt <- tempfile(fileext = ".txt"); writeLines("x", txt)
+    expect_equal(ns$.is_ensure_model(ns$.is_model("custom", txt, ""), tempdir(), FALSE, FALSE)$code, "custom_ext")
+    gg <- tempfile(fileext = ".gguf"); writeLines("x", gg)
+    m <- ns$.is_model("custom", gg, "query: ")
+    expect_equal(ns$.is_ensure_model(m, tempdir(), FALSE, FALSE)$code, "custom")
+    expect_equal(m$prefix, "query: ")
+    # the cache key changes when the file changes
+    k1 <- ns$.is_sim_key("a", m, "")
+    Sys.sleep(1.1); writeLines("yy", gg)
+    expect_false(identical(k1, ns$.is_sim_key("a", ns$.is_model("custom", gg, "query: "), "")))
+})

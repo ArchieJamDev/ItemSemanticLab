@@ -34,7 +34,21 @@ options:
           name:  labse
         - title: bge-m3 (605 MB)
           name:  bgem3
+        - title: Your own model (.gguf file)
+          name:  custom
       default: e5small
+
+    # A model file that the user provides (a GGUF embedding model on the computer).
+    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF).
+    - name: customPath
+      title: Full path of your model file (.gguf)
+      type: String
+      default: ""
+
+    - name: customPrefix
+      title: Text prefix of your model (if it asks for one)
+      type: String
+      default: ""
 
     # Optional second model: both are computed in the same run and compared.
     # ES: Segundo modelo opcional: ambos se calculan en la misma corrida y se comparan.
@@ -52,6 +66,8 @@ options:
           name:  labse
         - title: bge-m3 (605 MB)
           name:  bgem3
+        - title: Your own model (.gguf file)
+          name:  custom
       default: none
 
     # Text added before every item. Empty uses the model's own prefix

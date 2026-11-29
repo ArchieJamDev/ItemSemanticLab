@@ -20,6 +20,14 @@ children:
           - type: ComboBox
             name: compareModel
           - type: TextBox
+            name: customPath
+            format: string
+            enable: (model:custom || compareModel:custom)
+          - type: TextBox
+            name: customPrefix
+            format: string
+            enable: (model:custom || compareModel:custom)
+          - type: TextBox
             name: prefix
             format: string
           - type: CheckBox

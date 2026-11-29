@@ -198,6 +198,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                            if (cutoff_all) sprintf(txt("key", "u_cutoff_all"), n_pass, n_pairs),
                            if (cutoff_none) txt("key", "u_cutoff_none"),
                            if (models_disagree) sprintf(txt("key", "u_models"), cmp$rho),
+                           if (identical(model$id, "custom") || identical(model2$id, "custom")) txt("key", "u_custom"),
                            if (length(psy$warnings) > 0) txt("key", "u_warnings"),
                            if (fit_weak) sprintf(txt("key", "u_fit"), psy$fit[["cfi"]], psy$fit[["rmsea"]]),
                            if (isTRUE(psy$failed)) txt("key", "u_resid_failed"),
@@ -232,7 +233,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             txt <- function(k) .is_text(lang, "choices", k)
             . <- lang$tr
             opt <- self$options
-            model <- .is_model(opt$model)
+            model <- .is_model(opt$model, opt$customPath, opt$customPrefix)
             out <- list(
                 c(sprintf(txt("h_model"), model$name), txt("model_body")),
                 c(sprintf(txt("h_prefix"),
@@ -331,7 +332,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
-            model <- .is_model(self$options$model)
+            model <- .is_model(self$options$model, self$options$customPath, self$options$customPrefix)
             self$results$pressNotice$setContent("")
             self$results$instructions$setContent(.is_instructions_html(.))
             # One card for the main model and, when two models are compared, one for the second.
@@ -340,7 +341,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
             self$results$modelInfo$setContent(paste0(
                 .is_model_info_html(model, ., if (two) .("Main model")),
-                if (two) .is_model_info_html(.is_model(cm_info), ., .("Second model"))))
+                if (two) .is_model_info_html(.is_model(cm_info, self$options$customPath, self$options$customPrefix), ., .("Second model"))))
             private$.fillModelsInfo(model, .)
             private$.setGuides(lang)
 
@@ -378,7 +379,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (identical(cm, model$id)) {
                     private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
                 } else {
-                    model2 <- .is_model(cm)
+                    model2 <- .is_model(cm, self$options$customPath, self$options$customPrefix)
                     ensured2 <- .is_ensure_model(
                         model2, folder,
                         allow_download = self$options$allowDownload,
@@ -389,8 +390,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
                 }
             }
-            if (!ensured$code %in% c("cached", "downloaded") ||
-                (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded")))
+            if (!ensured$code %in% c("cached", "downloaded", "custom") ||
+                (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded", "custom")))
                 return()
 
             # 2. The button starts the calculation. Without it, the results are still
@@ -421,7 +422,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     keys <- list(.is_sim_key(t0_texts, model, p0))
                     cm <- self$options$compareModel
                     if (!identical(cm, "none") && !identical(cm, model$id)) {
-                        m2 <- .is_model(cm)
+                        m2 <- .is_model(cm, self$options$customPath, self$options$customPrefix)
                         keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                     }
                     ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
@@ -553,7 +554,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
                 return(cached)
             }
-            emb <- .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
+            emb <- if (isTRUE(model$custom)) {
+                private$.note(.("Own model: the file was not verified by the module."))
+                e <- tryCatch(.is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint()),
+                              error = function(e) {
+                                  if (inherits(e, "jmvcoreError") || grepl("restart|interrupt", conditionMessage(e), ignore.case = TRUE)) stop(e)
+                                  jmvcore::reject(sprintf(.("The file could not be used as an embedding model: %s"), conditionMessage(e)), code = "custom_model")
+                              })
+                if (!all(is.finite(e$E)) || ncol(e$E) < 2 || all(apply(e$E, 2, stats::sd) < 1e-12))
+                    jmvcore::reject(.("The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings."), code = "custom_model")
+                .is_state$custom_dim <- ncol(e$E)
+                e
+            } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
             private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
                                   if (emb$loaded) .("new load") else .("context reused")))
             private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
@@ -570,6 +582,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL) {
             . <- lang$tr
             opt <- self$options
+            # A model file of the user: its SHA-256 goes in the record (computed once per file).
+            # ES: Un archivo de modelo del usuario: su SHA-256 va en el registro (se calcula una vez).
+            for (m in list(model, model2))
+                if (!is.null(m) && isTRUE(m$custom) && file.exists(m$path)) {
+                    if (is.null(.is_state$sha[[m$sha256]]))
+                        .is_state$sha[[m$sha256]] <- .is_sha256(m$path)
+                    private$.note(sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$path,
+                                          .is_fmt_size(file.size(m$path)), .is_state$sha[[m$sha256]]))
+                }
             models <- list(list(path = ensured$path, prefix = prefix))
             if (!is.null(model2) && !is.null(ensured2))
                 models[[2]] <- list(path = ensured2$path, prefix = model2$prefix)
@@ -577,7 +598,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
-                n = length(labels), model = model$name, dim = model$dim, edgemodelr = version("edgemodelr"),
+                n = length(labels), model = model$name, dim = if (is.na(model$dim)) (if (is.null(.is_state$custom_dim)) NA_integer_ else .is_state$custom_dim) else model$dim, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
                 seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))

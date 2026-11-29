@@ -7,6 +7,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             model = "e5small",
+            customPath = "",
+            customPrefix = "",
             compareModel = "none",
             prefix = "",
             allowDownload = FALSE,
@@ -74,8 +76,17 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "e5small",
                     "minilm",
                     "labse",
-                    "bgem3"),
+                    "bgem3",
+                    "custom"),
                 default="e5small")
+            private$..customPath <- jmvcore::OptionString$new(
+                "customPath",
+                customPath,
+                default="")
+            private$..customPrefix <- jmvcore::OptionString$new(
+                "customPrefix",
+                customPrefix,
+                default="")
             private$..compareModel <- jmvcore::OptionList$new(
                 "compareModel",
                 compareModel,
@@ -84,7 +95,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "e5small",
                     "minilm",
                     "labse",
-                    "bgem3"),
+                    "bgem3",
+                    "custom"),
                 default="none")
             private$..prefix <- jmvcore::OptionString$new(
                 "prefix",
@@ -376,6 +388,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 run)
 
             self$.addOption(private$..model)
+            self$.addOption(private$..customPath)
+            self$.addOption(private$..customPrefix)
             self$.addOption(private$..compareModel)
             self$.addOption(private$..prefix)
             self$.addOption(private$..allowDownload)
@@ -431,6 +445,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         model = function() private$..model$value,
+        customPath = function() private$..customPath$value,
+        customPrefix = function() private$..customPrefix$value,
         compareModel = function() private$..compareModel$value,
         prefix = function() private$..prefix$value,
         allowDownload = function() private$..allowDownload$value,
@@ -485,6 +501,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         run = function() private$..run$value),
     private = list(
         ..model = NA,
+        ..customPath = NA,
+        ..customPrefix = NA,
         ..compareModel = NA,
         ..prefix = NA,
         ..allowDownload = NA,
@@ -1636,6 +1654,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param model .
+#' @param customPath .
+#' @param customPrefix .
 #' @param compareModel .
 #' @param prefix .
 #' @param allowDownload .
@@ -1753,6 +1773,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 semsim <- function(
     data,
     model = "e5small",
+    customPath = "",
+    customPrefix = "",
     compareModel = "none",
     prefix = "",
     allowDownload = FALSE,
@@ -1820,6 +1842,8 @@ semsim <- function(
 
     options <- semsimOptions$new(
         model = model,
+        customPath = customPath,
+        customPrefix = customPrefix,
         compareModel = compareModel,
         prefix = prefix,
         allowDownload = allowDownload,
