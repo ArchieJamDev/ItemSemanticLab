@@ -2,7 +2,7 @@
 
 ItemSemanticLab is a jamovi module by Arquímedes De León Chacón (Archie), part
 of his "Lab" suite: AssumptionsLab, EGAnetLab, MokkenLab, PLSsemLab and
-FiabilityLab (all at github.com/ArchieJamDev). Status: 1.0.0; the
+FiabilityLab (all at github.com/ArchieJamDev). Status: 1.0.1; the
 repository root is the module, laid out like the other suite repositories.
 
 ## Goal of v1

@@ -99,13 +99,13 @@ No response data are stored here, only item texts.
 
 ## How to cite
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652635.svg)](https://doi.org/10.5281/zenodo.24652635)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24656417.svg)](https://doi.org/10.5281/zenodo.24656417)
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
-of scale items* (Version 1.0.0) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652635
+of scale items* (Version 1.0.1) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24656417
 
-The DOI above is the one of version 1.0.0; the DOI of all the versions, which always
+The DOI above is the one of version 1.0.1; the DOI of all the versions, which always
 points to the latest one, is [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`

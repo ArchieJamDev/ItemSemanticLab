@@ -3,8 +3,8 @@ bibentry(
     title = "ItemSemanticLab",
     author = person("A.", "Chacon"),
     year = "2026",
-    note = "Version 1.0.0 [jamovi module]. Zenodo",
-    doi = "10.5281/zenodo.24652635",
-    url = "https://doi.org/10.5281/zenodo.24652635",
-    textVersion = "Chacon, A. (2026). ItemSemanticLab (Version 1.0.0) [jamovi module]. Zenodo. https://doi.org/10.5281/zenodo.24652635"
+    note = "Version 1.0.1 [jamovi module]. Zenodo",
+    doi = "10.5281/zenodo.24656417",
+    url = "https://doi.org/10.5281/zenodo.24656417",
+    textVersion = "Chacon, A. (2026). ItemSemanticLab (Version 1.0.1) [jamovi module]. Zenodo. https://doi.org/10.5281/zenodo.24656417"
 )
