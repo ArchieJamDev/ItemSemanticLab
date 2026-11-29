@@ -43,9 +43,7 @@ children:
           - type: ComboBox
             name: compareModel
       - type: Label
-        label: >-
-          Full path of your own model file (.gguf), used only with "Your own
-          model"
+        label: Full path of your own model file (.gguf)
         children:
           - type: CustomControl
             name: pathEditor

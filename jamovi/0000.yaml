@@ -1,7 +1,7 @@
 ---
 name: ItemSemanticLab
 title: Item Semantic Lab
-version: 1.0.2
+version: 1.0.3
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -39,6 +39,12 @@ datasets:
     description: >-
       Item texts of the revised Compound PsyCap Scale, in English and German,
       with the item id and its factor - see data/README.md
+  - name: CPC-12R synthetic responses (300 simulated respondents)
+    path: itemsemanticlab_cpc12r_synthetic.csv
+    description: >-
+      Simulated answers (1 to 5) to the 12 CPC-12R items, with age and sex, to
+      try the link with the factor model and DIF - they are not real data, see
+      data/README.md
   - name: IPIP Big Five items from the SAPA Personality Inventory (70 items)
     path: itemsemanticlab_spi.csv
     description: >-

@@ -305,6 +305,9 @@
             "CPC-12R items, English and German (12 items)": [
                 "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
             ],
+            "CPC-12R synthetic responses (300 simulated respondents)": [
+                "Respuestas simuladas de la CPC-12R (300 personas simuladas)"
+            ],
             "Cutoff": [
                 "Umbral"
             ],
@@ -452,8 +455,8 @@
             "Full path of your model file (.gguf)": [
                 "Ruta completa del archivo de tu modelo (.gguf)"
             ],
-            "Full path of your own model file (.gguf), used only with \"Your own model\"": [
-                "Ruta completa del archivo de tu propio modelo (.gguf), solo se usa con «Tu propio modelo»"
+            "Full path of your own model file (.gguf)": [
+                "Ruta completa del archivo de tu propio modelo (.gguf)"
             ],
             "Group": [
                 "Grupo"
@@ -1174,6 +1177,9 @@
             ],
             "Similarity within and between factors": [
                 "Similitud dentro y entre factores"
+            ],
+            "Simulated answers (1 to 5) to the 12 CPC-12R items, with age and sex, to try the link with the factor model and DIF - they are not real data, see data/README.md": [
+                "Respuestas simuladas (1 a 5) a los 12 ítems de la CPC-12R, con edad y sexo, para probar el vínculo con el modelo factorial y el DIF: no son datos reales, véase data/README.md"
             ],
             "Size": [
                 "Tamaño"

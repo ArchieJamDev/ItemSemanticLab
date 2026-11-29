@@ -1,3 +1,25 @@
+# ItemSemanticLab 1.0.3
+
+Example data and a guide to try the module, found while checking the repository against the
+pre-submission list of the jamovi Library. The results are the same as in 1.0.2 and no option
+changes, so saved analyses are not affected.
+
+## Changes visible to users
+
+* **Example responses:** the Data Library of jamovi (*Item Semantic Lab*) now also has
+  *CPC-12R synthetic responses*: 300 **simulated** respondents answering the 12 items, with age and
+  sex, so that the link with the factor model and DIF can be tried (the other two datasets hold only
+  item texts). They are not real data.
+* The title of the box for the path of a model of your own is shorter.
+
+## Internal changes
+
+* The README has a "Try it" guide that goes from the example data to the results, and
+  `data/README.md` describes the three datasets.
+* Stress checks with missing values, an item that is all missing or constant, only 10 respondents,
+  variable names with accents, spaces and symbols, an item stored as text, an empty data set and no
+  variables at all ran without failures.
+
 # ItemSemanticLab 1.0.2 (released 2026-11-29, DOI 10.5281/zenodo.24657330)
 
 Housekeeping for the jamovi Library, after checking the repository against what jamovi's

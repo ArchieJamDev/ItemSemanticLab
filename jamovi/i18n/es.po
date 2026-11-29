@@ -642,7 +642,14 @@ msgid ""
 "residual correlations of a factor model and with differential item "
 "functioning; network and diagrams; an optional semantic factor analysis; and "
 "plain-language interpretation with the model's description."
-msgstr "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz, mapa de calor, pares más similares, grupos de ítems conectados y dendrograma; comparación de dos modelos; vínculo con las correlaciones residuales de un modelo factorial y con el funcionamiento diferencial de los ítems; red y diagramas; un análisis factorial semántico opcional; e interpretación en lenguaje sencillo con la descripción del modelo."
+msgstr ""
+"Similitud coseno entre los ítems de una escala calculada con un modelo local "
+"de incrustación de oraciones: matriz, mapa de calor, pares más similares, "
+"grupos de ítems conectados y dendrograma; comparación de dos modelos; "
+"vínculo con las correlaciones residuales de un modelo factorial y con el "
+"funcionamiento diferencial de los ítems; red y diagramas; un análisis "
+"factorial semántico opcional; e interpretación en lenguaje sencillo con la "
+"descripción del modelo."
 
 #: semsim/options/cutoffType/cosine.title
 msgid "Cosine value"
@@ -659,6 +666,10 @@ msgstr "Coseno con %s"
 #: package/datasets/CPC-12Ritems,EnglishandGerman(12items).name
 msgid "CPC-12R items, English and German (12 items)"
 msgstr "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
+
+#: package/datasets/CPC-12Rsyntheticresponses(300simulatedrespondents).name
+msgid "CPC-12R synthetic responses (300 simulated respondents)"
+msgstr "Respuestas simuladas de la CPC-12R (300 personas simuladas)"
 
 #: semsim/options/cutoffType.title
 msgid "Cutoff"
@@ -893,10 +904,8 @@ msgid "Full path of your model file (.gguf)"
 msgstr "Ruta completa del archivo de tu modelo (.gguf)"
 
 #: semsim/ui[0][1].label
-msgid "Full path of your own model file (.gguf), used only with \"Your own model\""
-msgstr ""
-"Ruta completa del archivo de tu propio modelo (.gguf), solo se usa con «Tu "
-"propio modelo»"
+msgid "Full path of your own model file (.gguf)"
+msgstr "Ruta completa del archivo de tu propio modelo (.gguf)"
 
 #: semsim/results/groups.columns.title
 msgid "Group"
@@ -1382,7 +1391,15 @@ msgid ""
 "Every result comes with a guide, plain-language interpretation and "
 "references. It needs the desktop version of jamovi and cannot be used in the "
 "cloud."
-msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que corren en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez, o un archivo de modelo propio), y la relaciona con la psicometría de la escala: las correlaciones residuales de un modelo factorial, el funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Cada resultado trae una guía, interpretación en lenguaje sencillo y referencias. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
+msgstr ""
+"ItemSemanticLab calcula la similitud semántica de los ítems de una escala "
+"con modelos de incrustación de oraciones que corren en tu propia computadora "
+"(edgemodelr y modelos GGUF que se descargan una vez, o un archivo de modelo "
+"propio), y la relaciona con la psicometría de la escala: las correlaciones "
+"residuales de un modelo factorial, el funcionamiento diferencial de los "
+"ítems y un análisis factorial semántico opcional. Cada resultado trae una "
+"guía, interpretación en lenguaje sencillo y referencias. Necesita la versión "
+"de escritorio de jamovi y no se puede usar en la nube."
 
 #: R/texts.R
 msgid ""
@@ -2216,6 +2233,16 @@ msgstr "Similitud de la redacción (coseno)"
 #: semsim/results/withinBetween.title
 msgid "Similarity within and between factors"
 msgstr "Similitud dentro y entre factores"
+
+#: package/datasets/CPC-12Rsyntheticresponses(300simulatedrespondents).description
+msgid ""
+"Simulated answers (1 to 5) to the 12 CPC-12R items, with age and sex, to try "
+"the link with the factor model and DIF - they are not real data, see "
+"data/README.md"
+msgstr ""
+"Respuestas simuladas (1 a 5) a los 12 ítems de la CPC-12R, con edad y sexo, "
+"para probar el vínculo con el modelo factorial y el DIF: no son datos "
+"reales, véase data/README.md"
 
 #: semsim/results/status.columns.title
 msgid "Size"

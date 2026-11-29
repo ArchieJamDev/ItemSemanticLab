@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.2-E6AC40" alt="Version 1.0.2">
+  <img src="https://img.shields.io/badge/version-1.0.3-E6AC40" alt="Version 1.0.3">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,7 +15,7 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.2.** Semantic similarity of the items of a scale with local embedding
+> **Version 1.0.3.** Semantic similarity of the items of a scale with local embedding
 > models, comparison between two models (or your own model file), an optional semantic
 > factor analysis, and the link with the answers (residual correlations of a factor
 > model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
@@ -105,7 +105,24 @@ full path of the file. The module does not verify it and shows warnings.
   Personality Inventory (`psychTools::spi.dictionary`; IPIP items are public
   domain).
 
-No response data are stored here, only item texts.
+`data/itemsemanticlab_cpc12r_synthetic.csv`: 300 **simulated** respondents answering the 12
+  CPC-12R items (plus `age` and `sex`), only to try the link with the factor model and DIF.
+  They are not real data. The other two files hold only item texts.
+
+The three are in jamovi's Data Library (menu **⋮ > Open > Data Library > Item Semantic Lab**).
+
+### Try it
+
+1. Open *CPC-12R synthetic responses* from the Data Library, then choose
+   **Analyses > Item Semantic Lab > Semantic Similarity**.
+2. In the box *Factors and Items*, make four factors and drag the variables to them: `Ho1`-`Ho3`,
+   `Ef1`-`Ef3`, `Re1`-`Re3` and `Op1`-`Op3`.
+3. In the editor of the item texts, write one line for each item as `Ho1: text`, or open
+   *CPC-12R items* and copy its `text_en` column (twelve texts, in the order of the variables).
+4. Tick *Allow downloading the model* (the first time), wait for the status to say *In cache*, and
+   press *Activate calculations*.
+5. To see the residual correlations, tick *Residual correlations of the factor model* in *Psychometric Link*; to see
+   the DIF, also put `sex` in the *Grouping Variable* box and tick *Differential item functioning by group*.
 
 ## For developers
 
@@ -129,10 +146,10 @@ No response data are stored here, only item texts.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657330.svg)](https://doi.org/10.5281/zenodo.24657330)
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
-of scale items* (Version 1.0.2) [Computer software]. Zenodo.
+of scale items* (Version 1.0.3) [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.24657330
 
-The DOI above is the one of version 1.0.2; the DOI of all the versions, which always
+The DOI above is the one of version 1.0.3; the DOI of all the versions, which always
 points to the latest one, is [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
