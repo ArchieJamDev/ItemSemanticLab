@@ -292,9 +292,12 @@ items:
           title: p (permutation)
           type: number
           format: zto,pvalue
-        - name: pairs
-          title: Pairs (within / between)
-          type: text
+        - name: nWithin
+          title: Pairs within factors
+          type: integer
+        - name: nBetween
+          title: Pairs between factors
+          type: integer
 
     - name: guideCompare
       title: How to read the comparison between models
@@ -316,12 +319,18 @@ items:
         - factors
         - itemsText
       columns:
-        - name: what
-          title: Measure
-          type: text
-        - name: value
-          title: Value
-          type: text
+        - name: rho
+          title: Spearman correlation of the pairs
+          type: number
+        - name: pairs
+          title: Pairs
+          type: integer
+        - name: topK
+          title: Most similar pairs considered
+          type: integer
+        - name: shared
+          title: Of them, in both models
+          type: integer
 
     - name: compareItems
       title: Agreement between the two models, item by item
@@ -353,8 +362,8 @@ items:
       type: Html
       visible: (showGuides && showResiduals)
 
-    - name: residualSummary
-      title: Factor model and link with the wording
+    - name: residualFit
+      title: Fit of the factor model
       type: Table
       rows: 0
       visible: (showResiduals)
@@ -362,6 +371,38 @@ items:
         - rosseel_2012
         - li_2016
         - hu_1999
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - itemScale
+      columns:
+        - name: n
+          title: Respondents used
+          type: integer
+        - name: factors
+          title: Factors
+          type: integer
+        - name: cfi
+          title: CFI
+          type: number
+        - name: tli
+          title: TLI
+          type: number
+        - name: rmsea
+          title: RMSEA
+          type: number
+        - name: srmr
+          title: SRMR
+          type: number
+
+    - name: residualLink
+      title: Link between the similarity and the residual correlations
+      type: Table
+      rows: 0
+      visible: (showResiduals)
+      refs:
         - mantel_1967
       clearWith:
         - model
@@ -370,13 +411,26 @@ items:
         - itemsText
         - itemScale
         - seed
+        - residualCut
+        - cutoffType
+        - cutoffValue
       columns:
-        - name: what
-          title: Measure
-          type: text
-        - name: value
-          title: Value
-          type: text
+        - name: rho
+          title: Spearman correlation
+          type: number
+        - name: p
+          title: p (permutation of the items, one sided)
+          type: number
+          format: zto,pvalue
+        - name: pairs
+          title: Pairs
+          type: integer
+        - name: flagged
+          title: Pairs with a high residual
+          type: integer
+        - name: candidates
+          title: Candidates
+          type: integer
 
     - name: residualPairs
       title: Residual correlation and similarity of the pairs
@@ -779,6 +833,16 @@ items:
         - showResiduals
         - showDif
         - topN
+
+    - name: reproducibility
+      title: Reproducibility
+      type: Html
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
 
     - name: info
       title: Technical information

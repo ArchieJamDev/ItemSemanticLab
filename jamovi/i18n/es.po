@@ -360,9 +360,9 @@ msgstr "Hace falta calcular"
 msgid "Candidate for local dependence"
 msgstr "Candidato a dependencia local"
 
-#: R/semsim.b.R
-msgid "Candidates (similar wording and high residual)"
-msgstr "Candidatos (redacción similar y residuo alto)"
+#: semsim/results/residualLink.columns.title
+msgid "Candidates"
+msgstr "Candidatos"
 
 #: R/texts.R
 msgid ""
@@ -387,6 +387,10 @@ msgid ""
 msgstr ""
 "Candidatos: similitud igual o superior a %.3f (%s) y correlación residual "
 "igual o superior a %s."
+
+#: semsim/results/residualFit.columns.title
+msgid "CFI"
+msgstr "CFI"
 
 #: semsim/results/dif.columns.title
 msgid "Change in R²"
@@ -524,7 +528,12 @@ msgid ""
 "dimensions cannot hold all the distances between the items, and the axes "
 "have no meaning; read the lines and the sizes, not the exact positions. A "
 "cluster in this map is a cluster of wording, not of answers."
-msgstr "Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
+msgstr ""
+"Error de lectura frecuente: las distancias del mapa son aproximadas, porque "
+"dos dimensiones no pueden contener todas las distancias entre los ítems, y "
+"los ejes no tienen significado; lee las líneas y los tamaños, no las "
+"posiciones exactas. Un conglomerado en este mapa es un conglomerado de "
+"redacción, no de respuestas."
 
 #: R/texts.R
 msgid ""
@@ -738,6 +747,16 @@ msgstr "Incrustaciones reutilizadas de esta sesión (%s)."
 msgid "Embeddings: %d items x %d dimensions in %.2f s"
 msgstr "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
 
+#: semsim/results/reproducibilityCode.title
+msgid "Equivalent R code"
+msgstr "Código R equivalente"
+
+#: R/reproducibility.R
+msgid ""
+"Equivalent R code (the calculations of this run with direct calls to "
+"edgemodelr and lavaan, with its current options):"
+msgstr "Código R equivalente (los cálculos de esta ejecución con llamadas directas a edgemodelr y lavaan, con sus opciones actuales):"
+
 #: R/semsim.b.R
 #: semsim/results/link.columns.title
 #: semsim/results/summary.columns.title
@@ -752,12 +771,8 @@ msgstr "Factor {0}"
 msgid "Factor 1"
 msgstr "Factor 1"
 
-#: semsim/results/residualSummary.title
-msgid "Factor model and link with the wording"
-msgstr "Modelo factorial y vínculo con la redacción"
-
-#: R/semsim.b.R
 #: semsim/results/pairs.columns.title
+#: semsim/results/residualFit.columns.title
 msgid "Factors"
 msgstr "Factores"
 
@@ -776,6 +791,10 @@ msgstr "Factores: %s."
 #: R/texts.R
 msgid "Findings"
 msgstr "Hallazgos"
+
+#: semsim/results/residualFit.title
+msgid "Fit of the factor model"
+msgstr "Ajuste del modelo factorial"
 
 #: semsim/results/status.columns.title
 msgid "Folder"
@@ -1102,8 +1121,8 @@ msgid "Item texts"
 msgstr "Textos de los ítems"
 
 #: semsim/ui[1][1].label
-msgid "Item texts (one per line, as name: text)"
-msgstr "Textos de los ítems (uno por línea, como nombre: texto)"
+msgid "Item Texts (one per line, as name: text)"
+msgstr "Textos de los Ítems (uno por línea, como nombre: texto)"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).description
 msgid ""
@@ -1180,6 +1199,10 @@ msgstr ""
 #: R/texts.R
 msgid "Items with a moderate or large DIF effect and a significant adjusted p: %s."
 msgstr "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
+
+#: R/reproducibility.R
+msgid "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s."
+msgstr "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
 
 #: package.description
 msgid ""
@@ -1269,6 +1292,10 @@ msgstr "Licencia:"
 msgid "Lines"
 msgstr "Líneas"
 
+#: semsim/results/residualLink.title
+msgid "Link between the similarity and the residual correlations"
+msgstr "Vínculo entre la similitud y las correlaciones residuales"
+
 #: semsim/results/link.title
 msgid "Link between the variables and the texts"
 msgstr "Vínculo entre las variables y los textos"
@@ -1289,7 +1316,9 @@ msgstr "Modelo principal"
 msgid ""
 "Many pairs pass the cutoff: raise it, or use the option to hide the weaker "
 "lines, to see only the strongest."
-msgstr "Muchos pares superan el umbral: súbelo, o usa la opción de ocultar las líneas más débiles, para ver solo las más fuertes."
+msgstr ""
+"Muchos pares superan el umbral: súbelo, o usa la opción de ocultar las "
+"líneas más débiles, para ver solo las más fuertes."
 
 #: semsim/options/edgeSize.title
 msgid "Maximum line width"
@@ -1300,11 +1329,6 @@ msgstr "Grosor máximo de línea"
 #: semsim/results/groups.columns.title
 msgid "Mean similarity"
 msgstr "Similitud media"
-
-#: semsim/results/modelCompare.columns.title
-#: semsim/results/residualSummary.columns.title
-msgid "Measure"
-msgstr "Medida"
 
 #: semsim/results/groups.columns.title
 msgid "Members"
@@ -1332,6 +1356,10 @@ msgstr "Modelo:"
 msgid "Model: %s."
 msgstr "Modelo: %s."
 
+#: R/semsim.b.R
+msgid "Models compared: %s and %s."
+msgstr "Modelos comparados: %s y %s."
+
 #: semsim/results/modelsInfo.title
 msgid "Models of the list and what each is useful for"
 msgstr "Modelos de la lista y para qué sirve cada uno"
@@ -1355,6 +1383,10 @@ msgstr "Ítem más similar, segundo modelo"
 #: semsim/results/pairs.title
 msgid "Most similar pairs"
 msgstr "Pares más similares"
+
+#: semsim/results/modelCompare.columns.title
+msgid "Most similar pairs considered"
+msgstr "Pares más similares considerados"
 
 #: semsim/options/networkLayout/mds.title
 msgid "Multidimensional scaling (by meaning)"
@@ -1502,8 +1534,8 @@ msgid "Node size"
 msgstr "Tamaño de los nodos"
 
 #: semsim/ui[3][1][0].label
-msgid "Nodes, points and labels"
-msgstr "Nodos, puntos y etiquetas"
+msgid "Nodes, Points and Labels"
+msgstr "Nodos, Puntos y Etiquetas"
 
 #: R/semsim.b.R
 msgid ""
@@ -1541,6 +1573,10 @@ msgstr "No descargado. Marca «Permitir descargar el modelo»."
 msgid "Number of pairs to list"
 msgstr "Número de pares a listar"
 
+#: semsim/results/modelCompare.columns.title
+msgid "Of them, in both models"
+msgstr "De ellos, en ambos modelos"
+
 #: R/semsim.b.R
 msgid "one"
 msgstr "uno"
@@ -1573,7 +1609,7 @@ msgstr "Origen:"
 msgid "p (Holm)"
 msgstr "p (Holm)"
 
-#: R/semsim.b.R
+#: semsim/results/residualLink.columns.title
 msgid "p (permutation of the items, one sided)"
 msgstr "p (permutación de los ítems, unilateral)"
 
@@ -1586,16 +1622,10 @@ msgid "Pair"
 msgstr "Par"
 
 #: R/semsim.b.R
+#: semsim/results/modelCompare.columns.title
+#: semsim/results/residualLink.columns.title
 msgid "Pairs"
 msgstr "Pares"
-
-#: semsim/results/withinBetween.columns.title
-msgid "Pairs (within / between)"
-msgstr "Pares (dentro / entre)"
-
-#: R/semsim.b.R
-msgid "Pairs among the %d most similar of both models"
-msgstr "Pares entre los %d más similares de ambos modelos"
 
 #: R/texts.R
 msgid ""
@@ -1607,6 +1637,10 @@ msgstr ""
 "grupos. Como la escala del coseno depende del modelo, un valor que funciona "
 "con un modelo puede resultar demasiado bajo o demasiado alto con otro."
 
+#: semsim/results/withinBetween.columns.title
+msgid "Pairs between factors"
+msgstr "Pares entre factores"
+
 #: R/texts.R
 msgid ""
 "Pairs that are both similar in wording and have a residual correlation of at "
@@ -1615,9 +1649,13 @@ msgstr ""
 "Pares que son a la vez similares en redacción y tienen una correlación "
 "residual de al menos %.2f (%d): %s."
 
-#: R/semsim.b.R
-msgid "Pairs with a residual correlation of at least %s"
-msgstr "Pares con una correlación residual de al menos %s"
+#: semsim/results/residualLink.columns.title
+msgid "Pairs with a high residual"
+msgstr "Pares con un residuo alto"
+
+#: semsim/results/withinBetween.columns.title
+msgid "Pairs within factors"
+msgstr "Pares dentro de los factores"
 
 #: R/semsim.b.R
 msgid "Place a grouping variable in its box to compute this table."
@@ -1652,8 +1690,8 @@ msgid "Prefix (empty = the model's)"
 msgstr "Prefijo (vacío = el del modelo)"
 
 #: semsim/ui[2].label
-msgid "Psychometric link"
-msgstr "Vínculo psicométrico"
+msgid "Psychometric Link"
+msgstr "Vínculo Psicométrico"
 
 #: R/semsim.b.R
 msgid "R:"
@@ -1668,8 +1706,17 @@ msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
 #: semsim/ui[4].label
-msgid "Report content"
-msgstr "Contenido del informe"
+msgid "Report Content"
+msgstr "Contenido del Informe"
+
+#: R/reproducibility.R
+#: semsim/results/reproducibility.title
+msgid "Reproducibility"
+msgstr "Reproducibilidad"
+
+#: semsim/options/showRepro.title
+msgid "Reproducibility record"
+msgstr "Registro de reproducibilidad"
 
 #: R/semsim.b.R
 #: semsim/results/residualPairs.columns.title
@@ -1688,7 +1735,7 @@ msgstr "Correlación residual a señalar"
 msgid "Residual correlations of the factor model"
 msgstr "Correlaciones residuales del modelo factorial"
 
-#: R/semsim.b.R
+#: semsim/results/residualFit.columns.title
 msgid "Respondents used"
 msgstr "Participantes usados"
 
@@ -1699,6 +1746,10 @@ msgstr "Escala de respuesta de los ítems"
 #: semsim/options/legendPosition/right.title
 msgid "Right"
 msgstr "Derecha"
+
+#: semsim/results/residualFit.columns.title
+msgid "RMSEA"
+msgstr "RMSEA"
 
 #: R/semsim.b.R
 msgid "Same factor"
@@ -1716,6 +1767,10 @@ msgstr "Segundo orden"
 msgid "Seed"
 msgstr "Semilla"
 
+#: R/semsim.b.R
+msgid "Seed of the permutation tests: %d."
+msgstr "Semilla de las pruebas de permutación: %d."
+
 #: R/texts.R
 msgid "Seed: %s."
 msgstr "Semilla: %s."
@@ -1729,8 +1784,8 @@ msgid "Semantic diagram of the factors"
 msgstr "Diagrama semántico de los factores"
 
 #: semsim/ui[0].label
-msgid "Semantic model"
-msgstr "Modelo semántico"
+msgid "Semantic Model"
+msgstr "Modelo Semántico"
 
 #: package/analyses/semsim.title
 #: package/analyses/semsim.menuTitle
@@ -1846,13 +1901,13 @@ msgstr "Spearman %.2f"
 msgid "Spearman %.2f, permutation p %s"
 msgstr "Spearman %.2f, p de permutación %s"
 
-#: R/semsim.b.R
-msgid "Spearman correlation between similarity and residual correlation"
-msgstr "Correlación de Spearman entre la similitud y la correlación residual"
+#: semsim/results/residualLink.columns.title
+msgid "Spearman correlation"
+msgstr "Correlación de Spearman"
 
-#: R/semsim.b.R
-msgid "Spearman correlation between the similarities of the %d pairs (%s and %s)"
-msgstr "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+#: semsim/results/modelCompare.columns.title
+msgid "Spearman correlation of the pairs"
+msgstr "Correlación de Spearman de los pares"
 
 #: semsim/options/networkLayout/spring.title
 msgid "Spring (Fruchterman-Reingold)"
@@ -1861,6 +1916,10 @@ msgstr "Resorte (Fruchterman-Reingold)"
 #: semsim/options/nodeShape/square.title
 msgid "Square"
 msgstr "Cuadrado"
+
+#: semsim/results/residualFit.columns.title
+msgid "SRMR"
+msgstr "SRMR"
 
 #: semsim/results/status.columns.title
 msgid "Status"
@@ -1938,6 +1997,12 @@ msgid ""
 msgstr ""
 "No fue posible la comparación dentro y entre factores: necesita al menos dos "
 "factores, cada uno con ítems."
+
+#: R/semsim.b.R
+msgid ""
+"The correlation is not computable: it needs at least three pairs with "
+"different similarities."
+msgstr "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
 
 #: R/texts.R
 msgid ""
@@ -2291,8 +2356,12 @@ msgid "This module cannot be used in the cloud"
 msgstr "Este módulo no se puede usar en la nube"
 
 #: semsim/ui[3][0][0].label
-msgid "Title and layout"
-msgstr "Título y disposición"
+msgid "Title and Layout"
+msgstr "Título y Disposición"
+
+#: semsim/results/residualFit.columns.title
+msgid "TLI"
+msgstr "TLI"
 
 #: R/texts.R
 msgid ""
@@ -2341,11 +2410,6 @@ msgstr "Línea de tendencia"
 #: semsim/options/nodeShape/triangle.title
 msgid "Triangle"
 msgstr "Triángulo"
-
-#: semsim/results/modelCompare.columns.title
-#: semsim/results/residualSummary.columns.title
-msgid "Value"
-msgstr "Valor"
 
 #: semsim/options/showEdgeLabels.title
 msgid "Values on the lines of the diagrams"
@@ -2626,18 +2690,12 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "What the table shows: how much the two models agree about the same items. "
-"The first row is the Spearman correlation between the similarities of all "
-"the pairs in the two models; the second row counts how many of the most "
-"similar pairs of one model are also among the most similar of the other. The "
-"second table gives, for each item, the agreement of its similarities with "
-"all the other items and its most similar item in each model."
-msgstr ""
-"Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos "
-"ítems. La primera fila es la correlación de Spearman entre las similitudes "
-"de todos los pares en los dos modelos; la segunda cuenta cuántos de los "
-"pares más similares de un modelo están también entre los más similares del "
-"otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con "
-"todos los demás ítems y su ítem más similar en cada modelo."
+"The first table gives the Spearman correlation between the similarities of "
+"all the pairs in the two models and how many of the most similar pairs of "
+"one model are also among the most similar of the other. The second table "
+"gives, for each item, the agreement of its similarities with all the other "
+"items and its most similar item in each model."
+msgstr "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera tabla da la correlación de Spearman entre las similitudes de todos los pares en los dos modelos y cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
 
 #: R/texts.R
 msgid ""
@@ -2683,17 +2741,10 @@ msgid ""
 "in your data, one factor for each box, and the residual correlation of a "
 "pair is what the model leaves unexplained of the association between the two "
 "items (Rosseel, 2012; see references). The first table gives the fit of the "
-"model, the Spearman correlation between the similarity of the wording and "
-"the residual correlation of all the pairs, and how many pairs are flagged. "
-"The second table lists the pairs with the highest residual correlation."
-msgstr ""
-"Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo "
-"factorial confirmatorio, con un factor por caja, y la correlación residual "
-"de un par es lo que el modelo deja sin explicar de la asociación entre los "
-"dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste "
-"del modelo, la correlación de Spearman entre la similitud de la redacción y "
-"la correlación residual de todos los pares, y cuántos pares se señalan. La "
-"segunda tabla lista los pares con mayor correlación residual."
+"model; the second, the Spearman correlation between the similarity of the "
+"wording and the residual correlation of all the pairs, and how many pairs "
+"are flagged; the third lists the pairs with the highest residual correlation."
+msgstr "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo; la segunda, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan; la tercera lista los pares con mayor correlación residual."
 
 #: R/texts.R
 #: semsim/results/guideIntro.title
@@ -2871,7 +2922,12 @@ msgid ""
 "have a network of its own. The network of a factor shows how its items are "
 "arranged among themselves, with the same cutoff, so an item that sits far "
 "from the others in its factor network is worded differently from them."
-msgstr "Con dos o más factores puedes dibujar una red con todos los ítems, una red para cada factor, o ambas; un factor necesita al menos tres ítems para tener red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, con el mismo umbral, así que un ítem que queda lejos de los demás en la red de su factor está redactado de forma distinta."
+msgstr ""
+"Con dos o más factores puedes dibujar una red con todos los ítems, una red "
+"para cada factor, o ambas; un factor necesita al menos tres ítems para tener "
+"red propia. La red de un factor muestra cómo se ordenan sus ítems entre sí, "
+"con el mismo umbral, así que un ítem que queda lejos de los demás en la red "
+"de su factor está redactado de forma distinta."
 
 #: R/semsim.b.R
 msgid "Within"

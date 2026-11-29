@@ -82,8 +82,13 @@ check("the model status has one row for each model", nrow(as.data.frame(res$stat
 check("both models are in the cache", all(grepl("In cache", as.data.frame(res$status)$state)))
 check("the similarity matrix has 12 rows", nrow(as.data.frame(res$sim)) == 12)
 check("the pairs table has rows", nrow(as.data.frame(res$pairs)) > 0)
-check("the comparison between models has its two rows", nrow(as.data.frame(res$modelCompare)) == 2)
-check("the factor model was fitted", any(grepl("CFI", as.data.frame(res$residualSummary)$what)))
+check("the comparison between models was computed", !is.na(as.data.frame(res$modelCompare)$rho))
+check("the factor model was fitted", !is.na(as.data.frame(res$residualFit)$cfi))
+check("the link with the residuals was computed", !is.na(as.data.frame(res$residualLink)$rho))
+check("the reproducibility code is valid R", {
+    code <- res$reproducibilityCode$content
+    nchar(code) > 200 && !inherits(try(parse(text = code), silent = TRUE), "try-error")
+})
 check("the differential item functioning has 12 rows", nrow(as.data.frame(res$dif)) == 12 &&
           !anyNA(as.data.frame(res$dif)$chi2))
 check("one network for each factor", length(res$semNetworkFactors$items) == 4)

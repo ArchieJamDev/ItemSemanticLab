@@ -8,7 +8,7 @@ events:
   update: ./items-editor::update
 children:
   - type: CollapseBox
-    label: Semantic model
+    label: Semantic Model
     collapsed: false
     stretchFactor: 1
     children:
@@ -76,7 +76,7 @@ children:
                 isTarget: true
                 ghostText: drag a variable here
       - type: Label
-        label: 'Item texts (one per line, as name: text)'
+        label: 'Item Texts (one per line, as name: text)'
         children:
           - type: CustomControl
             name: itemsEditor
@@ -107,7 +107,7 @@ children:
           - type: ActionButton
             name: run
   - type: CollapseBox
-    label: Psychometric link
+    label: Psychometric Link
     collapsed: true
     stretchFactor: 1
     children:
@@ -140,7 +140,7 @@ children:
           row: 0
         children:
           - type: Label
-            label: Title and layout
+            label: Title and Layout
             children:
               - type: TextBox
                 name: plotTitle
@@ -155,7 +155,7 @@ children:
           row: 0
         children:
           - type: Label
-            label: Nodes, points and labels
+            label: Nodes, Points and Labels
             children:
               - type: TextBox
                 name: nodeSize
@@ -223,7 +223,7 @@ children:
                 format: string
                 enable: (showLegend)
   - type: CollapseBox
-    label: Report content
+    label: Report Content
     collapsed: true
     stretchFactor: 1
     children:
@@ -247,6 +247,8 @@ children:
           - type: ComboBox
             name: networkScope
             enable: (showNetwork)
+          - type: CheckBox
+            name: showRepro
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox

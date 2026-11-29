@@ -53,6 +53,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             diagramReference = "factor",
             showNetwork = FALSE,
             networkScope = "general",
+            showRepro = TRUE,
             showKeySummary = TRUE,
             showChoicesGuide = FALSE,
             showGuides = FALSE,
@@ -341,6 +342,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "byFactor",
                     "both"),
                 default="general")
+            private$..showRepro <- jmvcore::OptionBool$new(
+                "showRepro",
+                showRepro,
+                default=TRUE)
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
@@ -403,6 +408,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..diagramReference)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
+            self$.addOption(private$..showRepro)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
             self$.addOption(private$..showGuides)
@@ -455,6 +461,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         diagramReference = function() private$..diagramReference$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
+        showRepro = function() private$..showRepro$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
         showGuides = function() private$..showGuides$value,
@@ -506,6 +513,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..diagramReference = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
+        ..showRepro = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
         ..showGuides = NA,
@@ -538,7 +546,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         modelCompare = function() private$.items[["modelCompare"]],
         compareItems = function() private$.items[["compareItems"]],
         guideResiduals = function() private$.items[["guideResiduals"]],
-        residualSummary = function() private$.items[["residualSummary"]],
+        residualFit = function() private$.items[["residualFit"]],
+        residualLink = function() private$.items[["residualLink"]],
         residualPairs = function() private$.items[["residualPairs"]],
         guideFitted = function() private$.items[["guideFitted"]],
         cfaDiagram = function() private$.items[["cfaDiagram"]],
@@ -560,6 +569,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         semNetwork = function() private$.items[["semNetwork"]],
         semNetworkFactors = function() private$.items[["semNetworkFactors"]],
         interpretation = function() private$.items[["interpretation"]],
+        reproducibility = function() private$.items[["reproducibility"]],
+        reproducibilityCode = function() private$.items[["reproducibilityCode"]],
         info = function() private$.items[["info"]]),
     private = list(),
     public=list(
@@ -886,9 +897,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="number", 
                         `format`="zto,pvalue"),
                     list(
-                        `name`="pairs", 
-                        `title`="Pairs (within / between)", 
-                        `type`="text"))))
+                        `name`="nWithin", 
+                        `title`="Pairs within factors", 
+                        `type`="integer"),
+                    list(
+                        `name`="nBetween", 
+                        `title`="Pairs between factors", 
+                        `type`="integer"))))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideCompare",
@@ -911,13 +926,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText"),
                 columns=list(
                     list(
-                        `name`="what", 
-                        `title`="Measure", 
-                        `type`="text"),
+                        `name`="rho", 
+                        `title`="Spearman correlation of the pairs", 
+                        `type`="number"),
                     list(
-                        `name`="value", 
-                        `title`="Value", 
-                        `type`="text"))))
+                        `name`="pairs", 
+                        `title`="Pairs", 
+                        `type`="integer"),
+                    list(
+                        `name`="topK", 
+                        `title`="Most similar pairs considered", 
+                        `type`="integer"),
+                    list(
+                        `name`="shared", 
+                        `title`="Of them, in both models", 
+                        `type`="integer"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="compareItems",
@@ -954,14 +977,52 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showGuides && showResiduals)"))
             self$add(jmvcore::Table$new(
                 options=options,
-                name="residualSummary",
-                title="Factor model and link with the wording",
+                name="residualFit",
+                title="Fit of the factor model",
                 rows=0,
                 visible="(showResiduals)",
                 refs=list(
                     "rosseel_2012",
                     "li_2016",
-                    "hu_1999",
+                    "hu_1999"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "itemScale"),
+                columns=list(
+                    list(
+                        `name`="n", 
+                        `title`="Respondents used", 
+                        `type`="integer"),
+                    list(
+                        `name`="factors", 
+                        `title`="Factors", 
+                        `type`="integer"),
+                    list(
+                        `name`="cfi", 
+                        `title`="CFI", 
+                        `type`="number"),
+                    list(
+                        `name`="tli", 
+                        `title`="TLI", 
+                        `type`="number"),
+                    list(
+                        `name`="rmsea", 
+                        `title`="RMSEA", 
+                        `type`="number"),
+                    list(
+                        `name`="srmr", 
+                        `title`="SRMR", 
+                        `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="residualLink",
+                title="Link between the similarity and the residual correlations",
+                rows=0,
+                visible="(showResiduals)",
+                refs=list(
                     "mantel_1967"),
                 clearWith=list(
                     "model",
@@ -969,16 +1030,32 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "itemScale",
-                    "seed"),
+                    "seed",
+                    "residualCut",
+                    "cutoffType",
+                    "cutoffValue"),
                 columns=list(
                     list(
-                        `name`="what", 
-                        `title`="Measure", 
-                        `type`="text"),
+                        `name`="rho", 
+                        `title`="Spearman correlation", 
+                        `type`="number"),
                     list(
-                        `name`="value", 
-                        `title`="Value", 
-                        `type`="text"))))
+                        `name`="p", 
+                        `title`="p (permutation of the items, one sided)", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="pairs", 
+                        `title`="Pairs", 
+                        `type`="integer"),
+                    list(
+                        `name`="flagged", 
+                        `title`="Pairs with a high residual", 
+                        `type`="integer"),
+                    list(
+                        `name`="candidates", 
+                        `title`="Candidates", 
+                        `type`="integer"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="residualPairs",
@@ -1399,6 +1476,16 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "topN")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="reproducibility",
+                title="Reproducibility",
+                visible="(showRepro)"))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="reproducibilityCode",
+                title="Equivalent R code",
+                visible="(showRepro)"))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="info",
                 title="Technical information"))}))
 
@@ -1473,6 +1560,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param diagramReference .
 #' @param showNetwork .
 #' @param networkScope .
+#' @param showRepro .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
 #' @param showGuides .
@@ -1501,7 +1589,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$residualSummary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideFitted} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$cfaDiagram} \tab \tab \tab \tab \tab an image \cr
@@ -1523,6 +1612,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
@@ -1582,6 +1673,7 @@ semsim <- function(
     diagramReference = "factor",
     showNetwork = FALSE,
     networkScope = "general",
+    showRepro = TRUE,
     showKeySummary = TRUE,
     showChoicesGuide = FALSE,
     showGuides = FALSE,
@@ -1645,6 +1737,7 @@ semsim <- function(
         diagramReference = diagramReference,
         showNetwork = showNetwork,
         networkScope = networkScope,
+        showRepro = showRepro,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
         showGuides = showGuides,

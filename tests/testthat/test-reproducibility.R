@@ -1,0 +1,57 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab - tests of the reproducibility record, the palette and the
+# notices of the packages.
+# ES: Pruebas del registro de reproducibilidad, la paleta y los avisos de paquetes.
+# -----------------------------------------------------------------------------
+
+repro_opts <- list(itemScale = "ordinal", residualCut = 0.1, showResiduals = TRUE, showDif = TRUE,
+                   groupVar = "sex", showFittedDiagram = FALSE, showSimResidual = FALSE)
+
+test_that("the equivalent R code is valid R and names what the run did", {
+    labels <- c("a1", "a2", "b1", "b2")
+    texts <- c("I feel hopeful.", "I feel \"confident\".", "I am tired.", "I sleep badly.")
+    models <- list(list(path = "C:/models/e5.gguf", prefix = "query: "),
+                   list(path = "C:/models/minilm.gguf", prefix = ""))
+    code <- ItemSemanticLab:::.is_repro_code(labels, texts, c("A", "A", "B", "B"), models,
+                                              cutoff = 0.88, seed = 1234L, opt = repro_opts)
+    expect_silent(parse(text = paste(code, collapse = "\n")))
+    joined <- paste(code, collapse = "\n")
+    expect_match(joined, "edge_load_model", fixed = TRUE)
+    expect_match(joined, "S2 <- similarity", fixed = TRUE)
+    expect_match(joined, "set.seed(1234)", fixed = TRUE)
+    expect_match(joined, "WLSMV", fixed = TRUE)
+    expect_match(joined, "MASS::polr", fixed = TRUE)
+    expect_match(joined, "F1 =~ a1 + a2", fixed = TRUE)
+    # the quotes of a text are escaped, so the code still runs
+    expect_match(joined, "\\\"confident\\\"", fixed = TRUE)
+})
+
+test_that("the equivalent R code leaves out what the run did not do", {
+    code <- ItemSemanticLab:::.is_repro_code(c("a", "b", "c"), c("x", "y", "z"), rep(NA_character_, 3),
+                                              list(list(path = "m.gguf", prefix = "")), cutoff = NA_real_,
+                                              seed = 1L, opt = list(itemScale = "ordinal", residualCut = 0.1))
+    joined <- paste(code, collapse = "\n")
+    expect_false(grepl("lavaan", joined, fixed = TRUE))
+    expect_false(grepl("polr", joined, fixed = TRUE))
+    expect_false(grepl("S2", joined, fixed = TRUE))
+    expect_silent(parse(text = joined))
+})
+
+test_that("the palette follows the one chosen in jamovi and has a line variant", {
+    fill <- ItemSemanticLab:::.is_global_palette(2, list(palette = "spss"))
+    line <- ItemSemanticLab:::.is_global_palette(2, list(palette = "spss"), type = "color")
+    default <- ItemSemanticLab:::.is_global_palette(2)
+    expect_length(fill, 2)
+    expect_false(identical(fill, default))
+    expect_false(identical(fill, line))
+    expect_identical(ItemSemanticLab:::.is_global_palette(2, NULL), default)
+})
+
+test_that("the warnings of the packages are collected for the notices", {
+    skip_if_not_installed("lavaan")
+    d <- data.frame(a1 = c(1, 2, 3, 4), a2 = c(1, 2, 3, 4))[rep(1:4, 10), ]
+    d$b1 <- d$a1; d$b2 <- d$a2
+    res <- tryCatch(ItemSemanticLab:::.is_cfa_residuals(d, names(d), c("A", "A", "B", "B")),
+                    error = function(e) e)
+    expect_true(inherits(res, "error") || is.character(res$warnings))
+})

@@ -422,6 +422,13 @@ options:
           name:  both
       default: general
 
+    # Versions, seeds and the equivalent R code of the run.
+    # ES: Versiones, semillas y código R equivalente de la ejecución.
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+
     - name: showKeySummary
       title: Key findings
       type: Bool

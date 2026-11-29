@@ -173,14 +173,17 @@
             "Candidate for local dependence": [
                 "Candidato a dependencia local"
             ],
-            "Candidates (similar wording and high residual)": [
-                "Candidatos (redacción similar y residuo alto)"
+            "Candidates": [
+                "Candidatos"
             ],
             "Candidates are pairs that are both similar in wording (at or above your cutoff or, if you set none, among the most similar quarter of the pairs) and have a residual correlation at or above the value you chose. They are candidates for a closer look, not proof that the wording causes the dependence: there are other causes, such as a shared context or a missing factor.": [
                 "Los candidatos son pares que a la vez se parecen en redacción (iguales o por encima de tu umbral o, si no fijaste ninguno, entre el cuarto más similar de los pares) y tienen una correlación residual igual o superior al valor que elegiste. Son candidatos a mirarlos de cerca, no una prueba de que la redacción cause la dependencia: hay otras causas, como un contexto compartido o un factor omitido."
             ],
             "Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s.": [
                 "Candidatos: similitud igual o superior a %.3f (%s) y correlación residual igual o superior a %s."
+            ],
+            "CFI": [
+                "CFI"
             ],
             "Change in R²": [
                 "Cambio en R²"
@@ -356,6 +359,12 @@
             "Embeddings: %d items x %d dimensions in %.2f s": [
                 "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
             ],
+            "Equivalent R code": [
+                "Código R equivalente"
+            ],
+            "Equivalent R code (the calculations of this run with direct calls to edgemodelr and lavaan, with its current options):": [
+                "Código R equivalente (los cálculos de esta ejecución con llamadas directas a edgemodelr y lavaan, con sus opciones actuales):"
+            ],
             "Factor": [
                 "Factor"
             ],
@@ -364,9 +373,6 @@
             ],
             "Factor 1": [
                 "Factor 1"
-            ],
-            "Factor model and link with the wording": [
-                "Modelo factorial y vínculo con la redacción"
             ],
             "Factors": [
                 "Factores"
@@ -382,6 +388,9 @@
             ],
             "Findings": [
                 "Hallazgos"
+            ],
+            "Fit of the factor model": [
+                "Ajuste del modelo factorial"
             ],
             "Folder": [
                 "Carpeta"
@@ -530,8 +539,8 @@
             "Item texts": [
                 "Textos de los ítems"
             ],
-            "Item texts (one per line, as name: text)": [
-                "Textos de los ítems (uno por línea, como nombre: texto)"
+            "Item Texts (one per line, as name: text)": [
+                "Textos de los Ítems (uno por línea, como nombre: texto)"
             ],
             "Item texts of 70 IPIP items with their factor and keying, from psychTools - see data/README.md": [
                 "Textos de 70 ítems del IPIP con su factor y su dirección de puntuación, de psychTools - ver data/README.md"
@@ -562,6 +571,9 @@
             ],
             "Items with a moderate or large DIF effect and a significant adjusted p: %s.": [
                 "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
+            ],
+            "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
+                "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
             "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once), and pairs every result with plain-language interpretation. It needs the desktop version of jamovi and cannot be used in the cloud.": [
                 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que se ejecutan en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez), y acompaña cada resultado con una interpretación en lenguaje claro. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
@@ -611,6 +623,9 @@
             "Lines": [
                 "Líneas"
             ],
+            "Link between the similarity and the residual correlations": [
+                "Vínculo entre la similitud y las correlaciones residuales"
+            ],
             "Link between the variables and the texts": [
                 "Vínculo entre las variables y los textos"
             ],
@@ -632,9 +647,6 @@
             "Mean similarity": [
                 "Similitud media"
             ],
-            "Measure": [
-                "Medida"
-            ],
             "Members": [
                 "Miembros"
             ],
@@ -653,6 +665,9 @@
             "Model: %s.": [
                 "Modelo: %s."
             ],
+            "Models compared: %s and %s.": [
+                "Modelos comparados: %s y %s."
+            ],
             "Models of the list and what each is useful for": [
                 "Modelos de la lista y para qué sirve cada uno"
             ],
@@ -670,6 +685,9 @@
             ],
             "Most similar pairs": [
                 "Pares más similares"
+            ],
+            "Most similar pairs considered": [
+                "Pares más similares considerados"
             ],
             "Multidimensional scaling (by meaning)": [
                 "Escalamiento multidimensional (por significado)"
@@ -758,8 +776,8 @@
             "Node size": [
                 "Tamaño de los nodos"
             ],
-            "Nodes, points and labels": [
-                "Nodos, puntos y etiquetas"
+            "Nodes, Points and Labels": [
+                "Nodos, Puntos y Etiquetas"
             ],
             "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers.": [
                 "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado. Similitud de la redacción, no de las respuestas."
@@ -781,6 +799,9 @@
             ],
             "Number of pairs to list": [
                 "Número de pares a listar"
+            ],
+            "Of them, in both models": [
+                "De ellos, en ambos modelos"
             ],
             "one": [
                 "uno"
@@ -818,20 +839,20 @@
             "Pairs": [
                 "Pares"
             ],
-            "Pairs (within / between)": [
-                "Pares (dentro / entre)"
-            ],
-            "Pairs among the %d most similar of both models": [
-                "Pares entre los %d más similares de ambos modelos"
-            ],
             "Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another.": [
                 "Se listan los pares iguales o superiores al valor que fijaste y se unen en grupos. Como la escala del coseno depende del modelo, un valor que funciona con un modelo puede resultar demasiado bajo o demasiado alto con otro."
+            ],
+            "Pairs between factors": [
+                "Pares entre factores"
             ],
             "Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s.": [
                 "Pares que son a la vez similares en redacción y tienen una correlación residual de al menos %.2f (%d): %s."
             ],
-            "Pairs with a residual correlation of at least %s": [
-                "Pares con una correlación residual de al menos %s"
+            "Pairs with a high residual": [
+                "Pares con un residuo alto"
+            ],
+            "Pairs within factors": [
+                "Pares dentro de los factores"
             ],
             "Place a grouping variable in its box to compute this table.": [
                 "Coloca una variable de agrupación en su caja para calcular esta tabla."
@@ -857,8 +878,8 @@
             "Prefix (empty = the model's)": [
                 "Prefijo (vacío = el del modelo)"
             ],
-            "Psychometric link": [
-                "Vínculo psicométrico"
+            "Psychometric Link": [
+                "Vínculo Psicométrico"
             ],
             "R:": [
                 "R:"
@@ -869,8 +890,14 @@
             "Repeated identifiers were made unique.": [
                 "Los identificadores repetidos se hicieron únicos."
             ],
-            "Report content": [
-                "Contenido del informe"
+            "Report Content": [
+                "Contenido del Informe"
+            ],
+            "Reproducibility": [
+                "Reproducibilidad"
+            ],
+            "Reproducibility record": [
+                "Registro de reproducibilidad"
             ],
             "Residual correlation": [
                 "Correlación residual"
@@ -893,6 +920,9 @@
             "Right": [
                 "Derecha"
             ],
+            "RMSEA": [
+                "RMSEA"
+            ],
             "Same factor": [
                 "Mismo factor"
             ],
@@ -905,6 +935,9 @@
             "Seed": [
                 "Semilla"
             ],
+            "Seed of the permutation tests: %d.": [
+                "Semilla de las pruebas de permutación: %d."
+            ],
             "Seed: %s.": [
                 "Semilla: %s."
             ],
@@ -914,8 +947,8 @@
             "Semantic diagram of the factors": [
                 "Diagrama semántico de los factores"
             ],
-            "Semantic model": [
-                "Modelo semántico"
+            "Semantic Model": [
+                "Modelo Semántico"
             ],
             "Semantic Similarity": [
                 "Similitud semántica"
@@ -977,17 +1010,20 @@
             "Spearman %.2f, permutation p %s": [
                 "Spearman %.2f, p de permutación %s"
             ],
-            "Spearman correlation between similarity and residual correlation": [
-                "Correlación de Spearman entre la similitud y la correlación residual"
+            "Spearman correlation": [
+                "Correlación de Spearman"
             ],
-            "Spearman correlation between the similarities of the %d pairs (%s and %s)": [
-                "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+            "Spearman correlation of the pairs": [
+                "Correlación de Spearman de los pares"
             ],
             "Spring (Fruchterman-Reingold)": [
                 "Resorte (Fruchterman-Reingold)"
             ],
             "Square": [
                 "Cuadrado"
+            ],
+            "SRMR": [
+                "SRMR"
             ],
             "Status": [
                 "Estado"
@@ -1021,6 +1057,9 @@
             ],
             "The comparison within and between factors was not possible: it needs at least two factors, each with items.": [
                 "No fue posible la comparación dentro y entre factores: necesita al menos dos factores, cada uno con ítems."
+            ],
+            "The correlation is not computable: it needs at least three pairs with different similarities.": [
+                "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
             ],
             "The cutoff is the cosine that leaves above it the top percent of all the pairs that you set. A relative cutoff is easier to compare across models, because it depends on the order of the pairs and not on the scale of the cosine.": [
                 "El umbral es el coseno que deja por encima el porcentaje superior de todos los pares que fijes. Un umbral relativo es más fácil de comparar entre modelos, porque depende del orden de los pares y no de la escala del coseno."
@@ -1157,8 +1196,11 @@
             "This module cannot be used in the cloud": [
                 "Este módulo no se puede usar en la nube"
             ],
-            "Title and layout": [
-                "Título y disposición"
+            "Title and Layout": [
+                "Título y Disposición"
+            ],
+            "TLI": [
+                "TLI"
             ],
             "To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\".": [
                 "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
@@ -1186,9 +1228,6 @@
             ],
             "Triangle": [
                 "Triángulo"
-            ],
-            "Value": [
-                "Valor"
             ],
             "Values on the lines of the diagrams": [
                 "Valores sobre las líneas de los diagramas"
@@ -1265,8 +1304,8 @@
             "What the table shows: groups of near-redundant items. Two items are linked when their similarity is at or above your cutoff, and a group is a set of items connected through such links, so items that resemble the same others end up together and not only loose pairs.": [
                 "Qué muestra la tabla: grupos de ítems casi redundantes. Dos ítems se unen cuando su similitud es igual o superior a tu umbral, y un grupo es un conjunto de ítems conectados por esos vínculos, de modo que los ítems que se parecen a los mismos otros terminan juntos y no solo los pares sueltos."
             ],
-            "What the table shows: how much the two models agree about the same items. The first row is the Spearman correlation between the similarities of all the pairs in the two models; the second row counts how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model.": [
-                "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera fila es la correlación de Spearman entre las similitudes de todos los pares en los dos modelos; la segunda cuenta cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
+            "What the table shows: how much the two models agree about the same items. The first table gives the Spearman correlation between the similarities of all the pairs in the two models and how many of the most similar pairs of one model are also among the most similar of the other. The second table gives, for each item, the agreement of its similarities with all the other items and its most similar item in each model.": [
+                "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera tabla da la correlación de Spearman entre las similitudes de todos los pares en los dos modelos y cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
             ],
             "What the table shows: the mean similarity of the pairs of items that are in the same factor and of the pairs from different factors, their difference, and a permutation p value. The last column counts the pairs.": [
                 "Qué muestra la tabla: la similitud media de los pares de ítems del mismo factor y de los pares de factores distintos, su diferencia y un valor p de permutación. La última columna cuenta los pares."
@@ -1277,8 +1316,8 @@
             "What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable; by position means that the line had no name and took the next variable in the order of the factor boxes.": [
                 "Qué muestra la tabla: qué texto se asignó a cada variable, en qué factor está la variable y cómo se hizo el vínculo. Por nombre significa que la línea del editor empezaba con el nombre de la variable; por posición significa que la línea no tenía nombre y tomó la siguiente variable en el orden de las cajas de factores."
             ],
-            "What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged. The second table lists the pairs with the highest residual correlation.": [
-                "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan. La segunda tabla lista los pares con mayor correlación residual."
+            "What the tables show: a confirmatory factor model is fitted to the answers in your data, one factor for each box, and the residual correlation of a pair is what the model leaves unexplained of the association between the two items (Rosseel, 2012; see references). The first table gives the fit of the model; the second, the Spearman correlation between the similarity of the wording and the residual correlation of all the pairs, and how many pairs are flagged; the third lists the pairs with the highest residual correlation.": [
+                "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo; la segunda, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan; la tercera lista los pares con mayor correlación residual."
             ],
             "What this analysis does": [
                 "Qué hace este análisis"

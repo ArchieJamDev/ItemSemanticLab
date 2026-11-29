@@ -39,6 +39,7 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   recommended by the model card, vector dimension, size, licence and what each model is
   useful for, with the main and the second model marked. All the data come from the model
   cards.
+* Requirements of jamovi: the graphics follow the palette chosen in jamovi (the colour variant for lines and points), every number of the tables is in a numeric column, the warnings of lavaan and MASS appear as notices, a reproducibility record with the equivalent R code ends the results, and the section labels use Title Case.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

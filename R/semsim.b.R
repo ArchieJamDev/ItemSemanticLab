@@ -298,7 +298,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
             # restauró de una ejecución anterior no deben añadirse dos veces.
             for (nm in c("modelsInfo", "status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
-                         "compareItems", "residualSummary", "residualPairs", "dif"))
+                         "compareItems", "residualFit", "residualLink", "residualPairs", "dif"))
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model)
@@ -452,6 +452,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             wb <- private$.fillWithinBetween(S, factor_cmp, .)
             private$.fillGroups(S, labels, cutoff, .)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
+            .is_insert_notices(self$results, self$options, psy$warnings)
 
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
@@ -500,6 +501,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
             private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy)
 
+            if (isTRUE(self$options$showRepro))
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff)
+
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
 
@@ -526,20 +530,32 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             S
         },
 
+        # Reproducibility record: versions, seeds and the equivalent R code of this run.
+        # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
+        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff) {
+            . <- lang$tr
+            opt <- self$options
+            models <- list(list(path = ensured$path, prefix = prefix))
+            if (!is.null(model2) && !is.null(ensured2))
+                models[[2]] <- list(path = ensured2$path, prefix = model2$prefix)
+            code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
+            seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
+            self$results$reproducibility$setContent(.is_repro_block(lang, seeds))
+            self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
+        },
+
         # Agreement between the two models: a short table and one row per item.
         # ES: Acuerdo entre los dos modelos: una tabla corta y una fila por ítem.
         .fillCompare = function(S1, S2, labels, model1, model2, .) {
             cmp <- .is_compare_models(S1, S2, labels)
             tbl <- self$results$modelCompare
             tbl$addRow(rowKey = 1, values = list(
-                what = sprintf(.("Spearman correlation between the similarities of the %d pairs (%s and %s)"),
-                               cmp$n_pairs, model1$name, model2$name),
-                value = if (is.na(cmp$rho)) .("not computable") else sprintf("%.2f", cmp$rho)))
-            tbl$addRow(rowKey = 2, values = list(
-                what = sprintf(.("Pairs among the %d most similar of both models"), cmp$top_k),
-                value = sprintf("%d / %d", cmp$top_shared, cmp$top_k)))
+                rho = cmp$rho, pairs = cmp$n_pairs, topK = cmp$top_k, shared = cmp$top_shared))
+            tbl$setNote("models", sprintf(.("Models compared: %s and %s."), model1$name, model2$name), init = FALSE)
+            if (is.na(cmp$rho))
+                tbl$setNote("na", .("The correlation is not computable: it needs at least three pairs with different similarities."), init = FALSE)
             if (any(is.na(cmp$items$rho)))
-                tbl$setNote("na", .("Agreement by item needs at least four items."), init = FALSE)
+                tbl$setNote("na_items", .("Agreement by item needs at least four items."), init = FALSE)
             it <- self$results$compareItems
             for (i in seq_len(nrow(cmp$items)))
                 it$addRow(rowKey = i, values = list(
@@ -572,9 +588,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             want_cfa <- isTRUE(opt$showResiduals) || isTRUE(opt$showFittedDiagram) || isTRUE(opt$showSimResidual)
             if (!want_cfa && !isTRUE(opt$showDif))
                 return(out)
-            say <- function(tbl, text, key = "item") {
-                vals <- list(text); names(vals) <- key
-                tbl$addRow(rowKey = 1, values = vals)
+            # A table that cannot be computed keeps one row and says why in a footnote
+            # (Category B).
+            # ES: Una tabla que no se puede calcular conserva una fila y dice por qué en una
+            # nota al pie (Categoría B).
+            say <- function(tbl, text, key = NULL) {
+                tbl$addRow(rowKey = 1, values = if (!is.null(key)) stats::setNames(list("-"), key) else list())
+                tbl$setNote("explain", text, init = FALSE)
             }
             fmt_p <- function(p) sub("^= ", "", .is_fmt_p(p))
             has_vars <- all(!is.na(factor))
@@ -585,9 +605,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             idx <- which(lower.tri(S), arr.ind = TRUE)
 
             if (want_cfa) {
-                tbl <- self$results$residualSummary
+                tbl <- self$results$residualFit
+                ltbl <- self$results$residualLink
                 if (!is.null(no_data)) {
-                    say(tbl, no_data, "what"); out$failed <- TRUE
+                    say(tbl, no_data); say(ltbl, no_data); out$failed <- TRUE
                 } else {
                     fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal")),
                                     error = function(e) e)
@@ -599,8 +620,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                                                ordinal = identical(opt$itemScale, "ordinal"), second = TRUE),
                                              error = function(e) fit)
                     if (inherits(fit, "error")) {
-                        tbl$addRow(rowKey = 1, values = list(what = .("The factor model could not be fitted"),
-                                                             value = conditionMessage(fit)))
+                        msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
+                        say(tbl, msg); say(ltbl, msg)
                         out$failed <- TRUE
                     } else {
                         mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed))
@@ -609,24 +630,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         sim_thr <- if (!is.na(cutoff)) cutoff else unname(stats::quantile(sims, 0.75))
                         cand <- which(sims >= sim_thr & !is.na(res) & res >= cut)
                         pair_label <- function(k) paste(labels[idx[k, 2]], labels[idx[k, 1]], sep = " \u2013 ")
-                        rows <- list(
-                            c(.("Respondents used"), sprintf("%d", fit$n)),
-                            c(.("Factors"), sprintf("%d", fit$factors)),
-                            c("CFI", sprintf("%.3f", fit$fit[["cfi"]])),
-                            c("TLI", sprintf("%.3f", fit$fit[["tli"]])),
-                            c("RMSEA", sprintf("%.3f", fit$fit[["rmsea"]])),
-                            c("SRMR", sprintf("%.3f", fit$fit[["srmr"]])))
-                        if (!is.null(mt))
-                            rows <- c(rows, list(
-                                c(.("Spearman correlation between similarity and residual correlation"), sprintf("%.2f", mt$rho)),
-                                c(.("p (permutation of the items, one sided)"), fmt_p(mt$p))))
-                        rows <- c(rows, list(
-                            c(sprintf(.("Pairs with a residual correlation of at least %s"), format(cut)),
-                              sprintf("%d / %d", sum(res >= cut, na.rm = TRUE), sum(!is.na(res)))),
-                            c(.("Candidates (similar wording and high residual)"), sprintf("%d", length(cand)))))
-                        for (i in seq_along(rows))
-                            tbl$addRow(rowKey = i, values = list(what = rows[[i]][1], value = rows[[i]][2]))
-                        tbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
+                        tbl$addRow(rowKey = 1, values = list(
+                            n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
+                            rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
+                        ltbl$addRow(rowKey = 1, values = list(
+                            rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
+                            pairs = sum(!is.na(res)), flagged = sum(res >= cut, na.rm = TRUE),
+                            candidates = length(cand)))
+                        ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
                                                     sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
                                                     format(cut)), init = FALSE)
                         ord <- order(res, decreasing = TRUE, na.last = NA)
@@ -647,6 +658,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             same = !is.na(same) & same, rho = if (!is.null(mt)) mt$rho, p = if (!is.null(mt)) mt$p,
                             cand = cand, cut = cut))
                         out$fit <- fit$fit
+                        out$warnings <- fit$warnings
                         out$candidates <- vapply(cand, pair_label, "")
                     }
                 }
@@ -675,6 +687,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                 size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
                         tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
                         out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
+                        out$warnings <- c(out$warnings, attr(d, "warnings"))
                     }
                 }
             }
@@ -733,7 +746,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
             tbl$addRow(rowKey = 1, values = list(
                 within = wb$within, between = wb$between, difference = wb$difference,
-                p = wb$p, pairs = sprintf("%d / %d", wb$n_within, wb$n_between)))
+                p = wb$p, nWithin = wb$n_within, nBetween = wb$n_between))
             tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
             invisible(wb)
         },
@@ -772,7 +785,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             n <- length(state$labels)
             df <- expand.grid(row = seq_len(n), col = seq_len(n))
             df$sim <- as.vector(state$S[cbind(df$row, df$col)])
-            pal <- .is_global_palette(1)
+            pal <- .is_global_palette(1, theme)
             # The continuous fill scale goes after `+ ggtheme`: ggtheme carries its
             # own discrete fill scale and the one added last wins (CODE_STYLE.md
             # section 18).
@@ -804,7 +817,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                   if (is.null(state$reference)) "factor" else state$reference)
             if (is.null(lay))
                 return(FALSE)
-            pal <- .is_global_palette(1)
+            pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
             hi <- .is_edge_colour(po$ecol, pal)
             lay$arcs <- lay$arcs[lay$arcs$sim >= po$emin, , drop = FALSE]
@@ -920,7 +933,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                   state$loadings, state$fcor, state$second, state$cut)
             if (is.null(lay))
                 return(FALSE)
-            pal <- .is_global_palette(1)
+            pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
             hi <- .is_edge_colour(po$ecol, pal)
             lab <- function(v) formatC(v, format = "f", digits = po$digits)
@@ -1027,7 +1040,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 named <- seq_len(nrow(df)) %in% order(df$res, decreasing = TRUE)[seq_len(min(3, nrow(df)))]
             use_types <- any(df$same) && !all(df$same)
             df$type <- if (use_types) ifelse(df$same, .("Same factor"), .("Different factors")) else .("Pairs")
-            cols <- .is_global_palette(2)
+            cols <- .is_global_palette(2, theme, type = "color")
             po <- .is_plot_opts(self$options)
             sub <- if (!is.null(state$rho))
                 sprintf(.("Spearman %.2f, permutation p %s"), state$rho, sub("^= ", "", .is_fmt_p(state$p))) else NULL
@@ -1062,7 +1075,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nrow(df) < 3)
                 return(FALSE)
             sub <- if (!is.na(state$rho)) sprintf(.("Spearman %.2f"), state$rho) else NULL
-            pal <- .is_global_palette(1)
+            pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
             g <- ggplot2::ggplot(df, ggplot2::aes(x = v1, y = v2)) +
                 .is_trend(po$trend) +
@@ -1090,8 +1103,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 return(FALSE)
             lay$edges <- lay$edges[lay$edges$sim >= po$emin, , drop = FALSE]
             groups <- unique(lay$nodes$group)
-            cols <- stats::setNames(ggplot2::alpha(.is_global_palette(length(groups)), po$alpha), groups)
-            pal <- .is_global_palette(1)
+            cols <- stats::setNames(ggplot2::alpha(.is_global_palette(length(groups), theme), po$alpha), groups)
+            pal <- .is_global_palette(1, theme, type = "color")
             hi <- .is_edge_colour(po$ecol, pal)
             lims <- if (nrow(lay$edges) > 0) range(lay$edges$sim) else c(0, 1)
             if (diff(lims) < 1e-9) lims <- lims + c(-0.01, 0.01)

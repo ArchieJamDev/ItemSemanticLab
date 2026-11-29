@@ -96,18 +96,28 @@
         model <- paste0(model, "\nG =~ ", paste0("F", seq_along(fac), collapse = " + "))
     for (nm in names(d))
         d[[nm]] <- if (ordinal) ordered(d[[nm]]) else as.numeric(d[[nm]])
+    warns <- character()
     fit <- withCallingHandlers(
         tryCatch(
             if (ordinal) lavaan::cfa(model, data = d, ordered = names(d), estimator = "WLSMV", std.lv = TRUE)
             else lavaan::cfa(model, data = d, estimator = "MLR", std.lv = TRUE),
             error = function(e) stop(paste("The factor model could not be fitted:", conditionMessage(e)), call. = FALSE)),
-        warning = function(w) invokeRestart("muffleWarning"))
+        warning = function(w) {
+            warns <<- c(warns, conditionMessage(w))
+            invokeRestart("muffleWarning")
+        })
     if (!isTRUE(lavaan::lavInspect(fit, "converged")))
         stop("The factor model did not converge.", call. = FALSE)
-    res <- lavaan::lavResiduals(fit, type = "cor.bentler", summary = FALSE)$cov
+    # Every call that works on the fitted model can warn: all the warnings are kept.
+    # ES: Toda llamada que trabaja con el modelo ajustado puede avisar: se conservan todos.
+    collect <- function(expr) withCallingHandlers(expr, warning = function(w) {
+        warns <<- c(warns, conditionMessage(w))
+        invokeRestart("muffleWarning")
+    })
+    res <- collect(lavaan::lavResiduals(fit, type = "cor.bentler", summary = FALSE)$cov)
     R <- matrix(NA_real_, k, k, dimnames = list(labels, labels))
     R[use, use] <- as.matrix(res)[names(d), names(d)]
-    fm <- lavaan::fitMeasures(fit)
+    fm <- collect(lavaan::fitMeasures(fit))
     pick <- function(base) {
         for (suffix in c(".scaled", ".robust", ""))
             if (paste0(base, suffix) %in% names(fm))
@@ -118,7 +128,7 @@
     # between the factors (or loadings of the second-order factor).
     # ES: La solución estandarizada, para el diagrama de trayectorias: cargas de los
     # ítems, correlaciones entre factores (o cargas del factor de segundo orden).
-    std <- tryCatch(lavaan::standardizedSolution(fit), error = function(e) NULL)
+    std <- tryCatch(collect(lavaan::standardizedSolution(fit)), error = function(e) NULL)
     loadings <- fcor <- second_o <- NULL
     if (!is.null(std)) {
         fn <- paste0("F", seq_along(fac))
@@ -137,7 +147,8 @@
     }
     list(R = R,
          fit = c(cfi = pick("cfi"), tli = pick("tli"), rmsea = pick("rmsea"), srmr = unname(fm[["srmr"]])),
-         n = nrow(d), factors = length(fac), loadings = loadings, fcor = fcor, second = second_o)
+         n = nrow(d), factors = length(fac), loadings = loadings, fcor = fcor, second = second_o,
+         warnings = unique(warns))
 }
 
 # -----------------------------------------------------------------------------
@@ -199,6 +210,7 @@
     out <- data.frame(item = labels, chi2 = NA_real_, df = NA_real_, p = NA_real_,
                       p_holm = NA_real_, delta_r2 = NA_real_, size = NA_character_,
                       stringsAsFactors = FALSE)
+    warns <- character()
     nagelkerke <- function(ll0, ll1, n) {
         cs <- 1 - exp((2 / n) * (ll0 - ll1))
         cs / (1 - exp((2 / n) * ll0))
@@ -208,7 +220,11 @@
         rest <- rowSums(d[, -i, drop = FALSE])
         m <- data.frame(y = y, t = as.numeric(scale(rest)), g = g)
         r <- tryCatch({
-            fit <- function(f) suppressWarnings(MASS::polr(f, data = m, Hess = FALSE, method = "logistic"))
+            fit <- function(f) withCallingHandlers(MASS::polr(f, data = m, Hess = FALSE, method = "logistic"),
+                                                  warning = function(w) {
+                                                      warns <<- c(warns, conditionMessage(w))
+                                                      invokeRestart("muffleWarning")
+                                                  })
             f1 <- fit(y ~ t); f3 <- fit(y ~ t * g)
             n <- nrow(m)
             ll <- function(f) as.numeric(-0.5 * f$deviance)
@@ -226,5 +242,6 @@
         }
     }
     out$p_holm <- stats::p.adjust(out$p, method = "holm")
+    attr(out, "warnings") <- unique(warns)
     out
 }

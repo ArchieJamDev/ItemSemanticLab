@@ -1,0 +1,158 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab.
+#
+# ItemSemanticLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ItemSemanticLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ItemSemanticLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# The reproducibility record shown at the end of the analysis: software versions,
+# date, seeds and the equivalent R code, so that a result can be reproduced outside
+# jamovi with direct edgemodelr and lavaan calls and a student can see what the menu
+# does (CODE_STYLE.md, reproducibility).
+#
+# ES: El registro de reproducibilidad al final del análisis: versiones del software,
+# fecha, semillas y el código R equivalente, para reproducir un resultado fuera de
+# jamovi con llamadas directas a edgemodelr y lavaan y para que un estudiante vea qué
+# hace el menú.
+# -----------------------------------------------------------------------------
+
+# One R character vector, written as code.
+# ES: Un vector de texto de R, escrito como código.
+.is_r_chr <- function(x, names = NULL) {
+    q <- encodeString(as.character(x), quote = "\"")
+    if (!is.null(names))
+        q <- paste0(ifelse(make.names(names) == names, names, encodeString(names, quote = "\"")), " = ", q)
+    paste0("c(", paste(q, collapse = ", "), ")")
+}
+
+# -----------------------------------------------------------------------------
+# .is_repro_code()
+#
+# Input: labels, texts, factor (factor of each item, NA = none), prefix, models
+#   (list of list(path, prefix) for the main and, if any, the second model),
+#   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
+#   showResiduals, showDif, groupVar).
+# Output: the lines of R code that repeat the calculations of the run.
+#
+# ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
+# -----------------------------------------------------------------------------
+.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt) {
+    code <- c(
+        "library(edgemodelr)",
+        "",
+        "# One text for each item, in the order of the factor boxes.",
+        paste0("texts <- ", .is_r_chr(texts, labels)),
+        "",
+        "# Cosine similarity of the texts with a model (the rows are unit vectors).",
+        "similarity <- function(model_file, prefix) {",
+        "    ctx <- edge_load_model(model_file, embeddings = TRUE)",
+        "    E <- do.call(rbind, lapply(texts, function(x)",
+        "        as.numeric(edge_embeddings(ctx, paste0(prefix, x), normalize = TRUE))))",
+        "    edge_free_model(ctx)",
+        "    E <- E / sqrt(rowSums(E^2))",
+        "    E %*% t(E)",
+        "}",
+        paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
+               encodeString(models[[1]]$prefix, quote = "\""), ")"),
+        "dimnames(S) <- list(names(texts), names(texts))")
+    if (length(models) > 1)
+        code <- c(code,
+                  paste0("S2 <- similarity(", encodeString(models[[2]]$path, quote = "\""), ", ",
+                         encodeString(models[[2]]$prefix, quote = "\""), ")"),
+                  "# Agreement between the two models: Spearman correlation of the pairs",
+                  "cor(S[lower.tri(S)], S2[lower.tri(S2)], method = \"spearman\")")
+    code <- c(code, "",
+              if (!is.na(cutoff)) c(paste0("# Pairs at or above the cutoff (", format(cutoff), ")"),
+                                    paste0("which(lower.tri(S) & S >= ", format(cutoff), ", arr.ind = TRUE)")))
+    has_factors <- any(!is.na(factor)) && length(unique(stats::na.omit(factor))) >= 2
+    if (has_factors)
+        code <- c(code, "",
+                  "# Pairs inside the same factor against pairs from different factors (permutation test)",
+                  paste0("group <- ", .is_r_chr(factor, labels)),
+                  "same <- outer(group, group, \"==\")[lower.tri(S)]",
+                  "sims <- S[lower.tri(S)]",
+                  "observed <- mean(sims[same]) - mean(sims[!same])",
+                  paste0("set.seed(", as.integer(seed), ")"),
+                  "perm <- replicate(2000, {",
+                  "    g <- sample(group)",
+                  "    s <- outer(g, g, \"==\")[lower.tri(S)]",
+                  "    mean(sims[s]) - mean(sims[!s])",
+                  "})",
+                  "p <- (1 + sum(abs(perm) >= abs(observed))) / (length(perm) + 1)")
+    fitted <- any(!is.na(factor)) && (isTRUE(opt$showResiduals) || isTRUE(opt$showFittedDiagram) ||
+                                       isTRUE(opt$showSimResidual))
+    if (fitted) {
+        fac <- unique(stats::na.omit(factor))
+        model <- vapply(seq_along(fac), function(j)
+            paste0("F", j, " =~ ", paste(labels[which(factor == fac[j])], collapse = " + ")), "")
+        ordinal <- identical(opt$itemScale, "ordinal")
+        code <- c(code, "",
+                  "# Factor model with lavaan (one factor for each box) and its residual correlations",
+                  "library(lavaan)",
+                  paste0("# data: the data set, with the columns ", paste(labels, collapse = ", ")),
+                  paste0("items <- ", .is_r_chr(labels)),
+                  "d <- na.omit(data[, items])",
+                  paste0("model <- ", encodeString(paste(model, collapse = "\n"), quote = "\"")),
+                  if (ordinal)
+                      "fit <- cfa(model, data = d, ordered = items, estimator = \"WLSMV\", std.lv = TRUE)"
+                  else "fit <- cfa(model, data = d, estimator = \"MLR\", std.lv = TRUE)",
+                  "R <- lavResiduals(fit, type = \"cor.bentler\", summary = FALSE)$cov",
+                  "# Association between the similarity and the residual correlations (Mantel test)",
+                  "rho <- cor(S[lower.tri(S)], R[lower.tri(R)], method = \"spearman\")",
+                  paste0("set.seed(", as.integer(seed), ")"),
+                  "perm <- replicate(2000, {",
+                  "    k <- sample(nrow(S))",
+                  "    cor(S[lower.tri(S)], R[k, k][lower.tri(R)], method = \"spearman\")",
+                  "})",
+                  "p <- (1 + sum(perm >= rho)) / (length(perm) + 1)",
+                  paste0("# Residual correlations at or above ", format(opt$residualCut), ":"),
+                  paste0("which(lower.tri(R) & R >= ", format(opt$residualCut), ", arr.ind = TRUE)"))
+    }
+    if (isTRUE(opt$showDif) && !is.null(opt$groupVar) && nzchar(opt$groupVar) && any(!is.na(factor)))
+        code <- c(code, "",
+                  "# Differential item functioning by ordinal logistic regression (matching on the rest score)",
+                  paste0("g <- factor(data[[", encodeString(opt$groupVar, quote = "\""), "]])"),
+                  "dif <- t(sapply(items, function(i) {",
+                  "    m <- data.frame(y = ordered(data[[i]]), t = as.numeric(scale(rowSums(data[, setdiff(items, i)]))), g = g)",
+                  "    f1 <- MASS::polr(y ~ t, data = m)",
+                  "    f3 <- MASS::polr(y ~ t * g, data = m)",
+                  "    chi2 <- f1$deviance - f3$deviance",
+                  "    df <- length(coef(f3)) - length(coef(f1))",
+                  "    c(chi2 = chi2, df = df, p = pchisq(chi2, df, lower.tail = FALSE))",
+                  "}))",
+                  "p.adjust(dif[, \"p\"], method = \"holm\")")
+    code
+}
+
+# The Html block (versions, date, seeds) that goes above the code.
+# ES: El bloque Html (versiones, fecha, semillas) que va sobre el código.
+.is_repro_block <- function(lang, seeds = character(0)) {
+    . <- lang$tr
+    version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+    info <- c(sprintf(.("ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s."),
+                      version("ItemSemanticLab"), version("edgemodelr"), version("lavaan"),
+                      R.version.string, format(Sys.Date())),
+              seeds,
+              .("Equivalent R code (the calculations of this run with direct calls to edgemodelr and lavaan, with its current options):"))
+    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
+    .is_html_block(.("Reproducibility"),
+                   paste0("<p style=\"", p_style, "\">", .is_html_escape(info), "</p>"), raw = TRUE)
+}

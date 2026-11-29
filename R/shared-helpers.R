@@ -655,11 +655,35 @@
 
 # -----------------------------------------------------------------------------
 # .is_global_palette()
-# Colours from jamovi's own palette, so plots match every other module.
+# Colours from the palette the user chose in jamovi's settings (the `theme` that every
+# render function receives carries it), so plots match every other module.
 # ES: Colores de la paleta propia de jamovi, para que los gráficos coincidan
 # con los de los demás módulos.
 # -----------------------------------------------------------------------------
-.is_global_palette <- function(n = 1, pal = "jmv") {
-    tryCatch(jmvcore::colorPalette(n, pal, "fill"),
-             error = function(e) grDevices::hcl.colors(n))
+.is_global_palette <- function(n = 1, theme = NULL, options = NULL, type = "fill") {
+    pal <- if (is.list(theme) && !is.null(theme$palette)) theme$palette
+           else tryCatch(options$palette, error = function(e) NULL)
+    if (is.null(pal) || length(pal) != 1 || is.na(pal) || !nzchar(pal))
+        pal <- "jmv"
+    tryCatch(jmvcore::colorPalette(n, pal, type), error = function(e) grDevices::hcl.colors(n))
+}
+
+# -----------------------------------------------------------------------------
+# .is_insert_notices()
+#
+# Input: results - the results group; options - self$options; messages - the
+#   warnings of the packages in this run.
+# Output: one jmvcore Notice of type WARNING for each message, at the top of the
+#   results, where jamovi shows warnings in every analysis.
+#
+# ES: Salida: un Notice de jmvcore de tipo WARNING por mensaje, arriba de los
+# resultados, donde jamovi muestra las advertencias en todos los análisis.
+# -----------------------------------------------------------------------------
+.is_insert_notices <- function(results, options, messages) {
+    messages <- unique(trimws(gsub("[\r\n]+", " ", as.character(messages))))
+    messages <- utils::head(messages[nzchar(messages)], 10)
+    for (k in rev(seq_along(messages)))
+        results$insert(1, jmvcore::Notice$new(options, name = paste0(".islNote", k),
+                                              type = jmvcore::NoticeType$WARNING, content = messages[k]))
+    invisible(NULL)
 }
