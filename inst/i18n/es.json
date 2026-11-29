@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "\"Activate calculations\" is only needed to run the model, which takes time: press it the first time and every time you change the item texts or the model. Every other option (cutoff, guides, psychometric link, grouping variable...) updates the results by itself, without the model running again, and a saved file shows its results when you reopen it.": [
+                "«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: púlsalo la primera vez y cada vez que cambies los textos de los ítems o el modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, variable de agrupación...) actualizan los resultados por sí solas, sin volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al reabrirlo."
+            ],
             "(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.": [
                 "(jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
             ],
@@ -865,6 +868,9 @@
             ],
             "What the answers add. The residual correlations of a factor model show where the answers of the respondents are related beyond what the factors explain (local dependence), and the differential item functioning shows the items that work differently between groups. Both are computed from your data, so unlike the similarity they do describe the answers. Compare them with the pairs and groups above: pairs that are similar in wording and have a high residual correlation deserve a first look.": [
                 "Qué aportan las respuestas. Las correlaciones residuales de un modelo factorial muestran dónde las respuestas de los participantes se relacionan más allá de lo que explican los factores (dependencia local), y el funcionamiento diferencial de los ítems muestra los ítems que funcionan distinto entre grupos. Ambos se calculan con tus datos, así que, a diferencia de la similitud, sí describen las respuestas. Compáralos con los pares y grupos anteriores: los pares con redacción similar y correlación residual alta merecen una primera mirada."
+            ],
+            "What the button does.": [
+                "Qué hace el botón."
             ],
             "What the literature shows: in survey data, the semantic overlap of items predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item texts can be factor analysed or used to detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025; see references).": [
                 "Lo que muestra la literatura: en datos de encuestas, el solapamiento semántico de los ítems predice qué tan fuerte se correlacionan sus respuestas (Arnulf et al., 2014; Gefen y Larsen, 2017; Hommel y Arslan, 2024; ver referencias), y las incrustaciones de los textos de ítems pueden analizarse factorialmente o usarse para detectar solapamiento entre escalas (Guenole et al., 2024; Wulff y Mata, 2025; ver referencias)."

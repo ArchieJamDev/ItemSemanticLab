@@ -9,9 +9,20 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"\"Activate calculations\" is only needed to run the model, which takes time: "
+"press it the first time and every time you change the item texts or the "
+"model. Every other option (cutoff, guides, psychometric link, grouping "
+"variable...) updates the results by itself, without the model running again, "
+"and a saved file shows its results when you reopen it."
+msgstr "«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: púlsalo la primera vez y cada vez que cambies los textos de los ítems o el modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, variable de agrupación...) actualizan los resultados por sí solas, sin volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al reabrirlo."
+
+#: R/texts.R
+msgid ""
 "(jamovi cloud or hosted versions): it needs the desktop version of jamovi, "
 "because the model is downloaded and run on the same computer."
-msgstr "(jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
+msgstr ""
+"(jamovi en la nube o versiones alojadas): necesita la versión de escritorio "
+"de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
 
 #: R/semsim.b.R
 msgid "(none)"
@@ -1297,7 +1308,10 @@ msgid ""
 "The calculation time depends on the size of the model and on the "
 "characteristics of your computer (processor and memory). The module "
 "calculates with the processor, without a graphics card."
-msgstr "El tiempo de cálculo depende del tamaño del modelo y de las características de tu computadora (procesador y memoria). El módulo calcula con el procesador, sin tarjeta gráfica."
+msgstr ""
+"El tiempo de cálculo depende del tamaño del modelo y de las características "
+"de tu computadora (procesador y memoria). El módulo calcula con el "
+"procesador, sin tarjeta gráfica."
 
 #: R/semsim.b.R
 msgid "The comparison model %s is not available: %s"
@@ -1357,7 +1371,9 @@ msgstr "No se pudieron leer los datos de los ítems."
 msgid ""
 "The download time depends on the size of the model (from about 126 MB to 605 "
 "MB) and on your connection."
-msgstr "El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 MB) y de tu conexión."
+msgstr ""
+"El tiempo de descarga depende del tamaño del modelo (de unos 126 MB a 605 "
+"MB) y de tu conexión."
 
 #: R/texts.R
 msgid "The downloaded file could not be renamed."
@@ -1464,7 +1480,11 @@ msgid ""
 "The model you choose is downloaded once to a folder of your computer (shown "
 "below) and is used offline afterwards. The texts of your items never leave "
 "your computer, and no account or API key is needed."
-msgstr "El modelo que elijas se descarga una sola vez a una carpeta de tu computadora (se muestra abajo) y después se usa sin conexión. Los textos de tus ítems nunca salen de tu computadora, y no se necesita cuenta ni clave de API."
+msgstr ""
+"El modelo que elijas se descarga una sola vez a una carpeta de tu "
+"computadora (se muestra abajo) y después se usa sin conexión. Los textos de "
+"tus ítems nunca salen de tu computadora, y no se necesita cuenta ni clave de "
+"API."
 
 #: R/texts.R
 msgid "The models run on your own computer."
@@ -1610,7 +1630,10 @@ msgid ""
 "To continue: choose the model, tick \"Allow downloading the model\", wait "
 "until the status says \"In cache\", put the item texts in \"Data\" and press "
 "\"Activate calculations\"."
-msgstr "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
+msgstr ""
+"Para continuar: elige el modelo, marca «Permitir descargar el modelo», "
+"espera a que el estado diga «En caché», pon los textos de los ítems en "
+"«Datos» y pulsa «Activar cálculos»."
 
 #: R/texts.R
 msgid "To download again, also tick \"Allow downloading the model\"."
@@ -1743,6 +1766,10 @@ msgstr ""
 "diferencia de la similitud, sí describen las respuestas. Compáralos con los "
 "pares y grupos anteriores: los pares con redacción similar y correlación "
 "residual alta merecen una primera mirada."
+
+#: R/texts.R
+msgid "What the button does."
+msgstr "Qué hace el botón."
 
 #: R/texts.R
 msgid ""
@@ -2080,7 +2107,9 @@ msgstr "Sí"
 msgid ""
 "You need free disk space for the model. To free it, delete the model file in "
 "the folder shown in the status table."
-msgstr "Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el archivo del modelo en la carpeta que se muestra en la tabla de estado."
+msgstr ""
+"Necesitas espacio libre en disco para el modelo. Para liberarlo, borra el "
+"archivo del modelo en la carpeta que se muestra en la tabla de estado."
 
 #: R/texts.R
 msgid ""

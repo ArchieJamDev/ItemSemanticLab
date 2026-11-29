@@ -67,6 +67,8 @@
                   .("(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer."))), "\n",
         "</ul>\n<p>",
         .("To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\"."),
+        "</p>\n<p><b>", .("What the button does."), "</b> ",
+        .("\"Activate calculations\" is only needed to run the model, which takes time: press it the first time and every time you change the item texts or the model. Every other option (cutoff, guides, psychometric link, grouping variable...) updates the results by itself, without the model running again, and a saved file shows its results when you reopen it."),
         "</p>\n")
 }
 
