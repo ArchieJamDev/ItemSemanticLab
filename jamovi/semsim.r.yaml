@@ -323,13 +323,13 @@ items:
     - name: guideCompare
       title: How to read the comparison between models
       type: Html
-      visible: (showGuides && !(compareModel:none))
+      visible: (showGuides && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
 
     - name: modelCompare
       title: Agreement between the two models
       type: Table
       rows: 0
-      visible: (!(compareModel:none))
+      visible: (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)
       refs:
         - reimers_2019
         - ethayarajh_2019
@@ -357,7 +357,7 @@ items:
       title: Agreement between the two models, item by item
       type: Table
       rows: 0
-      visible: (!(compareModel:none))
+      visible: (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)
       clearWith:
         - model
         - compareModel
@@ -620,7 +620,7 @@ items:
     - name: guideModelScatter
       title: How to read the plot of one model against the other
       type: Html
-      visible: (showGuides && showModelScatter && !(compareModel:none))
+      visible: (showGuides && showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
 
     - name: modelScatter
       title: One model against the other
@@ -628,7 +628,7 @@ items:
       width: 560
       height: 460
       renderFun: .modelscatter
-      visible: (showModelScatter && !(compareModel:none))
+      visible: (showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
       clearWith:
         - model
         - compareModel
@@ -716,6 +716,7 @@ items:
         - factors
         - itemsText
         - sfaFactors
+        - sfaCenter
       columns:
         - name: nfactors
           title: Semantic factors
@@ -747,6 +748,7 @@ items:
         - factors
         - itemsText
         - sfaFactors
+        - sfaCenter
       columns:
         - name: k
           title: Component
@@ -769,6 +771,7 @@ items:
         - factors
         - itemsText
         - sfaFactors
+        - sfaCenter
       columns:
         - name: item
           title: Item
@@ -799,6 +802,7 @@ items:
         - factors
         - itemsText
         - sfaFactors
+        - sfaCenter
       columns:
         - name: factor
           title: Your factor
@@ -945,7 +949,7 @@ items:
 
     - name: reproducibilityCode
       title: Equivalent R code
-      type: Preformatted
+      type: Html
       visible: (showRepro)
 
     - name: info

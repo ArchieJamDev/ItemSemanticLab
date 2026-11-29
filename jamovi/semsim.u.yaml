@@ -147,12 +147,6 @@ children:
         children:
           - type: ActionButton
             name: run
-  - type: LayoutBox
-    margin: large
-    children:
-      - type: TextBox
-        name: customPath
-        format: string
   - type: CollapseBox
     label: Psychometric Link
     collapsed: true
@@ -190,6 +184,9 @@ children:
           - type: TextBox
             name: sfaFactors
             format: number
+            enable: (showSfa)
+          - type: CheckBox
+            name: sfaCenter
             enable: (showSfa)
   - type: CollapseBox
     label: Plot Options

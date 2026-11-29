@@ -827,6 +827,9 @@
             "More than 100 languages.": [
                 "Más de 100 idiomas."
             ],
+            "Most of the variance of a cosine matrix is usually in one general factor, because all the items of a scale speak about the same topic, and then the analysis separates little. The option \"Remove what all the texts share\" centers the matrix on the mean item, which takes out that common part so that the differences between groups of items show; in our tests it helped with some models and not with others, so compare both ways.": [
+                "La mayor parte de la varianza de una matriz de cosenos suele estar en un factor general, porque todos los ítems de una escala hablan del mismo tema, y entonces el análisis separa poco. La opción «Quitar lo que comparten todos los textos» centra la matriz sobre el ítem medio, lo que saca esa parte común para que se vean las diferencias entre grupos de ítems; en nuestras pruebas ayudó con algunos modelos y con otros no, así que compara las dos formas."
+            ],
             "Most similar item": [
                 "Ítem más parecido"
             ],
@@ -1079,6 +1082,9 @@
             "Red": [
                 "Rojo"
             ],
+            "Remove what all the texts share (center on the mean item)": [
+                "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
+            ],
             "Repeated identifiers were made unique.": [
                 "Los identificadores repetidos se hicieron únicos."
             ],
@@ -1289,6 +1295,9 @@
             "The correlation is not computable: it needs at least three pairs with different similarities.": [
                 "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
             ],
+            "The cosine matrix was centered on the mean item before the analysis, which removes what all the texts share; the eigenvalues and the loadings are those of the centered matrix.": [
+                "La matriz de cosenos se centró sobre el ítem medio antes del análisis, lo que quita lo que comparten todos los textos; los valores propios y las cargas son los de la matriz centrada."
+            ],
             "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s).": [
                 "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
             ],
@@ -1426,6 +1435,9 @@
             ],
             "The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions.": [
                 "Los resultados no son comparables con los de otro modelo: compáralos con un modelo de la lista antes de sacar conclusiones."
+            ],
+            "The rotation (oblimin) did not converge, so the factors may change slightly with the starting point; read the loadings with caution.": [
+                "La rotación (oblimin) no convergió, así que los factores pueden cambiar un poco según el punto de partida; lee las cargas con cuidado."
             ],
             "The seed starts the random generator of the permutation test of the comparison within and between factors, so that the same data and the same seed always give the same p value. The module restores the random state of jamovi afterwards.": [
                 "La semilla inicia el generador aleatorio de la prueba de permutación de la comparación dentro y entre factores, de modo que los mismos datos y la misma semilla dan siempre el mismo valor p. El módulo restaura después el estado aleatorio de jamovi."

@@ -19,6 +19,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showLink = TRUE,
             topN = 10,
             showSfa = FALSE,
+            sfaCenter = FALSE,
             sfaFactors = 0,
             maxMatrix = 30,
             cutoffType = "cosine",
@@ -82,6 +83,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..customPath <- jmvcore::OptionString$new(
                 "customPath",
                 customPath,
+                hidden=TRUE,
                 default="")
             private$..customPrefix <- jmvcore::OptionString$new(
                 "customPrefix",
@@ -150,6 +152,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showSfa <- jmvcore::OptionBool$new(
                 "showSfa",
                 showSfa,
+                default=FALSE)
+            private$..sfaCenter <- jmvcore::OptionBool$new(
+                "sfaCenter",
+                sfaCenter,
                 default=FALSE)
             private$..sfaFactors <- jmvcore::OptionInteger$new(
                 "sfaFactors",
@@ -399,6 +405,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
             self$.addOption(private$..showSfa)
+            self$.addOption(private$..sfaCenter)
             self$.addOption(private$..sfaFactors)
             self$.addOption(private$..maxMatrix)
             self$.addOption(private$..cutoffType)
@@ -456,6 +463,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
         showSfa = function() private$..showSfa$value,
+        sfaCenter = function() private$..sfaCenter$value,
         sfaFactors = function() private$..sfaFactors$value,
         maxMatrix = function() private$..maxMatrix$value,
         cutoffType = function() private$..cutoffType$value,
@@ -512,6 +520,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showLink = NA,
         ..topN = NA,
         ..showSfa = NA,
+        ..sfaCenter = NA,
         ..sfaFactors = NA,
         ..maxMatrix = NA,
         ..cutoffType = NA,
@@ -945,13 +954,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideCompare",
                 title="How to read the comparison between models",
-                visible="(showGuides && !(compareModel:none))"))
+                visible="(showGuides && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelCompare",
                 title="Agreement between the two models",
                 rows=0,
-                visible="(!(compareModel:none))",
+                visible="(compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)",
                 refs=list(
                     "reimers_2019",
                     "ethayarajh_2019"),
@@ -983,7 +992,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="compareItems",
                 title="Agreement between the two models, item by item",
                 rows=0,
-                visible="(!(compareModel:none))",
+                visible="(compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)",
                 clearWith=list(
                     "model",
                     "compareModel",
@@ -1273,7 +1282,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideModelScatter",
                 title="How to read the plot of one model against the other",
-                visible="(showGuides && showModelScatter && !(compareModel:none))"))
+                visible="(showGuides && showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="modelScatter",
@@ -1281,7 +1290,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=560,
                 height=460,
                 renderFun=".modelscatter",
-                visible="(showModelScatter && !(compareModel:none))",
+                visible="(showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))",
                 clearWith=list(
                     "model",
                     "compareModel",
@@ -1375,7 +1384,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "sfaFactors"),
+                    "sfaFactors",
+                    "sfaCenter"),
                 columns=list(
                     list(
                         `name`="nfactors", 
@@ -1412,7 +1422,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "sfaFactors"),
+                    "sfaFactors",
+                    "sfaCenter"),
                 columns=list(
                     list(
                         `name`="k", 
@@ -1437,7 +1448,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "sfaFactors"),
+                    "sfaFactors",
+                    "sfaCenter"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -1472,7 +1484,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "sfaFactors"),
+                    "sfaFactors",
+                    "sfaCenter"),
                 columns=list(
                     list(
                         `name`="factor", 
@@ -1618,7 +1631,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="reproducibility",
                 title="Reproducibility",
                 visible="(showRepro)"))
-            self$add(jmvcore::Preformatted$new(
+            self$add(jmvcore::Html$new(
                 options=options,
                 name="reproducibilityCode",
                 title="Equivalent R code",
@@ -1665,6 +1678,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showLink .
 #' @param topN .
 #' @param showSfa .
+#' @param sfaCenter .
 #' @param sfaFactors .
 #' @param maxMatrix .
 #' @param cutoffType .
@@ -1759,7 +1773,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
+#'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
@@ -1785,6 +1799,7 @@ semsim <- function(
     showLink = TRUE,
     topN = 10,
     showSfa = FALSE,
+    sfaCenter = FALSE,
     sfaFactors = 0,
     maxMatrix = 30,
     cutoffType = "cosine",
@@ -1853,6 +1868,7 @@ semsim <- function(
         showLink = showLink,
         topN = topN,
         showSfa = showSfa,
+        sfaCenter = sfaCenter,
         sfaFactors = sfaFactors,
         maxMatrix = maxMatrix,
         cutoffType = cutoffType,

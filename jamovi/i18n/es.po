@@ -1524,7 +1524,7 @@ msgid "Left"
 msgstr "Izquierda"
 
 #: semsim/options/showLegend.title
-#: semsim/ui[5][3][0].label
+#: semsim/ui[4][3][0].label
 msgid "Legend"
 msgstr "Leyenda"
 
@@ -1558,7 +1558,7 @@ msgstr "Licencia"
 msgid "Licence:"
 msgstr "Licencia:"
 
-#: semsim/ui[5][2][0].label
+#: semsim/ui[4][2][0].label
 msgid "Lines"
 msgstr "Líneas"
 
@@ -1679,6 +1679,16 @@ msgstr "Más de 100 idiomas"
 #: R/texts.R
 msgid "More than 100 languages."
 msgstr "Más de 100 idiomas."
+
+#: R/texts.R
+msgid ""
+"Most of the variance of a cosine matrix is usually in one general factor, "
+"because all the items of a scale speak about the same topic, and then the "
+"analysis separates little. The option \"Remove what all the texts share\" "
+"centers the matrix on the mean item, which takes out that common part so "
+"that the differences between groups of items show; in our tests it helped "
+"with some models and not with others, so compare both ways."
+msgstr "La mayor parte de la varianza de una matriz de cosenos suele estar en un factor general, porque todos los ítems de una escala hablan del mismo tema, y entonces el análisis separa poco. La opción «Quitar lo que comparten todos los textos» centra la matriz sobre el ítem medio, lo que saca esa parte común para que se vean las diferencias entre grupos de ítems; en nuestras pruebas ayudó con algunos modelos y con otros no, así que compara las dos formas."
 
 #: semsim/results/summary.columns.title
 msgid "Most similar item"
@@ -1859,7 +1869,7 @@ msgstr "Forma de los nodos (red)"
 msgid "Node size (network)"
 msgstr "Tamaño de los nodos (red)"
 
-#: semsim/ui[5][1][0].label
+#: semsim/ui[4][1][0].label
 msgid "Nodes, Points and Labels"
 msgstr "Nodos, Puntos y Etiquetas"
 
@@ -1923,7 +1933,14 @@ msgid ""
 "variable, whatever the order of the lines. A line without a name is linked "
 "by position, the first to the first variable of the factor boxes and so on. "
 "With no variables, each line is an item and its name is only a label."
-msgstr "Una línea por ítem. Empieza la línea con el nombre de la variable y dos puntos (A06: texto), o un punto, un paréntesis de cierre, un tabulador o un guion entre espacios (A06. texto, A06) texto): el texto queda unido a esa variable, sea cual sea el orden de las líneas. Una línea sin nombre se une por posición, la primera a la primera variable de las cajas de factores y así sucesivamente. Sin variables, cada línea es un ítem y su nombre es solo una etiqueta."
+msgstr ""
+"Una línea por ítem. Empieza la línea con el nombre de la variable y dos "
+"puntos (A06: texto), o un punto, un paréntesis de cierre, un tabulador o un "
+"guion entre espacios (A06. texto, A06) texto): el texto queda unido a esa "
+"variable, sea cual sea el orden de las líneas. Una línea sin nombre se une "
+"por posición, la primera a la primera variable de las cajas de factores y "
+"así sucesivamente. Sin variables, cada línea es un ítem y su nombre es solo "
+"una etiqueta."
 
 #: semsim/results/modelScatter.title
 msgid "One model against the other"
@@ -2058,7 +2075,7 @@ msgstr "Gráfico de un modelo frente al otro"
 msgid "Plot of the similarity against the residual correlation"
 msgstr "Gráfico de la similitud frente a la correlación residual"
 
-#: semsim/ui[5].label
+#: semsim/ui[4].label
 msgid "Plot Options"
 msgstr "Opciones de los gráficos"
 
@@ -2078,7 +2095,7 @@ msgstr "Puntos de incertidumbre"
 msgid "Prefix (empty = the model's)"
 msgstr "Prefijo (vacío = el del modelo)"
 
-#: semsim/ui[3].label
+#: semsim/ui[2].label
 msgid "Psychometric Link"
 msgstr "Vínculo Psicométrico"
 
@@ -2104,11 +2121,15 @@ msgstr "Longitud recomendada (tokens)"
 msgid "Red"
 msgstr "Rojo"
 
+#: semsim/options/sfaCenter.title
+msgid "Remove what all the texts share (center on the mean item)"
+msgstr "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
+
 #: R/semsim.b.R
 msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
-#: semsim/ui[6].label
+#: semsim/ui[5].label
 msgid "Report Content"
 msgstr "Contenido del Informe"
 
@@ -2190,7 +2211,7 @@ msgstr "Semilla: %s."
 msgid "Semantic factor analysis"
 msgstr "Análisis factorial semántico"
 
-#: semsim/ui[4].label
+#: semsim/ui[3].label
 #: semsim/results/sfaFit.title
 msgid "Semantic Factor Analysis"
 msgstr "Análisis factorial semántico"
@@ -2456,6 +2477,13 @@ msgid ""
 msgstr ""
 "La correlación no se puede calcular: necesita al menos tres pares con "
 "similitudes distintas."
+
+#: R/semsim.b.R
+msgid ""
+"The cosine matrix was centered on the mean item before the analysis, which "
+"removes what all the texts share; the eigenvalues and the loadings are those "
+"of the centered matrix."
+msgstr "La matriz de cosenos se centró sobre el ítem medio antes del análisis, lo que quita lo que comparten todos los textos; los valores propios y las cargas son los de la matriz centrada."
 
 #: R/texts.R
 msgid "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s)."
@@ -2821,6 +2849,12 @@ msgstr ""
 "Los resultados no son comparables con los de otro modelo: compáralos con un "
 "modelo de la lista antes de sacar conclusiones."
 
+#: R/semsim.b.R
+msgid ""
+"The rotation (oblimin) did not converge, so the factors may change slightly "
+"with the starting point; read the loadings with caution."
+msgstr "La rotación (oblimin) no convergió, así que los factores pueden cambiar un poco según el punto de partida; lee las cargas con cuidado."
+
 #: R/texts.R
 msgid ""
 "The seed starts the random generator of the permutation test of the "
@@ -2975,7 +3009,7 @@ msgstr "Este modelo aún no está alojado."
 msgid "This module cannot be used in the cloud"
 msgstr "Este módulo no se puede usar en la nube"
 
-#: semsim/ui[5][0][0].label
+#: semsim/ui[4][0][0].label
 msgid "Title and Layout"
 msgstr "Título y Disposición"
 

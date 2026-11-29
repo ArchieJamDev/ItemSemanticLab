@@ -64,6 +64,7 @@ options:
     # A model file that the user provides (a GGUF embedding model on the computer).
     # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF).
     - name: customPath
+      hidden: true
       title: Full path of your model file (.gguf)
       type: String
       default: ""
@@ -165,6 +166,12 @@ options:
     # Semantic factor analysis (exploratory factor analysis of the cosine matrix).
     - name: showSfa
       title: Semantic factor analysis
+      type: Bool
+      default: false
+
+    # Remove what all the texts share (the mean item) before the semantic factor analysis.
+    - name: sfaCenter
+      title: Remove what all the texts share (center on the mean item)
       type: Bool
       default: false
 

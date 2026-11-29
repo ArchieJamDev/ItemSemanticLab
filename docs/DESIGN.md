@@ -94,9 +94,14 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
   from 1 to 19 factors depending on the model and the reference).
 - With the small models of the list the recovery of a known structure was weak, so the
   section is presented as exploratory.
+- A cosine matrix has one general component that holds most of its variance (all the items of a scale
+  speak about the same topic). The option to center on the mean item removes it before the analysis; it
+  helped with some models and not with others, so it is off by default.
 
 ### Graphics
 - Colours come from jamovi's theme and palette; the plot data go through `image$state`.
+- The diagram of the fitted model grows with the number of items and alternates the height of the values
+  of its arrows when there are many.
 - The network and the diagram of the fitted model have no axes (their coordinates mean
   nothing); the scatter plots, the dendrogram and the heat map keep theirs.
 - A cap on the number of lines (30 by default) keeps the network readable.

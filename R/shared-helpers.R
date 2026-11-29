@@ -135,6 +135,23 @@
                              linetype = "dashed", linewidth = 0.6)
     else NULL
 }
+# .is_code_html(): R code as html that keeps its lines and its indentation also in the PDF export of the
+# results, which ignores the line breaks of a preformatted block: every line ends in <br> and the
+# leading spaces are non-breaking spaces. Copying it from jamovi gives the code back, line by line.
+# ES: .is_code_html(): código R como html que conserva sus líneas y su sangría también en la exportación
+# a PDF de los resultados, que ignora los saltos de línea de un bloque preformateado: cada línea termina
+# en <br> y los espacios iniciales son espacios duros. Al copiarlo desde jamovi se recupera el código,
+# línea por línea.
+.is_code_html <- function(code) {
+    lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
+    lines <- vapply(lines, function(l) {
+        lead <- nchar(sub("^( *).*$", "\\1", l))
+        paste0(strrep("&nbsp;", lead), .is_html_escape(substring(l, lead + 1)))
+    }, "")
+    paste0("<div style=\"font-family: Consolas, 'Courier New', monospace; font-size: 90%;\">",
+           paste(lines, collapse = "<br>\n"), "</div>")
+}
+
 # .is_permute(): the draws of a permutation test, in the same order as replicate() would
 # give them (so the results do not change), calling `checkpoint` every `chunk` draws so that
 # jamovi can stop an out-of-date run. .is_keep_restart(): jamovi's checkpoint stops a run with

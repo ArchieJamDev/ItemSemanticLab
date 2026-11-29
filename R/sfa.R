@@ -56,19 +56,50 @@
     match
 }
 
+# .is_center_cosine(S): the cosine matrix centered on the mean item and put on the scale of a
+# correlation (NULL when an item is the mean item itself, which cannot be scaled).
+# ES: La matriz de cosenos centrada sobre el ítem medio y puesta en la escala de una correlación
+# (NULL si un ítem es el propio ítem medio, que no se puede escalar).
+.is_center_cosine <- function(S) {
+    n <- nrow(S)
+    H <- diag(n) - matrix(1 / n, n, n)
+    Sc <- H %*% S %*% H
+    d <- diag(Sc)
+    if (!all(d > 1e-10))
+        return(NULL)
+    out <- Sc / sqrt(outer(d, d))
+    out <- (out + t(out)) / 2
+    dimnames(out) <- dimnames(S)
+    out
+}
+
 # .is_sfa(S, factor, nfactors)
 #   S         cosine matrix between the items (named by item).
 #   factor    the factor each item belongs to in the user's model (NA if none).
 #   nfactors  number of semantic factors to extract.
 # Returns NULL when the analysis cannot be computed, with the reason in "reason".
 # ES: Devuelve NULL si el análisis no se puede calcular, con el motivo en "reason".
-.is_sfa <- function(S, factor, nfactors) {
+.is_sfa <- function(S, factor, nfactors, center = FALSE) {
     n <- nrow(S)
+    centered <- FALSE
     nfactors <- as.integer(nfactors)
     if (n < 4)
         return(structure(list(), reason = "few_items"))
     if (nfactors < 1 || nfactors > floor(n / 2))
         return(structure(list(), reason = "nfactors"))
+    # Centering on the mean item removes what all the texts share (the first component of an
+    # embedding matrix is a general "all of them are about the same topic" factor). It is the
+    # Gram matrix of the embeddings minus their mean vector, put on the scale of a correlation.
+    # ES: Centrar sobre el ítem medio quita lo que comparten todos los textos (el primer componente de
+    # una matriz de incrustaciones es un factor general de «todos hablan del mismo tema»). Es la matriz
+    # de Gram de las incrustaciones menos su vector medio, puesta en la escala de una correlación.
+    if (isTRUE(center)) {
+        Sc <- .is_center_cosine(S)
+        if (!is.null(Sc)) {
+            S <- Sc
+            centered <- TRUE
+        }
+    }
     warns <- character()
     fit <- withCallingHandlers(
         tryCatch(psych::fa(S, nfactors = nfactors, n.obs = NA, rotate = if (nfactors > 1) "oblimin" else "none",
@@ -98,8 +129,10 @@
     if (length(ufac) >= 2 && sum(have) >= 4) {
         target <- vapply(ufac, function(f) as.numeric(factor == f & have), numeric(n))
         colnames(target) <- ufac
-        congr <- psych::factor.congruence(L, target)           # semantic factors x user factors
-        congr <- t(congr)                                       # user factors x semantic factors
+        # Tucker's congruence at full precision (psych::factor.congruence() rounds to two decimals).
+        # ES: Congruencia de Tucker con toda la precisión (psych::factor.congruence() redondea a dos decimales).
+        congr <- t(crossprod(L, target) / sqrt(outer(colSums(L^2), colSums(target^2))))   # user factors x semantic factors
+        dimnames(congr) <- list(colnames(target), colnames(L))
         match <- .is_match_factors(congr)
         expected <- colnames(L)[match[factor]]
         if (!anyNA(match))
@@ -113,5 +146,5 @@
     list(loadings = L, phi = phi, assigned = assigned, top = top,
          eigen = ev, rmsr = fit$rms, varexp = sum(fit$Vaccounted["Proportion Var", ]), kmo = kmo,
          congruence = congr, match = match, agree = agree,
-         nfactors = ncol(L), warnings = unique(warns))
+         nfactors = ncol(L), centered = centered, warnings = unique(warns))
 }

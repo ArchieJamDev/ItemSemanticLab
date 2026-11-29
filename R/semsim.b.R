@@ -611,7 +611,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          rho = psy$link$rho, p = psy$link$p),
                 dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
             self$results$reproducibility$setContent(paste0(.is_repro_block(lang, seeds), .is_method_block(lang, method)))
-            self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
+            self$results$reproducibilityCode$setContent(.is_code_html(code))
         },
 
         # Agreement between the two models: a short table and one row per item.
@@ -733,6 +733,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                 candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
                         out$link <- mt
                         out$cut <- cut
+                        # The diagram needs room for one box for each item: its width grows with them.
+                        # ES: El diagrama necesita sitio para una caja por ítem: su ancho crece con ellos.
+                        self$results$cfaDiagram$setSize(max(760, 36 * sum(!is.na(factor)) + 120), 540)
                         self$results$cfaDiagram$setState(list(
                             S = S, labels = labels, factor = factor, R = fit_diag$R, cut = cut,
                             loadings = fit_diag$loadings, fcor = fit_diag$fcor, second = fit_diag$second))
@@ -849,7 +852,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 reason <- .("Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.")
             } else {
                 Sn <- S; dimnames(Sn) <- list(labels, labels)
-                sfa <- .is_sfa(Sn, factor, k)
+                sfa <- .is_sfa(Sn, factor, k, center = isTRUE(self$options$sfaCenter))
                 if (is.null(sfa$loadings))
                     reason <- switch(attr(sfa, "reason"),
                         few_items = .("At least four items are needed for a factor analysis."),
@@ -867,8 +870,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             fit$setNote("how", .("Exploratory factor analysis of the cosine matrix (minimum residual, oblimin). RMSR is the root mean square of the residuals between the matrix and the model. The result depends on the embedding model and does not replace an analysis with responses."), init = FALSE)
             if (is.na(sfa$agree) && n_user >= 2)
                 fit$setNote("match", .("There are fewer semantic factors than factors you defined, so the factors cannot be matched one to one."), init = FALSE)
-            if (length(sfa$warnings) > 0)
-                fit$setNote("warn", paste(c(.("Warnings of the factor analysis:"), sfa$warnings), collapse = " "), init = FALSE)
+            if (isTRUE(sfa$centered))
+                fit$setNote("center", .("The cosine matrix was centered on the mean item before the analysis, which removes what all the texts share; the eigenvalues and the loadings are those of the centered matrix."), init = FALSE)
+            if (length(sfa$warnings) > 0) {
+                # psych's message about the rotation is technical: it is said in plain words.
+                # ES: El mensaje de psych sobre la rotación es técnico: se dice en palabras sencillas.
+                plain <- vapply(sfa$warnings, function(w)
+                    if (grepl("convergence not obtained", w, ignore.case = TRUE))
+                        .("The rotation (oblimin) did not converge, so the factors may change slightly with the starting point; read the loadings with caution.")
+                    else w, "")
+                fit$setNote("warn", paste(c(.("Warnings of the factor analysis:"), plain), collapse = " "), init = FALSE)
+            }
 
             ev <- self$results$sfaEigen
             show <- seq_len(min(10, length(sfa$eigen)))
@@ -1025,10 +1037,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nrow(lay$loadings) > 0) {
                 l <- lay$loadings
                 l$lw <- w(l$label)
+                # With many items the values of neighbouring arrows would overlap: they are placed
+                # alternately nearer the factor and nearer the items.
+                # ES: Con muchos ítems los valores de flechas vecinas se solaparían: se colocan
+                # alternando más cerca del factor y más cerca de los ítems.
+                frac <- if (nrow(l) > 12) ifelse(seq_len(nrow(l)) %% 2 == 1, 0.42, 0.8) else rep(0.55, nrow(l))
                 g <- g + ggplot2::geom_segment(data = l, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
                                                arrow = arrow_end, colour = "grey30") +
                     .is_vlabel(po$elabels, 
-                        data = data.frame(x = l$x + 0.55 * (l$xend - l$x), y = l$y + 0.55 * (l$yend - l$y), label = lab(l$label)),
+                        data = data.frame(x = l$x + frac * (l$xend - l$x), y = l$y + frac * (l$yend - l$y), label = lab(l$label)),
                         ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0,
                         label.padding = grid::unit(0.08, "lines"))
             }

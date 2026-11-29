@@ -262,3 +262,14 @@ test_that("the lines of the editor are linked by name with a colon, a period, a 
     expect_equal(p$id, c("R06", "R07", "Item 3"))
     expect_equal(p$text, c("First", "Second", "plain text"))
 })
+
+test_that("R code as html keeps its lines and its indentation, and gives the code back", {
+    ns <- asNamespace("ItemSemanticLab")
+    code <- c("f <- function(x) {", "    if (x < 1 && x > 0) \"a & b\"", "}")
+    h <- ns$.is_code_html(code)
+    expect_equal(lengths(regmatches(h, gregexpr("<br>", h, fixed = TRUE))), 2)
+    expect_true(grepl("&nbsp;&nbsp;&nbsp;&nbsp;if", h, fixed = TRUE))
+    back <- gsub("&nbsp;", " ", gsub("<br>\n", "\n", sub("</div>$", "", sub("^<div[^>]*>", "", h)), fixed = TRUE))
+    back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
+    expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
+})

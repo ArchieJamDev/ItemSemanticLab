@@ -59,3 +59,32 @@ test_that("the analysis says why it cannot be computed and does not match fewer 
     one <- ItemSemanticLab:::.is_sfa(S, fac, 1)
     expect_true(is.na(one$agree))
 })
+
+test_that("centering on the mean item removes the common component and keeps the structure", {
+    skip_if_not_installed("psych")
+    set.seed(3)
+    base <- matrix(rnorm(3 * 60), 3, 60)
+    common <- rnorm(60) * 3                      # what all the texts share
+    E <- do.call(rbind, lapply(1:3, function(g) t(replicate(5, common + base[g, ] + rnorm(60, sd = 0.8)))))
+    E <- E / sqrt(rowSums(E^2)); S <- E %*% t(E)
+    dimnames(S) <- list(paste0("i", 1:15), paste0("i", 1:15))
+    fac <- rep(c("A", "B", "C"), each = 5)
+    plain <- ItemSemanticLab:::.is_sfa(S, fac, 3)
+    cen <- ItemSemanticLab:::.is_sfa(S, fac, 3, center = TRUE)
+    expect_true(cen$centered)
+    expect_false(plain$centered)
+    expect_gt(plain$eigen[1] / sum(plain$eigen), 0.8)       # one general factor
+    expect_lt(cen$eigen[1] / sum(cen$eigen), 0.5)           # the common part is gone
+    # in the centered matrix the items of a group go together and the groups go apart
+    Sc <- ItemSemanticLab:::.is_center_cosine(S)
+    same <- outer(fac, fac, "==") & lower.tri(S)
+    expect_gt(mean(Sc[same]), mean(Sc[!outer(fac, fac, "==") & lower.tri(S)]) + 0.3)
+})
+
+test_that("Tucker's congruence is not rounded", {
+    skip_if_not_installed("psych")
+    S <- make_cosine(2)
+    fac <- rep(c("A", "B"), each = 6)
+    r <- ItemSemanticLab:::.is_sfa(S, fac, 2)
+    expect_false(all(abs(r$congruence * 100 - round(r$congruence * 100)) < 1e-9))
+})

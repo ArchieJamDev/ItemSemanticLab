@@ -87,8 +87,14 @@ check("the factor model was fitted", !is.na(as.data.frame(res$residualFit)$cfi))
 check("the link with the residuals was computed", !is.na(as.data.frame(res$residualLink)$rho))
 check("the semantic factor analysis was computed", as.data.frame(res$sfaFit)$nfactors == 4 && nrow(as.data.frame(res$sfaLoadings)) == 12 && nrow(as.data.frame(res$sfaCongruence)) == 4)
 check("the reproducibility code is valid R", {
+    # The code is html (so that the PDF export keeps its lines): back to text, as a copy would give it.
+    # ES: El código es html (para que la exportación a PDF conserve sus líneas): de vuelta a texto.
     code <- res$reproducibilityCode$content
-    nchar(code) > 200 && !inherits(try(parse(text = code), silent = TRUE), "try-error")
+    code <- gsub("&nbsp;", " ", gsub("<br>\n?", "\n", code, fixed = FALSE))
+    code <- gsub("<[^>]+>", "", code)
+    code <- gsub("&lt;", "<", gsub("&gt;", ">", gsub("&amp;", "&", gsub("&quot;", "\"", code, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
+    nchar(code) > 200 && length(strsplit(code, "\n", fixed = TRUE)[[1]]) > 5 &&
+        !inherits(try(parse(text = code), silent = TRUE), "try-error")
 })
 check("the differential item functioning has 12 rows", nrow(as.data.frame(res$dif)) == 12 &&
           !anyNA(as.data.frame(res$dif)$chi2))

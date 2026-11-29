@@ -22,7 +22,22 @@ changes, so saved analyses are not affected.
 * **The syntax of the item texts is explained where the user looks:** a paragraph "How to write the
   item texts" in the instructions that open with the analysis (English and Spanish), an example of
   the forms of name in the empty editor, and a section in the README.
-* The title of the box for the path of a model of your own is shorter.
+* The title of the box for the path of a model of your own is shorter, and the path no longer appears twice
+  in the panel (the option had no control of its own and the compiler added a second box under the button).
+* **The tables "Agreement between the two models" appeared empty when no second model was chosen:** the
+  condition that hides them was evaluated as true. They (and the guide and the scatter plot of the two
+  models) now show only with a second model.
+* **The equivalent R code keeps its lines in the PDF export** of the results (it came out in a single line);
+  it is shown as html with a line break after every line, and copying it from jamovi gives the code back.
+* **The diagram of the fitted factor model grows with the number of items:** its width follows them, and with
+  more than 12 items the values of neighbouring arrows are placed at alternate heights, so that 25 items are
+  readable.
+* **Semantic factor analysis:** the congruence of Tucker is no longer rounded to two decimals (that was the
+  default of psych); the warning about the rotation that did not converge is said in plain words; and a new
+  option, "Remove what all the texts share (center on the mean item)", takes out the general component that
+  holds most of the variance of a cosine matrix. In a test with the 70 SPI items it raised the share of items
+  on the factor of their own from 20 to 50 % with e5-small and from 26 to 41 % with LaBSE, and did not change
+  it with MiniLM or bge-m3, so it is an option and not the default.
 * **The factor model and the DIF are kept.** Changing the options of the graphics no longer fits the factor
   model (or the DIF regressions) again: the result is kept while the data, the factors and the scale of
   the items do not change. When a fit takes more than a minute, a note under the table says so; with 70
