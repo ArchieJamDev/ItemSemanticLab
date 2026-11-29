@@ -135,3 +135,13 @@ still have to be checked in the books themselves.
   1075031.
 - Lorenz, T. (2021). Codebooks of the CPC-12R. PsychArchives.
   https://doi.org/10.23668/PSYCHARCHIVES.5033
+- Goldberg, L. R. (1999). A broad-bandwidth, public domain, personality inventory measuring the
+  lower-level facets of several five-factor models. In I. Mervielde, I. Deary, F. De Fruyt, &
+  F. Ostendorf (Eds.), *Personality psychology in Europe* (Vol. 7). Tilburg University Press.
+- Revelle, W., Wilt, J., & Rosenthal, A. (2010). Individual differences in cognition: New methods
+  for examining the personality-cognition link. In A. Gruszka, G. Matthews, & B. Szymura (Eds.),
+  *Handbook of individual differences in cognition: Attention, memory and executive control*.
+  Springer.
+- Condon, D. M. (2017). *The SAPA Personality Inventory: An empirically-derived,
+  hierarchically-organized self-report personality assessment model*. PsyArXiv.
+  https://psyarxiv.com/sc4p9/

@@ -101,28 +101,41 @@ full path of the file. The module does not verify it and shows warnings.
 - `data/itemsemanticlab_cpc12r.csv`: the 12 items of the revised Compound PsyCap
   Scale (CPC-12R), English and German. Item wording taken from the codebooks of
   Lorenz (2021), PsychArchives, doi:10.23668/PSYCHARCHIVES.5033 (CC BY 4.0).
-- `data/itemsemanticlab_spi.csv`: 70 IPIP Big Five items from the SAPA
-  Personality Inventory (`psychTools::spi.dictionary`; IPIP items are public
-  domain).
+- `data/itemsemanticlab_cpc12r_synthetic.csv`: 300 **simulated** respondents answering the 12
+  CPC-12R items (plus `age` and `sex`). They are not real data; they only let you try the link
+  with the factor model and DIF with that scale.
+- `data/itemsemanticlab_bfi_items.csv` and `data/itemsemanticlab_bfi.csv`: the 25 IPIP Big Five
+  items of `psych::bfi` (id, factor, keying and text) and the real answers (1 to 6) of its 2800
+  respondents, with `gender`, `education` and `age`. Items: IPIP (Goldberg, 1999; public domain);
+  data: SAPA project (Revelle, Wilt, & Rosenthal, 2010), as distributed in the psych package
+  (GPL >= 2).
+- `data/itemsemanticlab_spi.csv`: 70 IPIP Big Five items from the SAPA Personality Inventory
+  (`psychTools::spi.dictionary`; IPIP items are public domain), only item texts. With 70 items it
+  shows how the module behaves with a long scale (the matrix table is cut at 30 items, the other
+  results use all of them); without responses it runs in the texts-only mode.
 
-`data/itemsemanticlab_cpc12r_synthetic.csv`: 300 **simulated** respondents answering the 12
-  CPC-12R items (plus `age` and `sex`), only to try the link with the factor model and DIF.
-  They are not real data. The other two files hold only item texts.
+The complete references are in [`docs/Bibliography.md`](docs/Bibliography.md) and the details of every
+file in [`data/README.md`](data/README.md). All of them are in jamovi's Data Library (menu
+**⋮ > Open > Data Library > Item Semantic Lab**).
 
-The three are in jamovi's Data Library (menu **⋮ > Open > Data Library > Item Semantic Lab**).
+With many items the factor model of the psychometric link takes long: in our tests, 25 items took
+a few seconds and 70 items took more than ten minutes (lavaan, not the embeddings). The fit is kept
+while the data, the factors and the scale of the items do not change, so changing the options of the
+graphics does not repeat it; if you only want the similarity, leave the options of *Psychometric Link*
+unticked.
 
 ### Try it
 
-1. Open *CPC-12R synthetic responses* from the Data Library, then choose
+1. Open *BFI responses (2800 respondents)* from the Data Library, then choose
    **Analyses > Item Semantic Lab > Semantic Similarity**.
-2. In the box *Factors and Items*, make four factors and drag the variables to them: `Ho1`-`Ho3`,
-   `Ef1`-`Ef3`, `Re1`-`Re3` and `Op1`-`Op3`.
-3. In the editor of the item texts, write one line for each item as `Ho1: text`, or open
-   *CPC-12R items* and copy its `text_en` column (twelve texts, in the order of the variables).
+2. In the box *Factors and Items*, make five factors and drag the variables to them: `A1`-`A5`,
+   `C1`-`C5`, `E1`-`E5`, `N1`-`N5` and `O1`-`O5`.
+3. In the editor of the item texts, write one line for each item as `A1: text`, or open
+   *BFI items (25 items)* and copy its `text` column (25 texts, in the order of the variables).
 4. Tick *Allow downloading the model* (the first time), wait for the status to say *In cache*, and
    press *Activate calculations*.
 5. To see the residual correlations, tick *Residual correlations of the factor model* in *Psychometric Link*; to see
-   the DIF, also put `sex` in the *Grouping Variable* box and tick *Differential item functioning by group*.
+   the DIF, also put `gender` in the *Grouping Variable* box and tick *Differential item functioning by group*.
 
 ## For developers
 

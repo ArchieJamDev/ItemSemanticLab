@@ -681,14 +681,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     say(tbl, no_data); say(ltbl, no_data); out$failed <- TRUE
                 } else {
                     ck <- function() private$.checkpoint()
-                    fit <- tryCatch(.is_cfa_residuals(data, labels, factor, ordinal = identical(opt$itemScale, "ordinal"), checkpoint = ck),
+                    ord <- identical(opt$itemScale, "ordinal")
+                    fit <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, FALSE), {
+                                        t0 <- proc.time()[["elapsed"]]
+                                        r <- .is_cfa_residuals(data, labels, factor, ordinal = ord, checkpoint = ck)
+                                        r$seconds <- proc.time()[["elapsed"]] - t0
+                                        r
+                                    }),
                                     error = function(e) { .is_keep_restart(e); e })
                     fit_diag <- fit
                     # The diagram uses a second-order model only when it is asked for.
                     if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
                         fit$factors >= 3)
-                        fit_diag <- tryCatch(.is_cfa_residuals(data, labels, factor,
-                                                               ordinal = identical(opt$itemScale, "ordinal"), second = TRUE, checkpoint = ck),
+                        fit_diag <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, TRUE),
+                                                      .is_cfa_residuals(data, labels, factor, ordinal = ord,
+                                                                        second = TRUE, checkpoint = ck)),
                                              error = function(e) { .is_keep_restart(e); fit })
                     if (inherits(fit, "error")) {
                         msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
@@ -704,6 +711,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         tbl$addRow(rowKey = 1, values = list(
                             n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
                             rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
+                        # A long fit (many items) is said and explained: it is kept, so changing
+                        # the options of the graphics does not repeat it.
+                        # ES: Un ajuste largo (muchos ítems) se dice y se explica: se conserva, así
+                        # que cambiar las opciones de los gráficos no lo repite.
+                        if (!is.null(fit$seconds) && fit$seconds > 60)
+                            tbl$setNote("slow", sprintf(.("Fitting this factor model took %.0f minutes. With many items lavaan can take that long; the fit is kept while the data, the factors and the scale of the items do not change, so changing the options of the graphics does not fit it again."), fit$seconds / 60), init = FALSE)
                         ltbl$addRow(rowKey = 1, values = list(
                             rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
                             pairs = sum(!is.na(res)), flagged = sum(.is_residual_rule(res, cut)),
@@ -751,7 +764,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     if (is.null(grp) || sum(sizes >= 10) < 2) {
                         say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
                     } else {
-                        d <- .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint())
+                        d <- .is_memo(.is_memo_key("dif", data, grp, labels),
+                                      .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint()))
                         msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
                         for (i in seq_len(nrow(d)))
                             tbl$addRow(rowKey = i, values = list(

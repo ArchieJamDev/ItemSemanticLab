@@ -6,16 +6,23 @@ changes, so saved analyses are not affected.
 
 ## Changes visible to users
 
-* **Example responses:** the Data Library of jamovi (*Item Semantic Lab*) now also has
-  *CPC-12R synthetic responses*: 300 **simulated** respondents answering the 12 items, with age and
-  sex, so that the link with the factor model and DIF can be tried (the other two datasets hold only
-  item texts). They are not real data.
+* **Example responses:** the Data Library of jamovi (*Item Semantic Lab*) now also has answers, so
+  that the link with the factor model and DIF can be tried. *BFI items* and *BFI responses*: the 25
+  IPIP items of `psych::bfi` and the real answers of its 2800 respondents (with gender, education and
+  age), from the SAPA project. *CPC-12R synthetic responses*: 300 **simulated** respondents answering
+  the 12 CPC-12R items, clearly marked as not real. The 70-item set stays texts only, because a
+  factor model of 70 items takes many minutes to fit.
 * The title of the box for the path of a model of your own is shorter.
+* **The factor model and the DIF are kept.** Changing the options of the graphics no longer fits the factor
+  model (or the DIF regressions) again: the result is kept while the data, the factors and the scale of
+  the items do not change. When a fit takes more than a minute, a note under the table says so; with 70
+  items lavaan took more than ten minutes in our test.
 
 ## Internal changes
 
 * The README has a "Try it" guide that goes from the example data to the results, and
-  `data/README.md` describes the three datasets.
+  `data/README.md` describes the origin and the licence of the five datasets and their references
+  (Goldberg, 1999; Revelle, Wilt, & Rosenthal, 2010; Condon, 2017).
 * Stress checks with missing values, an item that is all missing or constant, only 10 respondents,
   variable names with accents, spaces and symbols, an item stored as text, an empty data set and no
   variables at all ran without failures.

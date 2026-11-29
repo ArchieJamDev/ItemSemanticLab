@@ -312,6 +312,14 @@ msgstr "Entre"
 msgid "Between factors"
 msgstr "Entre factores"
 
+#: package/datasets/BFIitems(25items).name
+msgid "BFI items (25 items)"
+msgstr "Ítems del BFI (25 ítems)"
+
+#: package/datasets/BFIresponses(2800respondents).name
+msgid "BFI responses (2800 respondents)"
+msgstr "Respuestas del BFI (2800 personas)"
+
 #: semsim/options/model/bgem3.title
 #: semsim/options/compareModel/bgem3.title
 msgid "bge-m3 (605 MB)"
@@ -890,6 +898,14 @@ msgstr "Hallazgos"
 #: semsim/results/residualFit.title
 msgid "Fit of the factor model"
 msgstr "Ajuste del modelo factorial"
+
+#: R/semsim.b.R
+msgid ""
+"Fitting this factor model took %.0f minutes. With many items lavaan can take "
+"that long; the fit is kept while the data, the factors and the scale of the "
+"items do not change, so changing the options of the graphics does not fit it "
+"again."
+msgstr "El ajuste de este modelo factorial tardó %.0f minutos. Con muchos ítems lavaan puede tardar tanto; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems, así que cambiar las opciones de los gráficos no lo repite."
 
 #: semsim/results/status.columns.title
 msgid "Folder"
@@ -2049,6 +2065,16 @@ msgstr "Vínculo Psicométrico"
 msgid "R:"
 msgstr "R:"
 
+#: package/datasets/BFIresponses(2800respondents).description
+msgid ""
+"Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, "
+"education and age, to try the link with the factor model and DIF - see "
+"data/README.md"
+msgstr ""
+"Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con "
+"género, educación y edad, para probar el vínculo con el modelo factorial y "
+"el DIF: véase data/README.md"
+
 #: semsim/results/modelsInfo.columns.title
 msgid "Recommended length (tokens)"
 msgstr "Longitud recomendada (tokens)"
@@ -2341,6 +2367,15 @@ msgstr "Prefijo del texto:"
 #: R/texts.R
 msgid "Text prefix: %s."
 msgstr "Prefijo del texto: %s."
+
+#: package/datasets/BFIitems(25items).description
+msgid ""
+"The 25 IPIP Big Five items of psych::bfi with their factor, keying and text, "
+"to paste in the editor of the item texts - see data/README.md"
+msgstr ""
+"Los 25 ítems Big Five del IPIP de psych::bfi con su factor, su signo y su "
+"texto, para pegarlos en el editor de los textos de los ítems: véase "
+"data/README.md"
 
 #: R/reproducibility.R
 msgid ""

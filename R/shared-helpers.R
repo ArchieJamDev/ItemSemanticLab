@@ -51,6 +51,7 @@
 .is_state <- new.env(parent = emptyenv())
 .is_state$forced <- list()
 .is_state$sha <- list()
+.is_state$memo <- list()
 .is_state$cache  <- list()
 
 # -----------------------------------------------------------------------------
@@ -152,6 +153,27 @@
     }
     out
 }
+
+# .is_memo(): keeps the result of a slow calculation (the factor model, the DIF regressions) while
+# the data and the options that feed it do not change, so that changing a colour or a label does
+# not fit the model again. Only a result that was computed without error is kept, and only the
+# last three. `key` identifies the inputs (see .is_memo_key()).
+# ES: .is_memo(): conserva el resultado de un cálculo lento (el modelo factorial, las regresiones
+# del DIF) mientras no cambien los datos ni las opciones que lo alimentan, para que cambiar un
+# color o una etiqueta no vuelva a ajustar el modelo. Solo se conserva un resultado calculado sin
+# error, y solo los tres últimos.
+.is_memo <- function(key, expr) {
+    hit <- .is_state$memo[[key]]
+    if (!is.null(hit))
+        return(hit)
+    value <- expr
+    kept <- list(value)
+    names(kept) <- key
+    .is_state$memo <- c(kept, utils::head(.is_state$memo, 2))
+    value
+}
+
+.is_memo_key <- function(...) digest::digest(list(...))
 
 .is_keep_restart <- function(e) {
     if (identical(e$code, "restart"))

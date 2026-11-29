@@ -143,6 +143,12 @@
             "Between factors": [
                 "Entre factores"
             ],
+            "BFI items (25 items)": [
+                "Ítems del BFI (25 ítems)"
+            ],
+            "BFI responses (2800 respondents)": [
+                "Respuestas del BFI (2800 personas)"
+            ],
             "bge-m3 (605 MB)": [
                 "bge-m3 (605 MB)"
             ],
@@ -445,6 +451,9 @@
             ],
             "Fit of the factor model": [
                 "Ajuste del modelo factorial"
+            ],
+            "Fitting this factor model took %.0f minutes. With many items lavaan can take that long; the fit is kept while the data, the factors and the scale of the items do not change, so changing the options of the graphics does not fit it again.": [
+                "El ajuste de este modelo factorial tardó %.0f minutos. Con muchos ítems lavaan puede tardar tanto; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems, así que cambiar las opciones de los gráficos no lo repite."
             ],
             "Folder": [
                 "Carpeta"
@@ -1055,6 +1064,9 @@
             "R:": [
                 "R:"
             ],
+            "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
+                "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
+            ],
             "Recommended length (tokens)": [
                 "Longitud recomendada (tokens)"
             ],
@@ -1243,6 +1255,9 @@
             ],
             "Text prefix: %s.": [
                 "Prefijo del texto: %s."
+            ],
+            "The 25 IPIP Big Five items of psych::bfi with their factor, keying and text, to paste in the editor of the item texts - see data/README.md": [
+                "Los 25 ítems Big Five del IPIP de psych::bfi con su factor, su signo y su texto, para pegarlos en el editor de los textos de los ítems: véase data/README.md"
             ],
             "The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f).": [
                 "El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las similitudes de los pares (rho = %.2f)."

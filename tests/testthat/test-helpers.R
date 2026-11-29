@@ -221,3 +221,18 @@ test_that("a restart request of jamovi is passed on and any other error is not",
                     error = function(e) "stopped")
     expect_equal(res, "stopped")
 })
+
+test_that("a slow result is computed once while its inputs do not change, and errors are not kept", {
+    ns <- asNamespace("ItemSemanticLab")
+    runs <- 0
+    key <- ns$.is_memo_key("test", data.frame(a = 1:3), c("x", "y"))
+    f <- function() { runs <<- runs + 1; list(value = runs) }
+    expect_equal(ns$.is_memo(key, f())$value, 1)
+    expect_equal(ns$.is_memo(key, f())$value, 1)
+    expect_equal(runs, 1)
+    other <- ns$.is_memo_key("test", data.frame(a = 1:4), c("x", "y"))
+    expect_equal(ns$.is_memo(other, f())$value, 2)
+    bad <- ns$.is_memo_key("bad")
+    expect_error(ns$.is_memo(bad, stop("boom")), "boom")
+    expect_null(ns$.is_state$memo[[bad]])
+})

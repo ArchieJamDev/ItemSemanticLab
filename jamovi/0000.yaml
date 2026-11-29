@@ -50,5 +50,16 @@ datasets:
     description: >-
       Item texts of 70 IPIP items with their factor and keying, from psychTools
       - see data/README.md
+  - name: BFI items (25 items)
+    path: itemsemanticlab_bfi_items.csv
+    description: >-
+      The 25 IPIP Big Five items of psych::bfi with their factor, keying and
+      text, to paste in the editor of the item texts - see data/README.md
+  - name: BFI responses (2800 respondents)
+    path: itemsemanticlab_bfi.csv
+    description: >-
+      Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender,
+      education and age, to try the link with the factor model and DIF - see
+      data/README.md
 
 ...
