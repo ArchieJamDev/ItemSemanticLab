@@ -14,7 +14,13 @@ msgid ""
 "model. Every other option (cutoff, guides, psychometric link, grouping "
 "variable...) updates the results by itself, without the model running again, "
 "and a saved file shows its results when you reopen it."
-msgstr "«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: púlsalo la primera vez y cada vez que cambies los textos de los ítems o el modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, variable de agrupación...) actualizan los resultados por sí solas, sin volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al reabrirlo."
+msgstr ""
+"«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: "
+"púlsalo la primera vez y cada vez que cambies los textos de los ítems o el "
+"modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, "
+"variable de agrupación...) actualizan los resultados por sí solas, sin "
+"volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al "
+"reabrirlo."
 
 #: R/texts.R
 msgid ""
@@ -193,6 +199,10 @@ msgstr "por posición"
 #: R/semsim.b.R
 msgid "Cache folder:"
 msgstr "Carpeta de caché:"
+
+#: semsim/results/pressNotice.title
+msgid "Calculation needed"
+msgstr "Hace falta calcular"
 
 #: semsim/results/residualPairs.columns.title
 msgid "Candidate for local dependence"
@@ -1408,6 +1418,12 @@ msgstr ""
 "casi lo mismo, lo que puede inflar la consistencia interna sin aportar "
 "información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
 
+#: R/semsim.b.R
+msgid ""
+"The item texts or the model are new: press \"Activate calculations\" to run "
+"the model. The tables below stay empty until then."
+msgstr "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+
 #: R/texts.R
 msgid ""
 "The items are grouped into %d factors, as you placed them. The factors only "
@@ -1529,6 +1545,10 @@ msgstr ""
 "encadenan y aparece un grupo grande; sube el umbral o mira el dendrograma "
 "para ver cómo se forman los grupos. La tabla queda vacía hasta que fijes un "
 "umbral."
+
+#: R/semsim.b.R
+msgid "The results are not calculated yet."
+msgstr "Los resultados aún no están calculados."
 
 #: R/texts.R
 msgid ""

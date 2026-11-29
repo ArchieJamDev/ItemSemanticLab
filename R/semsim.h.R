@@ -245,6 +245,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Group,
     active = list(
         instructions = function() private$.items[["instructions"]],
+        pressNotice = function() private$.items[["pressNotice"]],
         modelInfo = function() private$.items[["modelInfo"]],
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
@@ -287,6 +288,10 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="instructions",
                 title="Before you start"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="pressNotice",
+                title="Calculation needed"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="modelInfo",
@@ -880,6 +885,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$instructions} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$pressNotice} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$modelInfo} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr

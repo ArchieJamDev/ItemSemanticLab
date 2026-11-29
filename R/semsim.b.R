@@ -273,6 +273,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model)
+            self$results$pressNotice$setContent("")
             self$results$instructions$setContent(.is_instructions_html(.))
             self$results$modelInfo$setContent(.is_model_info_html(model, .))
             private$.setGuides(lang)
@@ -338,6 +339,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 }
                 if (!ready) {
                     private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
+                    if (!nzchar(problem) && nrow(linked$items) >= 2)
+                        self$results$pressNotice$setContent(paste0(
+                            "<div style=\"border: 1px solid #c9a227; background: #fff8e1; padding: 8px 12px; margin: 6px 0;\"><b>",
+                            .is_html_escape(.("The results are not calculated yet.")), "</b> ",
+                            .is_html_escape(.("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
+                            "</div>"))
                     return()
                 }
             }

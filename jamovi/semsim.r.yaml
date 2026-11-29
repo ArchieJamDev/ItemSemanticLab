@@ -12,6 +12,14 @@ items:
       title: Before you start
       type: Html
 
+    # A visible reminder when the results are missing because the texts or the model
+    # changed: the button has to be pressed.
+    # ES: Un aviso visible cuando faltan los resultados porque cambiaron los textos o el
+    # modelo: hay que pulsar el botón.
+    - name: pressNotice
+      title: Calculation needed
+      type: Html
+
     - name: modelInfo
       title: About the chosen model
       type: Html

@@ -113,6 +113,9 @@
             "Cache folder:": [
                 "Carpeta de caché:"
             ],
+            "Calculation needed": [
+                "Hace falta calcular"
+            ],
             "Candidate for local dependence": [
                 "Candidato a dependencia local"
             ],
@@ -734,6 +737,9 @@
             "The groups of near-redundant items (%s) are sets of items that say almost the same thing, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references).": [
                 "Los grupos de ítems casi redundantes (%s) son conjuntos de ítems que dicen casi lo mismo, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias)."
             ],
+            "The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.": [
+                "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+            ],
             "The items are grouped into %d factors, as you placed them. The factors only classify the pairs as within or between; they do not change the similarity.": [
                 "Los ítems se agrupan en %d factores, tal como los colocaste. Los factores solo clasifican los pares como dentro o entre; no cambian la similitud."
             ],
@@ -775,6 +781,9 @@
             ],
             "The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff.": [
                 "El resultado depende del umbral: con un umbral bajo los vínculos se encadenan y aparece un grupo grande; sube el umbral o mira el dendrograma para ver cómo se forman los grupos. La tabla queda vacía hasta que fijes un umbral."
+            ],
+            "The results are not calculated yet.": [
+                "Los resultados aún no están calculados."
             ],
             "The seed starts the random generator of the permutation test of the comparison within and between factors, so that the same data and the same seed always give the same p value. The module restores the random state of jamovi afterwards.": [
                 "La semilla inicia el generador aleatorio de la prueba de permutación de la comparación dentro y entre factores, de modo que los mismos datos y la misma semilla dan siempre el mismo valor p. El módulo restaura después el estado aleatorio de jamovi."
