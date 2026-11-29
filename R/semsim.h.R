@@ -33,7 +33,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package="ItemSemanticLab",
                 name="semsim",
-                requiresData=FALSE,
+                requiresData=TRUE,
                 ...)
 
             private$..model <- jmvcore::OptionList$new(
@@ -848,12 +848,13 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'na')
+                weightsSupport = 'auto')
         }))
 
 #' Semantic Similarity
 #'
 #' 
+#' @param data .
 #' @param model .
 #' @param compareModel .
 #' @param prefix .
@@ -920,6 +921,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' @export
 semsim <- function(
+    data,
     model = "e5small",
     compareModel = "none",
     prefix = "",
@@ -948,6 +950,12 @@ semsim <- function(
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
     if ( ! missing(groupVar)) groupVar <- jmvcore::resolveQuo(jmvcore::enquo(groupVar))
+    if (missing(data))
+        data <- jmvcore::marshalData(
+            parent.frame(),
+            `if`( ! missing(groupVar), groupVar, NULL))
+
+    for (v in groupVar) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
 
     options <- semsimOptions$new(
         model = model,

@@ -40,6 +40,17 @@
 semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     "semsimClass",
     inherit = semsimBase,
+    public = list(
+        # With no variable required (the texts-only mode) jmvcore fails to read a
+        # data set without columns, so an empty data frame is returned instead.
+        # ES: Sin ninguna variable requerida (modo solo textos) jmvcore falla al leer
+        # un conjunto de datos sin columnas, así que se devuelve un data frame vacío.
+        readDataset = function(headerOnly = FALSE) {
+            if (length(self$options$varsRequired) == 0)
+                return(data.frame())
+            super$readDataset(headerOnly)
+        }
+    ),
     private = list(
         .log = character(),
 

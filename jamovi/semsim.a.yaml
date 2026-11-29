@@ -5,13 +5,19 @@ menuGroup: Item Semantic Lab
 version: '0.1.0'
 jas: '1.2'
 
-# No `data` option: the module needs the names of the variables of the factor boxes,
-# never the values, and with no variable chosen (the texts-only mode) jmvcore
-# fails to read a data set without columns.
-# ES: Sin opción `data`: el módulo necesita los nombres de las variables de las
-# cajas de factores, nunca los valores, y sin ninguna variable (modo solo textos)
-# jmvcore falla al leer un conjunto de datos sin columnas.
+# The `data` option is needed since the psychometric link reads the answers and
+# the grouping variable: without it jmvcore does not check the variables against the
+# data set. The texts-only mode (no variable chosen) is kept: readDataset() of the
+# analysis returns an empty data frame when no variable is required, because
+# jmvcore fails to read a data set without columns (R/semsim.b.R).
+# ES: La opción `data` es necesaria porque el vínculo psicométrico lee las respuestas
+# y la variable de agrupación: sin ella jmvcore no comprueba las variables contra el
+# conjunto de datos. El modo solo textos (sin variables) se conserva: readDataset()
+# del análisis devuelve un data frame vacío si no se requiere ninguna variable,
+# porque jmvcore falla al leer un conjunto de datos sin columnas (R/semsim.b.R).
 options:
+    - name: data
+      type: Data
 
     # Which embedding model computes the similarity. One model per
     # calculation: changing it clears the results and recalculates nothing
