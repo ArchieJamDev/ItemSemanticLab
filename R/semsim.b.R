@@ -253,6 +253,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.log <- character()
             t0 <- proc.time()[["elapsed"]]
 
+            # Every run rebuilds its tables from scratch: rows that jamovi restored from
+            # an earlier run (options that do not clear a table) must not be added twice.
+            # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
+            # restauró de una ejecución anterior no deben añadirse dos veces.
+            for (nm in c("link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
+                         "compareItems", "residualSummary", "residualPairs", "dif"))
+                self$results[[nm]]$deleteRows()
+
             model <- .is_model(self$options$model)
             self$results$modelInfo$setContent(.is_model_info_html(model, .))
             private$.setGuides(lang)
@@ -283,10 +291,33 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!ensured$code %in% c("cached", "downloaded"))
                 return()
 
-            # 2. Calculations only run when the button is pressed.
+            # 2. The button starts the calculation. Without it, the results are still
+            #    shown when every embedding they need is already in memory (the texts
+            #    and the models did not change): then only options that do not call a
+            #    model changed (cutoff, guides, psychometric link...) and recalculating
+            #    is instantaneous. Otherwise the tables stay empty until the button.
+            # ES: El botón inicia el cálculo. Sin él, los resultados se muestran igual
+            # si todas las incrustaciones necesarias ya están en memoria (no cambiaron
+            # los textos ni los modelos): entonces solo cambiaron opciones que no
+            # llaman a un modelo y recalcular es instantáneo. Si no, las tablas quedan
+            # vacías hasta pulsar el botón.
             if (!isTRUE(self$options$run)) {
-                private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
-                return()
+                ready <- !nzchar(problem) && nrow(linked$items) >= 2
+                if (ready) {
+                    t0_texts <- linked$items$text
+                    p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
+                    keys <- list(digest::digest(list(t0_texts, model$sha256, p0)))
+                    cm <- self$options$compareModel
+                    if (!identical(cm, "none") && !identical(cm, model$id)) {
+                        m2 <- .is_model(cm)
+                        keys <- c(keys, list(digest::digest(list(t0_texts, m2$sha256, m2$prefix))))
+                    }
+                    ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
+                }
+                if (!ready) {
+                    private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
+                    return()
+                }
             }
 
             # 3. Item texts, linked to the variables (Category A when the link is

@@ -225,7 +225,7 @@
         f_within_yes = .("Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
         f_within_no = .("No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s)."),
         f_atypical = .("Atypical items (low similarity with the rest of the scale): %s."),
-        f_groups = .("%d groups of near-redundant items at the cutoff you set: %s."),
+        f_groups = .("Groups of near-redundant items at the cutoff you set (%d): %s."),
         f_nogroups = .("No items are linked at the cutoff you set."),
         f_compare_high = .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same."),
         f_compare_low = .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),

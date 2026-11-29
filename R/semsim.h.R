@@ -298,7 +298,22 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key findings",
-                visible="(showKeySummary)"))
+                visible="(showKeySummary)",
+                clearWith=list(
+                    "model",
+                    "compareModel",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "cutoffType",
+                    "cutoffValue",
+                    "seed",
+                    "itemScale",
+                    "residualCut",
+                    "groupVar",
+                    "showResiduals",
+                    "showDif",
+                    "topN")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="choicesGuide",
@@ -795,7 +810,22 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
-                title="Applied interpretation"))
+                title="Applied interpretation",
+                clearWith=list(
+                    "model",
+                    "compareModel",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "cutoffType",
+                    "cutoffValue",
+                    "seed",
+                    "itemScale",
+                    "residualCut",
+                    "groupVar",
+                    "showResiduals",
+                    "showDif",
+                    "topN")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="info",

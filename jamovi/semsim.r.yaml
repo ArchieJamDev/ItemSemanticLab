@@ -39,6 +39,21 @@ items:
       title: Key findings
       type: Html
       visible: (showKeySummary)
+      clearWith:
+        - model
+        - compareModel
+        - prefix
+        - factors
+        - itemsText
+        - cutoffType
+        - cutoffValue
+        - seed
+        - itemScale
+        - residualCut
+        - groupVar
+        - showResiduals
+        - showDif
+        - topN
 
     - name: choicesGuide
       title: About your choices
@@ -483,6 +498,21 @@ items:
     - name: interpretation
       title: Applied interpretation
       type: Html
+      clearWith:
+        - model
+        - compareModel
+        - prefix
+        - factors
+        - itemsText
+        - cutoffType
+        - cutoffValue
+        - seed
+        - itemScale
+        - residualCut
+        - groupVar
+        - showResiduals
+        - showDif
+        - topN
 
     - name: info
       title: Technical information

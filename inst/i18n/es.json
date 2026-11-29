@@ -11,9 +11,6 @@
             "(none)": [
                 "(ninguno)"
             ],
-            "%d groups of near-redundant items at the cutoff you set: %s.": [
-                "%d grupos de ítems casi redundantes con el umbral que fijaste: %s."
-            ],
             "%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f.": [
                 "Se compararon %d ítems con el modelo %s: la similitud media entre ítems es %.2f, entre %.2f y %.2f."
             ],
@@ -286,6 +283,9 @@
             ],
             "Groups of near-redundant items": [
                 "Grupos de ítems casi redundantes"
+            ],
+            "Groups of near-redundant items at the cutoff you set (%d): %s.": [
+                "Grupos de ítems casi redundantes con el umbral que fijaste (%d): %s."
             ],
             "Heat map of the similarity": [
                 "Mapa de calor de la similitud"
