@@ -86,6 +86,13 @@
     x
 }
 
+# Key of the in-memory (and saved) similarity matrix: the texts, the model and the
+# prefix that produced it.
+# ES: Clave de la matriz de similitud en memoria (y guardada): los textos, el modelo
+# y el prefijo que la produjeron.
+.is_sim_key <- function(texts, model, prefix)
+    digest::digest(list(texts, model$sha256, prefix))
+
 # A p value as written in a sentence: "< .001" or "= .007" (no leading zero).
 # ES: Un valor p como se escribe en una frase: «< .001» o «= .007» (sin cero inicial).
 .is_fmt_p <- function(p) {

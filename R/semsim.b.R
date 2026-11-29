@@ -303,15 +303,25 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # llaman a un modelo y recalcular es instantáneo. Si no, las tablas quedan
             # vacías hasta pulsar el botón.
             if (!isTRUE(self$options$run)) {
+                # Matrices saved with the file (state of the heat map): they let a
+                # reopened file show its results without pressing the button. They
+                # hold numbers only, never the texts.
+                # ES: Matrices guardadas con el archivo (estado del mapa de calor):
+                # permiten que un archivo reabierto muestre sus resultados sin pulsar
+                # el botón. Solo contienen números, nunca los textos.
+                saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
+                for (k in names(saved))
+                    if (is.null(.is_state$cache[[k]]))
+                        .is_state$cache <- c(stats::setNames(list(saved[[k]]), k), .is_state$cache)
                 ready <- !nzchar(problem) && nrow(linked$items) >= 2
                 if (ready) {
                     t0_texts <- linked$items$text
                     p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-                    keys <- list(digest::digest(list(t0_texts, model$sha256, p0)))
+                    keys <- list(.is_sim_key(t0_texts, model, p0))
                     cm <- self$options$compareModel
                     if (!identical(cm, "none") && !identical(cm, model$id)) {
                         m2 <- .is_model(cm)
-                        keys <- c(keys, list(digest::digest(list(t0_texts, m2$sha256, m2$prefix))))
+                        keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                     }
                     ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
                 }
@@ -392,7 +402,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
-            self$results$heatmap$setState(list(S = S, labels = labels, order = order))
+            mats <- stats::setNames(list(S), .is_sim_key(texts, model, prefix))
+            if (!is.null(S2))
+                mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2
+            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
 
@@ -407,7 +420,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Matriz coseno de los textos con un modelo; se guarda en memoria por
         # textos, modelo y prefijo.
         .similarity = function(model, path, texts, prefix, .) {
-            key <- digest::digest(list(texts, model$sha256, prefix))
+            key <- .is_sim_key(texts, model, prefix)
             cached <- .is_state$cache[[key]]
             if (!is.null(cached)) {
                 private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
