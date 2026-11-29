@@ -132,16 +132,26 @@
                    .("Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.")),
         labse = c(.("Larger (489 MB) and slower than the small models."),
                   .("It was built to pair translations, so when you compare items of a single language check it against a second model.")),
-        custom = c(.("It must be a GGUF model made to produce embeddings (a text-embedding model); a chat or generation model gives meaningless similarities and the module cannot always tell."),
-                   .("The module uses a fixed version of the library that runs the models (edgemodelr): a model with an architecture newer than that library may not load."),
-                   .("A large model needs much memory and time: the module calculates with the processor, without a graphics card, and the texts are embedded one by one."),
-                   .("Use the text prefix that the model's card asks for (for example \"query: \"); without it the quality can drop."),
+        custom = c(.("A large model needs much memory and time: the module calculates with the processor, without a graphics card, and the texts are embedded one by one."),
                    .("Its licence and origin are yours to check before you report or publish results."),
-                   .("The results are not comparable with those of another model; to know whether a conclusion depends on the model, compare it with a second one."),
                    .("To repeat the analysis, keep the same file: the record of reproducibility notes its path, size and SHA-256.")),
         bgem3 = c(.("The largest download (605 MB), the slowest model and the one that uses the most memory."),
                   .("Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.")),
         character(0))
+}
+
+# The warnings (jamovi notices, at the top of the results) of a model file of the user.
+# ES: Las advertencias (avisos de jamovi, arriba de los resultados) de un archivo de modelo del usuario.
+.is_custom_notices <- function(model, ., model2 = NULL) {
+    own <- Filter(function(m) !is.null(m) && isTRUE(m$custom), list(model, model2))
+    if (length(own) == 0)
+        return(character(0))
+    size <- own[[1]]$size_mb
+    c(.("Your own model: the module has not tested it and cannot verify its origin, its licence or its quality."),
+      .("Use a GGUF model made to produce text embeddings, with the text prefix that its card asks for; a model with an architecture newer than the library that runs the models may not load."),
+      if (isTRUE(size > 1500))
+          sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), size / 1024),
+      .("The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions."))
 }
 
 # The card of a model used in the analysis: facts, what it is, advantages and points to take
@@ -167,8 +177,6 @@
     desc <- .is_model_description(model$id, .)
     pros <- .is_model_pros(model$id, .)
     cons <- .is_model_cons(model$id, .)
-    if (own && isTRUE(model$size_mb > 1500))
-        cons <- c(sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), model$size_mb / 1024), cons)
     list_of <- function(x) paste0("<ul>", paste0("<li>", esc(x), "</li>", collapse = ""), "</ul>")
     paste0(if (!is.null(role)) paste0("<p style=\"margin: 0.9em 0 0.2em 0;\"><b>", esc(role), ": ", esc(model$name), "</b></p>"),
            "<ul>", paste(rows, collapse = ""), "</ul>",

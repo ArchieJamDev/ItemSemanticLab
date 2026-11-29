@@ -390,6 +390,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
                 }
             }
+            # The warnings of a model file of the user, as jamovi notices.
+            # ES: Las advertencias de un archivo de modelo del usuario, como avisos de jamovi.
+            if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
+                .is_insert_notices(self$results, self$options, .is_custom_notices(model, ., model2),
+                                   tag = "islModel")
             if (!ensured$code %in% c("cached", "downloaded", "custom") ||
                 (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded", "custom")))
                 return()

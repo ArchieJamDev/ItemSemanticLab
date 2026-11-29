@@ -711,12 +711,13 @@
 # ES: Salida: un Notice de jmvcore de tipo WARNING por mensaje, arriba de los
 # resultados, donde jamovi muestra las advertencias en todos los análisis.
 # -----------------------------------------------------------------------------
-.is_insert_notices <- function(results, options, messages) {
+.is_insert_notices <- function(results, options, messages, tag = "islNote",
+                                 type = jmvcore::NoticeType$WARNING) {
     messages <- unique(trimws(gsub("[\r\n]+", " ", as.character(messages))))
     messages <- utils::head(messages[nzchar(messages)], 10)
     for (k in rev(seq_along(messages)))
-        results$insert(1, jmvcore::Notice$new(options, name = paste0(".islNote", k),
-                                              type = jmvcore::NoticeType$WARNING, content = messages[k]))
+        results$insert(1, jmvcore::Notice$new(options, name = paste0(".", tag, k),
+                                              type = type, content = messages[k]))
     invisible(NULL)
 }
 # Keeps the `max` strongest rows of a data frame of lines (by the column `by`, in absolute

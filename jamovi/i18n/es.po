@@ -95,14 +95,20 @@ msgstr ""
 msgid ""
 "A large model needs much memory and time: the module calculates with the "
 "processor, without a graphics card, and the texts are embedded one by one."
-msgstr "Un modelo grande necesita mucha memoria y tiempo: el módulo calcula con el procesador, sin tarjeta gráfica, y los textos se procesan uno a uno."
+msgstr ""
+"Un modelo grande necesita mucha memoria y tiempo: el módulo calcula con el "
+"procesador, sin tarjeta gráfica, y los textos se procesan uno a uno."
 
 #: R/texts.R
 msgid ""
 "A model file that you provide. The module did not choose it, has not tested "
 "it and cannot verify its origin, its licence or its quality: you are "
 "responsible for using a GGUF model made to produce text embeddings."
-msgstr "Un archivo de modelo que aportas tú. El módulo no lo eligió, no lo ha probado y no puede verificar su origen, su licencia ni su calidad: eres responsable de usar un modelo GGUF hecho para producir incrustaciones de texto."
+msgstr ""
+"Un archivo de modelo que aportas tú. El módulo no lo eligió, no lo ha "
+"probado y no puede verificar su origen, su licencia ni su calidad: eres "
+"responsable de usar un modelo GGUF hecho para producir incrustaciones de "
+"texto."
 
 #: R/texts.R
 msgid ""
@@ -887,6 +893,10 @@ msgstr "Descarga forzada: se reemplazará el modelo en caché."
 msgid "Full path of your model file (.gguf)"
 msgstr "Ruta completa del archivo de tu modelo (.gguf)"
 
+#: semsim/ui[0][1].label
+msgid "Full path of your own model file (.gguf), used only with \"Your own model\""
+msgstr "Ruta completa del archivo de tu propio modelo (.gguf), solo se usa con «Tu propio modelo»"
+
 #: semsim/results/groups.columns.title
 msgid "Group"
 msgstr "Grupo"
@@ -1205,13 +1215,6 @@ msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
 msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 
 #: R/texts.R
-msgid ""
-"It must be a GGUF model made to produce embeddings (a text-embedding model); "
-"a chat or generation model gives meaningless similarities and the module "
-"cannot always tell."
-msgstr "Debe ser un modelo GGUF hecho para producir incrustaciones (un modelo de incrustación de texto); un modelo de chat o de generación da similitudes sin sentido y el módulo no siempre puede distinguirlo."
-
-#: R/texts.R
 msgid "It needs no prefix."
 msgstr "No necesita prefijo."
 
@@ -1420,7 +1423,9 @@ msgstr ""
 msgid ""
 "Its licence and origin are yours to check before you report or publish "
 "results."
-msgstr "Su licencia y su origen te toca comprobarlos antes de informar o publicar resultados."
+msgstr ""
+"Su licencia y su origen te toca comprobarlos antes de informar o publicar "
+"resultados."
 
 #: R/texts.R
 #: semsim/options/showKeySummary.title
@@ -1458,7 +1463,10 @@ msgid ""
 "Large file (%.1f GB): loading it can take minutes and needs about that much "
 "free memory; if jamovi closes or becomes very slow, the computer ran out of "
 "memory."
-msgstr "Archivo grande (%.1f GB): cargarlo puede tardar minutos y necesita más o menos esa memoria libre; si jamovi se cierra o se vuelve muy lento, el equipo se quedó sin memoria."
+msgstr ""
+"Archivo grande (%.1f GB): cargarlo puede tardar minutos y necesita más o "
+"menos esa memoria libre; si jamovi se cierra o se vuelve muy lento, el "
+"equipo se quedó sin memoria."
 
 #: R/texts.R
 msgid "Larger (489 MB) and slower than the small models."
@@ -1473,7 +1481,7 @@ msgid "Left"
 msgstr "Izquierda"
 
 #: semsim/options/showLegend.title
-#: semsim/ui[4][3][0].label
+#: semsim/ui[5][3][0].label
 msgid "Legend"
 msgstr "Leyenda"
 
@@ -1507,7 +1515,7 @@ msgstr "Licencia"
 msgid "Licence:"
 msgstr "Licencia:"
 
-#: semsim/ui[4][2][0].label
+#: semsim/ui[5][2][0].label
 msgid "Lines"
 msgstr "Líneas"
 
@@ -1808,7 +1816,7 @@ msgstr "Forma de los nodos (red)"
 msgid "Node size (network)"
 msgstr "Tamaño de los nodos (red)"
 
-#: semsim/ui[4][1][0].label
+#: semsim/ui[5][1][0].label
 msgid "Nodes, Points and Labels"
 msgstr "Nodos, Puntos y Etiquetas"
 
@@ -1881,7 +1889,10 @@ msgid ""
 "One of the models is a file that you provided: the module has not tested it "
 "or verified its origin, so check that it is a text-embedding model and "
 "compare the result with a model of the list."
-msgstr "Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha probado ni ha verificado su origen, así que comprueba que sea un modelo de incrustación de texto y compara el resultado con un modelo de la lista."
+msgstr ""
+"Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha "
+"probado ni ha verificado su origen, así que comprueba que sea un modelo de "
+"incrustación de texto y compara el resultado con un modelo de la lista."
 
 #: R/semsim.b.R
 msgid ""
@@ -1994,7 +2005,7 @@ msgstr "Gráfico de un modelo frente al otro"
 msgid "Plot of the similarity against the residual correlation"
 msgstr "Gráfico de la similitud frente a la correlación residual"
 
-#: semsim/ui[4].label
+#: semsim/ui[5].label
 msgid "Plot Options"
 msgstr "Opciones de los gráficos"
 
@@ -2014,7 +2025,7 @@ msgstr "Puntos de incertidumbre"
 msgid "Prefix (empty = the model's)"
 msgstr "Prefijo (vacío = el del modelo)"
 
-#: semsim/ui[2].label
+#: semsim/ui[3].label
 msgid "Psychometric Link"
 msgstr "Vínculo Psicométrico"
 
@@ -2034,7 +2045,7 @@ msgstr "Rojo"
 msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
-#: semsim/ui[5].label
+#: semsim/ui[6].label
 msgid "Report Content"
 msgstr "Contenido del Informe"
 
@@ -2116,7 +2127,7 @@ msgstr "Semilla: %s."
 msgid "Semantic factor analysis"
 msgstr "Análisis factorial semántico"
 
-#: semsim/ui[3].label
+#: semsim/ui[4].label
 #: semsim/results/sfaFit.title
 msgid "Semantic Factor Analysis"
 msgstr "Análisis factorial semántico"
@@ -2477,7 +2488,9 @@ msgstr "El archivo no es un archivo .gguf."
 msgid ""
 "The file loaded but its vectors are not valid embeddings: use a GGUF model "
 "made to produce text embeddings."
-msgstr "El archivo se cargó pero sus vectores no son incrustaciones válidas: usa un modelo GGUF hecho para producir incrustaciones de texto."
+msgstr ""
+"El archivo se cargó pero sus vectores no son incrustaciones válidas: usa un "
+"modelo GGUF hecho para producir incrustaciones de texto."
 
 #: R/texts.R
 msgid ""
@@ -2647,13 +2660,6 @@ msgstr ""
 "que sepas que otro prefijo conviene a tus textos."
 
 #: R/texts.R
-msgid ""
-"The module uses a fixed version of the library that runs the models "
-"(edgemodelr): a model with an architecture newer than that library may not "
-"load."
-msgstr "El módulo usa una versión fija de la biblioteca que ejecuta los modelos (edgemodelr): un modelo con una arquitectura más nueva que esa biblioteca puede no cargarse."
-
-#: R/texts.R
 msgid "The most similar pair is %s and %s (cosine %.2f)."
 msgstr "El par más similar es %s y %s (coseno %.2f)."
 
@@ -2727,9 +2733,9 @@ msgstr "Los resultados aún no están calculados."
 
 #: R/texts.R
 msgid ""
-"The results are not comparable with those of another model; to know whether "
-"a conclusion depends on the model, compare it with a second one."
-msgstr "Los resultados no son comparables con los de otro modelo; para saber si una conclusión depende del modelo, compárala con un segundo modelo."
+"The results are not comparable with those of another model: compare them "
+"with a model of the list before drawing conclusions."
+msgstr "Los resultados no son comparables con los de otro modelo: compáralos con un modelo de la lista antes de sacar conclusiones."
 
 #: R/texts.R
 msgid ""
@@ -2885,7 +2891,7 @@ msgstr "Este modelo aún no está alojado."
 msgid "This module cannot be used in the cloud"
 msgstr "Este módulo no se puede usar en la nube"
 
-#: semsim/ui[4][0][0].label
+#: semsim/ui[5][0][0].label
 msgid "Title and Layout"
 msgstr "Título y Disposición"
 
@@ -2911,7 +2917,9 @@ msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»
 msgid ""
 "To repeat the analysis, keep the same file: the record of reproducibility "
 "notes its path, size and SHA-256."
-msgstr "Para repetir el análisis, conserva el mismo archivo: el registro de reproducibilidad anota su ruta, su tamaño y su SHA-256."
+msgstr ""
+"Para repetir el análisis, conserva el mismo archivo: el registro de "
+"reproducibilidad anota su ruta, su tamaño y su SHA-256."
 
 #: semsim/options/legendPosition/top.title
 msgid "Top"
@@ -2967,9 +2975,10 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Use the text prefix that the model's card asks for (for example \"query: "
-"\"); without it the quality can drop."
-msgstr "Usa el prefijo de texto que pide la ficha del modelo (por ejemplo «query: »); sin él la calidad puede bajar."
+"Use a GGUF model made to produce text embeddings, with the text prefix that "
+"its card asks for; a model with an architecture newer than the library that "
+"runs the models may not load."
+msgstr "Usa un modelo GGUF hecho para producir incrustaciones de texto, con el prefijo de texto que pide su ficha; un modelo con una arquitectura más nueva que la biblioteca que ejecuta los modelos puede no cargarse."
 
 #: semsim/options/showEdgeLabels.title
 msgid "Values on the lines of the model diagram"
@@ -3599,6 +3608,12 @@ msgstr "Tu archivo"
 #: semsim/options/compareModel/custom.title
 msgid "Your own model (.gguf file)"
 msgstr "Tu propio modelo (archivo .gguf)"
+
+#: R/texts.R
+msgid ""
+"Your own model: the module has not tested it and cannot verify its origin, "
+"its licence or its quality."
+msgstr "Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen, su licencia ni su calidad."
 
 #: semsim/results/summary.columns.title
 msgid "z of the mean"

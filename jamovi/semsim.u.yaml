@@ -19,10 +19,19 @@ children:
             name: model
           - type: ComboBox
             name: compareModel
-          - type: TextBox
-            name: customPath
-            format: string
-            enable: (model:custom || compareModel:custom)
+      - type: Label
+        label: >-
+          Full path of your own model file (.gguf), used only with "Your own
+          model"
+        children:
+          - type: CustomControl
+            name: pathEditor
+            stretchFactor: 1
+            events:
+              creating: ./items-editor::creatingPath
+      - type: LayoutBox
+        margin: large
+        children:
           - type: TextBox
             name: customPrefix
             format: string
@@ -117,6 +126,12 @@ children:
         children:
           - type: ActionButton
             name: run
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: customPath
+        format: string
   - type: CollapseBox
     label: Psychometric Link
     collapsed: true
