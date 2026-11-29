@@ -128,6 +128,101 @@ children:
             name: residualCut
             format: number
   - type: CollapseBox
+    label: Plot Options
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 0
+        children:
+          - type: Label
+            label: Title and layout
+            children:
+              - type: TextBox
+                name: plotTitle
+                format: string
+              - type: ComboBox
+                name: networkLayout
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 1
+          row: 0
+        children:
+          - type: Label
+            label: Nodes, points and labels
+            children:
+              - type: TextBox
+                name: nodeSize
+                format: number
+              - type: ComboBox
+                name: nodeShape
+              - type: TextBox
+                name: nodeAlpha
+                format: number
+              - type: TextBox
+                name: pointSize
+                format: number
+              - type: CheckBox
+                name: showTrend
+              - type: TextBox
+                name: labelSize
+                format: number
+              - type: ComboBox
+                name: labelColor
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 1
+        children:
+          - type: Label
+            label: Lines
+            children:
+              - type: TextBox
+                name: edgeSize
+                format: number
+              - type: ComboBox
+                name: edgeColor
+              - type: TextBox
+                name: edgeMin
+                format: number
+              - type: CheckBox
+                name: showEdgeLabels
+              - type: CheckBox
+                name: showNetworkLabels
+              - type: TextBox
+                name: edgeLabelSize
+                format: number
+              - type: TextBox
+                name: edgeLabelDigits
+                format: number
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 1
+          row: 1
+        children:
+          - type: Label
+            label: Legend
+            children:
+              - type: CheckBox
+                name: showLegend
+              - type: ComboBox
+                name: legendPosition
+                enable: (showLegend)
+              - type: TextBox
+                name: legendTitle
+                format: string
+                enable: (showLegend)
+  - type: CollapseBox
     label: Report content
     collapsed: true
     stretchFactor: 1

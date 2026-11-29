@@ -27,6 +27,25 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showSimResidual = FALSE,
             itemScale = "ordinal",
             residualCut = 0.1,
+            plotTitle = "",
+            networkLayout = "mds",
+            nodeSize = 12,
+            nodeShape = "circle",
+            nodeAlpha = 0.85,
+            pointSize = 2.4,
+            showTrend = TRUE,
+            labelSize = 3.4,
+            labelColor = "black",
+            edgeSize = 2.8,
+            edgeColor = "theme",
+            edgeMin = 0,
+            showEdgeLabels = TRUE,
+            showNetworkLabels = FALSE,
+            edgeLabelSize = 2.8,
+            edgeLabelDigits = 2,
+            showLegend = TRUE,
+            legendPosition = "right",
+            legendTitle = "",
             showModelScatter = FALSE,
             showDiagram = FALSE,
             secondOrder = FALSE,
@@ -169,6 +188,123 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.1)
+            private$..plotTitle <- jmvcore::OptionString$new(
+                "plotTitle",
+                plotTitle,
+                default="")
+            private$..networkLayout <- jmvcore::OptionList$new(
+                "networkLayout",
+                networkLayout,
+                options=list(
+                    "mds",
+                    "spring",
+                    "circle",
+                    "factorCircle"),
+                default="mds")
+            private$..nodeSize <- jmvcore::OptionNumber$new(
+                "nodeSize",
+                nodeSize,
+                min=2,
+                max=30,
+                default=12)
+            private$..nodeShape <- jmvcore::OptionList$new(
+                "nodeShape",
+                nodeShape,
+                options=list(
+                    "circle",
+                    "square",
+                    "diamond",
+                    "triangle"),
+                default="circle")
+            private$..nodeAlpha <- jmvcore::OptionNumber$new(
+                "nodeAlpha",
+                nodeAlpha,
+                min=0,
+                max=1,
+                default=0.85)
+            private$..pointSize <- jmvcore::OptionNumber$new(
+                "pointSize",
+                pointSize,
+                min=0.5,
+                max=8,
+                default=2.4)
+            private$..showTrend <- jmvcore::OptionBool$new(
+                "showTrend",
+                showTrend,
+                default=TRUE)
+            private$..labelSize <- jmvcore::OptionNumber$new(
+                "labelSize",
+                labelSize,
+                min=1,
+                max=10,
+                default=3.4)
+            private$..labelColor <- jmvcore::OptionList$new(
+                "labelColor",
+                labelColor,
+                options=list(
+                    "black",
+                    "grey30",
+                    "navy"),
+                default="black")
+            private$..edgeSize <- jmvcore::OptionNumber$new(
+                "edgeSize",
+                edgeSize,
+                min=1,
+                max=10,
+                default=2.8)
+            private$..edgeColor <- jmvcore::OptionList$new(
+                "edgeColor",
+                edgeColor,
+                options=list(
+                    "theme",
+                    "dark",
+                    "blue",
+                    "green",
+                    "red"),
+                default="theme")
+            private$..edgeMin <- jmvcore::OptionNumber$new(
+                "edgeMin",
+                edgeMin,
+                min=0,
+                max=1,
+                default=0)
+            private$..showEdgeLabels <- jmvcore::OptionBool$new(
+                "showEdgeLabels",
+                showEdgeLabels,
+                default=TRUE)
+            private$..showNetworkLabels <- jmvcore::OptionBool$new(
+                "showNetworkLabels",
+                showNetworkLabels,
+                default=FALSE)
+            private$..edgeLabelSize <- jmvcore::OptionNumber$new(
+                "edgeLabelSize",
+                edgeLabelSize,
+                min=1,
+                max=10,
+                default=2.8)
+            private$..edgeLabelDigits <- jmvcore::OptionInteger$new(
+                "edgeLabelDigits",
+                edgeLabelDigits,
+                min=1,
+                max=3,
+                default=2)
+            private$..showLegend <- jmvcore::OptionBool$new(
+                "showLegend",
+                showLegend,
+                default=TRUE)
+            private$..legendPosition <- jmvcore::OptionList$new(
+                "legendPosition",
+                legendPosition,
+                options=list(
+                    "right",
+                    "bottom",
+                    "left",
+                    "top"),
+                default="right")
+            private$..legendTitle <- jmvcore::OptionString$new(
+                "legendTitle",
+                legendTitle,
+                default="")
             private$..showModelScatter <- jmvcore::OptionBool$new(
                 "showModelScatter",
                 showModelScatter,
@@ -236,6 +372,25 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showSimResidual)
             self$.addOption(private$..itemScale)
             self$.addOption(private$..residualCut)
+            self$.addOption(private$..plotTitle)
+            self$.addOption(private$..networkLayout)
+            self$.addOption(private$..nodeSize)
+            self$.addOption(private$..nodeShape)
+            self$.addOption(private$..nodeAlpha)
+            self$.addOption(private$..pointSize)
+            self$.addOption(private$..showTrend)
+            self$.addOption(private$..labelSize)
+            self$.addOption(private$..labelColor)
+            self$.addOption(private$..edgeSize)
+            self$.addOption(private$..edgeColor)
+            self$.addOption(private$..edgeMin)
+            self$.addOption(private$..showEdgeLabels)
+            self$.addOption(private$..showNetworkLabels)
+            self$.addOption(private$..edgeLabelSize)
+            self$.addOption(private$..edgeLabelDigits)
+            self$.addOption(private$..showLegend)
+            self$.addOption(private$..legendPosition)
+            self$.addOption(private$..legendTitle)
             self$.addOption(private$..showModelScatter)
             self$.addOption(private$..showDiagram)
             self$.addOption(private$..secondOrder)
@@ -268,6 +423,25 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showSimResidual = function() private$..showSimResidual$value,
         itemScale = function() private$..itemScale$value,
         residualCut = function() private$..residualCut$value,
+        plotTitle = function() private$..plotTitle$value,
+        networkLayout = function() private$..networkLayout$value,
+        nodeSize = function() private$..nodeSize$value,
+        nodeShape = function() private$..nodeShape$value,
+        nodeAlpha = function() private$..nodeAlpha$value,
+        pointSize = function() private$..pointSize$value,
+        showTrend = function() private$..showTrend$value,
+        labelSize = function() private$..labelSize$value,
+        labelColor = function() private$..labelColor$value,
+        edgeSize = function() private$..edgeSize$value,
+        edgeColor = function() private$..edgeColor$value,
+        edgeMin = function() private$..edgeMin$value,
+        showEdgeLabels = function() private$..showEdgeLabels$value,
+        showNetworkLabels = function() private$..showNetworkLabels$value,
+        edgeLabelSize = function() private$..edgeLabelSize$value,
+        edgeLabelDigits = function() private$..edgeLabelDigits$value,
+        showLegend = function() private$..showLegend$value,
+        legendPosition = function() private$..legendPosition$value,
+        legendTitle = function() private$..legendTitle$value,
         showModelScatter = function() private$..showModelScatter$value,
         showDiagram = function() private$..showDiagram$value,
         secondOrder = function() private$..secondOrder$value,
@@ -299,6 +473,25 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showSimResidual = NA,
         ..itemScale = NA,
         ..residualCut = NA,
+        ..plotTitle = NA,
+        ..networkLayout = NA,
+        ..nodeSize = NA,
+        ..nodeShape = NA,
+        ..nodeAlpha = NA,
+        ..pointSize = NA,
+        ..showTrend = NA,
+        ..labelSize = NA,
+        ..labelColor = NA,
+        ..edgeSize = NA,
+        ..edgeColor = NA,
+        ..edgeMin = NA,
+        ..showEdgeLabels = NA,
+        ..showNetworkLabels = NA,
+        ..edgeLabelSize = NA,
+        ..edgeLabelDigits = NA,
+        ..showLegend = NA,
+        ..legendPosition = NA,
+        ..legendTitle = NA,
         ..showModelScatter = NA,
         ..showDiagram = NA,
         ..secondOrder = NA,
@@ -787,7 +980,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemScale",
                     "residualCut",
-                    "secondOrder")))
+                    "secondOrder",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideScatter",
@@ -808,7 +1020,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemScale",
                     "residualCut",
-                    "seed")))
+                    "seed",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideDif",
@@ -883,7 +1114,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
-                    "itemsText")))
+                    "itemsText",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideGroups",
@@ -975,7 +1225,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "cutoffType",
                     "cutoffValue",
                     "secondOrder",
-                    "diagramReference")))
+                    "diagramReference",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideNetwork",
@@ -995,7 +1264,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "factors",
                     "cutoffType",
-                    "cutoffValue")))
+                    "cutoffValue",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend")))
             self$add(jmvcore::Array$new(
                 options=options,
                 name="semNetworkFactors",
@@ -1008,7 +1296,26 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "factors",
                     "cutoffType",
-                    "cutoffValue"),
+                    "cutoffValue",
+                    "plotTitle",
+                    "networkLayout",
+                    "nodeSize",
+                    "nodeShape",
+                    "nodeAlpha",
+                    "labelSize",
+                    "labelColor",
+                    "edgeSize",
+                    "edgeColor",
+                    "edgeMin",
+                    "showEdgeLabels",
+                    "showNetworkLabels",
+                    "edgeLabelSize",
+                    "edgeLabelDigits",
+                    "showLegend",
+                    "legendPosition",
+                    "legendTitle",
+                    "pointSize",
+                    "showTrend"),
                 template=jmvcore::Image$new(
                     options=options,
                     title="Network of the factor",
@@ -1084,6 +1391,25 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showSimResidual .
 #' @param itemScale .
 #' @param residualCut .
+#' @param plotTitle .
+#' @param networkLayout .
+#' @param nodeSize .
+#' @param nodeShape .
+#' @param nodeAlpha .
+#' @param pointSize .
+#' @param showTrend .
+#' @param labelSize .
+#' @param labelColor .
+#' @param edgeSize .
+#' @param edgeColor .
+#' @param edgeMin .
+#' @param showEdgeLabels .
+#' @param showNetworkLabels .
+#' @param edgeLabelSize .
+#' @param edgeLabelDigits .
+#' @param showLegend .
+#' @param legendPosition .
+#' @param legendTitle .
 #' @param showModelScatter .
 #' @param showDiagram .
 #' @param secondOrder .
@@ -1172,6 +1498,25 @@ semsim <- function(
     showSimResidual = FALSE,
     itemScale = "ordinal",
     residualCut = 0.1,
+    plotTitle = "",
+    networkLayout = "mds",
+    nodeSize = 12,
+    nodeShape = "circle",
+    nodeAlpha = 0.85,
+    pointSize = 2.4,
+    showTrend = TRUE,
+    labelSize = 3.4,
+    labelColor = "black",
+    edgeSize = 2.8,
+    edgeColor = "theme",
+    edgeMin = 0,
+    showEdgeLabels = TRUE,
+    showNetworkLabels = FALSE,
+    edgeLabelSize = 2.8,
+    edgeLabelDigits = 2,
+    showLegend = TRUE,
+    legendPosition = "right",
+    legendTitle = "",
     showModelScatter = FALSE,
     showDiagram = FALSE,
     secondOrder = FALSE,
@@ -1215,6 +1560,25 @@ semsim <- function(
         showSimResidual = showSimResidual,
         itemScale = itemScale,
         residualCut = residualCut,
+        plotTitle = plotTitle,
+        networkLayout = networkLayout,
+        nodeSize = nodeSize,
+        nodeShape = nodeShape,
+        nodeAlpha = nodeAlpha,
+        pointSize = pointSize,
+        showTrend = showTrend,
+        labelSize = labelSize,
+        labelColor = labelColor,
+        edgeSize = edgeSize,
+        edgeColor = edgeColor,
+        edgeMin = edgeMin,
+        showEdgeLabels = showEdgeLabels,
+        showNetworkLabels = showNetworkLabels,
+        edgeLabelSize = edgeLabelSize,
+        edgeLabelDigits = edgeLabelDigits,
+        showLegend = showLegend,
+        legendPosition = legendPosition,
+        legendTitle = legendTitle,
         showModelScatter = showModelScatter,
         showDiagram = showDiagram,
         secondOrder = secondOrder,

@@ -116,8 +116,17 @@
             "bge-m3 (605 MB)": [
                 "bge-m3 (605 MB)"
             ],
+            "Black": [
+                "Negro"
+            ],
+            "Blue": [
+                "Azul"
+            ],
             "Both": [
                 "Ambas"
+            ],
+            "Bottom": [
+                "Abajo"
             ],
             "By its own name": [
                 "Por su propio nombre"
@@ -160,6 +169,18 @@
             ],
             "Chi-square": [
                 "Chi-cuadrado"
+            ],
+            "Circle": [
+                "Círculo"
+            ],
+            "Circle grouped by factor": [
+                "Círculo agrupado por factor"
+            ],
+            "Colour of the jamovi palette": [
+                "Color de la paleta de jamovi"
+            ],
+            "Colour of the strongest lines": [
+                "Color de las líneas más fuertes"
             ],
             "Common misreading: a different scale is not a disagreement. A model whose cosines are all higher than those of the other shifts the points but not their order.": [
                 "Error de lectura frecuente: una escala distinta no es un desacuerdo. Un modelo cuyos cosenos son todos más altos que los del otro desplaza los puntos, pero no su orden."
@@ -242,8 +263,17 @@
             "Cutoff: %s.": [
                 "Umbral: %s."
             ],
+            "Dark gray": [
+                "Gris oscuro"
+            ],
+            "Dark green": [
+                "Verde oscuro"
+            ],
             "Data": [
                 "Datos"
+            ],
+            "Decimals of the values": [
+                "Decimales de los valores"
             ],
             "df": [
                 "gl"
@@ -253,6 +283,9 @@
             ],
             "Diagram of the factor model with residuals and similarity": [
                 "Diagrama del modelo factorial con residuos y similitud"
+            ],
+            "Diamond": [
+                "Rombo"
             ],
             "Difference": [
                 "Diferencia"
@@ -349,6 +382,9 @@
             ],
             "Heat map of the similarity": [
                 "Mapa de calor de la similitud"
+            ],
+            "Hide lines weaker than (cosine)": [
+                "Ocultar líneas más débiles que (coseno)"
             ],
             "Hierarchical clustering of the items": [
                 "Agrupamiento jerárquico de los ítems"
@@ -503,14 +539,38 @@
             "Key findings": [
                 "Hallazgos clave"
             ],
+            "Label colour": [
+                "Color de las etiquetas"
+            ],
+            "Label size": [
+                "Tamaño de las etiquetas"
+            ],
             "LaBSE (489 MB)": [
                 "LaBSE (489 MB)"
+            ],
+            "Layout of the network": [
+                "Disposición de la red"
+            ],
+            "Left": [
+                "Izquierda"
+            ],
+            "Legend": [
+                "Leyenda"
+            ],
+            "Legend position": [
+                "Posición de la leyenda"
+            ],
+            "Legend title": [
+                "Título de la leyenda"
             ],
             "Lexical closeness is a known source of inflated correlations (Gefen & Larsen, 2017; see references): a high similarity with a high word overlap points to repeated words, whereas a high similarity with little overlap points to a paraphrase. Shared words are a clue about the wording, not an explanation of what the model did.": [
                 "La cercanía léxica es una fuente conocida de correlaciones infladas (Gefen y Larsen, 2017; ver referencias): una similitud alta con mucho solapamiento de palabras apunta a palabras repetidas, mientras que una similitud alta con poco solapamiento apunta a una paráfrasis. Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo."
             ],
             "Licence:": [
                 "Licencia:"
+            ],
+            "Lines": [
+                "Líneas"
             ],
             "Link between the variables and the texts": [
                 "Vínculo entre las variables y los textos"
@@ -520,6 +580,9 @@
             ],
             "Linked": [
                 "Vinculado"
+            ],
+            "Maximum line width": [
+                "Grosor máximo de línea"
             ],
             "Mean similarity": [
                 "Similitud media"
@@ -557,11 +620,17 @@
             "Most similar pairs": [
                 "Pares más similares"
             ],
+            "Multidimensional scaling (by meaning)": [
+                "Escalamiento multidimensional (por significado)"
+            ],
             "multilingual-e5-small (126 MB)": [
                 "multilingual-e5-small (126 MB)"
             ],
             "multilingual-MiniLM-L12 (126 MB)": [
                 "multilingual-MiniLM-L12 (126 MB)"
+            ],
+            "Navy": [
+                "Azul marino"
             ],
             "Network of each factor": [
                 "Red de cada factor"
@@ -628,6 +697,18 @@
             ],
             "No warnings.": [
                 "Sin advertencias."
+            ],
+            "Node fill opacity": [
+                "Opacidad del relleno de los nodos"
+            ],
+            "Node shape": [
+                "Forma de los nodos"
+            ],
+            "Node size": [
+                "Tamaño de los nodos"
+            ],
+            "Nodes, points and labels": [
+                "Nodos, puntos y etiquetas"
             ],
             "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers.": [
                 "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado. Similitud de la redacción, no de las respuestas."
@@ -710,6 +791,15 @@
             "Plot of the similarity against the residual correlation": [
                 "Gráfico de la similitud frente a la correlación residual"
             ],
+            "Plot Options": [
+                "Opciones de los gráficos"
+            ],
+            "Plot title": [
+                "Título del gráfico"
+            ],
+            "Point size": [
+                "Tamaño de los puntos"
+            ],
             "Points of uncertainty": [
                 "Puntos de incertidumbre"
             ],
@@ -721,6 +811,9 @@
             ],
             "R:": [
                 "R:"
+            ],
+            "Red": [
+                "Rojo"
             ],
             "Repeated identifiers were made unique.": [
                 "Los identificadores repetidos se hicieron únicos."
@@ -745,6 +838,9 @@
             ],
             "Response scale of the items": [
                 "Escala de respuesta de los ítems"
+            ],
+            "Right": [
+                "Derecha"
             ],
             "Same factor": [
                 "Mismo factor"
@@ -818,6 +914,9 @@
             "Size of the effect: the change in Nagelkerke R-squared is classified as negligible (A, below .035), moderate (B, from .035 to .07) or large (C, above .07), because with many respondents a tiny difference can be significant (Jodoin & Gierl, 2001; see references). The p values are adjusted across the items with Holm's method (Holm, 1979; see references).": [
                 "Tamaño del efecto: el cambio en el R² de Nagelkerke se clasifica como despreciable (A, menos de .035), moderado (B, de .035 a .07) o grande (C, más de .07), porque con muchos participantes una diferencia diminuta puede ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
             ],
+            "Size of the values": [
+                "Tamaño de los valores"
+            ],
             "Spearman %.2f": [
                 "Spearman %.2f"
             ],
@@ -829,6 +928,12 @@
             ],
             "Spearman correlation between the similarities of the %d pairs (%s and %s)": [
                 "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+            ],
+            "Spring (Fruchterman-Reingold)": [
+                "Resorte (Fruchterman-Reingold)"
+            ],
+            "Square": [
+                "Cuadrado"
             ],
             "Status": [
                 "Estado"
@@ -995,11 +1100,17 @@
             "This module cannot be used in the cloud": [
                 "Este módulo no se puede usar en la nube"
             ],
+            "Title and layout": [
+                "Título y disposición"
+            ],
             "To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\".": [
                 "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
             ],
             "To download again, also tick \"Allow downloading the model\".": [
                 "Para volver a descargar, marca también «Permitir descargar el modelo»."
+            ],
+            "Top": [
+                "Arriba"
             ],
             "Top percent of the pairs": [
                 "Porcentaje superior de los pares"
@@ -1010,8 +1121,20 @@
             "Total time: %.2f s": [
                 "Tiempo total: %.2f s"
             ],
+            "Trend line": [
+                "Línea de tendencia"
+            ],
+            "Triangle": [
+                "Triángulo"
+            ],
             "Value": [
                 "Valor"
+            ],
+            "Values on the lines of the diagrams": [
+                "Valores sobre las líneas de los diagramas"
+            ],
+            "Values on the lines of the network": [
+                "Valores sobre las líneas de la red"
             ],
             "Variable": [
                 "Variable"

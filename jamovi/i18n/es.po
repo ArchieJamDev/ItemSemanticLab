@@ -117,7 +117,10 @@ msgid ""
 "A thicker arrow is a larger loading. There is no universal limit for a good "
 "loading, so compare the items with each other and read the loadings together "
 "with the fit of the model."
-msgstr "Una flecha más gruesa es una carga mayor. No hay un límite universal para una buena carga, así que compara los ítems entre sí y lee las cargas junto con el ajuste del modelo."
+msgstr ""
+"Una flecha más gruesa es una carga mayor. No hay un límite universal para "
+"una buena carga, así que compara los ítems entre sí y lee las cargas junto "
+"con el ajuste del modelo."
 
 #: semsim/results/modelInfo.title
 msgid "About the chosen model"
@@ -188,7 +191,11 @@ msgid ""
 "(or loadings of the second-order factor). Dashed arcs: residual correlations "
 "at or above the value chosen; colour = similarity of the wording of the "
 "pair, thickness = size of the residual."
-msgstr "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
+msgstr ""
+"Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores "
+"(o cargas del factor de segundo orden). Arcos discontinuos: correlaciones "
+"residuales iguales o superiores al valor elegido; color = similitud de la "
+"redacción del par, grosor = tamaño del residuo."
 
 #: semsim/results/summary.columns.title
 msgid "Atypical"
@@ -253,9 +260,21 @@ msgstr ""
 msgid "bge-m3 (605 MB)"
 msgstr "bge-m3 (605 MB)"
 
+#: semsim/options/labelColor/black.title
+msgid "Black"
+msgstr "Negro"
+
+#: semsim/options/edgeColor/blue.title
+msgid "Blue"
+msgstr "Azul"
+
 #: semsim/options/networkScope/both.title
 msgid "Both"
 msgstr "Ambas"
+
+#: semsim/options/legendPosition/bottom.title
+msgid "Bottom"
+msgstr "Abajo"
 
 #: R/semsim.b.R
 msgid "By its own name"
@@ -329,19 +348,43 @@ msgstr "Cambio en R²"
 msgid "Chi-square"
 msgstr "Chi-cuadrado"
 
+#: semsim/options/networkLayout/circle.title
+#: semsim/options/nodeShape/circle.title
+msgid "Circle"
+msgstr "Círculo"
+
+#: semsim/options/networkLayout/factorCircle.title
+msgid "Circle grouped by factor"
+msgstr "Círculo agrupado por factor"
+
+#: semsim/options/edgeColor/theme.title
+msgid "Colour of the jamovi palette"
+msgstr "Color de la paleta de jamovi"
+
+#: semsim/options/edgeColor.title
+msgid "Colour of the strongest lines"
+msgstr "Color de las líneas más fuertes"
+
 #: R/texts.R
 msgid ""
 "Common misreading: a different scale is not a disagreement. A model whose "
 "cosines are all higher than those of the other shifts the points but not "
 "their order."
-msgstr "Error de lectura frecuente: una escala distinta no es un desacuerdo. Un modelo cuyos cosenos son todos más altos que los del otro desplaza los puntos, pero no su orden."
+msgstr ""
+"Error de lectura frecuente: una escala distinta no es un desacuerdo. Un "
+"modelo cuyos cosenos son todos más altos que los del otro desplaza los "
+"puntos, pero no su orden."
 
 #: R/texts.R
 msgid ""
 "Common misreading: a few pairs far from the trend can matter more than the "
 "correlation of all of them, so look at the named pairs and not only at the "
 "line. With few items there are few points and the trend is unstable."
-msgstr "Error de lectura frecuente: unos pocos pares alejados de la tendencia pueden importar más que la correlación de todos, así que mira los pares nombrados y no solo la línea. Con pocos ítems hay pocos puntos y la tendencia es inestable."
+msgstr ""
+"Error de lectura frecuente: unos pocos pares alejados de la tendencia pueden "
+"importar más que la correlación de todos, así que mira los pares nombrados y "
+"no solo la línea. Con pocos ítems hay pocos puntos y la tendencia es "
+"inestable."
 
 #: R/texts.R
 msgid ""
@@ -422,7 +465,10 @@ msgid ""
 "Common misreading: the colours show the wording, not the cause of the "
 "residual, and the residuals only mean something if the factor model fits "
 "reasonably (see the fit measures in the table)."
-msgstr "Error de lectura frecuente: los colores muestran la redacción, no la causa del residuo, y los residuos solo significan algo si el modelo factorial ajusta razonablemente (ver las medidas de ajuste de la tabla)."
+msgstr ""
+"Error de lectura frecuente: los colores muestran la redacción, no la causa "
+"del residuo, y los residuos solo significan algo si el modelo factorial "
+"ajusta razonablemente (ver las medidas de ajuste de la tabla)."
 
 #: R/texts.R
 msgid ""
@@ -529,9 +575,22 @@ msgstr "Valor del umbral (0 = sin umbral)"
 msgid "Cutoff: %s."
 msgstr "Umbral: %s."
 
+#: semsim/options/labelColor/grey30.title
+#: semsim/options/edgeColor/dark.title
+msgid "Dark gray"
+msgstr "Gris oscuro"
+
+#: semsim/options/edgeColor/green.title
+msgid "Dark green"
+msgstr "Verde oscuro"
+
 #: semsim/ui[1].label
 msgid "Data"
 msgstr "Datos"
+
+#: semsim/options/edgeLabelDigits.title
+msgid "Decimals of the values"
+msgstr "Decimales de los valores"
 
 #: semsim/results/dif.columns.title
 msgid "df"
@@ -544,6 +603,10 @@ msgstr "Diagrama del modelo factorial"
 #: semsim/options/showFittedDiagram.title
 msgid "Diagram of the factor model with residuals and similarity"
 msgstr "Diagrama del modelo factorial con residuos y similitud"
+
+#: semsim/options/nodeShape/diamond.title
+msgid "Diamond"
+msgstr "Rombo"
 
 #: semsim/results/withinBetween.columns.title
 msgid "Difference"
@@ -686,6 +749,10 @@ msgstr "Grupos de ítems casi redundantes con el umbral que fijaste (%d): %s."
 msgid "Heat map of the similarity"
 msgstr "Mapa de calor de la similitud"
 
+#: semsim/options/edgeMin.title
+msgid "Hide lines weaker than (cosine)"
+msgstr "Ocultar líneas más débiles que (coseno)"
+
 #: semsim/results/dendrogram.title
 msgid "Hierarchical clustering of the items"
 msgstr "Agrupamiento jerárquico de los ítems"
@@ -800,7 +867,12 @@ msgid ""
 "residual) are the candidates, named in the plot. A flat cloud means that, in "
 "these data, the similarity of the wording says little about what the factors "
 "leave unexplained."
-msgstr "Cómo leerlo: si la redacción explica los residuos, los puntos suben hacia la derecha, y los pares de la esquina superior derecha (similares y con residuo alto) son los candidatos, nombrados en el gráfico. Una nube plana significa que, en estos datos, la similitud de la redacción dice poco de lo que los factores dejan sin explicar."
+msgstr ""
+"Cómo leerlo: si la redacción explica los residuos, los puntos suben hacia la "
+"derecha, y los pares de la esquina superior derecha (similares y con residuo "
+"alto) son los candidatos, nombrados en el gráfico. Una nube plana significa "
+"que, en estos datos, la similitud de la redacción dice poco de lo que los "
+"factores dejan sin explicar."
 
 #: R/texts.R
 msgid ""
@@ -808,7 +880,11 @@ msgid ""
 "the pairs alike. The named pairs are those whose position changes most "
 "between the two models: read them with care, because their similarity "
 "depends on the model."
-msgstr "Cómo leerlo: los puntos que suben a lo largo de una línea significan que ambos modelos ordenan los pares de forma parecida. Los pares nombrados son aquellos cuya posición más cambia entre los dos modelos: léelos con cuidado, porque su similitud depende del modelo."
+msgstr ""
+"Cómo leerlo: los puntos que suben a lo largo de una línea significan que "
+"ambos modelos ordenan los pares de forma parecida. Los pares nombrados son "
+"aquellos cuya posición más cambia entre los dos modelos: léelos con cuidado, "
+"porque su similitud depende del modelo."
 
 #: R/texts.R
 #: semsim/results/guideCompare.title
@@ -1057,10 +1133,39 @@ msgstr ""
 msgid "Key findings"
 msgstr "Hallazgos clave"
 
+#: semsim/options/labelColor.title
+msgid "Label colour"
+msgstr "Color de las etiquetas"
+
+#: semsim/options/labelSize.title
+msgid "Label size"
+msgstr "Tamaño de las etiquetas"
+
 #: semsim/options/model/labse.title
 #: semsim/options/compareModel/labse.title
 msgid "LaBSE (489 MB)"
 msgstr "LaBSE (489 MB)"
+
+#: semsim/options/networkLayout.title
+msgid "Layout of the network"
+msgstr "Disposición de la red"
+
+#: semsim/options/legendPosition/left.title
+msgid "Left"
+msgstr "Izquierda"
+
+#: semsim/options/showLegend.title
+#: semsim/ui[3][3][0].label
+msgid "Legend"
+msgstr "Leyenda"
+
+#: semsim/options/legendPosition.title
+msgid "Legend position"
+msgstr "Posición de la leyenda"
+
+#: semsim/options/legendTitle.title
+msgid "Legend title"
+msgstr "Título de la leyenda"
 
 #: R/texts.R
 msgid ""
@@ -1080,6 +1185,10 @@ msgstr ""
 msgid "Licence:"
 msgstr "Licencia:"
 
+#: semsim/ui[3][2][0].label
+msgid "Lines"
+msgstr "Líneas"
+
 #: semsim/results/link.title
 msgid "Link between the variables and the texts"
 msgstr "Vínculo entre las variables y los textos"
@@ -1091,6 +1200,10 @@ msgstr "Vínculo de los textos con las variables: %s."
 #: semsim/results/link.columns.title
 msgid "Linked"
 msgstr "Vinculado"
+
+#: semsim/options/edgeSize.title
+msgid "Maximum line width"
+msgstr "Grosor máximo de línea"
 
 #: semsim/results/summary.columns.title
 #: semsim/results/dif.columns.title
@@ -1144,6 +1257,10 @@ msgstr "Ítem más similar, segundo modelo"
 msgid "Most similar pairs"
 msgstr "Pares más similares"
 
+#: semsim/options/networkLayout/mds.title
+msgid "Multidimensional scaling (by meaning)"
+msgstr "Escalamiento multidimensional (por significado)"
+
 #: semsim/options/model/e5small.title
 #: semsim/options/compareModel/e5small.title
 msgid "multilingual-e5-small (126 MB)"
@@ -1153,6 +1270,10 @@ msgstr "multilingual-e5-small (126 MB)"
 #: semsim/options/compareModel/minilm.title
 msgid "multilingual-MiniLM-L12 (126 MB)"
 msgstr "multilingual-MiniLM-L12 (126 MB)"
+
+#: semsim/options/labelColor/navy.title
+msgid "Navy"
+msgstr "Azul marino"
 
 #: semsim/results/semNetworkFactors.title
 msgid "Network of each factor"
@@ -1268,6 +1389,22 @@ msgstr "sin variables (solo textos)"
 #: R/texts.R
 msgid "No warnings."
 msgstr "Sin advertencias."
+
+#: semsim/options/nodeAlpha.title
+msgid "Node fill opacity"
+msgstr "Opacidad del relleno de los nodos"
+
+#: semsim/options/nodeShape.title
+msgid "Node shape"
+msgstr "Forma de los nodos"
+
+#: semsim/options/nodeSize.title
+msgid "Node size"
+msgstr "Tamaño de los nodos"
+
+#: semsim/ui[3][1][0].label
+msgid "Nodes, points and labels"
+msgstr "Nodos, puntos y etiquetas"
 
 #: R/semsim.b.R
 msgid ""
@@ -1395,6 +1532,18 @@ msgstr "Gráfico de un modelo frente al otro"
 msgid "Plot of the similarity against the residual correlation"
 msgstr "Gráfico de la similitud frente a la correlación residual"
 
+#: semsim/ui[3].label
+msgid "Plot Options"
+msgstr "Opciones de los gráficos"
+
+#: semsim/options/plotTitle.title
+msgid "Plot title"
+msgstr "Título del gráfico"
+
+#: semsim/options/pointSize.title
+msgid "Point size"
+msgstr "Tamaño de los puntos"
+
 #: R/texts.R
 msgid "Points of uncertainty"
 msgstr "Puntos de incertidumbre"
@@ -1411,11 +1560,15 @@ msgstr "Vínculo psicométrico"
 msgid "R:"
 msgstr "R:"
 
+#: semsim/options/edgeColor/red.title
+msgid "Red"
+msgstr "Rojo"
+
 #: R/semsim.b.R
 msgid "Repeated identifiers were made unique."
 msgstr "Los identificadores repetidos se hicieron únicos."
 
-#: semsim/ui[3].label
+#: semsim/ui[4].label
 msgid "Report content"
 msgstr "Contenido del informe"
 
@@ -1443,6 +1596,10 @@ msgstr "Participantes usados"
 #: semsim/options/itemScale.title
 msgid "Response scale of the items"
 msgstr "Escala de respuesta de los ítems"
+
+#: semsim/options/legendPosition/right.title
+msgid "Right"
+msgstr "Derecha"
 
 #: R/semsim.b.R
 msgid "Same factor"
@@ -1574,6 +1731,10 @@ msgstr ""
 "ser significativa (Jodoin y Gierl, 2001; ver referencias). Los valores p se "
 "ajustan entre los ítems con el método de Holm (Holm, 1979; ver referencias)."
 
+#: semsim/options/edgeLabelSize.title
+msgid "Size of the values"
+msgstr "Tamaño de los valores"
+
 #: R/semsim.b.R
 msgid "Spearman %.2f"
 msgstr "Spearman %.2f"
@@ -1589,6 +1750,14 @@ msgstr "Correlación de Spearman entre la similitud y la correlación residual"
 #: R/semsim.b.R
 msgid "Spearman correlation between the similarities of the %d pairs (%s and %s)"
 msgstr "Correlación de Spearman entre las similitudes de los %d pares (%s y %s)"
+
+#: semsim/options/networkLayout/spring.title
+msgid "Spring (Fruchterman-Reingold)"
+msgstr "Resorte (Fruchterman-Reingold)"
+
+#: semsim/options/nodeShape/square.title
+msgid "Square"
+msgstr "Cuadrado"
 
 #: semsim/results/status.columns.title
 msgid "Status"
@@ -1696,7 +1865,13 @@ msgid ""
 "thick, dark arc is a pair that the factors leave unexplained and whose "
 "wording is alike, a candidate for local dependence (Yen, 1993; see "
 "references)."
-msgstr "Los arcos discontinuos bajo los ítems son las correlaciones residuales iguales o superiores al valor que elegiste: lo que el modelo deja sin explicar entre dos ítems. El color de un arco es la similitud de la redacción del par, así que un arco grueso y oscuro es un par que los factores dejan sin explicar y cuya redacción es parecida, un candidato a dependencia local (Yen, 1993; ver referencias)."
+msgstr ""
+"Los arcos discontinuos bajo los ítems son las correlaciones residuales "
+"iguales o superiores al valor que elegiste: lo que el modelo deja sin "
+"explicar entre dos ítems. El color de un arco es la similitud de la "
+"redacción del par, así que un arco grueso y oscuro es un par que los "
+"factores dejan sin explicar y cuya redacción es parecida, un candidato a "
+"dependencia local (Yen, 1993; ver referencias)."
 
 #: R/semsim.b.R
 msgid "The data of the items could not be read."
@@ -2002,6 +2177,10 @@ msgstr "Este modelo aún no está alojado."
 msgid "This module cannot be used in the cloud"
 msgstr "Este módulo no se puede usar en la nube"
 
+#: semsim/ui[3][0][0].label
+msgid "Title and layout"
+msgstr "Título y disposición"
+
 #: R/texts.R
 msgid ""
 "To continue: choose the model, tick \"Allow downloading the model\", wait "
@@ -2016,6 +2195,10 @@ msgstr ""
 msgid "To download again, also tick \"Allow downloading the model\"."
 msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»."
 
+#: semsim/options/legendPosition/top.title
+msgid "Top"
+msgstr "Arriba"
+
 #: semsim/options/cutoffType/top.title
 msgid "Top percent of the pairs"
 msgstr "Porcentaje superior de los pares"
@@ -2028,10 +2211,26 @@ msgstr "porcentaje superior de los pares"
 msgid "Total time: %.2f s"
 msgstr "Tiempo total: %.2f s"
 
+#: semsim/options/showTrend.title
+msgid "Trend line"
+msgstr "Línea de tendencia"
+
+#: semsim/options/nodeShape/triangle.title
+msgid "Triangle"
+msgstr "Triángulo"
+
 #: semsim/results/modelCompare.columns.title
 #: semsim/results/residualSummary.columns.title
 msgid "Value"
 msgstr "Valor"
+
+#: semsim/options/showEdgeLabels.title
+msgid "Values on the lines of the diagrams"
+msgstr "Valores sobre las líneas de los diagramas"
+
+#: semsim/options/showNetworkLabels.title
+msgid "Values on the lines of the network"
+msgstr "Valores sobre las líneas de la red"
 
 #: semsim/results/link.columns.title
 msgid "Variable"
@@ -2156,7 +2355,14 @@ msgid ""
 "and the double arrows between factors their correlations (Rosseel, 2012; "
 "Kline, 2016; see references). With a second-order factor, the factors hang "
 "from it and carry its loadings; that needs at least three factors."
-msgstr "Qué muestra el diagrama: el modelo factorial ajustado a tus datos (el de la tabla de correlaciones residuales), dibujado como un diagrama de trayectorias: las elipses son factores, los rectángulos son ítems, las flechas llevan las cargas estandarizadas y las flechas dobles entre factores sus correlaciones (Rosseel, 2012; Kline, 2016; ver referencias). Con un factor de segundo orden, los factores cuelgan de él y llevan sus cargas; eso necesita al menos tres factores."
+msgstr ""
+"Qué muestra el diagrama: el modelo factorial ajustado a tus datos (el de la "
+"tabla de correlaciones residuales), dibujado como un diagrama de "
+"trayectorias: las elipses son factores, los rectángulos son ítems, las "
+"flechas llevan las cargas estandarizadas y las flechas dobles entre factores "
+"sus correlaciones (Rosseel, 2012; Kline, 2016; ver referencias). Con un "
+"factor de segundo orden, los factores cuelgan de él y llevan sus cargas; eso "
+"necesita al menos tres factores."
 
 #: R/texts.R
 msgid ""
@@ -2224,7 +2430,11 @@ msgid ""
 "its cosine with the first model and the vertical axis its cosine with the "
 "second. The dashed line is the linear trend; the Spearman correlation of the "
 "table says how well the order of the pairs agrees."
-msgstr "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es su coseno con el primer modelo y el vertical su coseno con el segundo. La línea discontinua es la tendencia lineal; la correlación de Spearman de la tabla dice qué tan bien coincide el orden de los pares."
+msgstr ""
+"Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es "
+"su coseno con el primer modelo y el vertical su coseno con el segundo. La "
+"línea discontinua es la tendencia lineal; la correlación de Spearman de la "
+"tabla dice qué tan bien coincide el orden de los pares."
 
 #: R/texts.R
 msgid ""
@@ -2234,7 +2444,13 @@ msgid ""
 "different factors have different colours, the dashed line is the linear "
 "trend, and the Spearman correlation and the permutation p value are the ones "
 "of the table."
-msgstr "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es la similitud de la redacción y el vertical la correlación residual del par en el modelo factorial. Los pares del mismo factor y los de factores distintos tienen colores distintos, la línea discontinua es la tendencia lineal, y la correlación de Spearman y el valor p de permutación son los de la tabla."
+msgstr ""
+"Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es "
+"la similitud de la redacción y el vertical la correlación residual del par "
+"en el modelo factorial. Los pares del mismo factor y los de factores "
+"distintos tienen colores distintos, la línea discontinua es la tendencia "
+"lineal, y la correlación de Spearman y el valor p de permutación son los de "
+"la tabla."
 
 #: R/texts.R
 msgid ""

@@ -91,3 +91,38 @@ test_that("the layout of the fitted diagram keeps the residual arcs above the cu
     expect_equal(lay2$top$edges$label, c(0.7, 0.8))
     expect_null(ItemSemanticLab:::.is_fit_layout(S, labels, factor, R, NULL, fcor, NULL, cut = 0.1))
 })
+
+test_that("the network layouts place every item and keep them reproducible", {
+    S <- diagram_matrix()
+    labels <- paste0("i", 1:8)
+    factor <- rep(c("A", "B"), each = 4)
+    for (layout in c("mds", "spring", "circle", "factorCircle")) {
+        net <- ItemSemanticLab:::.is_network_layout(S, labels, factor, cutoff = 0.2, layout = layout)
+        expect_equal(nrow(net$nodes), 8, info = layout)
+        expect_true(all(is.finite(c(net$nodes$x, net$nodes$y))), info = layout)
+    }
+    a <- ItemSemanticLab:::.is_network_layout(S, labels, factor, 0.2, "spring")
+    b <- ItemSemanticLab:::.is_network_layout(S, labels, factor, 0.2, "spring")
+    expect_identical(a$nodes$x, b$nodes$x)
+    # on the circle grouped by factor the items of a factor are neighbours
+    fc <- ItemSemanticLab:::.is_network_layout(S, labels, c("A", "B", "A", "B", "A", "B", "A", "B"), 0.2, "factorCircle")
+    ang <- atan2(fc$nodes$y, fc$nodes$x) %% (2 * pi)
+    expect_equal(sort(rank(ang)[fc$nodes$group == "A"]), 1:4 + (min(rank(ang)[fc$nodes$group == "A"]) - 1) * 0 )
+})
+
+test_that("the plot options are read with a value for every empty option", {
+    po <- ItemSemanticLab:::.is_plot_opts(list())
+    expect_equal(po$layout, "mds")
+    expect_equal(po$esize, 2.8)
+    expect_true(po$elabels)
+    expect_false(po$nlabels)
+    expect_true(po$legend)
+    expect_equal(po$title, "")
+    po2 <- ItemSemanticLab:::.is_plot_opts(list(edgeSize = 5, showEdgeLabels = FALSE, plotTitle = "T", showTrend = FALSE))
+    expect_equal(po2$esize, 5)
+    expect_false(po2$elabels)
+    expect_equal(po2$title, "T")
+    expect_false(po2$trend)
+    expect_null(ItemSemanticLab:::.is_vlabel(FALSE, label = "x"))
+    expect_equal(ItemSemanticLab:::.is_edge_colour("dark", "red"), "grey20")
+})

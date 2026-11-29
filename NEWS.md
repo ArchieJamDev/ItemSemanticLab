@@ -30,6 +30,11 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   second-order factor) with the residual correlations as dashed arcs coloured by the
   similarity of the wording; plot of the similarity against the residual correlation of
   every pair; and plot of the similarities with one model against the other.
+* "Plot Options" section, as in the other modules of the suite, for all the new graphics:
+  plot title, layout of the network (by meaning, spring, circle, circle grouped by factor),
+  node size, shape and opacity, point size, trend line, label size and colour, maximum line
+  width, colour of the strongest lines, hiding of weak lines, values on the lines and their
+  size and decimals, and the legend (visibility, position and title).
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

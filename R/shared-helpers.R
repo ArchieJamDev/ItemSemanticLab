@@ -93,6 +93,48 @@
 .is_sim_key <- function(texts, model, prefix)
     digest::digest(list(texts, model$sha256, prefix))
 
+# -----------------------------------------------------------------------------
+# .is_plot_opts() and friends
+#
+# The customisation options of the graphics, read once and with a value for every
+# case where the option is empty.
+# ES: Las opciones de personalización de los gráficos, leídas una vez y con un valor
+# para el caso de que la opción esté vacía.
+# -----------------------------------------------------------------------------
+.is_plot_opts <- function(o) {
+    num <- function(x, d) if (is.null(x) || length(x) != 1 || is.na(x)) d else as.numeric(x)
+    chr <- function(x, d) if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(x)) d else as.character(x)
+    list(title = chr(o$plotTitle, ""), layout = chr(o$networkLayout, "mds"),
+         node = num(o$nodeSize, 12), shape = chr(o$nodeShape, "circle"), alpha = num(o$nodeAlpha, 0.85),
+         psize = num(o$pointSize, 2.4), trend = !identical(o$showTrend, FALSE),
+         lsize = num(o$labelSize, 3.4), lcol = chr(o$labelColor, "black"),
+         esize = num(o$edgeSize, 2.8), ecol = chr(o$edgeColor, "theme"), emin = num(o$edgeMin, 0),
+         elabels = !identical(o$showEdgeLabels, FALSE), nlabels = isTRUE(o$showNetworkLabels),
+         elsize = num(o$edgeLabelSize, 2.8), digits = as.integer(num(o$edgeLabelDigits, 2)),
+         legend = !identical(o$showLegend, FALSE), lpos = chr(o$legendPosition, "right"),
+         ltitle = chr(o$legendTitle, ""))
+}
+
+# Colour of the strongest lines.
+# ES: Color de las líneas más fuertes.
+.is_edge_colour <- function(name, pal)
+    switch(name, theme = pal[1], dark = "grey20", blue = "#2166AC", green = "darkgreen",
+           red = "firebrick", pal[1])
+
+# Value labels and trend lines that the user can switch off: a NULL layer adds nothing.
+# ES: Etiquetas de valores y líneas de tendencia que el usuario puede apagar: una capa
+# NULL no añade nada.
+.is_vlabel <- function(show, ...) if (isTRUE(show)) ggplot2::geom_label(...) else NULL
+.is_vtext <- function(show, ...) if (isTRUE(show)) ggplot2::geom_text(...) else NULL
+.is_trend <- function(show) {
+    if (isTRUE(show))
+        ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey30",
+                             linetype = "dashed", linewidth = 0.6)
+    else NULL
+}
+.is_legend_theme <- function(po)
+    ggplot2::theme(legend.position = if (isTRUE(po$legend)) po$lpos else "none")
+
 # A p value as written in a sentence: "< .001" or "= .007" (no leading zero).
 # ES: Un valor p como se escribe en una frase: «< .001» o «= .007» (sin cero inicial).
 .is_fmt_p <- function(p) {

@@ -392,6 +392,25 @@ items:
         - itemScale
         - residualCut
         - secondOrder
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
 
     - name: guideScatter
       title: How to read the plot of similarity and residuals
@@ -413,6 +432,25 @@ items:
         - itemScale
         - residualCut
         - seed
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
 
     - name: guideDif
       title: How to read the differential item functioning
@@ -480,6 +518,25 @@ items:
         - compareModel
         - prefix
         - itemsText
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
 
     - name: guideGroups
       title: How to read the groups of near-redundant items
@@ -568,6 +625,25 @@ items:
         - cutoffValue
         - secondOrder
         - diagramReference
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
 
     - name: guideNetwork
       title: How to read the network of the items
@@ -588,6 +664,25 @@ items:
         - factors
         - cutoffType
         - cutoffValue
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
 
     - name: semNetworkFactors
       title: Network of each factor
@@ -601,6 +696,25 @@ items:
         - factors
         - cutoffType
         - cutoffValue
+        - plotTitle
+        - networkLayout
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgeColor
+        - edgeMin
+        - showEdgeLabels
+        - showNetworkLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+        - pointSize
+        - showTrend
       template:
           title: Network of the factor
           type: Image

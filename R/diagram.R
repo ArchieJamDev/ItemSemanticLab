@@ -144,22 +144,37 @@
 # pares más similares) y su grosor y color siguen el coseno. El tamaño de un nodo es
 # el coseno medio del ítem con todos los demás, y su color, su factor.
 # -----------------------------------------------------------------------------
-.is_network_layout <- function(S, labels, factor, cutoff = NA_real_) {
+.is_network_layout <- function(S, labels, factor, cutoff = NA_real_, layout = "mds") {
     n <- length(labels)
     if (n < 3)
         return(NULL)
-    d <- 1 - S
-    d <- (d + t(d)) / 2
-    diag(d) <- 0
-    d[d < 0] <- 0
-    xy <- tryCatch(stats::cmdscale(stats::as.dist(d), k = 2), error = function(e) NULL)
+    group <- ifelse(is.na(factor), "", as.character(factor))
+    circle <- function(position) {
+        a <- 2 * pi * (position - 1) / n
+        cbind(cos(a), sin(a))
+    }
+    xy <- switch(layout,
+        circle = circle(seq_len(n)),
+        factorCircle = {
+            position <- integer(n)
+            position[order(match(group, unique(group)))] <- seq_len(n)
+            circle(position)
+        },
+        spring = .is_spring(S),
+        {
+            d <- 1 - S
+            d <- (d + t(d)) / 2
+            diag(d) <- 0
+            d[d < 0] <- 0
+            tryCatch(stats::cmdscale(stats::as.dist(d), k = 2), error = function(e) NULL)
+        })
     if (is.null(xy) || ncol(xy) < 2)
         return(NULL)
-    for (k in 1:2) {
-        r <- range(xy[, k])
-        xy[, k] <- if (diff(r) > 0) (xy[, k] - mean(r)) / diff(r) * 2 else 0
-    }
-    group <- ifelse(is.na(factor), "", as.character(factor))
+    if (!layout %in% c("circle", "factorCircle"))
+        for (k in 1:2) {
+            r <- range(xy[, k])
+            xy[, k] <- if (diff(r) > 0) (xy[, k] - mean(r)) / diff(r) * 2 else 0
+        }
     nodes <- data.frame(item = labels, x = xy[, 1], y = xy[, 2], group = group,
                         strength = vapply(seq_len(n), function(i) mean(S[i, -i]), numeric(1)),
                         stringsAsFactors = FALSE)
@@ -171,6 +186,42 @@
     edges$x <- nodes$x[edges$i]; edges$y <- nodes$y[edges$i]
     edges$xend <- nodes$x[edges$j]; edges$yend <- nodes$y[edges$j]
     list(nodes = nodes, edges = edges)
+}
+
+# -----------------------------------------------------------------------------
+# .is_spring()
+#
+# Spring layout (Fruchterman and Reingold, 1991): every pair of nodes repels, and the
+# pairs attract with a force that grows with their similarity (rescaled to 0-1), so
+# similar items end up close. It starts from a circle, so the result is always the
+# same for the same matrix.
+#
+# ES: Disposición de resorte (Fruchterman y Reingold, 1991): todos los pares de nodos
+# se repelen, y los pares se atraen con una fuerza que crece con su similitud
+# (reescalada a 0-1), así que los ítems parecidos quedan cerca. Parte de un círculo,
+# así que el resultado es siempre el mismo para la misma matriz.
+# -----------------------------------------------------------------------------
+.is_spring <- function(S, iter = 300) {
+    n <- nrow(S)
+    off <- S[lower.tri(S)]
+    W <- if (diff(range(off)) > 0) (S - min(off)) / diff(range(off)) else matrix(1, n, n)
+    diag(W) <- 0
+    W[W < 0] <- 0
+    a <- 2 * pi * (seq_len(n) - 1) / n
+    x <- cos(a); y <- sin(a)
+    k <- 2 / sqrt(n)
+    for (it in seq_len(iter)) {
+        dx <- outer(x, x, "-"); dy <- outer(y, y, "-")
+        dd <- pmax(sqrt(dx^2 + dy^2), 1e-3)
+        f <- k^2 / dd - W * dd^2 / k
+        diag(f) <- 0
+        fx <- rowSums(f * dx / dd); fy <- rowSums(f * dy / dd)
+        len <- sqrt(fx^2 + fy^2); len[len == 0] <- 1
+        step <- pmin(len, 0.2 * (1 - it / iter))
+        x <- x + fx / len * step
+        y <- y + fy / len * step
+    }
+    cbind(x, y)
 }
 
 # -----------------------------------------------------------------------------

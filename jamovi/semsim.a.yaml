@@ -203,6 +203,170 @@ options:
       max: 1
       default: 0.10
 
+    # Customisation of the graphics, as in the other modules of the suite. The defaults
+    # draw the graphics as they come out untouched.
+    # ES: Personalización de los gráficos, como en los demás módulos de la suite. Los
+    # valores por defecto dibujan los gráficos tal como salen sin tocar nada.
+    - name: plotTitle
+      title: Plot title
+      type: String
+      default: ''
+
+    - name: networkLayout
+      title: Layout of the network
+      type: List
+      options:
+        - title: Multidimensional scaling (by meaning)
+          name:  mds
+        - title: Spring (Fruchterman-Reingold)
+          name:  spring
+        - title: Circle
+          name:  circle
+        - title: Circle grouped by factor
+          name:  factorCircle
+      default: mds
+
+    - name: nodeSize
+      title: Node size
+      type: Number
+      min: 2
+      max: 30
+      default: 12
+
+    - name: nodeShape
+      title: Node shape
+      type: List
+      options:
+        - title: Circle
+          name:  circle
+        - title: Square
+          name:  square
+        - title: Diamond
+          name:  diamond
+        - title: Triangle
+          name:  triangle
+      default: circle
+
+    - name: nodeAlpha
+      title: Node fill opacity
+      type: Number
+      min: 0
+      max: 1
+      default: 0.85
+
+    - name: pointSize
+      title: Point size
+      type: Number
+      min: 0.5
+      max: 8
+      default: 2.4
+
+    - name: showTrend
+      title: Trend line
+      type: Bool
+      default: true
+
+    - name: labelSize
+      title: Label size
+      type: Number
+      min: 1
+      max: 10
+      default: 3.4
+
+    - name: labelColor
+      title: Label colour
+      type: List
+      options:
+        - title: Black
+          name:  black
+        - title: Dark gray
+          name:  grey30
+        - title: Navy
+          name:  navy
+      default: black
+
+    - name: edgeSize
+      title: Maximum line width
+      type: Number
+      min: 1
+      max: 10
+      default: 2.8
+
+    - name: edgeColor
+      title: Colour of the strongest lines
+      type: List
+      options:
+        - title: Colour of the jamovi palette
+          name:  theme
+        - title: Dark gray
+          name:  dark
+        - title: Blue
+          name:  blue
+        - title: Dark green
+          name:  green
+        - title: Red
+          name:  red
+      default: theme
+
+    # Lines of the diagrams and of the network whose cosine is below this value are
+    # hidden from the graphic only; the tables do not change.
+    # ES: Las líneas de los diagramas y de la red cuyo coseno es menor que este valor se
+    # ocultan solo en el gráfico; las tablas no cambian.
+    - name: edgeMin
+      title: Hide lines weaker than (cosine)
+      type: Number
+      min: 0
+      max: 1
+      default: 0
+
+    - name: showEdgeLabels
+      title: Values on the lines of the diagrams
+      type: Bool
+      default: true
+
+    - name: showNetworkLabels
+      title: Values on the lines of the network
+      type: Bool
+      default: false
+
+    - name: edgeLabelSize
+      title: Size of the values
+      type: Number
+      min: 1
+      max: 10
+      default: 2.8
+
+    - name: edgeLabelDigits
+      title: Decimals of the values
+      type: Integer
+      min: 1
+      max: 3
+      default: 2
+
+    - name: showLegend
+      title: Legend
+      type: Bool
+      default: true
+
+    - name: legendPosition
+      title: Legend position
+      type: List
+      options:
+        - title: Right
+          name:  right
+        - title: Bottom
+          name:  bottom
+        - title: Left
+          name:  left
+        - title: Top
+          name:  top
+      default: right
+
+    - name: legendTitle
+      title: Legend title
+      type: String
+      default: ''
+
     # Report content. The key findings are on by default; the teaching blocks
     # are off, to keep the output short, and the user ticks them to read the
     # methodology.
