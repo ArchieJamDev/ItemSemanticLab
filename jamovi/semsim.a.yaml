@@ -319,6 +319,17 @@ options:
       max: 1
       default: 0
 
+    # The graphics show at most this number of lines (the strongest); 0 shows all of
+    # them. With many lines a graphic is no longer useful for a visual analysis.
+    # ES: Los gráficos muestran como máximo este número de líneas (las más fuertes); 0 las
+    # muestra todas. Con muchas líneas un gráfico deja de servir para un análisis visual.
+    - name: maxLines
+      title: Maximum number of lines (0 = all)
+      type: Integer
+      min: 0
+      max: 500
+      default: 30
+
     - name: showEdgeLabels
       title: Values on the lines of the diagrams
       type: Bool

@@ -139,3 +139,29 @@ test_that("nodes that overlap are pushed apart and the rest stay where they are"
     # and the result is always the same
     expect_identical(ItemSemanticLab:::.is_separate(xy), ItemSemanticLab:::.is_separate(xy))
 })
+
+test_that("only the strongest lines are kept when there is a cap", {
+    df <- data.frame(sim = c(0.9, 0.5, 0.7, 0.95, 0.6))
+    expect_equal(ItemSemanticLab:::.is_strongest(df, "sim", 2)$sim, c(0.95, 0.9))
+    expect_equal(nrow(ItemSemanticLab:::.is_strongest(df, "sim", 0)), 5)
+    expect_equal(nrow(ItemSemanticLab:::.is_strongest(df, "sim", 10)), 5)
+    neg <- data.frame(res = c(-0.3, 0.1, 0.2))
+    expect_equal(ItemSemanticLab:::.is_strongest(neg, "res", 1)$res, -0.3)
+    po <- ItemSemanticLab:::.is_plot_opts(list())
+    expect_equal(po$maxlines, 30L)
+    expect_equal(ItemSemanticLab:::.is_plot_opts(list(maxLines = 0))$maxlines, 0L)
+})
+
+test_that("every model has advantages and points to take into account, and its card is complete", {
+    lang <- function(x) x
+    for (id in ItemSemanticLab:::.is_models_table()$id) {
+        expect_gte(length(ItemSemanticLab:::.is_model_pros(id, lang)), 2)
+        expect_gte(length(ItemSemanticLab:::.is_model_cons(id, lang)), 2)
+    }
+    html <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("labse"), lang, "Second model")
+    expect_match(html, "Second model: LaBSE", fixed = TRUE)
+    expect_match(html, "Advantages", fixed = TRUE)
+    expect_match(html, "Take into account", fixed = TRUE)
+    plain <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("e5small"), lang)
+    expect_false(grepl("Main model", plain, fixed = TRUE))
+})

@@ -100,7 +100,47 @@
         list(languages = "", tokens = NA_integer_, use = ""))
 }
 
-.is_model_info_html <- function(model, .) {
+# Advantages and points to take into account of each model, from its model card (and from
+# the size of the download). The advice is a summary, not a ranking.
+# ES: Ventajas y puntos a tener en cuenta de cada modelo, según su ficha (y el tamaño de
+# la descarga). Los consejos son un resumen, no un ranking.
+.is_model_pros <- function(id, .) {
+    switch(id,
+        e5small = c(.("Small (126 MB) and fast: it lets you try the analysis quickly."),
+                    .("About 100 languages in one shared space, so items in different languages can be compared."),
+                    .("Trained to find texts of similar meaning, which is what the cosine of two items measures.")),
+        minilm = c(.("Small (126 MB) and fast."),
+                   .("Trained on paraphrases: it recognises sentences that say the same thing in other words, which is close to detecting redundant items."),
+                   .("It needs no prefix.")),
+        labse = c(.("109 languages in one shared space."),
+                  .("Built to match sentences with their translations: the natural choice to compare two language versions of a scale."),
+                  .("It needs no prefix.")),
+        bgem3 = c(.("More than 100 languages."),
+                  .("The largest capacity of the list, and texts of up to 8192 tokens."),
+                  .("It needs no prefix.")),
+        character(0))
+}
+
+.is_model_cons <- function(id, .) {
+    switch(id,
+        e5small = c(.("It needs the prefix \"query: \", which the module adds; its authors say that the quality drops without it."),
+                    .("Its cosines concentrate between about 0.7 and 1.0 (model card), so the differences between items look small: read them against the rest of the matrix."),
+                    .("Low-resource languages may perform worse (its authors).")),
+        minilm = c(.("Its card recommends texts of up to 128 tokens: a long or double-barrelled item may be represented less well."),
+                   .("About 50 languages, fewer than the other models."),
+                   .("Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.")),
+        labse = c(.("Larger (489 MB) and slower than the small models."),
+                  .("It was built to pair translations, so when you compare items of a single language check it against a second model.")),
+        bgem3 = c(.("The largest download (605 MB), the slowest model and the one that uses the most memory."),
+                  .("Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.")),
+        character(0))
+}
+
+# The card of a model used in the analysis: facts, what it is, advantages and points to take
+# into account. `role` says whether it is the main or the second model.
+# ES: La ficha de un modelo usado en el análisis: datos, qué es, ventajas y puntos a tener
+# en cuenta. `role` dice si es el modelo principal o el segundo.
+.is_model_info_html <- function(model, ., role = NULL) {
     esc <- .is_html_escape
     prefix <- if (nzchar(model$prefix)) esc(model$prefix) else .("none")
     rows <- c(
@@ -113,8 +153,14 @@
         sprintf("<li><b>%s</b> %s</li>", .("Licence:"), esc(model$license)),
         sprintf("<li><b>%s</b> %s</li>", .("Text prefix:"), prefix))
     desc <- .is_model_description(model$id, .)
-    paste0("<ul>", paste(rows, collapse = ""), "</ul>",
-           if (nzchar(desc)) paste0("<p>", esc(desc), "</p>"))
+    pros <- .is_model_pros(model$id, .)
+    cons <- .is_model_cons(model$id, .)
+    list_of <- function(x) paste0("<ul>", paste0("<li>", esc(x), "</li>", collapse = ""), "</ul>")
+    paste0(if (!is.null(role)) paste0("<p style=\"margin: 0.9em 0 0.2em 0;\"><b>", esc(role), ": ", esc(model$name), "</b></p>"),
+           "<ul>", paste(rows, collapse = ""), "</ul>",
+           if (nzchar(desc)) paste0("<p>", esc(desc), "</p>"),
+           if (length(pros) > 0) paste0("<p style=\"margin-bottom: 0.1em;\"><b>", esc(.("Advantages")), "</b></p>", list_of(pros)),
+           if (length(cons) > 0) paste0("<p style=\"margin-bottom: 0.1em;\"><b>", esc(.("Take into account")), "</b></p>", list_of(cons)))
 }
 
 # -----------------------------------------------------------------------------

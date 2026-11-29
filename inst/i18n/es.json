@@ -29,6 +29,9 @@
             "109 languages": [
                 "109 idiomas"
             ],
+            "109 languages in one shared space.": [
+                "109 idiomas en un mismo espacio."
+            ],
             "A .part file from an earlier incomplete download was found (%s).": [
                 "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
             ],
@@ -56,8 +59,14 @@
             "A thicker arrow is a larger loading. There is no universal limit for a good loading, so compare the items with each other and read the loadings together with the fit of the model.": [
                 "Una flecha más gruesa es una carga mayor. No hay un límite universal para una buena carga, así que compara los ítems entre sí y lee las cargas junto con el ajuste del modelo."
             ],
+            "About 100 languages in one shared space, so items in different languages can be compared.": [
+                "Unos 100 idiomas en un mismo espacio, así que se pueden comparar ítems en idiomas distintos."
+            ],
             "About 50 languages": [
                 "Unos 50 idiomas"
+            ],
+            "About 50 languages, fewer than the other models.": [
+                "Unos 50 idiomas, menos que los demás modelos."
             ],
             "About the chosen model": [
                 "Acerca del modelo elegido"
@@ -70,6 +79,9 @@
             ],
             "Add New Factor": [
                 "Agregar un factor"
+            ],
+            "Advantages": [
+                "Ventajas"
             ],
             "Agreement (Spearman)": [
                 "Acuerdo (Spearman)"
@@ -145,6 +157,9 @@
             ],
             "Built to match a sentence with its translation, so it is a natural choice to compare two language versions of a scale. It needs no prefix.": [
                 "Creado para emparejar una oración con su traducción, así que es una elección natural para comparar dos versiones de una escala en distintos idiomas. No necesita prefijo."
+            ],
+            "Built to match sentences with their translations: the natural choice to compare two language versions of a scale.": [
+                "Creado para emparejar oraciones con sus traducciones: la elección natural para comparar dos versiones de una escala en distintos idiomas."
             ],
             "By its own name": [
                 "Por su propio nombre"
@@ -527,6 +542,15 @@
             "IPIP Big Five items from the SAPA Personality Inventory (70 items)": [
                 "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
             ],
+            "It needs no prefix.": [
+                "No necesita prefijo."
+            ],
+            "It needs the prefix \"query: \", which the module adds; its authors say that the quality drops without it.": [
+                "Necesita el prefijo «query: », que el módulo añade; sus autores dicen que la calidad baja sin él."
+            ],
+            "It was built to pair translations, so when you compare items of a single language check it against a second model.": [
+                "Se creó para emparejar traducciones, así que cuando compares ítems de un solo idioma contrástalo con un segundo modelo."
+            ],
             "Item": [
                 "Ítem"
             ],
@@ -578,6 +602,18 @@
             "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once), and pairs every result with plain-language interpretation. It needs the desktop version of jamovi and cannot be used in the cloud.": [
                 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que se ejecutan en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez), y acompaña cada resultado con una interpretación en lenguaje claro. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
             ],
+            "Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.": [
+                "Su capacidad es menor que la de los modelos grandes, así que puede difuminar diferencias finas de significado."
+            ],
+            "Its card recommends texts of up to 128 tokens: a long or double-barrelled item may be represented less well.": [
+                "Su ficha recomienda textos de hasta 128 tokens: un ítem largo o con dos ideas puede representarse peor."
+            ],
+            "Its cosines concentrate between about 0.7 and 1.0 (model card), so the differences between items look small: read them against the rest of the matrix.": [
+                "Sus cosenos se concentran entre aproximadamente 0.7 y 1.0 (ficha del modelo), así que las diferencias entre ítems parecen pequeñas: léelas frente al resto de la matriz."
+            ],
+            "Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.": [
+                "Sus funciones adicionales (recuperación dispersa y multivectorial) no se usan aquí, solo sus vectores densos."
+            ],
             "Key findings": [
                 "Hallazgos clave"
             ],
@@ -592,6 +628,9 @@
             ],
             "Languages": [
                 "Idiomas"
+            ],
+            "Larger (489 MB) and slower than the small models.": [
+                "Más grande (489 MB) y más lento que los modelos pequeños."
             ],
             "Layout of the network": [
                 "Disposición de la red"
@@ -635,6 +674,9 @@
             "Linked": [
                 "Vinculado"
             ],
+            "Low-resource languages may perform worse (its authors).": [
+                "En idiomas con pocos recursos puede rendir peor (sus autores)."
+            ],
             "Main model": [
                 "Modelo principal"
             ],
@@ -643,6 +685,9 @@
             ],
             "Maximum line width": [
                 "Grosor máximo de línea"
+            ],
+            "Maximum number of lines (0 = all)": [
+                "Número máximo de líneas (0 = todas)"
             ],
             "Mean similarity": [
                 "Similitud media"
@@ -673,6 +718,9 @@
             ],
             "More than 100 languages": [
                 "Más de 100 idiomas"
+            ],
+            "More than 100 languages.": [
+                "Más de 100 idiomas."
             ],
             "Most similar item": [
                 "Ítem más parecido"
@@ -814,6 +862,12 @@
             ],
             "One network with all the items": [
                 "Una red con todos los ítems"
+            ],
+            "Only the %d largest of the %d residual correlations that reach %s are drawn.": [
+                "Solo se dibujan las %d correlaciones residuales más grandes de las %d que llegan a %s."
+            ],
+            "Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines).": [
+                "Solo se dibujan los %d pares más fuertes de los %d que superan el umbral (ver la opción del número máximo de líneas)."
             ],
             "Order the heat map by clusters": [
                 "Ordenar el mapa de calor por grupos"
@@ -1004,6 +1058,12 @@
             "Size of the values": [
                 "Tamaño de los valores"
             ],
+            "Small (126 MB) and fast: it lets you try the analysis quickly.": [
+                "Pequeño (126 MB) y rápido: permite probar el análisis con rapidez."
+            ],
+            "Small (126 MB) and fast.": [
+                "Pequeño (126 MB) y rápido."
+            ],
             "Spearman %.2f": [
                 "Spearman %.2f"
             ],
@@ -1027,6 +1087,9 @@
             ],
             "Status": [
                 "Estado"
+            ],
+            "Take into account": [
+                "A tener en cuenta"
             ],
             "Technical information": [
                 "Información técnica"
@@ -1102,6 +1165,12 @@
             ],
             "The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them.": [
                 "Los ítems marcados como atípicos (%s) se parecen menos al resto de la escala que los demás; esto puede significar otro aspecto del constructo, otro estilo de redacción o un ítem fuera de tema, y es un motivo para leerlos, no para eliminarlos."
+            ],
+            "The largest capacity of the list, and texts of up to 8192 tokens.": [
+                "La mayor capacidad de la lista, y textos de hasta 8192 tokens."
+            ],
+            "The largest download (605 MB), the slowest model and the one that uses the most memory.": [
+                "La descarga más grande (605 MB), el modelo más lento y el que más memoria usa."
             ],
             "The largest model of the list: many languages and very long texts. It is the slowest and uses the most memory, and it can pick up finer differences of meaning.": [
                 "El modelo más grande de la lista: muchos idiomas y textos muy largos. Es el más lento y el que más memoria usa, y puede captar diferencias de significado más finas."
@@ -1222,6 +1291,12 @@
             ],
             "Trained on paraphrase data, so it is good at recognising sentences that say the same thing in other words. It is light and fast, and its card recommends texts of up to 128 tokens, which is enough for ordinary items.": [
                 "Entrenado con datos de paráfrasis, así que reconoce bien oraciones que dicen lo mismo con otras palabras. Es ligero y rápido, y su ficha recomienda textos de hasta 128 tokens, suficiente para ítems normales."
+            ],
+            "Trained on paraphrases: it recognises sentences that say the same thing in other words, which is close to detecting redundant items.": [
+                "Entrenado con paráfrasis: reconoce oraciones que dicen lo mismo con otras palabras, algo cercano a detectar ítems redundantes."
+            ],
+            "Trained to find texts of similar meaning, which is what the cosine of two items measures.": [
+                "Entrenado para encontrar textos de significado parecido, que es lo que mide el coseno de dos ítems."
             ],
             "Trend line": [
                 "Línea de tendencia"

@@ -134,10 +134,6 @@ children:
     children:
       - type: LayoutBox
         margin: large
-        stretchFactor: 1
-        cell:
-          column: 0
-          row: 0
         children:
           - type: Label
             label: Title and Layout
@@ -149,10 +145,6 @@ children:
                 name: networkLayout
       - type: LayoutBox
         margin: large
-        stretchFactor: 1
-        cell:
-          column: 1
-          row: 0
         children:
           - type: Label
             label: Nodes, Points and Labels
@@ -177,10 +169,6 @@ children:
                 name: labelColor
       - type: LayoutBox
         margin: large
-        stretchFactor: 1
-        cell:
-          column: 0
-          row: 1
         children:
           - type: Label
             label: Lines
@@ -192,6 +180,9 @@ children:
                 name: edgeColor
               - type: TextBox
                 name: edgeMin
+                format: number
+              - type: TextBox
+                name: maxLines
                 format: number
               - type: CheckBox
                 name: showEdgeLabels
@@ -205,10 +196,6 @@ children:
                 format: number
       - type: LayoutBox
         margin: large
-        stretchFactor: 1
-        cell:
-          column: 1
-          row: 1
         children:
           - type: Label
             label: Legend

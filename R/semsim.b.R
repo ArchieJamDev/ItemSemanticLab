@@ -304,10 +304,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             model <- .is_model(self$options$model)
             self$results$pressNotice$setContent("")
             self$results$instructions$setContent(.is_instructions_html(.))
-            self$results$modelInfo$setContent(.is_model_info_html(model, .))
-            private$.setGuides(lang)
-
+            # One card for the main model and, when two models are compared, one for the second.
+            # ES: Una ficha para el modelo principal y, si se comparan dos modelos, otra para el segundo.
+            cm_info <- self$options$compareModel
+            two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
+            self$results$modelInfo$setContent(paste0(
+                .is_model_info_html(model, ., if (two) .("Main model")),
+                if (two) .is_model_info_html(.is_model(cm_info), ., .("Second model"))))
             private$.fillModelsInfo(model, .)
+            private$.setGuides(lang)
 
             folder <- .is_cache_dir()
             private$.note(.("R:"), " ", R.version.string)
@@ -821,6 +826,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             po <- .is_plot_opts(self$options)
             hi <- .is_edge_colour(po$ecol, pal)
             lay$arcs <- lay$arcs[lay$arcs$sim >= po$emin, , drop = FALSE]
+            n_pass <- nrow(lay$arcs)
+            lay$arcs <- .is_strongest(lay$arcs, "sim", po$maxlines)
             g <- ggplot2::ggplot() + ggplot2::coord_cartesian(clip = "off")
             lab <- function(v) formatC(v, format = "f", digits = po$digits)
             # one scale of width and colour for every line of the diagram
@@ -904,7 +911,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         data = data.frame(x = te$x + 0.5 * (te$xend - te$x), y = te$y + 0.5 * (te$yend - te$y), label = lab(te$label)),
                         ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0, label.padding = grid::unit(0.08, "lines"))
             }
-            many <- if (nrow(lay$arcs) > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""
+            many <- if (nrow(lay$arcs) < n_pass)
+                        sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$arcs), n_pass)
+                    else if (n_pass > 25)
+                        .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.")
+                    else ""
             caption <- paste(strwrap(paste(.("Arrows from a factor: mean cosine of the item with the other items (of its factor or of the scale, as chosen). Arcs: cosine of the pairs at or above the cutoff. Thicker and darker lines = closer in meaning. Similarity of the wording, not a fitted model."), many), width = 120), collapse = "\n")
             g <- g + ggtheme +
                 ggplot2::scale_colour_gradient(low = "grey75", high = hi, limits = lims,
@@ -933,6 +944,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                   state$loadings, state$fcor, state$second, state$cut)
             if (is.null(lay))
                 return(FALSE)
+            po_cap <- .is_plot_opts(self$options)
+            n_res <- nrow(lay$arcs)
+            lay$arcs <- .is_strongest(lay$arcs, "res", po_cap$maxlines)
             pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
             hi <- .is_edge_colour(po$ecol, pal)
@@ -1004,7 +1018,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         label.padding = grid::unit(0.08, "lines"))
             }
             note <- if (nrow(lay$arcs) == 0)
-                sprintf(.("No residual correlation reaches %s."), format(state$cut)) else ""
+                sprintf(.("No residual correlation reaches %s."), format(state$cut))
+                    else if (nrow(lay$arcs) < n_res)
+                sprintf(.("Only the %d largest of the %d residual correlations that reach %s are drawn."), nrow(lay$arcs), n_res, format(state$cut))
+                    else ""
             caption <- paste(strwrap(paste(
                 .("Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual."),
                 note), width = 120), collapse = "\n")
@@ -1051,6 +1068,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::geom_point(ggplot2::aes(colour = type), size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[named, , drop = FALSE], ggplot2::aes(label = pair),
                                    size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
+                ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = .("Similarity of the wording (cosine)"), y = .("Residual correlation"),
                               subtitle = sub, title = if (nzchar(po$title)) po$title,
                               colour = if (nzchar(po$ltitle)) po$ltitle) +
@@ -1082,6 +1100,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::geom_point(colour = pal[1], size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[state$worst, , drop = FALSE], ggplot2::aes(label = pair),
                                    size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
+                ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = sprintf(.("Cosine with %s"), state$name1), y = sprintf(.("Cosine with %s"), state$name2),
                               subtitle = sub, title = if (nzchar(po$title)) po$title) +
                 ggtheme
@@ -1102,6 +1121,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.null(lay))
                 return(FALSE)
             lay$edges <- lay$edges[lay$edges$sim >= po$emin, , drop = FALSE]
+            n_pass <- nrow(lay$edges)
+            lay$edges <- .is_strongest(lay$edges, "sim", po$maxlines)
             groups <- unique(lay$nodes$group)
             cols <- stats::setNames(ggplot2::alpha(.is_global_palette(length(groups), theme), po$alpha), groups)
             pal <- .is_global_palette(1, theme, type = "color")
@@ -1134,7 +1155,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (nrow(lay$edges) > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 ggplot2::theme(axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),

@@ -56,6 +56,10 @@ msgstr "100 idiomas"
 msgid "109 languages"
 msgstr "109 idiomas"
 
+#: R/texts.R
+msgid "109 languages in one shared space."
+msgstr "109 idiomas en un mismo espacio."
+
 #: R/shared-helpers.R
 msgid "A .part file from an earlier incomplete download was found (%s)."
 msgstr "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
@@ -142,8 +146,18 @@ msgstr ""
 "con el ajuste del modelo."
 
 #: R/texts.R
+msgid ""
+"About 100 languages in one shared space, so items in different languages can "
+"be compared."
+msgstr "Unos 100 idiomas en un mismo espacio, así que se pueden comparar ítems en idiomas distintos."
+
+#: R/texts.R
 msgid "About 50 languages"
 msgstr "Unos 50 idiomas"
+
+#: R/texts.R
+msgid "About 50 languages, fewer than the other models."
+msgstr "Unos 50 idiomas, menos que los demás modelos."
 
 #: semsim/results/modelInfo.title
 msgid "About the chosen model"
@@ -162,6 +176,10 @@ msgstr "Activar cálculos"
 #: semsim/ui[1][0][0]/factors.addButton
 msgid "Add New Factor"
 msgstr "Agregar un factor"
+
+#: R/texts.R
+msgid "Advantages"
+msgstr "Ventajas"
 
 #: semsim/results/compareItems.columns.title
 msgid "Agreement (Spearman)"
@@ -323,6 +341,12 @@ msgstr ""
 "Creado para emparejar una oración con su traducción, así que es una elección "
 "natural para comparar dos versiones de una escala en distintos idiomas. No "
 "necesita prefijo."
+
+#: R/texts.R
+msgid ""
+"Built to match sentences with their translations: the natural choice to "
+"compare two language versions of a scale."
+msgstr "Creado para emparejar oraciones con sus traducciones: la elección natural para comparar dos versiones de una escala en distintos idiomas."
 
 #: R/semsim.b.R
 msgid "By its own name"
@@ -755,7 +779,9 @@ msgstr "Código R equivalente"
 msgid ""
 "Equivalent R code (the calculations of this run with direct calls to "
 "edgemodelr and lavaan, with its current options):"
-msgstr "Código R equivalente (los cálculos de esta ejecución con llamadas directas a edgemodelr y lavaan, con sus opciones actuales):"
+msgstr ""
+"Código R equivalente (los cálculos de esta ejecución con llamadas directas a "
+"edgemodelr y lavaan, con sus opciones actuales):"
 
 #: R/semsim.b.R
 #: semsim/results/link.columns.title
@@ -1099,6 +1125,22 @@ msgstr "Información sobre los modelos de la lista"
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
 msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 
+#: R/texts.R
+msgid "It needs no prefix."
+msgstr "No necesita prefijo."
+
+#: R/texts.R
+msgid ""
+"It needs the prefix \"query: \", which the module adds; its authors say that "
+"the quality drops without it."
+msgstr "Necesita el prefijo «query: », que el módulo añade; sus autores dicen que la calidad baja sin él."
+
+#: R/texts.R
+msgid ""
+"It was built to pair translations, so when you compare items of a single "
+"language check it against a second model."
+msgstr "Se creó para emparejar traducciones, así que cuando compares ítems de un solo idioma contrástalo con un segundo modelo."
+
 #: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
 #: semsim/results/compareItems.columns.title
@@ -1219,6 +1261,31 @@ msgstr ""
 "de escritorio de jamovi y no se puede usar en la nube."
 
 #: R/texts.R
+msgid ""
+"Its capacity is smaller than that of the large models, so it may blur fine "
+"differences of meaning."
+msgstr "Su capacidad es menor que la de los modelos grandes, así que puede difuminar diferencias finas de significado."
+
+#: R/texts.R
+msgid ""
+"Its card recommends texts of up to 128 tokens: a long or double-barrelled "
+"item may be represented less well."
+msgstr "Su ficha recomienda textos de hasta 128 tokens: un ítem largo o con dos ideas puede representarse peor."
+
+#: R/texts.R
+msgid ""
+"Its cosines concentrate between about 0.7 and 1.0 (model card), so the "
+"differences between items look small: read them against the rest of the "
+"matrix."
+msgstr "Sus cosenos se concentran entre aproximadamente 0.7 y 1.0 (ficha del modelo), así que las diferencias entre ítems parecen pequeñas: léelas frente al resto de la matriz."
+
+#: R/texts.R
+msgid ""
+"Its extra functions (sparse and multi-vector retrieval) are not used here, "
+"only its dense vectors."
+msgstr "Sus funciones adicionales (recuperación dispersa y multivectorial) no se usan aquí, solo sus vectores densos."
+
+#: R/texts.R
 #: semsim/options/showKeySummary.title
 #: semsim/results/keySummary.title
 msgid "Key findings"
@@ -1240,6 +1307,10 @@ msgstr "LaBSE (489 MB)"
 #: semsim/results/modelsInfo.columns.title
 msgid "Languages"
 msgstr "Idiomas"
+
+#: R/texts.R
+msgid "Larger (489 MB) and slower than the small models."
+msgstr "Más grande (489 MB) y más lento que los modelos pequeños."
 
 #: semsim/options/networkLayout.title
 msgid "Layout of the network"
@@ -1308,6 +1379,10 @@ msgstr "Vínculo de los textos con las variables: %s."
 msgid "Linked"
 msgstr "Vinculado"
 
+#: R/texts.R
+msgid "Low-resource languages may perform worse (its authors)."
+msgstr "En idiomas con pocos recursos puede rendir peor (sus autores)."
+
 #: R/semsim.b.R
 msgid "Main model"
 msgstr "Modelo principal"
@@ -1323,6 +1398,10 @@ msgstr ""
 #: semsim/options/edgeSize.title
 msgid "Maximum line width"
 msgstr "Grosor máximo de línea"
+
+#: semsim/options/maxLines.title
+msgid "Maximum number of lines (0 = all)"
+msgstr "Número máximo de líneas (0 = todas)"
 
 #: semsim/results/summary.columns.title
 #: semsim/results/dif.columns.title
@@ -1367,6 +1446,10 @@ msgstr "Modelos de la lista y para qué sirve cada uno"
 #: R/texts.R
 msgid "More than 100 languages"
 msgstr "Más de 100 idiomas"
+
+#: R/texts.R
+msgid "More than 100 languages."
+msgstr "Más de 100 idiomas."
 
 #: semsim/results/summary.columns.title
 msgid "Most similar item"
@@ -1592,6 +1675,16 @@ msgstr "Una red para cada factor"
 #: semsim/options/networkScope/general.title
 msgid "One network with all the items"
 msgstr "Una red con todos los ítems"
+
+#: R/semsim.b.R
+msgid "Only the %d largest of the %d residual correlations that reach %s are drawn."
+msgstr "Solo se dibujan las %d correlaciones residuales más grandes de las %d que llegan a %s."
+
+#: R/semsim.b.R
+msgid ""
+"Only the %d strongest of the %d pairs that pass the cutoff are drawn (see "
+"the option for the maximum number of lines)."
+msgstr "Solo se dibujan los %d pares más fuertes de los %d que superan el umbral (ver la opción del número máximo de líneas)."
 
 #: semsim/options/orderByClusters.title
 msgid "Order the heat map by clusters"
@@ -1893,6 +1986,14 @@ msgstr ""
 msgid "Size of the values"
 msgstr "Tamaño de los valores"
 
+#: R/texts.R
+msgid "Small (126 MB) and fast: it lets you try the analysis quickly."
+msgstr "Pequeño (126 MB) y rápido: permite probar el análisis con rapidez."
+
+#: R/texts.R
+msgid "Small (126 MB) and fast."
+msgstr "Pequeño (126 MB) y rápido."
+
 #: R/semsim.b.R
 msgid "Spearman %.2f"
 msgstr "Spearman %.2f"
@@ -1924,6 +2025,10 @@ msgstr "SRMR"
 #: semsim/results/status.columns.title
 msgid "Status"
 msgstr "Estado"
+
+#: R/texts.R
+msgid "Take into account"
+msgstr "A tener en cuenta"
 
 #: semsim/results/info.title
 msgid "Technical information"
@@ -2002,7 +2107,9 @@ msgstr ""
 msgid ""
 "The correlation is not computable: it needs at least three pairs with "
 "different similarities."
-msgstr "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
+msgstr ""
+"La correlación no se puede calcular: necesita al menos tres pares con "
+"similitudes distintas."
 
 #: R/texts.R
 msgid ""
@@ -2125,6 +2232,16 @@ msgstr ""
 "que los demás; esto puede significar otro aspecto del constructo, otro "
 "estilo de redacción o un ítem fuera de tema, y es un motivo para leerlos, no "
 "para eliminarlos."
+
+#: R/texts.R
+msgid "The largest capacity of the list, and texts of up to 8192 tokens."
+msgstr "La mayor capacidad de la lista, y textos de hasta 8192 tokens."
+
+#: R/texts.R
+msgid ""
+"The largest download (605 MB), the slowest model and the one that uses the "
+"most memory."
+msgstr "La descarga más grande (605 MB), el modelo más lento y el que más memoria usa."
 
 #: R/texts.R
 msgid ""
@@ -2402,6 +2519,18 @@ msgstr ""
 "Entrenado con datos de paráfrasis, así que reconoce bien oraciones que dicen "
 "lo mismo con otras palabras. Es ligero y rápido, y su ficha recomienda "
 "textos de hasta 128 tokens, suficiente para ítems normales."
+
+#: R/texts.R
+msgid ""
+"Trained on paraphrases: it recognises sentences that say the same thing in "
+"other words, which is close to detecting redundant items."
+msgstr "Entrenado con paráfrasis: reconoce oraciones que dicen lo mismo con otras palabras, algo cercano a detectar ítems redundantes."
+
+#: R/texts.R
+msgid ""
+"Trained to find texts of similar meaning, which is what the cosine of two "
+"items measures."
+msgstr "Entrenado para encontrar textos de significado parecido, que es lo que mide el coseno de dos ítems."
 
 #: semsim/options/showTrend.title
 msgid "Trend line"
@@ -2695,7 +2824,13 @@ msgid ""
 "one model are also among the most similar of the other. The second table "
 "gives, for each item, the agreement of its similarities with all the other "
 "items and its most similar item in each model."
-msgstr "Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos ítems. La primera tabla da la correlación de Spearman entre las similitudes de todos los pares en los dos modelos y cuántos de los pares más similares de un modelo están también entre los más similares del otro. La segunda tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás ítems y su ítem más similar en cada modelo."
+msgstr ""
+"Qué muestra la tabla: cuánto coinciden los dos modelos sobre los mismos "
+"ítems. La primera tabla da la correlación de Spearman entre las similitudes "
+"de todos los pares en los dos modelos y cuántos de los pares más similares "
+"de un modelo están también entre los más similares del otro. La segunda "
+"tabla da, para cada ítem, el acuerdo de sus similitudes con todos los demás "
+"ítems y su ítem más similar en cada modelo."
 
 #: R/texts.R
 msgid ""
@@ -2744,7 +2879,14 @@ msgid ""
 "model; the second, the Spearman correlation between the similarity of the "
 "wording and the residual correlation of all the pairs, and how many pairs "
 "are flagged; the third lists the pairs with the highest residual correlation."
-msgstr "Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo factorial confirmatorio, con un factor por caja, y la correlación residual de un par es lo que el modelo deja sin explicar de la asociación entre los dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste del modelo; la segunda, la correlación de Spearman entre la similitud de la redacción y la correlación residual de todos los pares, y cuántos pares se señalan; la tercera lista los pares con mayor correlación residual."
+msgstr ""
+"Qué muestran las tablas: se ajusta a las respuestas de tus datos un modelo "
+"factorial confirmatorio, con un factor por caja, y la correlación residual "
+"de un par es lo que el modelo deja sin explicar de la asociación entre los "
+"dos ítems (Rosseel, 2012; ver referencias). La primera tabla da el ajuste "
+"del modelo; la segunda, la correlación de Spearman entre la similitud de la "
+"redacción y la correlación residual de todos los pares, y cuántos pares se "
+"señalan; la tercera lista los pares con mayor correlación residual."
 
 #: R/texts.R
 #: semsim/results/guideIntro.title

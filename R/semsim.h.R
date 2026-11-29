@@ -39,6 +39,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             edgeSize = 2.8,
             edgeColor = "theme",
             edgeMin = 0,
+            maxLines = 30,
             showEdgeLabels = TRUE,
             showNetworkLabels = FALSE,
             edgeLabelSize = 2.8,
@@ -270,6 +271,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0)
+            private$..maxLines <- jmvcore::OptionInteger$new(
+                "maxLines",
+                maxLines,
+                min=0,
+                max=500,
+                default=30)
             private$..showEdgeLabels <- jmvcore::OptionBool$new(
                 "showEdgeLabels",
                 showEdgeLabels,
@@ -394,6 +401,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..edgeSize)
             self$.addOption(private$..edgeColor)
             self$.addOption(private$..edgeMin)
+            self$.addOption(private$..maxLines)
             self$.addOption(private$..showEdgeLabels)
             self$.addOption(private$..showNetworkLabels)
             self$.addOption(private$..edgeLabelSize)
@@ -447,6 +455,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         edgeSize = function() private$..edgeSize$value,
         edgeColor = function() private$..edgeColor$value,
         edgeMin = function() private$..edgeMin$value,
+        maxLines = function() private$..maxLines$value,
         showEdgeLabels = function() private$..showEdgeLabels$value,
         showNetworkLabels = function() private$..showNetworkLabels$value,
         edgeLabelSize = function() private$..edgeLabelSize$value,
@@ -499,6 +508,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..edgeSize = NA,
         ..edgeColor = NA,
         ..edgeMin = NA,
+        ..maxLines = NA,
         ..showEdgeLabels = NA,
         ..showNetworkLabels = NA,
         ..edgeLabelSize = NA,
@@ -1124,6 +1134,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1164,6 +1175,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1258,6 +1270,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1369,6 +1382,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1408,6 +1422,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1440,6 +1455,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgeSize",
                     "edgeColor",
                     "edgeMin",
+                    "maxLines",
                     "showEdgeLabels",
                     "showNetworkLabels",
                     "edgeLabelSize",
@@ -1546,6 +1562,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param edgeSize .
 #' @param edgeColor .
 #' @param edgeMin .
+#' @param maxLines .
 #' @param showEdgeLabels .
 #' @param showNetworkLabels .
 #' @param edgeLabelSize .
@@ -1659,6 +1676,7 @@ semsim <- function(
     edgeSize = 2.8,
     edgeColor = "theme",
     edgeMin = 0,
+    maxLines = 30,
     showEdgeLabels = TRUE,
     showNetworkLabels = FALSE,
     edgeLabelSize = 2.8,
@@ -1723,6 +1741,7 @@ semsim <- function(
         edgeSize = edgeSize,
         edgeColor = edgeColor,
         edgeMin = edgeMin,
+        maxLines = maxLines,
         showEdgeLabels = showEdgeLabels,
         showNetworkLabels = showNetworkLabels,
         edgeLabelSize = edgeLabelSize,

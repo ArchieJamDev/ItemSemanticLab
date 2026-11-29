@@ -109,6 +109,7 @@
          psize = num(o$pointSize, 2.4), trend = !identical(o$showTrend, FALSE),
          lsize = num(o$labelSize, 3.4), lcol = chr(o$labelColor, "black"),
          esize = num(o$edgeSize, 2.8), ecol = chr(o$edgeColor, "theme"), emin = num(o$edgeMin, 0),
+         maxlines = as.integer(num(o$maxLines, 30)),
          elabels = !identical(o$showEdgeLabels, FALSE), nlabels = isTRUE(o$showNetworkLabels),
          elsize = num(o$edgeLabelSize, 2.8), digits = as.integer(num(o$edgeLabelDigits, 2)),
          legend = !identical(o$showLegend, FALSE), lpos = chr(o$legendPosition, "right"),
@@ -686,4 +687,13 @@
         results$insert(1, jmvcore::Notice$new(options, name = paste0(".islNote", k),
                                               type = jmvcore::NoticeType$WARNING, content = messages[k]))
     invisible(NULL)
+}
+# Keeps the `max` strongest rows of a data frame of lines (by the column `by`, in absolute
+# value); 0 keeps all of them. Returns the rows kept; the number dropped is the difference.
+# ES: Conserva las `max` filas más fuertes de un data frame de líneas (por la columna `by`,
+# en valor absoluto); 0 las conserva todas.
+.is_strongest <- function(df, by, max) {
+    if (is.null(max) || is.na(max) || max <= 0 || nrow(df) <= max)
+        return(df)
+    df[order(abs(df[[by]]), decreasing = TRUE)[seq_len(max)], , drop = FALSE]
 }
