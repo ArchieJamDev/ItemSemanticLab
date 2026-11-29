@@ -105,7 +105,11 @@
         if (!anyNA(match))
             agree <- mean(assigned[have] == expected[have], na.rm = TRUE)
     }
-    kmo <- tryCatch(suppressWarnings(psych::KMO(S)$MSA), error = function(e) NA_real_)
+    # KMO is a descriptive extra: if it cannot be computed (for example a singular matrix), the
+    # table shows it as missing; the analysis itself does not depend on it.
+    # ES: El KMO es un dato descriptivo extra: si no se puede calcular (por ejemplo, matriz
+    # singular), la tabla lo muestra como ausente; el análisis no depende de él.
+    kmo <- tryCatch(psych::KMO(S)$MSA, error = function(e) NA_real_)
     list(loadings = L, phi = phi, assigned = assigned, top = top,
          eigen = ev, rmsr = fit$rms, varexp = sum(fit$Vaccounted["Proportion Var", ]), kmo = kmo,
          congruence = congr, match = match, agree = agree,

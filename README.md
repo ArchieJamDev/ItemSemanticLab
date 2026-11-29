@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.1-E6AC40" alt="Version 1.0.1">
+  <img src="https://img.shields.io/badge/version-1.0.2-E6AC40" alt="Version 1.0.2">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,7 +15,7 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.1.** Semantic similarity of the items of a scale with local embedding
+> **Version 1.0.2.** Semantic similarity of the items of a scale with local embedding
 > models, comparison between two models (or your own model file), an optional semantic
 > factor analysis, and the link with the answers (residual correlations of a factor
 > model and DIF). See [`NEWS.md`](NEWS.md) for the changes and

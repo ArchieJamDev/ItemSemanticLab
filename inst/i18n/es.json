@@ -290,8 +290,8 @@
             "Cosine similarity between items": [
                 "Similitud coseno entre ítems"
             ],
-            "Cosine similarity between the items of a scale computed with a local sentence-embedding model: item by item matrix, heat map and most similar pairs, with the model's description and plain-language interpretation.": [
-                "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz ítem por ítem, mapa de calor y pares más similares, con la descripción del modelo y una interpretación en lenguaje claro."
+            "Cosine similarity between the items of a scale computed with a local sentence-embedding model: matrix, heat map, most similar pairs, groups of connected items and dendrogram; comparison of two models; link with the residual correlations of a factor model and with differential item functioning; network and diagrams; an optional semantic factor analysis; and plain-language interpretation with the model's description.": [
+                "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz, mapa de calor, pares más similares, grupos de ítems conectados y dendrograma; comparación de dos modelos; vínculo con las correlaciones residuales de un modelo factorial y con el funcionamiento diferencial de los ítems; red y diagramas; un análisis factorial semántico opcional; e interpretación en lenguaje sencillo con la descripción del modelo."
             ],
             "Cosine value": [
                 "Valor del coseno"
@@ -662,8 +662,8 @@
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
-            "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once), and pairs every result with plain-language interpretation. It needs the desktop version of jamovi and cannot be used in the cloud.": [
-                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que se ejecutan en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez), y acompaña cada resultado con una interpretación en lenguaje claro. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
+            "ItemSemanticLab computes the semantic similarity of the items of a scale with sentence-embedding models that run on your own computer (edgemodelr and GGUF models downloaded once, or a model file of your own), and relates it to the psychometrics of the scale: the residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Every result comes with a guide, plain-language interpretation and references. It needs the desktop version of jamovi and cannot be used in the cloud.": [
+                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación de oraciones que corren en tu propia computadora (edgemodelr y modelos GGUF que se descargan una vez, o un archivo de modelo propio), y la relaciona con la psicometría de la escala: las correlaciones residuales de un modelo factorial, el funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Cada resultado trae una guía, interpretación en lenguaje sencillo y referencias. Necesita la versión de escritorio de jamovi y no se puede usar en la nube."
             ],
             "Its capacity is smaller than that of the large models, so it may blur fine differences of meaning.": [
                 "Su capacidad es menor que la de los modelos grandes, así que puede difuminar diferencias finas de significado."

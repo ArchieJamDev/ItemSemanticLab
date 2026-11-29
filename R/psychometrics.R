@@ -174,7 +174,13 @@
     lo <- lower.tri(S)
     if (n < 4 || stats::sd(S[lo]) == 0 || stats::sd(R[lo], na.rm = TRUE) == 0)
         return(NULL)
-    rho_of <- function(Rm) suppressWarnings(stats::cor(S[lo], Rm[lo], method = "spearman"))
+    # The only warning that cor() can give here is a zero standard deviation, which both
+    # matrices have been checked not to have; the shuffled matrix has the same values, so the
+    # warning cannot appear and a missing correlation is dropped below.
+    # ES: El único aviso que puede dar cor() aquí es una desviación estándar cero, y ya se
+    # comprobó que ninguna matriz la tiene; la matriz barajada tiene los mismos valores, así
+    # que el aviso no puede aparecer y una correlación ausente se descarta más abajo.
+    rho_of <- function(Rm) stats::cor(S[lo], Rm[lo], method = "spearman")
     observed <- rho_of(R)
     perm <- .is_with_seed(seed, .is_permute(nperm, function() { p <- sample(n); rho_of(R[p, p]) }, checkpoint))
     perm <- perm[!is.na(perm)]

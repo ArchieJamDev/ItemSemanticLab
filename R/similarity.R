@@ -340,7 +340,7 @@
     lo <- lower.tri(S1)
     v1 <- S1[lo]; v2 <- S2[lo]
     rho <- if (length(v1) >= 3 && stats::sd(v1) > 0 && stats::sd(v2) > 0)
-        suppressWarnings(stats::cor(v1, v2, method = "spearman")) else NA_real_
+        stats::cor(v1, v2, method = "spearman") else NA_real_
     k <- max(1L, as.integer(ceiling(top * length(v1))))
     top1 <- order(v1, decreasing = TRUE)[seq_len(k)]
     top2 <- order(v2, decreasing = TRUE)[seq_len(k)]
@@ -350,7 +350,7 @@
         rho = vapply(seq_len(n), function(i) {
             a <- S1[i, -i]; b <- S2[i, -i]
             if (length(a) >= 3 && stats::sd(a) > 0 && stats::sd(b) > 0)
-                suppressWarnings(stats::cor(a, b, method = "spearman")) else NA_real_
+                stats::cor(a, b, method = "spearman") else NA_real_
         }, numeric(1)),
         partner1 = vapply(seq_len(n), function(i) partner(S1, i), ""),
         partner2 = vapply(seq_len(n), function(i) partner(S2, i), ""),

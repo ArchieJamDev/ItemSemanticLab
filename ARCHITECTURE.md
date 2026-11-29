@@ -752,12 +752,12 @@ No un elemento accesorio.
 
 # 14. Future Expansion
 
-The design, scope and open decisions of the module live in
-`docs/DESIGN.md`. The first version maps its capabilities to one analysis:
+The design decisions of the module and the ideas for later live in
+`docs/DESIGN.md`. The module maps its capabilities to one analysis:
 
 | Analysis | Main functions |
 | --- | --- |
-| Semantic Similarity (`semsim`) | edgemodelr (`edge_load_model`, `edge_embeddings`), cosine similarity, most similar pairs, cross-version similarity |
+| Semantic Similarity (`semsim`) | edgemodelr (`edge_load_model`, `edge_embeddings`), cosine similarity, most similar pairs and groups, cross-version similarity; lavaan (residual correlations), MASS (`polr`, DIF) and psych (`fa`, semantic factor analysis) |
 | Psychometric Link (`semlink`) | lavaan (`cfa`, residual correlations), DIF, Spearman with a permutation test over item pairs |
 
 A new embedding model is added as one row of `inst/models.csv` (and, if it

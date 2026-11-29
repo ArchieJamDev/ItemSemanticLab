@@ -11,11 +11,9 @@ dist/
 .cache/
 Rplots.pdf
 
-# Local model files and outputs of the data-raw scripts
-# ES: Archivos de modelos locales y salidas de los scripts de data-raw
+# Local model files
+# ES: Archivos de modelos locales
 gguf/
-output/
-__pycache__/
 
 # Operating-system files
 # ES: Archivos del sistema operativo
