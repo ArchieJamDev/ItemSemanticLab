@@ -10,5 +10,3 @@ out every time).
   (`Ho1` ... `Op3`, scale 1 to 5), `age` and `sex`.
 - `cpc12r_texts_en.txt`, `cpc12r_texts_de.txt`: the item texts, one `id: text` per line,
   ready to paste into the item editor.
-- `LEEME_PRUEBA.txt`: steps to try the factor boxes ("Factors and Items")
-  (in Spanish), with the factors for each box and what should appear.

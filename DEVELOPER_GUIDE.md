@@ -173,8 +173,8 @@ and the plain-text `CITATION` file.
 
 **data/ and data-raw/**
 
-`data/` ships the example dataset shown inside jamovi; `data-raw/` holds the
-script that produces it reproducibly.
+`data/` ships the example datasets shown inside jamovi; `data-raw/` holds the
+script that generates the synthetic responses used by the tests reproducibly.
 
 **docs/**
 

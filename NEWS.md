@@ -26,6 +26,7 @@ Corrections after an independent review of the 1.0.0 output, and checks of the i
   not change (the permutation draws come in the same order).
 * The GPL header was added to the files that lacked it (the three `.yaml` of the analysis,
   `R/sfa.R` and the tests), and the README describes what the module does and how to install it.
+* Files that are not part of the module were removed from the repository: the workflows and scripts used to convert the models and compute reference matrices (`.github/workflows/embeddings.yml`, `gguf-catalog.yml`, `gguf-r.yml` and their scripts in `data-raw/`), the brief of the packaging test (`docs/PRUEBA_EMPAQUETADO.md`), the manual test guide of the factor boxes and `CLAUDE.md`. They stay in the history of the repository.
 * `citation("ItemSemanticLab")` cites the installed version and the Zenodo DOI of all the
   versions, with the author as in `DESCRIPTION`.
 * A Method paragraph, ready to copy, is written from what the run did and added to the reproducibility record.

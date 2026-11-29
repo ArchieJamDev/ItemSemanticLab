@@ -253,9 +253,9 @@ of the chosen model.
 
 `data/` ships the bundled example datasets shown inside jamovi (registered
 under `datasets:` in `jamovi/0000.yaml`): the item texts of the CPC-12R
-(English and German) and of 70 IPIP items. `data-raw/` holds the scripts that
-produce the references reproducibly: conversion of models to GGUF, the model
-catalog candidates, and the Python reference similarity matrices.
+(English and German) and of 70 IPIP items. `data-raw/` holds the script that
+generates, reproducibly, the synthetic responses used by the tests and by the
+end-to-end check (`validation/`).
 
 ### docs/
 

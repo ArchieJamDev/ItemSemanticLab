@@ -1,5 +1,0 @@
-hf_id	prefix	source
-BAAI/bge-m3		convert
-intfloat/multilingual-e5-small	query: 	convert
-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2		convert
-sentence-transformers/LaBSE		convert

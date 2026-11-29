@@ -111,8 +111,9 @@ No response data are stored here, only item texts.
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md)
   and [`CODE_STYLE.md`](CODE_STYLE.md) follow the other Lab modules.
-- `data-raw/` holds the scripts that convert models to GGUF and compute the
-  reference similarity matrices (GitHub Actions workflows in `.github/workflows/`).
+- `data-raw/make_test_data.R` generates the synthetic responses used by the tests and by
+  `validation/end_to_end.R`; the origin of every model (Hugging Face id and commit) is in
+  `inst/models.csv`. The GitHub Actions workflow in `.github/workflows/` runs the checks.
 - The packaging test of edgemodelr inside a jamovi module is kept on the
   `packaging-test` branch (tag `packaging-test-v1`); its findings are in
   DEVELOPER_GUIDE.md §19.
