@@ -124,6 +124,28 @@ while the data, the factors and the scale of the items do not change, so changin
 graphics does not repeat it; if you only want the similarity, leave the options of *Psychometric Link*
 unticked.
 
+### How to write the item texts
+
+The texts go in the editor of the *Data* section, **one line for each item**:
+
+```
+Ho1: If I should find myself in a jam, I could think of many ways to get out of it.
+Ho2. Right now, I see myself as being pretty successful.
+Ho3) I can think of many ways to reach my current goals.
+```
+
+- **With a name:** the line starts with the name of a variable of the factor boxes followed by a
+  colon (`Ho1: text`), a period, a closing parenthesis, a tab or a hyphen between spaces
+  (`Ho2. text`, `Ho3) text`, `Ho3<TAB>text`, `Ho3 - text`). The text is linked to that variable
+  whatever the order of the lines. The forms with a period, a parenthesis or a tab need a name with a
+  digit (`R06`, `q_90`), so that a text that starts with a word and a period is still a text.
+- **Without a name:** the line is linked by position, the first to the first variable of the factor
+  boxes (factor by factor), and so on. The two ways can be mixed.
+- **Without variables** (texts only): every line is an item, and its name, if it has one, is only a label.
+- The module does not guess: it reports the names that are not among the items, the items with more than
+  one text or with none, and the texts that are left over. The *Link between the variables and the
+  texts* table shows how each text was linked.
+
 ### Try it
 
 1. Open *BFI responses (2800 respondents)* from the Data Library, then choose

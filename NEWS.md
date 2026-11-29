@@ -19,6 +19,9 @@ changes, so saved analyses are not affected.
   without name and linked by position, so a codebook pasted with `A06.` or `R01r.` at the start of
   every line gave "These items have no text" although they had one. The names with a period or a
   tab need a digit (`R06`, `q_90`), so a text that starts with a word and a period is still a text.
+* **The syntax of the item texts is explained where the user looks:** a paragraph "How to write the
+  item texts" in the instructions that open with the analysis (English and Spanish), an example of
+  the forms of name in the empty editor, and a section in the README.
 * The title of the box for the path of a model of your own is shorter.
 * **The factor model and the DIF are kept.** Changing the options of the graphics no longer fits the factor
   model (or the DIF regressions) again: the result is kept while the data, the factors and the scale of

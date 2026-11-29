@@ -581,6 +581,9 @@
             "How to use it: cut the tree at a height to obtain groups. There is no single right height; a gap between joins suggests a natural number of groups. Compare the groups with the factors you proposed (Murtagh & Contreras, 2012; see references, for an overview of the methods).": [
                 "Cómo usarlo: corta el árbol a una altura para obtener grupos. No hay una altura correcta única; un salto entre uniones sugiere un número natural de grupos. Compara los grupos con los factores que propusiste (Murtagh y Contreras, 2012; ver referencias, para una revisión de los métodos)."
             ],
+            "How to write the item texts.": [
+                "Cómo escribir los textos de los ítems."
+            ],
             "If something does not fit, the module does not guess: it says which names are not among the items, which items have more than one text, which have none, or how many texts are left over.": [
                 "Si algo no encaja, el módulo no adivina: dice qué nombres no están entre los ítems, qué ítems tienen más de un texto, cuáles no tienen ninguno o cuántos textos sobran."
             ],
@@ -967,6 +970,9 @@
             ],
             "one": [
                 "uno"
+            ],
+            "One line for each item. Start the line with the name of the variable and a colon (A06: text), or a period, a closing parenthesis, a tab or a hyphen between spaces (A06. text, A06) text): the text is then linked to that variable, whatever the order of the lines. A line without a name is linked by position, the first to the first variable of the factor boxes and so on. With no variables, each line is an item and its name is only a label.": [
+                "Una línea por ítem. Empieza la línea con el nombre de la variable y dos puntos (A06: texto), o un punto, un paréntesis de cierre, un tabulador o un guion entre espacios (A06. texto, A06) texto): el texto queda unido a esa variable, sea cual sea el orden de las líneas. Una línea sin nombre se une por posición, la primera a la primera variable de las cajas de factores y así sucesivamente. Sin variables, cada línea es un ítem y su nombre es solo una etiqueta."
             ],
             "One model against the other": [
                 "Un modelo frente al otro"

@@ -805,7 +805,11 @@ msgid ""
 "period, a closing parenthesis, a tab or a hyphen between spaces, is linked "
 "to that variable, whatever its position, so the order of the lines does not "
 "matter."
-msgstr "Cada línea que empieza con el nombre de una variable, seguido de dos puntos, un punto, un paréntesis de cierre, un tabulador o un guion entre espacios, queda unida a esa variable, sea cual sea su posición, así que el orden de las líneas no importa."
+msgstr ""
+"Cada línea que empieza con el nombre de una variable, seguido de dos puntos, "
+"un punto, un paréntesis de cierre, un tabulador o un guion entre espacios, "
+"queda unida a esa variable, sea cual sea su posición, así que el orden de "
+"las líneas no importa."
 
 #: semsim/results/sfaEigen.columns.title
 msgid "Eigenvalue"
@@ -1204,6 +1208,10 @@ msgstr ""
 "altura correcta única; un salto entre uniones sugiere un número natural de "
 "grupos. Compara los grupos con los factores que propusiste (Murtagh y "
 "Contreras, 2012; ver referencias, para una revisión de los métodos)."
+
+#: R/texts.R
+msgid "How to write the item texts."
+msgstr "Cómo escribir los textos de los ítems."
 
 #: R/texts.R
 msgid ""
@@ -1906,6 +1914,16 @@ msgstr "De ellos, en ambos modelos"
 #: R/semsim.b.R
 msgid "one"
 msgstr "uno"
+
+#: R/texts.R
+msgid ""
+"One line for each item. Start the line with the name of the variable and a "
+"colon (A06: text), or a period, a closing parenthesis, a tab or a hyphen "
+"between spaces (A06. text, A06) text): the text is then linked to that "
+"variable, whatever the order of the lines. A line without a name is linked "
+"by position, the first to the first variable of the factor boxes and so on. "
+"With no variables, each line is an item and its name is only a label."
+msgstr "Una línea por ítem. Empieza la línea con el nombre de la variable y dos puntos (A06: texto), o un punto, un paréntesis de cierre, un tabulador o un guion entre espacios (A06. texto, A06) texto): el texto queda unido a esa variable, sea cual sea el orden de las líneas. Una línea sin nombre se une por posición, la primera a la primera variable de las cajas de factores y así sucesivamente. Sin variables, cada línea es un ítem y su nombre es solo una etiqueta."
 
 #: semsim/results/modelScatter.title
 msgid "One model against the other"
@@ -3387,7 +3405,13 @@ msgid ""
 "(A06: text) or by a period, a closing parenthesis, a tab or a hyphen between "
 "spaces (A06. text); by position means that the line had no name and took the "
 "next variable in the order of the factor boxes."
-msgstr "Qué muestra la tabla: qué texto se asignó a cada variable, en qué factor está la variable y cómo se hizo el vínculo. Por nombre significa que la línea del editor empezaba con el nombre de la variable seguido de dos puntos (A06: texto) o de un punto, un paréntesis de cierre, un tabulador o un guion entre espacios (A06. texto); por posición significa que la línea no tenía nombre y tomó la siguiente variable en el orden de las cajas de factores."
+msgstr ""
+"Qué muestra la tabla: qué texto se asignó a cada variable, en qué factor "
+"está la variable y cómo se hizo el vínculo. Por nombre significa que la "
+"línea del editor empezaba con el nombre de la variable seguido de dos puntos "
+"(A06: texto) o de un punto, un paréntesis de cierre, un tabulador o un guion "
+"entre espacios (A06. texto); por posición significa que la línea no tenía "
+"nombre y tomó la siguiente variable en el orden de las cajas de factores."
 
 #: R/texts.R
 msgid ""

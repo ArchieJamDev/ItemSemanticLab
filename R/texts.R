@@ -71,6 +71,8 @@
                   .("(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer."))), "\n",
         "</ul>\n<p>",
         .("To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\"."),
+        "</p>\n<p><b>", .("How to write the item texts."), "</b> ",
+        .("One line for each item. Start the line with the name of the variable and a colon (A06: text), or a period, a closing parenthesis, a tab or a hyphen between spaces (A06. text, A06) text): the text is then linked to that variable, whatever the order of the lines. A line without a name is linked by position, the first to the first variable of the factor boxes and so on. With no variables, each line is an item and its name is only a label."),
         "</p>\n<p><b>", .("What the button does."), "</b> ",
         .("\"Activate calculations\" is only needed to run the model, which takes time: press it the first time and every time you change the item texts or the model. Every other option (cutoff, guides, psychometric link, grouping variable...) updates the results by itself, without the model running again, and a saved file shows its results when you reopen it."),
         "</p>\n")
