@@ -68,6 +68,9 @@
             "Agreement by item needs at least four items.": [
                 "El acuerdo por ítem necesita al menos cuatro ítems."
             ],
+            "All the other items of the scale": [
+                "Todos los demás ítems de la escala"
+            ],
             "Allow downloading the model": [
                 "Permitir descargar el modelo"
             ],
@@ -77,8 +80,8 @@
             "Applied interpretation": [
                 "Interpretación aplicada"
             ],
-            "Arrows from a factor: mean cosine of the item with the other items of its factor. Arcs: cosine of the pairs at or above the cutoff (thicker and darker = closer in meaning). Similarity of the wording, not a fitted model.": [
-                "Flechas desde un factor: coseno medio del ítem con los demás ítems de su factor. Arcos: coseno de los pares iguales o superiores al umbral (más gruesos y oscuros = más cerca en significado). Similitud de la redacción, no un modelo ajustado."
+            "Arrows from a factor: mean cosine of the item with the other items (of its factor or of the scale, as chosen). Arcs: cosine of the pairs at or above the cutoff. Thicker and darker lines = closer in meaning. Similarity of the wording, not a fitted model.": [
+                "Flechas desde un factor: coseno medio del ítem con los demás ítems (de su factor o de la escala, según elijas). Arcos: coseno de los pares iguales o superiores al umbral. Líneas más gruesas y oscuras = más cerca en significado. Similitud de la redacción, no un modelo ajustado."
             ],
             "Atypical": [
                 "Atípico"
@@ -169,6 +172,9 @@
             ],
             "Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.": [
                 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va de la similitud más baja a la más alta encontrada), de modo que el mismo color significa un coseno distinto con otros ítems o con otro modelo."
+            ],
+            "Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.": [
+                "Error de lectura frecuente: las distancias del mapa son aproximadas, porque dos dimensiones no pueden contener todas las distancias entre los ítems, y los ejes no tienen significado; lee las líneas y los tamaños, no las posiciones exactas. Un conglomerado en este mapa es un conglomerado de redacción, no de respuestas."
             ],
             "Common misreading: the length of the item matters. Very short or very long items can differ from the rest partly because of their length, which is why the number of words is shown.": [
                 "Error de lectura frecuente: la longitud del ítem importa. Los ítems muy cortos o muy largos pueden diferir del resto en parte por su longitud, por eso se muestra el número de palabras."
@@ -368,6 +374,9 @@
             "How to read the link between variables and texts": [
                 "Cómo leer el vínculo entre variables y textos"
             ],
+            "How to read the network of the items": [
+                "Cómo leer la red de los ítems"
+            ],
             "How to read the pairs": [
                 "Cómo leer los pares"
             ],
@@ -512,6 +521,12 @@
             "multilingual-MiniLM-L12 (126 MB)": [
                 "multilingual-MiniLM-L12 (126 MB)"
             ],
+            "Network of the items": [
+                "Red de los ítems"
+            ],
+            "Network of the items (style of a network plot)": [
+                "Red de los ítems (estilo de un gráfico de red)"
+            ],
             "new load": [
                 "carga nueva"
             ],
@@ -526,6 +541,9 @@
             ],
             "No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).": [
                 "No hay evidencia de que los ítems del mismo factor estén más cerca en significado que los de factores distintos (%.2f frente a %.2f, p de permutación %s)."
+            ],
+            "No factor": [
+                "Sin factor"
             ],
             "No findings to report.": [
                 "No hay hallazgos que informar."
@@ -553,6 +571,9 @@
             ],
             "No warnings.": [
                 "Sin advertencias."
+            ],
+            "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers.": [
+                "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado. Similitud de la redacción, no de las respuestas."
             ],
             "none": [
                 "ninguno"
@@ -695,6 +716,9 @@
             "Similarity is not agreement: an item and its negation are very close in meaning, so reversed items need special care when the similarity is compared with correlations.": [
                 "La similitud no es acuerdo: un ítem y su negación están muy cerca en significado, de modo que los ítems invertidos requieren un cuidado especial cuando la similitud se compara con correlaciones."
             ],
+            "Similarity of each item with": [
+                "Similitud de cada ítem con"
+            ],
             "Similarity within and between factors": [
                 "Similitud dentro y entre factores"
             ],
@@ -731,8 +755,8 @@
             "Text prefix: %s.": [
                 "Prefijo del texto: %s."
             ],
-            "The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor: a high value means the item is worded like its factor-mates, a low one that it stands apart from them. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning.": [
-                "La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los demás ítems de su factor: un valor alto significa que el ítem está redactado como sus compañeros de factor, y uno bajo que se aparta de ellos. Los arcos curvos bajo los ítems unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesos y oscuros, más cerca en significado."
+            "The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor (or with all the other items of the scale, if you chose that): a high value means the item is worded like them, a low one that it stands apart from them. The thicker and darker an arrow or an arc, the closer in meaning. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning.": [
+                "La flecha de un factor a un ítem lleva el coseno medio de ese ítem con los demás ítems de su factor (o con todos los demás ítems de la escala, si eliges eso): un valor alto significa que el ítem está redactado como ellos, y uno bajo que se aparta de ellos. Cuanto más gruesa y oscura es una flecha o un arco, más cerca en significado. Los arcos curvos bajo los ítems unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesos y oscuros, más cerca en significado."
             ],
             "The cached model could not be deleted (is it in use?).": [
                 "No se pudo borrar el modelo en caché (¿está en uso?)."
@@ -815,6 +839,9 @@
             "The most similar pair is %s and %s (cosine %.2f).": [
                 "El par más similar es %s y %s (coseno %.2f)."
             ],
+            "The other items of its factor": [
+                "Los demás ítems de su factor"
+            ],
             "The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid.": [
                 "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
             ],
@@ -832,6 +859,9 @@
             ],
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
+            ],
+            "The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the colour is the factor you gave the item. Items of one colour that form a clump are worded alike; a node of one colour sitting inside the clump of another is worded like the other factor.": [
+                "El tamaño de un nodo es el coseno medio del ítem con todos los demás, así que un nodo grande está redactado como el resto de la escala y uno pequeño se aparta de ella; el color es el factor que diste al ítem. Los ítems de un mismo color que forman un grupo están redactados de forma parecida; un nodo de un color dentro del grupo de otro está redactado como el otro factor."
             ],
             "the top quarter of the pairs": [
                 "el cuarto superior de los pares"
@@ -928,6 +958,9 @@
             ],
             "What the literature shows: in survey data, the semantic overlap of items predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item texts can be factor analysed or used to detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025; see references).": [
                 "Lo que muestra la literatura: en datos de encuestas, el solapamiento semántico de los ítems predice qué tan fuerte se correlacionan sus respuestas (Arnulf et al., 2014; Gefen y Larsen, 2017; Hommel y Arslan, 2024; ver referencias), y las incrustaciones de los textos de ítems pueden analizarse factorialmente o usarse para detectar solapamiento entre escalas (Guenole et al., 2024; Wulff y Mata, 2025; ver referencias)."
+            ],
+            "What the network shows: every item is a node, and items that are close in meaning are placed close together (a two-dimensional map made from 1 minus the cosine, with classical multidimensional scaling). The lines join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the line, the closer in meaning. This is the way of drawing used by the network plots of EGAnet, here with the similarity of the wording instead of partial correlations of the answers.": [
+                "Qué muestra la red: cada ítem es un nodo, y los ítems cercanos en significado se ubican cerca (un mapa de dos dimensiones hecho con 1 menos el coseno, con escalamiento multidimensional clásico). Las líneas unen los pares iguales o superiores a tu umbral (o, sin umbral, el 10 % de pares más similares); cuanto más gruesa y oscura la línea, más cerca en significado. Es la forma de dibujar de los gráficos de red de EGAnet, aquí con la similitud de la redacción en lugar de correlaciones parciales de las respuestas."
             ],
             "What the plot shows: a hierarchical clustering of the items (average linkage on the distance 1 minus the cosine; Kaufman & Rousseeuw, 1990; see references). Items that join low are close in meaning, and the height at which two branches join is the distance between the two groups.": [
                 "Qué muestra el gráfico: un agrupamiento jerárquico de los ítems (enlace promedio sobre la distancia 1 menos el coseno; Kaufman y Rousseeuw, 1990; ver referencias). Los ítems que se unen abajo están cerca en significado, y la altura a la que se unen dos ramas es la distancia entre los dos grupos."

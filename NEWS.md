@@ -20,7 +20,11 @@ PLSsemLab, FiabilityLab and AssumptionsLab).
   Complete list in `docs/Bibliography.md`.
 * Semantic diagram in the style of a path diagram: the factors as ellipses, the items
   under them and the similarity of the wording on the arrows and arcs, with an option
-  to include a second-order factor.
+  to include a second-order factor. The width and colour of every line follow the cosine,
+  and the arrows can compare each item with its factor or with the whole scale.
+* Network of the items, in the style of a network plot: nodes placed by closeness in
+  meaning, sized by their mean cosine and coloured by factor, with the pairs above the
+  cutoff as lines whose width follows the cosine.
 * Comparison with a second model: the option "Compare with a second model" computes
   both matrices in the same run and reports the Spearman correlation between the
   similarities of the pairs, how many of the most similar pairs coincide and the

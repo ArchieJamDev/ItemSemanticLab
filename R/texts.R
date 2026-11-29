@@ -137,6 +137,7 @@
         groups  = .("How to read the groups of near-redundant items"),
         compare = .("How to read the comparison between models"),
         diagram = .("How to read the semantic diagram"),
+        network = .("How to read the network of the items"),
         residuals = .("How to read the residual correlations"),
         dif     = .("How to read the differential item functioning"),
         heat    = .("How to read the heat map"),
@@ -188,9 +189,14 @@
             .("The result depends on the cutoff: with a low cutoff the links chain together and one large group appears; raise the cutoff or look at the dendrogram to see how the groups form. The table stays empty until you set a cutoff."),
             .("Common misreading: a group describes the wording, it is not a recommendation to delete items. Decide with the content of the items and with the psychometric results.")
         ),
+        network = c(
+            .("What the network shows: every item is a node, and items that are close in meaning are placed close together (a two-dimensional map made from 1 minus the cosine, with classical multidimensional scaling). The lines join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the line, the closer in meaning. This is the way of drawing used by the network plots of EGAnet, here with the similarity of the wording instead of partial correlations of the answers."),
+            .("The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the colour is the factor you gave the item. Items of one colour that form a clump are worded alike; a node of one colour sitting inside the clump of another is worded like the other factor."),
+            .("Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.")
+        ),
         diagram = c(
             .("What the diagram shows: the factors you defined, drawn as in the path diagram of a factor model (factors as ellipses, items as rectangles under their factor; Kline, 2016; see references), but with the similarity of the wording instead of estimated coefficients. It is a map of the wording, not a fitted model."),
-            .("The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor: a high value means the item is worded like its factor-mates, a low one that it stands apart from them. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning."),
+            .("The arrow from a factor to an item carries the mean cosine of that item with the other items of its factor (or with all the other items of the scale, if you chose that): a high value means the item is worded like them, a low one that it stands apart from them. The thicker and darker an arrow or an arc, the closer in meaning. The curved arcs under the items join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the arc, the closer in meaning."),
             .("Between the factors, the double arrow carries the mean cosine between the items of both factors, which says how close their wordings are. With the second-order factor the factors hang from it, as in a higher-order model, and each arrow carries the mean cosine of the factor with the items of the other factors; in that case the arrows between factors are left out, as in a path diagram."),
             .("Common misreading: the numbers are cosines, not loadings or correlations. A factor whose items are worded alike is not evidence that the factor exists, and a second-order factor drawn here does not mean that a second-order model fits your data: for that, use the residual correlations and the fit of the factor model."),
             .("A factor with a single item has no arrow, because there is no other item to compare it with.")

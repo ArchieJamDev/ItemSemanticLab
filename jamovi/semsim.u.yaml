@@ -136,6 +136,11 @@ children:
           - type: CheckBox
             name: secondOrder
             enable: (showDiagram)
+          - type: ComboBox
+            name: diagramReference
+            enable: (showDiagram)
+          - type: CheckBox
+            name: showNetwork
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox

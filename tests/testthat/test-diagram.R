@@ -47,3 +47,26 @@ test_that("items without a factor get no arrows and a single item has no label",
     expect_equal(nrow(none$factors), 0)
     expect_null(ItemSemanticLab:::.is_diagram_layout(S[1, 1, drop = FALSE], "i1", "A"))
 })
+
+test_that("the arrows can refer to the own factor or to the whole scale", {
+    S <- diagram_matrix()
+    labels <- paste0("i", 1:8)
+    factor <- rep(c("A", "B"), each = 4)
+    own <- ItemSemanticLab:::.is_diagram_layout(S, labels, factor, cutoff = 0.2, reference = "factor")
+    all <- ItemSemanticLab:::.is_diagram_layout(S, labels, factor, cutoff = 0.2, reference = "scale")
+    expect_equal(own$loadings$label[1], mean(S[1, 2:4]))
+    expect_equal(all$loadings$label[1], mean(S[1, -1]))
+})
+
+test_that("the network places every item and keeps the pairs above the cutoff", {
+    S <- diagram_matrix()
+    labels <- paste0("i", 1:8)
+    net <- ItemSemanticLab:::.is_network_layout(S, labels, rep(c("A", "B"), each = 4), cutoff = 0.2)
+    expect_equal(nrow(net$nodes), 8)
+    expect_true(all(is.finite(c(net$nodes$x, net$nodes$y))))
+    expect_equal(net$nodes$strength[1], mean(S[1, -1]))
+    pairs <- which(lower.tri(S), arr.ind = TRUE)
+    expect_equal(nrow(net$edges), sum(S[pairs] >= 0.2))
+    expect_true(all(net$edges$sim >= 0.2))
+    expect_null(ItemSemanticLab:::.is_network_layout(S[1:2, 1:2], labels[1:2], c("A", "A")))
+})

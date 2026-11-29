@@ -209,6 +209,21 @@ options:
       type: Bool
       default: false
 
+    - name: diagramReference
+      title: Similarity of each item with
+      type: List
+      options:
+        - title: The other items of its factor
+          name:  factor
+        - title: All the other items of the scale
+          name:  scale
+      default: factor
+
+    - name: showNetwork
+      title: Network of the items (style of a network plot)
+      type: Bool
+      default: false
+
     - name: showKeySummary
       title: Key findings
       type: Bool

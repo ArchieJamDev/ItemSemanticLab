@@ -507,6 +507,27 @@ items:
         - cutoffType
         - cutoffValue
         - secondOrder
+        - diagramReference
+
+    - name: guideNetwork
+      title: How to read the network of the items
+      type: Html
+      visible: (showGuides && showNetwork)
+
+    - name: semNetwork
+      title: Network of the items
+      type: Image
+      width: 640
+      height: 520
+      renderFun: .semnetwork
+      visible: (showNetwork)
+      clearWith:
+        - model
+        - prefix
+        - itemsText
+        - factors
+        - cutoffType
+        - cutoffValue
 
     - name: interpretation
       title: Applied interpretation

@@ -47,7 +47,8 @@
 # rectángulos bajo su factor, y lo que muestran las flechas y los arcos es la
 # SIMILITUD de la redacción, no las estimaciones de un modelo ajustado.
 # -----------------------------------------------------------------------------
-.is_diagram_layout <- function(S, labels, factor, cutoff = NA_real_, second = FALSE) {
+.is_diagram_layout <- function(S, labels, factor, cutoff = NA_real_, second = FALSE,
+                                reference = "factor") {
     n <- length(labels)
     if (n < 2)
         return(NULL)
@@ -69,8 +70,11 @@
     }))
     named <- factors$group != ""
 
+    # Reference of the arrows: the items of the own factor or all the other items.
+    # ES: Referencia de las flechas: los ítems del propio factor o todos los demás.
     mean_within <- vapply(seq_len(n), function(i) {
-        others <- setdiff(which(group == group[i]), i)
+        others <- if (identical(reference, "scale")) setdiff(seq_len(n), i)
+                  else setdiff(which(group == group[i]), i)
         if (length(others) == 0) NA_real_ else mean(S[i, others])
     }, numeric(1))
     loadings <- data.frame(
@@ -121,4 +125,50 @@
 .is_ellipse <- function(x, y, rx, ry, n = 60) {
     a <- seq(0, 2 * pi, length.out = n)
     data.frame(x = x + rx * cos(a), y = y + ry * sin(a))
+}
+
+# -----------------------------------------------------------------------------
+# .is_network_layout()
+#
+# The network of the items, in the style of the network plots of EGAnet: the items
+# are the nodes, placed so that items close in meaning are close on the page
+# (classical multidimensional scaling of 1 - cosine), the edges are the pairs at or
+# above the cutoff (when there is none, the 10 % most similar pairs) and their
+# width and colour follow the cosine. The size of a node is the mean cosine of the
+# item with all the others (its "strength"), and its colour its factor.
+#
+# ES: La red de los ítems, al estilo de los gráficos de red de EGAnet: los ítems
+# son los nodos, ubicados de modo que los ítems cercanos en significado quedan
+# cerca en la página (escalamiento multidimensional clásico de 1 - coseno), las
+# aristas son los pares iguales o superiores al umbral (sin umbral, el 10 % de
+# pares más similares) y su grosor y color siguen el coseno. El tamaño de un nodo es
+# el coseno medio del ítem con todos los demás, y su color, su factor.
+# -----------------------------------------------------------------------------
+.is_network_layout <- function(S, labels, factor, cutoff = NA_real_) {
+    n <- length(labels)
+    if (n < 3)
+        return(NULL)
+    d <- 1 - S
+    d <- (d + t(d)) / 2
+    diag(d) <- 0
+    d[d < 0] <- 0
+    xy <- tryCatch(stats::cmdscale(stats::as.dist(d), k = 2), error = function(e) NULL)
+    if (is.null(xy) || ncol(xy) < 2)
+        return(NULL)
+    for (k in 1:2) {
+        r <- range(xy[, k])
+        xy[, k] <- if (diff(r) > 0) (xy[, k] - mean(r)) / diff(r) * 2 else 0
+    }
+    group <- ifelse(is.na(factor), "", as.character(factor))
+    nodes <- data.frame(item = labels, x = xy[, 1], y = xy[, 2], group = group,
+                        strength = vapply(seq_len(n), function(i) mean(S[i, -i]), numeric(1)),
+                        stringsAsFactors = FALSE)
+    pairs <- which(lower.tri(S), arr.ind = TRUE)
+    sims <- S[pairs]
+    keep <- if (!is.na(cutoff)) which(sims >= cutoff)
+            else order(sims, decreasing = TRUE)[seq_len(max(1, ceiling(0.10 * length(sims))))]
+    edges <- data.frame(i = pairs[keep, 2], j = pairs[keep, 1], sim = sims[keep])
+    edges$x <- nodes$x[edges$i]; edges$y <- nodes$y[edges$i]
+    edges$xend <- nodes$x[edges$j]; edges$yend <- nodes$y[edges$j]
+    list(nodes = nodes, edges = edges)
 }
