@@ -74,6 +74,12 @@ jobs:
       - name: Check numerical equivalence with edgemodelr
         run: Rscript validation/edgemodelr_equivalence.R
 
+      # The whole analysis with every option on, two real models, lavaan and every
+      # graphic (ES: el análisis completo con todas las opciones, dos modelos reales,
+      # lavaan y todos los gráficos).
+      - name: End-to-end check with real models
+        run: Rscript validation/end_to_end.R
+
   # The same edge-case suite on Windows and macOS, where jamovi users also
   # run the module; jmvtools::check() and the equivalence check run once,
   # on Linux, above.
@@ -110,3 +116,6 @@ jobs:
           R CMD INSTALL --no-multiarch .
           Rscript .github/scripts/run-tests.R
 
+      - name: End-to-end check with real models
+        shell: bash
+        run: Rscript validation/end_to_end.R

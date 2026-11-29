@@ -1,0 +1,124 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab; see the GNU General Public License
+# v3.0 or later in the LICENSE file.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# End-to-end check on every operating system.
+# ES: Comprobación de extremo a extremo en cada sistema operativo.
+#
+# Downloads the two smallest models of the catalog to a temporary cache folder
+# through the module's own download code (SHA-256 verified), then runs the whole
+# analysis on the synthetic CPC-12R responses with every option switched on:
+# embeddings with two models, comparison between them, the factor model and the
+# differential item functioning (lavaan and MASS), and every graphic, rendered to a
+# file. It proves that the installed module works on this system with its real
+# dependencies. Exits with status 1 when anything fails.
+#
+# Set ISL_E2E_SEED to a folder that already holds the two model files to skip the
+# download (local runs).
+#
+# ES: Descarga los dos modelos más pequeños del catálogo a una caché temporal con el
+# propio código de descarga del módulo (SHA-256 verificado) y ejecuta el análisis
+# completo sobre las respuestas sintéticas de la CPC-12R con todas las opciones
+# activadas: incrustaciones con dos modelos, comparación entre ellos, modelo
+# factorial y funcionamiento diferencial de los ítems (lavaan y MASS), y todos los
+# gráficos, dibujados en un archivo. Prueba que el módulo instalado funciona en este
+# sistema con sus dependencias reales. Termina con estado 1 si algo falla.
+# ISL_E2E_SEED apunta a una carpeta que ya tiene los dos archivos de modelo, para
+# omitir la descarga (ejecuciones locales).
+# -----------------------------------------------------------------------------
+
+library(ItemSemanticLab)
+ns <- asNamespace("ItemSemanticLab")
+
+failures <- character()
+check <- function(label, ok) {
+    cat(sprintf("%-60s %s\n", label, if (isTRUE(ok)) "ok" else "FALLA"))
+    if (!isTRUE(ok)) failures <<- c(failures, label)
+}
+
+cache <- tempfile("isl-e2e-")
+dir.create(cache)
+Sys.setenv(R_USER_CACHE_DIR = cache)
+folder <- ns$.is_cache_dir()
+dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+seed <- Sys.getenv("ISL_E2E_SEED")
+if (nzchar(seed))
+    for (id in c("e5small", "minilm"))
+        file.copy(file.path(seed, ns$.is_model(id)$file), folder)
+
+responses <- read.csv("data-raw/test-data/cpc12r_SYNTHETIC_responses.csv")
+responses$sex <- factor(responses$sex)
+texts <- paste(readLines("data-raw/test-data/cpc12r_texts_en.txt", encoding = "UTF-8"), collapse = "\n")
+factors <- list(
+    list(label = "Hope", vars = c("Ho1", "Ho2", "Ho3")),
+    list(label = "Efficacy", vars = c("Ef1", "Ef2", "Ef3")),
+    list(label = "Resilience", vars = c("Re1", "Re2", "Re3")),
+    list(label = "Optimism", vars = c("Op1", "Op2", "Op3")))
+
+run_analysis <- function(second) {
+    options <- ns$semsimOptions$new(
+        factors = factors, itemsText = texts, model = "e5small", compareModel = "minilm",
+        allowDownload = TRUE, run = TRUE, groupVar = "sex",
+        cutoffType = "cosine", cutoffValue = 0.88,
+        showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
+        showModelScatter = TRUE, showDiagram = TRUE, showNetwork = TRUE, networkScope = "both",
+        secondOrder = second, showGuides = TRUE, showChoicesGuide = TRUE, residualCut = 0.05)
+    analysis <- ns$semsimClass$new(options = options, data = responses)
+    analysis$run()
+    analysis
+}
+
+an <- run_analysis(FALSE)
+res <- an$results
+check("the model status has one row for each model", nrow(as.data.frame(res$status)) == 2)
+check("both models are in the cache", all(grepl("In cache", as.data.frame(res$status)$state)))
+check("the similarity matrix has 12 rows", nrow(as.data.frame(res$sim)) == 12)
+check("the pairs table has rows", nrow(as.data.frame(res$pairs)) > 0)
+check("the comparison between models has its two rows", nrow(as.data.frame(res$modelCompare)) == 2)
+check("the factor model was fitted", any(grepl("CFI", as.data.frame(res$residualSummary)$what)))
+check("the differential item functioning has 12 rows", nrow(as.data.frame(res$dif)) == 12 &&
+          !anyNA(as.data.frame(res$dif)$chi2))
+check("one network for each factor", length(res$semNetworkFactors$items) == 4)
+check("the key findings were written", nchar(res$keySummary$content) > 200)
+
+private <- an$.__enclos_env__$private
+draw <- function(label, fun, image) {
+    file <- tempfile(fileext = ".png")
+    grDevices::png(file, width = 700, height = 500)
+    ok <- tryCatch(isTRUE(fun(image, ggplot2::theme_classic(), NULL)), error = function(e) {
+        cat("   error:", conditionMessage(e), "\n"); FALSE })
+    grDevices::dev.off()
+    check(paste("graphic:", label), ok && file.exists(file) && file.size(file) > 3000)
+}
+draw("heat map", private$.heatmap, res$heatmap)
+draw("dendrogram", private$.dendrogram, res$dendrogram)
+draw("semantic diagram", private$.semdiagram, res$semDiagram)
+draw("network of all the items", private$.semnetwork, res$semNetwork)
+draw("network of one factor", private$.semnetwork, res$semNetworkFactors$get(key = "Hope"))
+draw("diagram of the factor model", private$.cfadiagram, res$cfaDiagram)
+draw("similarity against residuals", private$.simresidual, res$simResidualPlot)
+draw("one model against the other", private$.modelscatter, res$modelScatter)
+
+# A second-order factor, and the results shown again from memory without the button.
+an2 <- run_analysis(TRUE)
+draw("diagram with a second-order factor", an2$.__enclos_env__$private$.cfadiagram, an2$results$cfaDiagram)
+
+options <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "e5small", run = FALSE,
+                                cutoffType = "cosine", cutoffValue = 0.88, showResiduals = TRUE, groupVar = "sex")
+again <- ns$semsimClass$new(options = options, data = responses)
+again$run()
+check("results come back from memory without pressing the button", nrow(as.data.frame(again$results$sim)) == 12)
+
+if (length(failures) > 0) {
+    cat("\nFailed checks:\n"); cat(paste0(" - ", failures), sep = "\n")
+    quit(status = 1)
+}
+cat("\nEnd-to-end check passed.\n")
