@@ -332,7 +332,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="status",
                 title="Model status",
-                rows=1,
+                rows=0,
                 refs=list(
                     "wang_2024",
                     "reimers_2020",
@@ -341,6 +341,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
+                    "compareModel",
                     "allowDownload"),
                 columns=list(
                     list(

@@ -59,7 +59,7 @@ items:
     - name: status
       title: Model status
       type: Table
-      rows: 1
+      rows: 0
       refs:
         - wang_2024
         - reimers_2020
@@ -68,6 +68,7 @@ items:
         - edgemodelr_pkg
       clearWith:
         - model
+        - compareModel
         - allowDownload
       columns:
         - name: model

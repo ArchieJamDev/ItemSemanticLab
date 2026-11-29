@@ -71,9 +71,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
         },
 
-        .setStatus = function(model, text, path, folder) {
+        .setStatus = function(model, text, path, folder, key = 1) {
             size <- if (file.exists(path)) file.size(path) else NA
-            self$results$status$setRow(rowNo = 1, values = list(
+            self$results$status$addRow(rowKey = key, values = list(
                 model  = model$name,
                 size   = .is_fmt_size(size),
                 state  = text,
@@ -272,7 +272,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # an earlier run (options that do not clear a table) must not be added twice.
             # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
             # restauró de una ejecución anterior no deben añadirse dos veces.
-            for (nm in c("link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
+            for (nm in c("status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
                          "compareItems", "residualSummary", "residualPairs", "dif"))
                 self$results[[nm]]$deleteRows()
 
@@ -304,8 +304,31 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 checkpoint     = function() private$.checkpoint(),
                 note           = function(text) private$.note(text),
                 . = .)
-            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder)
-            if (!ensured$code %in% c("cached", "downloaded"))
+            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
+
+            # The second model, when there is one, is checked (and downloaded if allowed)
+            # in the same way and has its own row in the status table.
+            # ES: El segundo modelo, si lo hay, se comprueba (y se descarga si se permite)
+            # igual y tiene su propia fila en la tabla de estado.
+            model2 <- NULL; ensured2 <- NULL
+            cm <- self$options$compareModel
+            if (!identical(cm, "none")) {
+                if (identical(cm, model$id)) {
+                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
+                } else {
+                    model2 <- .is_model(cm)
+                    ensured2 <- .is_ensure_model(
+                        model2, folder,
+                        allow_download = self$options$allowDownload,
+                        redownload     = FALSE,
+                        checkpoint     = function() private$.checkpoint(),
+                        note           = function(text) private$.note(text),
+                        . = .)
+                    private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
+                }
+            }
+            if (!ensured$code %in% c("cached", "downloaded") ||
+                (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded")))
                 return()
 
             # 2. The button starts the calculation. Without it, the results are still
@@ -372,27 +395,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             # 4b. Optional second model: the same texts, compared with the first.
             # ES: Segundo modelo opcional: los mismos textos, comparados con el primero.
-            S2 <- NULL; model2 <- NULL
-            if (!identical(self$options$compareModel, "none")) {
-                model2 <- .is_model(self$options$compareModel)
-                if (identical(model2$id, model$id)) {
-                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
-                    model2 <- NULL
-                } else {
-                    ensured2 <- .is_ensure_model(
-                        model2, folder,
-                        allow_download = self$options$allowDownload,
-                        redownload     = FALSE,
-                        checkpoint     = function() private$.checkpoint(),
-                        note           = function(text) private$.note(text),
-                        . = .)
-                    if (!ensured2$code %in% c("cached", "downloaded"))
-                        jmvcore::reject(sprintf(.("The comparison model %s is not available: %s"),
-                                                model2$name, .is_status_text(ensured2$code, .)),
-                                        code = "compare_model")
-                    S2 <- private$.similarity(model2, ensured2$path, texts, model2$prefix, .)
-                }
-            }
+            S2 <- if (!is.null(model2))
+                private$.similarity(model2, ensured2$path, texts, model2$prefix, .)
 
             # 5. Tables and plot.
             private$.prepareSim(labels)
