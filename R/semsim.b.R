@@ -62,9 +62,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ignores the CSS that keeps line breaks.
             # ES: Una línea por entrada con <br> explícito: la exportación a PDF de los
             # resultados ignora el CSS que conserva los saltos de línea.
+            # A real list: the PDF export ignores both <br> and CSS line breaks, but it
+            # keeps the items of a list on separate lines.
+            # ES: Una lista real: la exportación a PDF ignora <br> y los saltos por CSS,
+            # pero mantiene en líneas separadas los elementos de una lista.
             self$results$info$setContent(paste0(
-                "<div style=\"font-family: monospace; font-size: 85%;\">",
-                paste(.is_html_escape(private$.log), collapse = "<br>"), "</div>"))
+                "<ul style=\"font-family: monospace; font-size: 85%; margin: 0; padding-left: 1.2em;\">",
+                paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
         },
 
         .setStatus = function(model, text, path, folder) {
@@ -132,7 +136,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     txt("key", if (psy$link$rho > 0 && psy$link$p < 0.05) "f_resid_pos" else "f_resid_no"),
                     psy$link$rho, .is_fmt_p(psy$link$p)))
                 findings <- c(findings, if (length(psy$candidates) > 0)
-                    sprintf(txt("key", "f_candidates"), length(psy$candidates), psy$cut,
+                    sprintf(txt("key", "f_candidates"), psy$cut, length(psy$candidates),
                             paste(psy$candidates, collapse = "; "))
                     else sprintf(txt("key", "f_nocandidates"), psy$cut))
             }

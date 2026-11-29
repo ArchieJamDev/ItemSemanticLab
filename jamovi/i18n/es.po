@@ -48,14 +48,6 @@ msgstr ""
 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como "
 "máximo %d."
 
-#: R/texts.R
-msgid ""
-"%d pairs are both similar in wording and have a residual correlation of at "
-"least %.2f: %s."
-msgstr ""
-"%d pares son a la vez similares en redacción y tienen una correlación "
-"residual de al menos %.2f: %s."
-
 #: R/shared-helpers.R
 msgid "A .part file from an earlier incomplete download was found (%s)."
 msgstr "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
@@ -1124,6 +1116,12 @@ msgstr ""
 "grupos. Como la escala del coseno depende del modelo, un valor que funciona "
 "con un modelo puede resultar demasiado bajo o demasiado alto con otro."
 
+#: R/texts.R
+msgid ""
+"Pairs that are both similar in wording and have a residual correlation of at "
+"least %.2f (%d): %s."
+msgstr "Pares que son a la vez similares en redacción y tienen una correlación residual de al menos %.2f (%d): %s."
+
 #: R/semsim.b.R
 msgid "Pairs with a residual correlation of at least %s"
 msgstr "Pares con una correlación residual de al menos %s"
@@ -1422,7 +1420,9 @@ msgstr ""
 msgid ""
 "The item texts or the model are new: press \"Activate calculations\" to run "
 "the model. The tables below stay empty until then."
-msgstr "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+msgstr ""
+"Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» "
+"para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
 
 #: R/texts.R
 msgid ""

@@ -23,9 +23,6 @@
             "%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed.": [
                 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como máximo %d."
             ],
-            "%d pairs are both similar in wording and have a residual correlation of at least %.2f: %s.": [
-                "%d pares son a la vez similares en redacción y tienen una correlación residual de al menos %.2f: %s."
-            ],
             "A .part file from an earlier incomplete download was found (%s).": [
                 "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
             ],
@@ -577,6 +574,9 @@
             ],
             "Pairs at or above the value you set are listed and linked into groups. Because the scale of the cosine depends on the model, a value that works with one model can be too low or too high with another.": [
                 "Se listan los pares iguales o superiores al valor que fijaste y se unen en grupos. Como la escala del coseno depende del modelo, un valor que funciona con un modelo puede resultar demasiado bajo o demasiado alto con otro."
+            ],
+            "Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s.": [
+                "Pares que son a la vez similares en redacción y tienen una correlación residual de al menos %.2f (%d): %s."
             ],
             "Pairs with a residual correlation of at least %s": [
                 "Pares con una correlación residual de al menos %s"

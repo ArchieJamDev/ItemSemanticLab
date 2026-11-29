@@ -249,7 +249,7 @@
         f_compare_low = .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),
         f_resid_pos = .("In your data, pairs of items with more similar wording tend to have higher residual correlations (Spearman %.2f, permutation p %s)."),
         f_resid_no = .("There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s)."),
-        f_candidates = .("%d pairs are both similar in wording and have a residual correlation of at least %.2f: %s."),
+        f_candidates = .("Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s."),
         f_nocandidates = .("No pair is both similar in wording and has a residual correlation of at least %.2f."),
         f_dif = .("Items with a moderate or large DIF effect and a significant adjusted p: %s."),
         f_nodif = .("No item shows a moderate or large DIF effect with a significant adjusted p."),
