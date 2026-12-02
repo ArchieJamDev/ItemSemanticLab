@@ -34,6 +34,10 @@ results do not change and no option is renamed, so saved analyses are not affect
 
 ## Polish
 
+* **The options panel starts with the data:** the factor boxes and the grouping variable are at the
+  top, as in jamovi's own analyses, followed by the editor of the item texts and the "Activate
+  calculations" button. Then the boxes "Semantic Model" and "Pairs and Cutoff" (the number of pairs,
+  the matrix size, the cutoff, the order and the seed), and the boxes that were already there.
 * "Calculation needed" is a jamovi notice (it follows the theme); "Before you start" is hidden once
   the analysis has results.
 * The dendrogram and the groups cite Murtagh and Contreras (2012); four references gained a link.

@@ -1508,8 +1508,8 @@
             "TLI": [
                 "TLI"
             ],
-            "To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\".": [
-                "Para continuar: elige el modelo, marca «Permitir descargar el modelo», espera a que el estado diga «En caché», pon los textos de los ítems en «Datos» y pulsa «Activar cálculos»."
+            "To continue: put the item texts in the editor at the top of the panel, choose the model in \"Semantic Model\", tick \"Allow downloading the model\", wait until the status says \"In cache\" and press \"Activate calculations\".": [
+                "Para continuar: escribe los textos de los ítems en el editor de la parte superior del panel, elige el modelo en «Modelo Semántico», marca «Permitir descargar el modelo», espera a que el estado diga «En caché» y pulsa «Activar cálculos»."
             ],
             "To download again, also tick \"Allow downloading the model\".": [
                 "Para volver a descargar, marca también «Permitir descargar el modelo»."
@@ -1771,6 +1771,9 @@
             ],
             "Or the full path of a large model file, read in place": [
                 "O la ruta completa de un archivo de modelo grande, leído en su sitio"
+            ],
+            "Pairs and Cutoff": [
+                "Pares y punto de corte"
             ]
         }
     }
