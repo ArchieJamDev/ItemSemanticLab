@@ -14,7 +14,7 @@
 // -----------------------------------------------------------------------------
 // jamovi has no multi-line text control, so the editor is a custom control: an
 // empty `CustomControl` of the analysis' user interface (name `itemsEditor`) in
-// which this script builds an Ace editor with line numbers and a run button.
+// which this script builds an Ace editor with line numbers.
 // The text is kept in the hidden String option `itemsText`, which has no control
 // of its own and is reached as `ui.itemsText` (a control that shares the name of
 // an option would be a duplicate and jamovi would not load the options panel).
@@ -24,18 +24,20 @@
 // ES: jamovi no tiene un control de texto de varias líneas, así que el editor
 // es un control personalizado: un `CustomControl` vacío de la interfaz del
 // análisis (nombre `itemsEditor`) en el que este script construye un editor
-// Ace con números de línea y un botón de ejecutar. El texto se guarda en la
+// Ace con números de línea. El texto se guarda en la
 // opción oculta de tipo texto `itemsText`, que no tiene control propio y se
 // alcanza como `ui.itemsText` (un control con el nombre de una opción sería un
 // duplicado y jamovi no cargaría el panel de opciones). El patrón es el de los
 // módulos con editor de sintaxis (SEMLj, Rj); el código es propio.
 //
-// The option is updated when the editor loses focus and with Ctrl + Shift +
-// Enter or the run button (not on every key press, because jamovi runs the
-// analysis on every change of an option).
-// ES: La opción se actualiza al salir del editor y con Ctrl + Mayús + Enter o
-// el botón de ejecutar (no con cada tecla, porque jamovi ejecuta el análisis
-// en cada cambio de una opción).
+// The option is updated when the editor loses focus (not on every key press,
+// because jamovi runs the analysis on every change of an option). The editor
+// never runs the analysis itself: the user presses "Activate calculations",
+// which also takes the focus away from the editor and so writes the text first.
+// ES: La opción se actualiza al salir del editor (no con cada tecla, porque
+// jamovi ejecuta el análisis en cada cambio de una opción). El editor nunca
+// ejecuta el análisis: el usuario pulsa «Activar cálculos», que además quita el
+// foco del editor y así escribe antes el texto.
 // -----------------------------------------------------------------------------
 
 const ace = require('brace');
@@ -50,90 +52,6 @@ const PLACEHOLDER =
     'Ho2. Right now, I see myself as being pretty successful.\n' +
     'Ho3) I can think of many ways to reach my current goals.\n' +
     '...';
-
-const css = `
-/* The "Add New Factor" button is a sticky cell at the bottom of the list of factors with a stacking
-   level (10) below that of the items of the list (111), so the name of a factor and the icons of
-   the type of variable were painted over it. The button goes above them in this list only.
-   ES: El botón «Agregar un factor» es una celda pegajosa al fondo de la lista de factores con un
-   nivel de apilamiento (10) menor que el de los ítems de la lista (111), así que el nombre de un
-   factor y los iconos del tipo de variable se pintaban encima. El botón pasa por encima, solo en
-   esta lista. */
-.isl-factors .silky-option-list-filler {
-    z-index: 200 !important;
-}
-.isl-editor-box {
-    margin-bottom: 6px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    width: 100%;
-    height: 300px;
-}
-.isl-editor {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border: 1px solid #AAAAAA;
-    font-size: 13px;
-}
-.isl-placeholder {
-    position: absolute;
-    top: 4px;
-    left: 56px;
-    right: 40px;
-    color: #AAAAAA;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 13px;
-    line-height: 1.4;
-    white-space: pre-wrap;
-    pointer-events: none;
-    z-index: 5;
-}
-.isl-toolbar {
-    position: absolute;
-    top: 4px;
-    right: 24px;
-    z-index: 10;
-}
-.isl-run {
-    width: 21px;
-    height: 21px;
-    border-radius: 2px;
-    cursor: pointer;
-    background-size: 80% auto;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><polygon points="4,2 17,10 4,18" fill="%23228B22"/></svg>');
-}
-.isl-run:hover {
-    background-color: #EEEEEE;
-}
-.isl-path {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 4px 6px;
-    border: 1px solid #AAAAAA;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 13px;
-}
-.isl-info {
-    position: absolute;
-    bottom: 4px;
-    right: 18px;
-    color: #666666;
-    font-size: 11px;
-    pointer-events: none;
-    z-index: 10;
-}
-`;
-
-let node = document.createElement('style');
-node.innerHTML = css;
-document.body.appendChild(node);
 
 // -----------------------------------------------------------------------------
 // One editor is shared by all the analyses of the session, and jamovi hands the
@@ -176,20 +94,6 @@ const writeOption = function(ui, text) {
     }
 };
 
-// Press the "Activate calculations" button of the analysis.
-// ES: Pulsar el botón «Activar cálculos» del análisis.
-const runCalculations = function(ui) {
-    try {
-        if (ui.run === undefined || ui.run.el === undefined)
-            return;
-        let button = ui.run.el.querySelector('button, [role=button]') || ui.run.el;
-        button.click();
-    }
-    catch (e) {
-        console.error('ItemSemanticLab editor: could not press the run button', e);
-    }
-};
-
 // Run a handler so that an error is reported in the console instead of
 // breaking the whole interface. `this` is the shared context of the events.
 // ES: Ejecutar un manejador de modo que un error se informe en la consola en
@@ -227,93 +131,39 @@ const showSession = function(context, ui, id) {
     context.togglePlaceholder();
 };
 
-// The box for the full path of the file of the user's own model: a one-line input as wide as
-// the editor above (a path is long and a jamovi TextBox is narrow). The option `customPath`
-// has no control of its own, like `itemsText`. Every analysis has its own input, so no
-// shared state is needed: the handlers work on the `ui` they receive.
-// ES: La caja para la ruta completa del archivo del modelo propio: un campo de una línea tan
-// ancho como el editor de arriba (una ruta es larga y un TextBox de jamovi es angosto). La
-// opción `customPath` no tiene control propio, como `itemsText`. Cada análisis tiene su
-// propio campo, así que no hace falta estado compartido: los manejadores trabajan con el
-// `ui` que reciben.
-const syncPath = function(ui) {
-    try {
-        let input = ui.pathEditor.el.querySelector('input');
-        if (input === null || document.activeElement === input)
-            return;
-        let value = ui.customPath.value();
-        input.value = (value === null || value === undefined) ? '' : String(value);
-    }
-    catch (e) {
-        console.error('ItemSemanticLab path box: could not read the option', e);
-    }
-};
-
 const events = {
-
-    creatingPath: safely('creatingPath', function(ui) {
-        let $box = ui.pathEditor.el;
-        $box.style.width = '100%';
-        $box.style.minWidth = '520px';
-        $box.insertAdjacentHTML('beforeend',
-            '<input type="text" class="isl-path" spellcheck="false" placeholder="D:\\models\\my-model-Q8_0.gguf">');
-        let input = $box.querySelector('input');
-        const commit = function() {
-            try {
-                let text = input.value.trim();
-                if (ui.customPath.value() !== text)
-                    ui.customPath.setValue(text);
-            }
-            catch (e) {
-                console.error('ItemSemanticLab path box: could not write the option', e);
-            }
-        };
-        input.addEventListener('blur', commit);
-        input.addEventListener('keydown', function(event) {
-            if (event.key === 'Enter')
-                commit();
-        });
-        syncPath(ui);
-    }),
 
     creating: safely('creating', function(ui) {
 
         let $contents = ui.itemsEditor.el;
         $contents.style.width = '100%';
-        $contents.style.minWidth = '520px';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
-        $contents.insertAdjacentHTML('beforeend', `
-            <div class="isl-editor-box">
-                <div class="isl-editor"></div>
-                <div class="isl-placeholder"></div>
-                <div class="isl-toolbar"><div class="isl-run" title="Run"></div></div>
-                <div class="isl-info">Ctrl + Shift + Enter to run</div>
-            </div>`);
-
-        let $info = $contents.querySelector('.isl-info');
-        if (navigator.platform === 'MacIntel')
-            $info.textContent = '⌘ + Shift + Enter to run';
-
-        $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
-
-        $contents.querySelector('.isl-run').addEventListener('click', () => {
-            if (this.editor !== undefined && this.editor !== null && this.ui !== undefined) {
-                writeOption(this.ui, this.editor.getValue());
-                runCalculations(this.ui);
-            }
-        });
+        // The editor's styles are set on its own elements, so nothing outside it is affected.
+        // ES: Los estilos del editor se ponen en sus propios elementos, así que no afectan a nada más.
+        let box = document.createElement('div');
+        box.className = 'isl-editor-box';
+        Object.assign(box.style, {
+            marginBottom: '6px', flexGrow: '1', display: 'flex', flexDirection: 'column',
+            position: 'relative', width: '100%', height: '300px' });
+        let editor = document.createElement('div');
+        editor.className = 'isl-editor';
+        Object.assign(editor.style, {
+            position: 'absolute', top: '0', left: '0', right: '0', bottom: '0',
+            border: '1px solid #AAAAAA', fontSize: '13px' });
+        let placeholder = document.createElement('div');
+        placeholder.className = 'isl-placeholder';
+        Object.assign(placeholder.style, {
+            position: 'absolute', top: '4px', left: '56px', right: '40px', color: '#AAAAAA',
+            fontFamily: "Consolas, 'Courier New', monospace", fontSize: '13px', lineHeight: '1.4',
+            whiteSpace: 'pre-wrap', pointerEvents: 'none', zIndex: '5' });
+        placeholder.textContent = PLACEHOLDER;
+        box.appendChild(editor);
+        box.appendChild(placeholder);
+        $contents.appendChild(box);
     }),
 
     loaded: safely('loaded', function(ui) {
-
-        syncPath(ui);
-        try {
-            ui.factors.el.classList.add('isl-factors');
-        }
-        catch (e) {
-            console.error('ItemSemanticLab: could not mark the list of factors', e);
-        }
 
         let $contents = ui.itemsEditor.el;
         let $placeholder = $contents.querySelector('.isl-placeholder');
@@ -338,15 +188,6 @@ const events = {
                 writeOption(this.ui, this.editor.getValue());
         });
 
-        this.editor.commands.addCommand({
-            name: 'runCalculations',
-            bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Command-Shift-Enter' },
-            exec: () => {
-                writeOption(this.ui, this.editor.getValue());
-                runCalculations(this.ui);
-            }
-        });
-
         // an `update` that arrived before the editor existed
         if (this.pending !== undefined)
             showSession(this, this.pending.ui, this.pending.id);
@@ -355,7 +196,6 @@ const events = {
     }),
 
     update: safely('update', function(ui, event) {
-        syncPath(ui);
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
         if (this.editor === undefined || this.editor === null)
             this.pending = { ui: ui, id: id };

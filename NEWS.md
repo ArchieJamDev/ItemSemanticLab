@@ -1,3 +1,68 @@
+# ItemSemanticLab 1.0.4
+
+Corrections asked for by the review of the jamovi Library (audit of 1.0.3). The numbers of the
+results do not change and no option is renamed, so saved analyses are not affected.
+
+## Build
+
+* **The module builds from a fresh clone.** The npm package `brace` (Ace editor), which the editor
+  of the item texts requires, is now included in `jamovi/js/node_modules/brace` (only the files the
+  editor uses, unchanged; see `docs/THIRD_PARTY.md`), as Rj and SEMLj do.
+
+## Your own model file: two ways
+
+* **The model file can be chosen with jamovi's own file dialog** (a `File` option, jamovi 28.4 or
+  newer). jamovi copies the file into the analysis and saves it inside the `.omv`, so the file grows
+  by the size of the model and the analysis travels with it. A notice says so, with the size.
+* **Or its full path can be written** in a native text box, for large models: the file is read in
+  place and the `.omv` stays small, but the path only works on that computer (a notice says so).
+  When both are given, the chosen file is used. The hand-built path box and its JavaScript are gone.
+* The module now needs jamovi 28.4 or newer (`minApp: 28.4.0`).
+
+## Fixes
+
+* **Results of an earlier model file no longer stay on screen.** Changing the path or the prefix of
+  your own model now clears every result that depends on the model.
+* **The within/between table explains itself with one factor:** the message that it needs at least
+  two factors is now a note of the table (it was lost, leaving an empty row).
+* **A download that ended abnormally no longer blocks the analysis for two hours.** A lock left by a
+  closed jamovi or a stopped engine is removed when its process no longer exists (macOS and Linux),
+  when it belongs to the same engine, or when the download has shown no progress for 3 minutes.
+* **Indentation of the equivalent R code** uses the non-breaking space character instead of the
+  HTML entity, which a future jamovi will show literally.
+* The cache folder on Windows is computed without changing the environment of the engine.
+
+## How the analysis runs
+
+* **The tables show the items before the button is pressed.** An `.init()` lays out, from the
+  options alone, the link table, the rows and columns of the similarity matrix, the rows of the item
+  summary and of the agreement by item, and one network per factor; the run fills in the values.
+* **Results are kept the jamovi way.** The factor model, the DIF regressions and the similarity
+  matrices are kept in the state of the results that show them (and saved with the file), no longer
+  in memory of the R engine; only the loaded model stays there. Changing a color or a cutoff still
+  does not fit the factor model or run the language model again.
+* `.run()` and `.fillPsychometrics()` are split into smaller steps (no change in the results).
+
+## Polish
+
+* **The options panel starts with the data:** the factor boxes and the grouping variable are at the
+  top, as in jamovi's own analyses, followed by the editor of the item texts and the "Activate
+  calculations" button. Then the boxes "Semantic Model" and "Pairs and Cutoff" (the number of pairs,
+  the matrix size, the cutoff, the order and the seed), and the boxes that were already there.
+* "Calculation needed" is a jamovi notice (it follows the theme); "Before you start" is hidden once
+  the analysis has results.
+* The dendrogram and the groups cite Murtagh and Contreras (2012); four references gained a link.
+* Whole translatable sentences for the method paragraph and the cloud warning; the editor's hints
+  are translated. "Link table" as the checkbox label, sentence-case titles and American spelling.
+* The editor of the item texts no longer runs the analysis itself (its run icon and the Ctrl/⌘ +
+  Shift + Enter shortcut pressed the "Activate calculations" button through the page): it writes the
+  texts when it loses the focus, and the calculation starts with the button.
+* The module no longer adds a style sheet to the options window: the editor's styles are set on its own
+  elements, and the rule that lifted jamovi's "Add New Factor" button above the factor names (1.0.3) is
+  removed. That stacking is jamovi's to fix and has been reported to jamovi.
+* "Download the model again" is enabled only when downloads are allowed.
+* Provenance metadata removed from the SVG icon and logos.
+
 # ItemSemanticLab 1.0.3 (released 2026-11-29, DOI 10.5281/zenodo.24662379)
 
 Example data and a guide to try the module, found while checking the repository against the

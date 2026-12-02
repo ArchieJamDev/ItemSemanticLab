@@ -1,9 +1,10 @@
 # Third-party components
 
 ItemSemanticLab is distributed under the GNU General Public License v3.0 or later.
-The compiled module (`.jmo`) bundles the following third-party component, which is
-**not** stored in this repository (`node_modules/` is ignored by git) and is
-fetched only to build the module.
+The compiled module (`.jmo`) bundles the following third-party component. The
+files that the build needs are stored in this repository, in
+`jamovi/js/node_modules/brace`, so that the module builds from a fresh clone
+(the same arrangement as Rj and SEMLj).
 
 ## Ace editor, through the npm package `brace`
 
@@ -16,8 +17,11 @@ fetched only to build the module.
   `Fc8Ne62jJlKHiG/ajlonC4Sd66Pq68fFwK4ihJGNZpGqboc324SQk+lRvMzpPRuJOmfrJefdG8/7JdWX4bzJ2Q==`),
   verified before use.
 
-To rebuild the module, unpack that tarball into `node_modules/brace` (the
-`package/` folder of the tarball is the content of `node_modules/brace`).
+`jamovi/js/node_modules/brace` holds the files of that tarball that the editor
+uses: `package.json`, `LICENSE`, `README.md`, `index.js` (Ace with the text mode
+and the default theme) and `mode/text.js`, unchanged. To refresh them, unpack the
+tarball and copy those files (the `package/` folder of the tarball is the
+content of `node_modules/brace`).
 
 ## Pattern of the editor
 

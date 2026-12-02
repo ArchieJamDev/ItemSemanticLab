@@ -42,17 +42,19 @@
 # a los demás módulos Lab en la misma sesión de R sin choques de nombres.
 # -----------------------------------------------------------------------------
 
-# Package-level state that lives while jamovi's R engine lives: the loaded
-# model context, the forced re-download marks and a small in-memory cache of
-# embedding matrices.
-# ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi:
-# el contexto del modelo cargado, las marcas de descarga forzada y una caché
-# pequeña en memoria de matrices de incrustaciones.
+# Package-level state that lives while jamovi's R engine lives: only what cannot
+# be a result state. The loaded model context (a native handle that cannot be
+# serialised), the forced re-download marks and the SHA-256 of the user's model
+# files. The results (similarity matrices, factor model, DIF) are kept in the
+# $state of the results elements instead.
+# ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi: solo lo
+# que no puede ser un estado de resultados. El contexto del modelo cargado (un
+# recurso nativo que no se puede serializar), las marcas de descarga forzada y el
+# SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
+# $state de los elementos de resultados.
 .is_state <- new.env(parent = emptyenv())
 .is_state$forced <- list()
 .is_state$sha <- list()
-.is_state$memo <- list()
-.is_state$cache  <- list()
 
 # -----------------------------------------------------------------------------
 # .is_lang()
@@ -149,7 +151,7 @@
     lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
     lines <- vapply(lines, function(l) {
         lead <- nchar(sub("^( *).*$", "\\1", l))
-        paste0(strrep("&nbsp;", lead), .is_html_escape(substring(l, lead + 1)))
+        paste0(strrep("\u00a0", lead), .is_html_escape(substring(l, lead + 1)))
     }, "")
     paste0("<ul style=\"list-style: none; font-family: Consolas, 'Courier New', monospace; font-size: 85%; margin: 0; padding-left: 0;\">",
            paste0("<li>", lines, "</li>", collapse = "\n"), "</ul>")
@@ -175,21 +177,28 @@
 }
 
 # .is_memo(): keeps the result of a slow calculation (the factor model, the DIF regressions) while
-# the data and the options that feed it do not change, so that changing a colour or a label does
-# not fit the model again. Only a result that was computed without error is kept, and only the
-# last three. `key` identifies the inputs (see .is_memo_key()).
+# the data and the options that feed it do not change, so that changing a color or a label does
+# not fit the model again. The result is kept in the $state of the results element that shows it
+# (jamovi's own mechanism: the state is dropped when an option of its clearWith changes, and it is
+# saved with the file), never in the R process. Only a result that was computed without error is
+# kept, and only the last two (the first- and the second-order factor model). `key` identifies the
+# inputs (see .is_memo_key()), so a state left from other inputs is never used.
 # ES: .is_memo(): conserva el resultado de un cálculo lento (el modelo factorial, las regresiones
 # del DIF) mientras no cambien los datos ni las opciones que lo alimentan, para que cambiar un
-# color o una etiqueta no vuelva a ajustar el modelo. Solo se conserva un resultado calculado sin
-# error, y solo los tres últimos.
-.is_memo <- function(key, expr) {
-    hit <- .is_state$memo[[key]]
+# color o una etiqueta no vuelva a ajustar el modelo. Se guarda en el $state del elemento de
+# resultados que lo muestra (el mecanismo de jamovi: el estado se descarta cuando cambia una
+# opción de su clearWith y se guarda con el archivo), nunca en el proceso de R. Solo se conserva
+# un resultado calculado sin error, y solo los dos últimos. `key` identifica las entradas.
+.is_memo <- function(element, key, expr) {
+    kept <- tryCatch(element$state, error = function(e) NULL)
+    if (!is.list(kept))
+        kept <- list()
+    hit <- kept[[key]]
     if (!is.null(hit))
         return(hit)
     value <- expr
-    kept <- list(value)
-    names(kept) <- key
-    .is_state$memo <- c(kept, utils::head(.is_state$memo, 2))
+    kept[[key]] <- value
+    element$setState(utils::tail(kept, 2))
     value
 }
 
@@ -353,6 +362,30 @@
          dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
 }
 
+# .is_custom_path(): the file of the user's own model. The file chosen with jamovi's dialog
+# (option customFile, copied into the session) comes first; otherwise the full path typed in
+# customPath (a file read in place). "" when there is neither.
+# ES: El archivo del modelo propio. Primero el archivo elegido con el diálogo de jamovi
+# (opción customFile, copiado a la sesión); si no, la ruta completa escrita en customPath
+# (un archivo que se lee en su sitio). "" si no hay ninguno.
+.is_custom_path <- function(options) {
+    f <- tryCatch(options$customFile, error = function(e) NULL)
+    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
+        return(as.character(f$path))
+    p <- tryCatch(options$customPath, error = function(e) "")
+    if (is.null(p)) "" else trimws(as.character(p))
+}
+
+# .is_custom_source(): "file" when the model comes from customFile, "path" when it comes
+# from customPath, "" otherwise.
+# ES: "file" si el modelo viene de customFile, "path" si viene de customPath, "" si no.
+.is_custom_source <- function(options) {
+    f <- tryCatch(options$customFile, error = function(e) NULL)
+    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
+        return("file")
+    if (nzchar(.is_custom_path(options))) "path" else ""
+}
+
 .is_model <- function(id, path = "", prefix = "") {
     if (identical(id, "custom"))
         return(.is_custom_model(path, prefix))
@@ -386,13 +419,13 @@
 # The folder where models are kept: tools::R_user_dir("ItemSemanticLab",
 # "cache"). In jamovi's engine on Windows LOCALAPPDATA is not passed and
 # R_user_dir() would return "/R/cache/..." (the root of the drive), so the
-# variable is rebuilt from USERPROFILE first (found in the packaging test,
-# DEVELOPER_GUIDE.md section 19).
+# same folder is built from USERPROFILE, without changing the environment
+# (found in the packaging test, DEVELOPER_GUIDE.md section 19).
 #
 # ES: La carpeta donde se guardan los modelos. En el motor de jamovi en
 # Windows no se pasa LOCALAPPDATA y R_user_dir() devolvería "/R/cache/..."
-# (la raíz de la unidad), así que la variable se reconstruye antes desde
-# USERPROFILE.
+# (la raíz de la unidad), así que la misma carpeta se construye desde
+# USERPROFILE, sin cambiar el entorno.
 # -----------------------------------------------------------------------------
 .is_cache_dir <- function() {
     if (.Platform$OS.type == "windows" && !nzchar(Sys.getenv("LOCALAPPDATA")) &&
@@ -400,8 +433,13 @@
         home <- Sys.getenv("USERPROFILE")
         if (!nzchar(home))
             home <- paste0(Sys.getenv("HOMEDRIVE"), Sys.getenv("HOMEPATH"))
+        # The folder that R_user_dir() would give, built here so that the
+        # environment of the engine (shared with other modules) is not changed.
+        # ES: La carpeta que daría R_user_dir(), construida aquí para no cambiar
+        # el entorno del motor (compartido con otros módulos).
         if (nzchar(home))
-            Sys.setenv(LOCALAPPDATA = file.path(home, "AppData", "Local"))
+            return(normalizePath(file.path(home, "AppData", "Local", "R", "cache", "R", "ItemSemanticLab"),
+                                 winslash = "/", mustWork = FALSE))
     }
     normalizePath(tools::R_user_dir("ItemSemanticLab", "cache"),
                   winslash = "/", mustWork = FALSE)
@@ -422,6 +460,51 @@
         gc()
     }
     invisible(NULL)
+}
+
+# -----------------------------------------------------------------------------
+# .is_lock_stale()
+#
+# Input: lock (path of the .lock file), part (path of the .part file),
+#   last_change (time at which the waiting run last saw the .part change),
+#   quiet (seconds without any sign of progress).
+# Output: TRUE when the lock was left by a download that is no longer running.
+#
+# The lock is removed by on.exit(), which does not run when jamovi is closed or
+# the engine is stopped during a download, so a lock can be left behind. It is
+# stale when the process whose PID it holds is no longer alive (checked only
+# outside Windows: there tools::pskill() terminates the process instead of
+# testing it), when that PID is this very process (runs of one engine do not
+# overlap), or when neither the lock nor the .part file has changed for `quiet`
+# seconds (a live download keeps writing to the .part file).
+#
+# ES: El bloqueo lo elimina on.exit(), que no se ejecuta si se cierra jamovi o
+# se detiene el motor durante una descarga, así que puede quedar un bloqueo. Es
+# obsoleto si el proceso cuyo PID contiene ya no está vivo (solo se comprueba
+# fuera de Windows: allí tools::pskill() termina el proceso en lugar de
+# comprobarlo), si ese PID es este mismo proceso (las ejecuciones de un motor no
+# se solapan) o si ni el bloqueo ni el .part han cambiado en `quiet` segundos
+# (una descarga viva sigue escribiendo en el .part).
+# -----------------------------------------------------------------------------
+.is_lock_stale <- function(lock, part, last_change = Sys.time(), quiet = 180) {
+    if (!file.exists(lock))
+        return(FALSE)
+    info <- tryCatch(readLines(lock, warn = FALSE), error = function(e) character())
+    pid <- suppressWarnings(as.integer(info[1]))
+    if (!is.na(pid)) {
+        if (pid == Sys.getpid())
+            return(TRUE)
+        if (.Platform$OS.type != "windows") {
+            alive <- tryCatch(isTRUE(tools::pskill(pid, 0L)), error = function(e) TRUE)
+            if (!alive)
+                return(TRUE)
+        }
+    }
+    times <- c(last_change, file.mtime(lock))
+    if (file.exists(part))
+        times <- c(times, file.mtime(part))
+    last <- max(times, na.rm = TRUE)
+    as.numeric(difftime(Sys.time(), last, units = "secs")) > quiet
 }
 
 # -----------------------------------------------------------------------------
@@ -489,10 +572,27 @@
     # Another run is downloading this model: wait for it.
     if (!file.exists(path) && file.exists(lock)) {
         note(.("Another run is downloading this model; waiting for it to finish."))
-        while (file.exists(lock) &&
-               as.numeric(difftime(Sys.time(), file.mtime(lock), units = "secs")) < 7200) {
+        last_size <- NA_real_
+        last_change <- Sys.time()
+        while (file.exists(lock)) {
+            size <- if (file.exists(part)) file.size(part) else NA_real_
+            if (!identical(size, last_size)) {
+                last_size <- size
+                last_change <- Sys.time()
+            }
+            if (.is_lock_stale(lock, part, last_change))
+                break
             checkpoint()
             Sys.sleep(1)
+        }
+        # A lock left by a run that ended abnormally (jamovi closed or the engine
+        # stopped during the download) is removed so that this run can go on.
+        # ES: Un bloqueo dejado por una ejecución que terminó de forma anormal
+        # (jamovi cerrado o el motor detenido durante la descarga) se elimina para
+        # que esta ejecución pueda seguir.
+        if (file.exists(lock)) {
+            note(.("A download of this model that did not finish left a lock; it was removed."))
+            unlink(lock)
         }
     }
 

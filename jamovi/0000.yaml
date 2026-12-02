@@ -1,7 +1,7 @@
 ---
 name: ItemSemanticLab
 title: Item Semantic Lab
-version: 1.0.3
+version: 1.0.4
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -15,7 +15,7 @@ description: >
   result comes with a guide, plain-language interpretation and references. It
   needs the desktop version of jamovi and cannot be used in the cloud.
 usesNative: false
-minApp: 2.7.0
+minApp: 28.4.0
 menuIcons:
   Item Semantic Lab: icons/itemsemanticlab.svg
 analyses:

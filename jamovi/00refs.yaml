@@ -240,6 +240,7 @@ refs:
         volume: '27'
         issue: '2'
         pages: '209-220'
+        url: https://pubmed.ncbi.nlm.nih.gov/6018555/
 
     kline_2016:
         type: 'book'
@@ -247,6 +248,7 @@ refs:
         year: 2016
         title: 'Principles and practice of structural equation modeling (4th ed.)'
         publisher: 'Guilford Press'
+        url: https://www.guilford.com/books/Principles-and-Practice-of-Structural-Equation-Modeling/Rex-Kline/9781462523344
 
     revelle_psych:
         type: 'software'
@@ -273,6 +275,7 @@ refs:
         year: 1999
         title: 'A handbook on the theory and methods of differential item functioning (DIF): Logistic regression modelling as a unitary framework for binary and Likert-type (ordinal) item scores'
         publisher: 'Directorate of Human Resources Research and Evaluation, Department of National Defense'
+        url: https://faculty.educ.ubc.ca/zumbo/DIF/
 
     swaminathan_1990:
         type: 'article'
@@ -305,6 +308,7 @@ refs:
         volume: '6'
         issue: '2'
         pages: '65-70'
+        url: https://www.jstor.org/stable/4615733
 
     guenole_2024:
         type: 'article'

@@ -50,7 +50,7 @@
         rename_error   = .("The downloaded file could not be renamed."),
         needs_allow    = .("To download again, also tick \"Allow downloading the model\"."),
         custom         = .("Your file"),
-        custom_empty   = .("Write the full path of the .gguf file of your model."),
+        custom_empty   = .("Choose the .gguf file of your model, or write its full path."),
         custom_missing = .("The file does not exist at that path."),
         custom_ext     = .("The file is not a .gguf file."),
         code)
@@ -76,10 +76,9 @@
         li(.("The download time depends on the size of the model (from about 126 MB to 605 MB) and on your connection.")), "\n",
         li(.("The calculation time depends on the size of the model and on the characteristics of your computer (processor and memory). The module calculates with the processor, without a graphics card.")), "\n",
         li(.("You need free disk space for the model. To free it, delete the model file in the folder shown in the status table.")), "\n",
-        li(paste0("<b>", .("This module cannot be used in the cloud"), "</b> ",
-                  .("(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer."))), "\n",
+        li(paste0("<b>", .("This module cannot be used in the cloud (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer."), "</b>")), "\n",
         "</ul>\n<p>",
-        .("To continue: choose the model, tick \"Allow downloading the model\", wait until the status says \"In cache\", put the item texts in \"Data\" and press \"Activate calculations\"."),
+        .("To continue: put the item texts in the editor at the top of the panel, choose the model in \"Semantic Model\", tick \"Allow downloading the model\", wait until the status says \"In cache\" and press \"Activate calculations\"."),
         "</p>\n<p><b>", .("How to write the item texts."), "</b> ",
         .("One line for each item. Start the line with the name of the variable and a colon (A06: text), or a period, a closing parenthesis, a tab or a hyphen between spaces (A06. text, A06) text): the text is then linked to that variable, whatever the order of the lines. A line without a name is linked by position, the first to the first variable of the factor boxes and so on. With no variables, each line is an item and its name is only a label."),
         "</p>\n<p><b>", .("What the button does."), "</b> ",
@@ -95,7 +94,7 @@
         minilm = .("A small multilingual model trained on paraphrase data, which maps sentences to a 384-dimensional space; its card lists around fifty languages. It is light and fast, with less capacity than the larger models."),
         labse = .("A language-agnostic model that maps 109 languages to one shared space; it was built to match sentences with their translations, so it suits the comparison of two language versions of a scale. It needs no prefix."),
         bgem3 = .("The largest model of the list: more than 100 languages and texts of up to 8192 tokens. Its card also describes sparse and multi-vector retrieval; the module only uses the dense vectors. It is the slowest and uses the most memory."),
-        custom = .("A model file that you provide. The module did not choose it, has not tested it and cannot verify its origin, its licence or its quality: you are responsible for using a GGUF model made to produce text embeddings."),
+        custom = .("A model file that you provide. The module did not choose it, has not tested it and cannot verify its origin, its license or its quality: you are responsible for using a GGUF model made to produce text embeddings."),
         "")
 }
 
@@ -144,7 +143,7 @@
         labse = c(.("Larger (489 MB) and slower than the small models."),
                   .("It was built to pair translations, so when you compare items of a single language check it against a second model.")),
         custom = c(.("A large model needs much memory and time: the module calculates with the processor, without a graphics card, and the texts are embedded one by one."),
-                   .("Its licence and origin are yours to check before you report or publish results."),
+                   .("Its license and origin are yours to check before you report or publish results."),
                    .("To repeat the analysis, keep the same file: the record of reproducibility notes its path, size and SHA-256.")),
         bgem3 = c(.("The largest download (605 MB), the slowest model and the one that uses the most memory."),
                   .("Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.")),
@@ -158,11 +157,25 @@
     if (length(own) == 0)
         return(character(0))
     size <- own[[1]]$size_mb
-    c(.("Your own model: the module has not tested it and cannot verify its origin, its licence or its quality."),
+    c(.("Your own model: the module has not tested it and cannot verify its origin, its license or its quality."),
       .("Use a GGUF model made to produce text embeddings, with the text prefix that its card asks for; a model with an architecture newer than the library that runs the models may not load."),
       if (isTRUE(size > 1500))
           sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), size / 1024),
       .("The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions."))
+}
+
+# Where the user's model file lives, and what that means for the saved .omv file.
+# ES: Dónde está el archivo del modelo propio y qué significa para el archivo .omv guardado.
+.is_custom_source_notice <- function(source, model, ., model2 = NULL) {
+    own <- Filter(function(m) !is.null(m) && isTRUE(m$custom), list(model, model2))
+    if (length(own) == 0 || !nzchar(source))
+        return(character(0))
+    size <- own[[1]]$size_mb
+    if (identical(source, "file"))
+        sprintf(.("The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB). For a large model, give its full path instead: the file is then read in place."),
+                if (is.na(size)) 0 else size)
+    else
+        .("The model file is read in place from its full path, so the .omv file does not carry it: on another computer, or if the file is moved, the path has to be given again.")
 }
 
 # The card of a model used in the analysis: facts, what it is, advantages and points to take
@@ -182,7 +195,7 @@
                 if (is.na(model$size_mb)) "-" else sprintf("%.1f MB", model$size_mb)),
         sprintf("<li><b>%s</b> %s</li>", .("Vector dimension:"),
                 if (is.na(model$dim)) .("known after the calculation") else as.integer(model$dim)),
-        sprintf("<li><b>%s</b> %s</li>", .("Licence:"),
+        sprintf("<li><b>%s</b> %s</li>", .("License:"),
                 if (own) .("not verified by the module") else esc(model$license)),
         sprintf("<li><b>%s</b> %s</li>", .("Text prefix:"), prefix))
     desc <- .is_model_description(model$id, .)
@@ -249,7 +262,7 @@
             .("Why it matters for psychometrics: when two items say almost the same thing, respondents tend to answer them alike because of the wording, and not only because of the trait. That can inflate the correlations between items, produce factors that only reflect wording, and leave correlated residuals after a factor model is fitted, a form of local dependence (Yen, 1993; Chen & Thissen, 1997; see references)."),
             .("What the literature shows: in survey data, the semantic overlap of items predicts how strongly their answers correlate (Arnulf et al., 2014; Gefen & Larsen, 2017; Hommel & Arslan, 2024; see references), and embeddings of item texts can be factor analysed or used to detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025; see references)."),
             .("What it does not tell you: the cosine measures closeness of meaning, not agreement or direction. An item and its negation are very close in meaning even though respondents answer them in opposite ways (Weijters & Baumgartner, 2012; see references). The similarity is not a psychometric result either: it describes the wording, and whether the wording affects the answers is what the residual correlations and the differential item functioning of your data can show."),
-            .("How far to trust the numbers: every model has its own scale. Embedding spaces are not centred, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.")
+            .("How far to trust the numbers: every model has its own scale. Embedding spaces are not centered, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.")
         ),
         link = c(
             .("What the table shows: which text was assigned to each variable, in which factor the variable is, and how the link was made. By name means that the line of the editor started with the name of the variable followed by a colon (A06: text) or by a period, a closing parenthesis, a tab or a hyphen between spaces (A06. text); by position means that the line had no name and took the next variable in the order of the factor boxes."),
@@ -290,12 +303,12 @@
         ),
         fitted = c(
             .("What the diagram shows: the factor model fitted to your data (the one of the table of residual correlations), drawn as a path diagram: ellipses are factors, rectangles are items, the arrows carry the standardized loadings and the double arrows between factors their correlations (Rosseel, 2012; Kline, 2016; see references). With a second-order factor, the factors hang from it and carry its loadings; that needs at least three factors."),
-            .("The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The colour of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references)."),
+            .("The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The color of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references)."),
             .("A thicker arrow is a larger loading. There is no universal limit for a good loading, so compare the items with each other and read the loadings together with the fit of the model."),
-            .("Common misreading: the colours show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).")
+            .("Common misreading: the colors show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).")
         ),
         scatter = c(
-            .("What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colours, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table."),
+            .("What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colors, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table."),
             .("How to read it: if the wording drives the residuals, the points rise to the right, and the pairs in the upper right corner (similar and with a high residual) are the candidates, named in the plot. A flat cloud means that, in these data, the similarity of the wording says little about what the factors leave unexplained."),
             .("Common misreading: a few pairs far from the trend can matter more than the correlation of all of them, so look at the named pairs and not only at the line. With few items there are few points and the trend is unstable.")
         ),
@@ -306,7 +319,7 @@
         ),
         network = c(
             .("What the network shows: every item is a node, and items that are close in meaning are placed close together (a two-dimensional map made from 1 minus the cosine, with classical multidimensional scaling). The lines join the pairs at or above your cutoff (or, with no cutoff, the 10 % most similar pairs); the thicker and darker the line, the closer in meaning. This is the way of drawing used by the network plots of EGAnet, here with the similarity of the wording instead of partial correlations of the answers."),
-            .("The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the colour is the factor you gave the item. Items of one colour that form a clump are worded alike; a node of one colour sitting inside the clump of another is worded like the other factor."),
+            .("The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the color is the factor you gave the item. Items of one color that form a clump are worded alike; a node of one color sitting inside the clump of another is worded like the other factor."),
             .("With two or more factors you can draw one network with all the items, one network for each factor, or both; a factor needs at least three items to have a network of its own. The network of a factor shows how its items are arranged among themselves, with the same cutoff, so an item that sits far from the others in its factor network is worded differently from them."),
             .("Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.")
         ),
@@ -338,9 +351,9 @@
             .("Common misreading: a semantic factor is not a psychological factor, and a low match does not show that your model is wrong. Items of opposite poles, such as positive and negative wordings of one trait, are close in meaning and can fall together, and the result depends on the model, so compare it with another one (Arnulf et al., 2014; see references).")
         ),
         heat = c(
-            .("What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi."),
+            .("What the plot shows: the similarity matrix as colors; the darker the cell, the closer in meaning the two items are. The colors follow the palette of jamovi."),
             .("The items are ordered like the dendrogram (if you left that option on), so blocks of similar items appear along the diagonal. A dark block is a set of items that resemble each other; a pale row is an item that resembles the others little."),
-            .("Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.")
+            .("Common misreading: the color scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same color means a different cosine with other items or with another model.")
         ),
         dendro = c(
             .("What the plot shows: a hierarchical clustering of the items (average linkage on the distance 1 minus the cosine; Kaufman & Rousseeuw, 1990; see references). Items that join low are close in meaning, and the height at which two branches join is the distance between the two groups."),

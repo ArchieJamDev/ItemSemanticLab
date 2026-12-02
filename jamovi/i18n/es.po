@@ -7,10 +7,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "Language: es\n"
 
-#: R/reproducibility.R
-msgid ", with the text prefix \"%s\""
-msgstr ", con el prefijo de texto «%s»"
-
 #: R/texts.R
 msgid ""
 "\"Activate calculations\" is only needed to run the model, which takes time: "
@@ -28,11 +24,13 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"(jamovi cloud or hosted versions): it needs the desktop version of jamovi, "
-"because the model is downloaded and run on the same computer."
+"This module cannot be used in the cloud (jamovi cloud or hosted versions): "
+"it needs the desktop version of jamovi, because the model is downloaded and "
+"run on the same computer."
 msgstr ""
-"(jamovi en la nube o versiones alojadas): necesita la versión de escritorio "
-"de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
+"Este módulo no se puede usar en la nube (jamovi en la nube o versiones "
+"alojadas): necesita la versión de escritorio de jamovi, porque el modelo se "
+"descarga y se ejecuta en la misma computadora."
 
 #: R/semsim.b.R
 msgid "(none)"
@@ -110,7 +108,7 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "A model file that you provide. The module did not choose it, has not tested "
-"it and cannot verify its origin, its licence or its quality: you are "
+"it and cannot verify its origin, its license or its quality: you are "
 "responsible for using a GGUF model made to produce text embeddings."
 msgstr ""
 "Un archivo de modelo que aportas tú. El módulo no lo eligió, no lo ha "
@@ -269,12 +267,12 @@ msgstr "Interpretación aplicada"
 #: R/semsim.b.R
 msgid ""
 "Arrows: standardized loadings; double arrows: correlations between factors "
-"(or loadings of the second-order factor). Dashed arcs: residual correlations "
-"at or above the value chosen; colour = similarity of the wording of the "
+"(or loadings of the second-order factor). Dashed arcs: residual correlations"
+" at or above the value chosen; color = similarity of the wording of the "
 "pair, thickness = size of the residual."
 msgstr ""
-"Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores "
-"(o cargas del factor de segundo orden). Arcos discontinuos: correlaciones "
+"Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores"
+" (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones "
 "residuales iguales o superiores al valor elegido; color = similitud de la "
 "redacción del par, grosor = tamaño del residuo."
 
@@ -389,10 +387,6 @@ msgstr "por posición"
 msgid "Cache folder:"
 msgstr "Carpeta de caché:"
 
-#: semsim/results/pressNotice.title
-msgid "Calculation needed"
-msgstr "Hace falta calcular"
-
 #: semsim/results/residualPairs.columns.title
 msgid "Candidate for local dependence"
 msgstr "Candidato a dependencia local"
@@ -455,11 +449,11 @@ msgid "Circle grouped by factor"
 msgstr "Círculo agrupado por factor"
 
 #: semsim/options/edgeColor/theme.title
-msgid "Colour of the jamovi palette"
+msgid "Color of the jamovi palette"
 msgstr "Color de la paleta de jamovi"
 
 #: semsim/options/edgeColor.title
-msgid "Colour of the strongest lines"
+msgid "Color of the strongest lines"
 msgstr "Color de las líneas más fuertes"
 
 #: R/texts.R
@@ -564,17 +558,17 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Common misreading: the colour scale is relative to this matrix (it goes from "
-"the lowest to the highest similarity found), so the same colour means a "
+"Common misreading: the color scale is relative to this matrix (it goes from "
+"the lowest to the highest similarity found), so the same color means a "
 "different cosine with other items or with another model."
 msgstr ""
-"Error de lectura frecuente: la escala de color es relativa a esta matriz (va "
-"de la similitud más baja a la más alta encontrada), de modo que el mismo "
+"Error de lectura frecuente: la escala de color es relativa a esta matriz (va"
+" de la similitud más baja a la más alta encontrada), de modo que el mismo "
 "color significa un coseno distinto con otros ítems o con otro modelo."
 
 #: R/texts.R
 msgid ""
-"Common misreading: the colours show the wording, not the cause of the "
+"Common misreading: the colors show the wording, not the cause of the "
 "residual, and the residuals only mean something if the factor model fits "
 "reasonably (see the fit measures in the table)."
 msgstr ""
@@ -934,14 +928,6 @@ msgstr "Carpeta"
 msgid "Forced download: the cached model will be replaced."
 msgstr "Descarga forzada: se reemplazará el modelo en caché."
 
-#: semsim/options/customPath.title
-msgid "Full path of your model file (.gguf)"
-msgstr "Ruta completa del archivo de tu modelo (.gguf)"
-
-#: semsim/ui[0][1].label
-msgid "Full path of your own model file (.gguf)"
-msgstr "Ruta completa del archivo de tu propio modelo (.gguf)"
-
 #: semsim/results/groups.columns.title
 msgid "Group"
 msgstr "Grupo"
@@ -989,20 +975,20 @@ msgstr "Similitud más alta"
 #: R/texts.R
 msgid ""
 "How far to trust the numbers: every model has its own scale. Embedding "
-"spaces are not centred, so unrelated texts do not get a cosine near 0 "
+"spaces are not centered, so unrelated texts do not get a cosine near 0 "
 "(Ethayarajh, 2019; see references), and the multilingual-e5 models "
 "concentrate their cosines between about 0.7 and 1.0, as their authors state "
-"in the model card. Compare the items with each other within one model, never "
-"absolute values across models, and repeat the analysis with a second model "
+"in the model card. Compare the items with each other within one model, never"
+" absolute values across models, and repeat the analysis with a second model "
 "before drawing conclusions about specific items."
 msgstr ""
 "Cuánto fiarse de los números: cada modelo tiene su propia escala. Los "
-"espacios de incrustación no están centrados, de modo que textos sin relación "
-"no obtienen un coseno cercano a 0 (Ethayarajh, 2019; ver referencias), y los "
-"modelos multilingual-e5 concentran sus cosenos entre aproximadamente 0.7 y "
-"1.0, como indican sus autores en la ficha del modelo. Compara los ítems "
-"entre sí dentro de un mismo modelo, nunca valores absolutos entre modelos, y "
-"repite el análisis con un segundo modelo antes de sacar conclusiones sobre "
+"espacios de incrustación no están centrados, de modo que textos sin relación"
+" no obtienen un coseno cercano a 0 (Ethayarajh, 2019; ver referencias), y "
+"los modelos multilingual-e5 concentran sus cosenos entre aproximadamente 0.7"
+" y 1.0, como indican sus autores en la ficha del modelo. Compara los ítems "
+"entre sí dentro de un mismo modelo, nunca valores absolutos entre modelos, y"
+" repite el análisis con un segundo modelo antes de sacar conclusiones sobre "
 "ítems concretos."
 
 #: R/texts.R
@@ -1493,7 +1479,7 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"Its licence and origin are yours to check before you report or publish "
+"Its license and origin are yours to check before you report or publish "
 "results."
 msgstr ""
 "Su licencia y su origen te toca comprobarlos antes de informar o publicar "
@@ -1514,7 +1500,7 @@ msgid "known after the calculation"
 msgstr "se conoce tras el cálculo"
 
 #: semsim/options/labelColor.title
-msgid "Label colour"
+msgid "Label color"
 msgstr "Color de las etiquetas"
 
 #: semsim/options/labelSize.title
@@ -1580,11 +1566,11 @@ msgstr ""
 "pista sobre la redacción, no una explicación de lo que hizo el modelo."
 
 #: semsim/results/modelsInfo.columns.title
-msgid "Licence"
+msgid "License"
 msgstr "Licencia"
 
 #: R/texts.R
-msgid "Licence:"
+msgid "License:"
 msgstr "Licencia:"
 
 #: semsim/ui[4][2][0].label
@@ -1698,7 +1684,7 @@ msgid "Models compared: %s and %s."
 msgstr "Modelos comparados: %s y %s."
 
 #: semsim/results/modelsInfo.title
-msgid "Models of the List"
+msgid "Models of the list"
 msgstr "Modelos de la lista"
 
 #: R/texts.R
@@ -2306,8 +2292,8 @@ msgstr ""
 "palabras compartidas sugiere una paráfrasis."
 
 #: semsim/options/showLink.title
-msgid "Show the link table"
-msgstr "Mostrar la tabla de vínculo"
+msgid "Link table"
+msgstr "Tabla de vínculo"
 
 #: R/semsim.b.R
 #: package/analyses/semsim.menuSubgroup
@@ -2577,7 +2563,7 @@ msgstr ""
 msgid ""
 "The dashed arcs under the items are the residual correlations at or above "
 "the value you chose: what the model leaves unexplained between two items. "
-"The colour of an arc is the similarity of the wording of the pair, so a "
+"The color of an arc is the similarity of the wording of the pair, so a "
 "thick, dark arc is a pair that the factors leave unexplained and whose "
 "wording is alike, a candidate for local dependence (Yen, 1993; see "
 "references)."
@@ -2675,10 +2661,11 @@ msgstr ""
 #: R/semsim.b.R
 msgid ""
 "The item texts or the model are new: press \"Activate calculations\" to run "
-"the model. The tables below stay empty until then."
+"the model. Until then the tables below show the items without values."
 msgstr ""
 "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» "
-"para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+"para ejecutar el modelo. Hasta entonces, las tablas de abajo muestran los "
+"ítems sin valores."
 
 #: R/texts.R
 msgid ""
@@ -2912,11 +2899,11 @@ msgstr ""
 msgid ""
 "The semantic similarity of the %d items was computed as the cosine between "
 "the embeddings of their texts, obtained on a local computer with the model "
-"%s (%d dimensions; edgemodelr %s)%s."
+"%s (%d dimensions; edgemodelr %s)."
 msgstr ""
 "La similitud semántica de los %d ítems se calculó como el coseno entre las "
-"incrustaciones de sus textos, obtenidas en un computador local con el modelo "
-"%s (%d dimensiones; edgemodelr %s)%s."
+"incrustaciones de sus textos, obtenidas en un computador local con el modelo"
+" %s (%d dimensiones; edgemodelr %s)."
 
 #: R/texts.R
 msgid "The SHA-256 does not match; the downloaded file was deleted."
@@ -2925,10 +2912,10 @@ msgstr "El SHA-256 no coincide; se borró el archivo descargado."
 #: R/texts.R
 msgid ""
 "The size of a node is the mean cosine of the item with all the others, so a "
-"large node is worded like the rest of the scale and a small one stands apart "
-"from it; the colour is the factor you gave the item. Items of one colour "
-"that form a clump are worded alike; a node of one colour sitting inside the "
-"clump of another is worded like the other factor."
+"large node is worded like the rest of the scale and a small one stands apart"
+" from it; the color is the factor you gave the item. Items of one color that"
+" form a clump are worded alike; a node of one color sitting inside the clump"
+" of another is worded like the other factor."
 msgstr ""
 "El tamaño de un nodo es el coseno medio del ítem con todos los demás, así "
 "que un nodo grande está redactado como el resto de la escala y uno pequeño "
@@ -3046,10 +3033,6 @@ msgstr ""
 msgid "This model is not hosted yet."
 msgstr "Este modelo aún no está alojado."
 
-#: R/texts.R
-msgid "This module cannot be used in the cloud"
-msgstr "Este módulo no se puede usar en la nube"
-
 #: semsim/ui[4][0][0].label
 msgid "Title and Layout"
 msgstr "Título y Disposición"
@@ -3060,13 +3043,15 @@ msgstr "TLI"
 
 #: R/texts.R
 msgid ""
-"To continue: choose the model, tick \"Allow downloading the model\", wait "
-"until the status says \"In cache\", put the item texts in \"Data\" and press "
-"\"Activate calculations\"."
+"To continue: put the item texts in the editor at the top of the panel, "
+"choose the model in \"Semantic Model\", tick \"Allow downloading the "
+"model\", wait until the status says \"In cache\" and press \"Activate "
+"calculations\"."
 msgstr ""
-"Para continuar: elige el modelo, marca «Permitir descargar el modelo», "
-"espera a que el estado diga «En caché», pon los textos de los ítems en "
-"«Datos» y pulsa «Activar cálculos»."
+"Para continuar: escribe los textos de los ítems en el editor de la parte "
+"superior del panel, elige el modelo en «Modelo Semántico», marca «Permitir "
+"descargar el modelo», espera a que el estado diga «En caché» y pulsa "
+"«Activar cálculos»."
 
 #: R/texts.R
 msgid "To download again, also tick \"Allow downloading the model\"."
@@ -3369,11 +3354,11 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "What the plot shows: every pair of items is a point; the horizontal axis is "
-"the similarity of the wording and the vertical axis the residual correlation "
-"of the pair in the factor model. Pairs from the same factor and pairs from "
-"different factors have different colours, the dashed line is the linear "
-"trend, and the Spearman correlation and the permutation p value are the ones "
-"of the table."
+"the similarity of the wording and the vertical axis the residual correlation"
+" of the pair in the factor model. Pairs from the same factor and pairs from "
+"different factors have different colors, the dashed line is the linear "
+"trend, and the Spearman correlation and the permutation p value are the ones"
+" of the table."
 msgstr ""
 "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es "
 "la similitud de la redacción y el vertical la correlación residual del par "
@@ -3384,8 +3369,8 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"What the plot shows: the similarity matrix as colours; the darker the cell, "
-"the closer in meaning the two items are. The colours follow the palette of "
+"What the plot shows: the similarity matrix as colors; the darker the cell, "
+"the closer in meaning the two items are. The colors follow the palette of "
 "jamovi."
 msgstr ""
 "Qué muestra el gráfico: la matriz de similitud como colores; cuanto más "
@@ -3748,8 +3733,8 @@ msgid "Write at least two items in the editor, one per line, as \"name: text\"."
 msgstr "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."
 
 #: R/texts.R
-msgid "Write the full path of the .gguf file of your model."
-msgstr "Escribe la ruta completa del archivo .gguf de tu modelo."
+msgid "Choose the .gguf file of your model, or write its full path."
+msgstr "Elige el archivo .gguf de tu modelo o escribe su ruta completa."
 
 #: R/semsim.b.R
 msgid "Yes"
@@ -3794,11 +3779,53 @@ msgstr "Tu propio modelo (archivo .gguf)"
 #: R/texts.R
 msgid ""
 "Your own model: the module has not tested it and cannot verify its origin, "
-"its licence or its quality."
+"its license or its quality."
 msgstr ""
-"Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen, "
-"su licencia ni su calidad."
+"Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen,"
+" su licencia ni su calidad."
 
 #: semsim/results/summary.columns.title
 msgid "z of the mean"
 msgstr "z de la media"
+
+#: R/reproducibility.R
+msgid ""
+"The semantic similarity of the %d items was computed as the cosine between "
+"the embeddings of their texts, obtained on a local computer with the model "
+"%s (%d dimensions; edgemodelr %s) and the text prefix \"%s\"."
+msgstr ""
+"La similitud semántica de los %d ítems se calculó como el coseno entre las "
+"incrustaciones de sus textos, obtenidas en un computador local con el modelo"
+" %s (%d dimensiones; edgemodelr %s) y el prefijo de texto «%s»."
+
+#: R/texts.R
+msgid ""
+"The model file is copied into the analysis and saved inside the .omv file, "
+"which grows by its size (%.0f MB). For a large model, give its full path "
+"instead: the file is then read in place."
+msgstr ""
+"El archivo del modelo se copia al análisis y se guarda dentro del archivo "
+".omv, que crece en su tamaño (%.0f MB). Para un modelo grande, da en su "
+"lugar su ruta completa: el archivo se lee entonces en su sitio."
+
+#: R/texts.R
+msgid ""
+"The model file is read in place from its full path, so the .omv file does "
+"not carry it: on another computer, or if the file is moved, the path has to "
+"be given again."
+msgstr ""
+"El archivo del modelo se lee en su sitio desde su ruta completa, así que el "
+"archivo .omv no lo lleva: en otro computador, o si el archivo se mueve, hay "
+"que dar la ruta de nuevo."
+
+#: jamovi/semsim.a.yaml
+msgid "Your model file (.gguf), saved with the analysis"
+msgstr "Tu archivo de modelo (.gguf), guardado con el análisis"
+
+#: jamovi/semsim.a.yaml
+msgid "Or the full path of a large model file, read in place"
+msgstr "O la ruta completa de un archivo de modelo grande, leído en su sitio"
+
+#: jamovi/semsim.u.yaml
+msgid "Pairs and Cutoff"
+msgstr "Pares y punto de corte"

@@ -11,5 +11,5 @@
   "keywords": ["jamovi", "Semantic Similarity", "Sentence Embeddings", "Psychometrics", "Local Dependence", "Differential Item Functioning", "Open Science"],
   "license": "gpl-3.0",
   "upload_type": "software",
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

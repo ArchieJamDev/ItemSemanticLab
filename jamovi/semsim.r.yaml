@@ -35,19 +35,14 @@ items:
       title: Before you start
       type: Html
 
-    # A visible reminder when the results are missing because the texts or the model
-    # changed: the button has to be pressed.
-    # ES: Un aviso visible cuando faltan los resultados porque cambiaron los textos o el
-    # modelo: hay que pulsar el botón.
-    - name: pressNotice
-      title: Calculation needed
-      type: Html
-
     - name: modelInfo
       title: About the chosen model
       type: Html
       clearWith:
         - model
+        - customFile
+        - customPath
+        - customPrefix
 
     - name: keySummary
       title: Key findings
@@ -57,6 +52,9 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - cutoffType
@@ -91,6 +89,9 @@ items:
         - edgemodelr_pkg
       clearWith:
         - model
+        - customFile
+        - customPath
+        - customPrefix
         - compareModel
         - allowDownload
       columns:
@@ -108,7 +109,7 @@ items:
           type: text
 
     - name: modelsInfo
-      title: Models of the List
+      title: Models of the list
       type: Table
       rows: 0
       visible: (showModelsInfo)
@@ -119,6 +120,9 @@ items:
         - chen_2024
       clearWith:
         - model
+        - customFile
+        - customPath
+        - customPrefix
         - compareModel
       columns:
         - name: model
@@ -140,7 +144,7 @@ items:
           title: Download size
           type: text
         - name: license
-          title: Licence
+          title: License
           type: text
 
     - name: guideLink
@@ -187,6 +191,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - maxMatrix
       columns:
@@ -208,6 +215,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
       columns:
@@ -253,6 +263,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - topN
@@ -296,6 +309,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - seed
@@ -337,6 +353,9 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
       columns:
@@ -362,6 +381,9 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
       columns:
@@ -395,6 +417,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -428,6 +453,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -465,6 +493,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -501,6 +532,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - factors
         - itemScale
@@ -542,6 +576,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - factors
         - itemScale
@@ -586,6 +623,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - groupVar
@@ -633,6 +673,9 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - plotTitle
         - networkLayout
@@ -667,9 +710,13 @@ items:
       refs:
         - kaufman_1990
         - guenole_2024
+        - murtagh_2012
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - cutoffType
@@ -703,7 +750,7 @@ items:
       visible: (showGuides && showSfa)
 
     - name: sfaFit
-      title: Semantic Factor Analysis
+      title: Semantic factor analysis
       type: Table
       rows: 0
       visible: (showSfa)
@@ -713,6 +760,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -745,6 +795,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -768,6 +821,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -799,6 +855,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -825,6 +884,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
 
     - name: guideDendro
@@ -838,9 +900,14 @@ items:
       width: 560
       height: 420
       renderFun: .dendrogram
+      refs:
+        - murtagh_2012
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - factors
 
@@ -859,6 +926,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - factors
         - cutoffType
@@ -892,6 +962,9 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - itemsText
         - factors
         - cutoffType
@@ -930,6 +1003,9 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
+        - customPath
+        - customPrefix
         - factors
         - itemsText
         - cutoffType

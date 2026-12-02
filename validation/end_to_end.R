@@ -90,7 +90,7 @@ check("the reproducibility code is valid R", {
     # The code is html (so that the PDF export keeps its lines): back to text, as a copy would give it.
     # ES: El código es html (para que la exportación a PDF conserve sus líneas): de vuelta a texto.
     code <- res$reproducibilityCode$content
-    code <- gsub("&nbsp;", " ", gsub("</li>\n<li>", "\n", code, fixed = TRUE))
+    code <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", code, fixed = TRUE), fixed = TRUE)
     code <- gsub("<[^>]+>", "", code)
     code <- gsub("&lt;", "<", gsub("&gt;", ">", gsub("&amp;", "&", gsub("&quot;", "\"", code, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     nchar(code) > 200 && length(strsplit(code, "\n", fixed = TRUE)[[1]]) > 5 &&
@@ -125,8 +125,17 @@ draw("diagram with a second-order factor", an2$.__enclos_env__$private$.cfadiagr
 options <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "e5small", run = FALSE,
                                 cutoffType = "cosine", cutoffValue = 0.88, showResiduals = TRUE, groupVar = "sex")
 again <- ns$semsimClass$new(options = options, data = responses)
+# jamovi gives a new run the states of the results it keeps; here the state of the heat map
+# (the similarity matrices) is handed over the same way.
+# ES: jamovi entrega a una ejecución nueva los estados de los resultados que conserva; aquí se
+# pasa del mismo modo el estado del mapa de calor (las matrices de similitud).
+again$init()
+again$results$heatmap$setState(an$results$heatmap$state)
 again$run()
-check("results come back from memory without pressing the button", nrow(as.data.frame(again$results$sim)) == 12)
+# .init() lays out the 12 rows anyway, so the check is on the values.
+# ES: .init() crea las 12 filas de todos modos, así que se comprueban los valores.
+check("results come back from memory without pressing the button",
+      nrow(as.data.frame(again$results$sim)) == 12 && !anyNA(as.data.frame(again$results$sim)$c1))
 
 # A model file of the user: the same file as the catalog model must give the same matrix.
 # ES: Un archivo de modelo del usuario: el mismo archivo que un modelo del catálogo debe dar la misma matriz.

@@ -46,6 +46,31 @@ test_that("the cache folder is a real path even without LOCALAPPDATA", {
     folder <- ItemSemanticLab:::.is_cache_dir()
     expect_match(folder, "^[A-Za-z]:/")
     expect_match(folder, "ItemSemanticLab$")
+    expect_equal(Sys.getenv("LOCALAPPDATA"), "")
+})
+
+test_that("a download lock left by a run that ended is stale, a live one is not", {
+    dir <- withr::local_tempdir()
+    lock <- file.path(dir, "m.gguf.lock")
+    part <- file.path(dir, "m.gguf.part")
+    stale <- ItemSemanticLab:::.is_lock_stale
+    # no lock
+    expect_false(stale(lock, part))
+    # a lock of this very process is left over
+    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
+    expect_true(stale(lock, part))
+    # a lock without a PID and with recent activity is live; without activity it is stale
+    writeLines(c("", format(Sys.time())), lock)
+    expect_false(stale(lock, part))
+    Sys.setFileTime(lock, Sys.time() - 600)
+    expect_true(stale(lock, part, last_change = Sys.time() - 600))
+    # a .part that keeps growing keeps the lock live
+    writeLines("x", part)
+    expect_false(stale(lock, part, last_change = Sys.time() - 600))
+    skip_if(.Platform$OS.type == "windows")
+    # a PID that belongs to no process
+    writeLines(c(as.character(.Machine$integer.max), format(Sys.time())), lock)
+    expect_true(stale(lock, part))
 })
 
 test_that("cosine similarity of normalized embeddings is symmetric with unit diagonal", {
@@ -227,14 +252,19 @@ test_that("a slow result is computed once while its inputs do not change, and er
     runs <- 0
     key <- ns$.is_memo_key("test", data.frame(a = 1:3), c("x", "y"))
     f <- function() { runs <<- runs + 1; list(value = runs) }
-    expect_equal(ns$.is_memo(key, f())$value, 1)
-    expect_equal(ns$.is_memo(key, f())$value, 1)
+    # A stand-in for a results element: it only needs $state and $setState().
+    el <- new.env()
+    el$state <- NULL
+    el$setState <- function(s) el$state <- s
+    expect_equal(ns$.is_memo(el, key, f())$value, 1)
+    expect_equal(ns$.is_memo(el, key, f())$value, 1)
     expect_equal(runs, 1)
     other <- ns$.is_memo_key("test", data.frame(a = 1:4), c("x", "y"))
-    expect_equal(ns$.is_memo(other, f())$value, 2)
+    expect_equal(ns$.is_memo(el, other, f())$value, 2)
     bad <- ns$.is_memo_key("bad")
-    expect_error(ns$.is_memo(bad, stop("boom")), "boom")
-    expect_null(ns$.is_state$memo[[bad]])
+    expect_error(ns$.is_memo(el, bad, stop("boom")), "boom")
+    expect_null(el$state[[bad]])
+    expect_length(el$state, 2)
 })
 
 test_that("the lines of the editor are linked by name with a colon, a period, a parenthesis, a tab or a hyphen", {
@@ -268,9 +298,24 @@ test_that("R code as html keeps its lines and its indentation, and gives the cod
     code <- c("f <- function(x) {", "    if (x < 1 && x > 0) \"a & b\"", "}")
     h <- ns$.is_code_html(code)
     expect_equal(lengths(regmatches(h, gregexpr("<li>", h, fixed = TRUE))), 3)
-    expect_true(grepl("&nbsp;&nbsp;&nbsp;&nbsp;if", h, fixed = TRUE))
+    expect_true(grepl(paste0(strrep("\u00a0", 4), "if"), h, fixed = TRUE))
+    expect_false(grepl("&nbsp;", h, fixed = TRUE))
     back <- sub("</li></ul>$", "", sub("^<ul[^>]*><li>", "", h))
-    back <- gsub("&nbsp;", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
+    back <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
     back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
+})
+
+test_that("the user's model comes from the chosen file first, then from the typed path", {
+    path <- ItemSemanticLab:::.is_custom_path
+    src <- ItemSemanticLab:::.is_custom_source
+    both <- list(customFile = list(path = "/session/m.gguf", filename = "m.gguf"), customPath = "D:/models/m.gguf")
+    expect_equal(path(both), "/session/m.gguf")
+    expect_equal(src(both), "file")
+    typed <- list(customFile = NULL, customPath = "  D:/models/m.gguf ")
+    expect_equal(path(typed), "D:/models/m.gguf")
+    expect_equal(src(typed), "path")
+    none <- list(customFile = "", customPath = "")
+    expect_equal(path(none), "")
+    expect_equal(src(none), "")
 })

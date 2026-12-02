@@ -30,6 +30,63 @@ events:
   loaded: ./items-editor::loaded
   update: ./items-editor::update
 children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Factors and Items
+        children:
+          - type: ListBox
+            name: factors
+            height: large
+            addButton: Add New Factor
+            events:
+              listItemAdded: ./factors::onFactorsChanged
+              listItemRemoved: ./factors::onFactorsChanged
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: blockName
+                  stretchFactor: 1
+                  margin: normal
+                  events:
+                    change: ./factors::onFactorsChanged
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: blockList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag variables here
+      - type: TargetLayoutBox
+        label: Grouping Variable (optional)
+        children:
+          - type: VariablesListBox
+            name: groupVar
+            maxItemCount: 1
+            isTarget: true
+            ghostText: drag a variable here
+  - type: Label
+    label: 'Item Texts (one per line, as name: text)'
+    children:
+      - type: CustomControl
+        name: itemsEditor
+        stretchFactor: 1
+        events:
+          creating: ./items-editor::creating
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ActionButton
+        name: run
   - type: CollapseBox
     label: Semantic Model
     collapsed: false
@@ -42,14 +99,17 @@ children:
             name: model
           - type: ComboBox
             name: compareModel
-      - type: Label
-        label: Full path of your own model file (.gguf)
+      - type: LayoutBox
+        margin: large
         children:
-          - type: CustomControl
-            name: pathEditor
-            stretchFactor: 1
-            events:
-              creating: ./items-editor::creatingPath
+          - type: File
+            name: customFile
+            enable: (model:custom || compareModel:custom)
+          - type: TextBox
+            name: customPath
+            format: string
+            width: largest
+            enable: (model:custom || compareModel:custom)
       - type: LayoutBox
         margin: large
         children:
@@ -64,63 +124,12 @@ children:
             name: allowDownload
           - type: CheckBox
             name: redownload
+            enable: (allowDownload)
   - type: CollapseBox
-    label: Data
+    label: Pairs and Cutoff
     collapsed: false
     stretchFactor: 1
     children:
-      - type: VariableSupplier
-        persistentItems: true
-        stretchFactor: 1
-        children:
-          - type: TargetLayoutBox
-            label: Factors and Items
-            children:
-              - type: ListBox
-                name: factors
-                height: large
-                addButton: Add New Factor
-                events:
-                  listItemAdded: ./factors::onFactorsChanged
-                  listItemRemoved: ./factors::onFactorsChanged
-                templateName: linreg-block-template
-                template:
-                  type: LayoutBox
-                  margin: normal
-                  children:
-                    - type: TextBox
-                      valueKey:
-                        - label
-                      borderless: true
-                      name: blockName
-                      stretchFactor: 1
-                      margin: normal
-                      events:
-                        change: ./factors::onFactorsChanged
-                    - type: VariablesListBox
-                      valueFilter: unique
-                      valueKey:
-                        - vars
-                      name: blockList
-                      isTarget: true
-                      height: auto
-                      ghostText: drag variables here
-          - type: TargetLayoutBox
-            label: Grouping Variable (optional)
-            children:
-              - type: VariablesListBox
-                name: groupVar
-                maxItemCount: 1
-                isTarget: true
-                ghostText: drag a variable here
-      - type: Label
-        label: 'Item Texts (one per line, as name: text)'
-        children:
-          - type: CustomControl
-            name: itemsEditor
-            stretchFactor: 1
-            events:
-              creating: ./items-editor::creating
       - type: LayoutBox
         margin: large
         children:
@@ -142,11 +151,6 @@ children:
           - type: TextBox
             name: seed
             format: number
-      - type: LayoutBox
-        margin: large
-        children:
-          - type: ActionButton
-            name: run
   - type: CollapseBox
     label: Psychometric Link
     collapsed: true
