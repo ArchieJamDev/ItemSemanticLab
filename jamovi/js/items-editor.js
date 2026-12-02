@@ -53,28 +53,6 @@ const PLACEHOLDER =
     'Ho3) I can think of many ways to reach my current goals.\n' +
     '...';
 
-// The only rule that has to reach an element jamovi builds (the list of factors), so it is the
-// only style sheet of the module; the editor's own styles are set on its elements below.
-// ES: La única regla que tiene que alcanzar un elemento que construye jamovi (la lista de
-// factores), así que es la única hoja de estilos del módulo; los estilos del editor se
-// ponen en sus propios elementos más abajo.
-const css = `
-/* The "Add New Factor" button is a sticky cell at the bottom of the list of factors with a stacking
-   level (10) below that of the items of the list (111), so the name of a factor and the icons of
-   the type of variable were painted over it. The button goes above them in this list only.
-   ES: El botón «Agregar un factor» es una celda pegajosa al fondo de la lista de factores con un
-   nivel de apilamiento (10) menor que el de los ítems de la lista (111), así que el nombre de un
-   factor y los iconos del tipo de variable se pintaban encima. El botón pasa por encima, solo en
-   esta lista. */
-.isl-factors .silky-option-list-filler {
-    z-index: 200 !important;
-}
-`;
-
-let node = document.createElement('style');
-node.innerHTML = css;
-document.body.appendChild(node);
-
 // -----------------------------------------------------------------------------
 // One editor is shared by all the analyses of the session, and jamovi hands the
 // options of each analysis to the `update` event (with the id of the analysis),
@@ -186,13 +164,6 @@ const events = {
     }),
 
     loaded: safely('loaded', function(ui) {
-
-        try {
-            ui.factors.el.classList.add('isl-factors');
-        }
-        catch (e) {
-            console.error('ItemSemanticLab: could not mark the list of factors', e);
-        }
 
         let $contents = ui.itemsEditor.el;
         let $placeholder = $contents.querySelector('.isl-placeholder');

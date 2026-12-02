@@ -57,6 +57,9 @@ results do not change and no option is renamed, so saved analyses are not affect
 * The editor of the item texts no longer runs the analysis itself (its run icon and the Ctrl/⌘ +
   Shift + Enter shortcut pressed the "Activate calculations" button through the page): it writes the
   texts when it loses the focus, and the calculation starts with the button.
+* The module no longer adds a style sheet to the options window: the editor's styles are set on its own
+  elements, and the rule that lifted jamovi's "Add New Factor" button above the factor names (1.0.3) is
+  removed. That stacking is jamovi's to fix and has been reported to jamovi.
 * "Download the model again" is enabled only when downloads are allowed.
 * Provenance metadata removed from the SVG icon and logos.
 
