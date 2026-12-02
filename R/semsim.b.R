@@ -333,21 +333,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model, .is_custom_path(self$options), self$options$customPrefix)
-            # The instructions are shown while the analysis has no results yet; they are
-            # hidden once the calculation goes ahead (below, after the button).
-            # ES: Las instrucciones se muestran mientras el análisis no tiene resultados;
-            # se ocultan cuando el cálculo sigue adelante (más abajo, tras el botón).
-            self$results$instructions$setContent(.is_instructions_html(.))
-            self$results$instructions$setVisible(TRUE)
-            # One card for the main model and, when two models are compared, one for the second.
-            # ES: Una ficha para el modelo principal y, si se comparan dos modelos, otra para el segundo.
-            cm_info <- self$options$compareModel
-            two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
-            self$results$modelInfo$setContent(paste0(
-                .is_model_info_html(model, ., if (two) .("Main model")),
-                if (two) .is_model_info_html(.is_model(cm_info, .is_custom_path(self$options), self$options$customPrefix), ., .("Second model"))))
-            private$.fillModelsInfo(model, .)
-            private$.setGuides(lang)
+            private$.describeModels(model, lang)
 
             folder <- .is_cache_dir()
             private$.note(.("R:"), " ", R.version.string)
@@ -363,93 +349,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
             private$.fillLink(linked, problem, .)
 
-            # 1. Check the model (and download it if allowed).
-            ensured <- .is_ensure_model(
-                model, folder,
-                allow_download = self$options$allowDownload,
-                redownload     = self$options$redownload,
-                checkpoint     = function() private$.checkpoint(),
-                note           = function(text) private$.note(text),
-                . = .)
-            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
-
-            # The second model, when there is one, is checked (and downloaded if allowed)
-            # in the same way and has its own row in the status table.
-            # ES: El segundo modelo, si lo hay, se comprueba (y se descarga si se permite)
-            # igual y tiene su propia fila en la tabla de estado.
-            model2 <- NULL; ensured2 <- NULL
-            cm <- self$options$compareModel
-            if (!identical(cm, "none")) {
-                if (identical(cm, model$id)) {
-                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
-                } else {
-                    model2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
-                    ensured2 <- .is_ensure_model(
-                        model2, folder,
-                        allow_download = self$options$allowDownload,
-                        redownload     = FALSE,
-                        checkpoint     = function() private$.checkpoint(),
-                        note           = function(text) private$.note(text),
-                        . = .)
-                    private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
-                }
-            }
-            # The warnings of a model file of the user, as jamovi notices.
-            # ES: Las advertencias de un archivo de modelo del usuario, como avisos de jamovi.
-            if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
-                .is_insert_notices(self$results, self$options,
-                                   c(.is_custom_notices(model, ., model2),
-                                     .is_custom_source_notice(.is_custom_source(self$options), model, ., model2)),
-                                   tag = "islModel")
-            if (!ensured$code %in% c("cached", "downloaded", "custom") ||
-                (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded", "custom")))
+            # 1. Check the models (and download them if allowed).
+            # ES: Comprobar los modelos (y descargarlos si se permite).
+            checked <- private$.checkModels(model, folder, .)
+            if (!checked$ok)
                 return()
+            ensured <- checked$ensured; model2 <- checked$model2; ensured2 <- checked$ensured2
 
-            # 2. The button starts the calculation. Without it, the results are still
-            #    shown when every embedding they need is already in memory (the texts
-            #    and the models did not change): then only options that do not call a
-            #    model changed (cutoff, guides, psychometric link...) and recalculating
-            #    is instantaneous. Otherwise the tables stay empty until the button.
-            # ES: El botón inicia el cálculo. Sin él, los resultados se muestran igual
-            # si todas las incrustaciones necesarias ya están en memoria (no cambiaron
-            # los textos ni los modelos): entonces solo cambiaron opciones que no
-            # llaman a un modelo y recalcular es instantáneo. Si no, las tablas quedan
-            # vacías hasta pulsar el botón.
-            if (!isTRUE(self$options$run)) {
-                # Matrices saved with the file (state of the heat map): they let a
-                # reopened file show its results without pressing the button. They
-                # hold numbers only, never the texts.
-                # ES: Matrices guardadas con el archivo (estado del mapa de calor):
-                # permiten que un archivo reabierto muestre sus resultados sin pulsar
-                # el botón. Solo contienen números, nunca los textos.
-                saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
-                for (k in names(saved))
-                    if (is.null(.is_state$cache[[k]]))
-                        .is_state$cache <- c(stats::setNames(list(saved[[k]]), k), .is_state$cache)
-                ready <- !nzchar(problem) && nrow(linked$items) >= 2
-                if (ready) {
-                    t0_texts <- linked$items$text
-                    p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-                    keys <- list(.is_sim_key(t0_texts, model, p0))
-                    cm <- self$options$compareModel
-                    if (!identical(cm, "none") && !identical(cm, model$id)) {
-                        m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
-                        keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
-                    }
-                    ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
-                }
-                if (!ready) {
-                    private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
-                    # The state of the results, as a jamovi notice (it follows the theme).
-                    # ES: El estado de los resultados, como aviso de jamovi (sigue el tema).
-                    if (!nzchar(problem) && nrow(linked$items) >= 2)
-                        .is_insert_notices(self$results, self$options,
-                                           paste(.("The results are not calculated yet."),
-                                                 .("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
-                                           tag = "islPress", type = jmvcore::NoticeType$INFO)
-                    return()
-                }
-            }
+            # 2. The button starts the calculation (see .readyWithoutButton()).
+            # ES: El botón inicia el cálculo (ver .readyWithoutButton()).
+            if (!isTRUE(self$options$run) && !private$.readyWithoutButton(model, linked, problem, .))
+                return()
 
             self$results$instructions$setVisible(FALSE)
 
@@ -476,16 +386,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.similarity(model2, ensured2$path, texts, model2$prefix, .)
 
             # 5. Tables and plot.
-            private$.prepareSim(labels)
-            sim <- self$results$sim
-            shown <- seq_len(min(length(labels), max(2L, self$options$maxMatrix)))
-            for (i in shown) {
-                vals <- as.list(S[i, shown])
-                names(vals) <- paste0("c", shown)
-                sim$setRow(rowKey = i, values = vals)
-            }
-            if (length(shown) < length(labels))
-                sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items so that it fits on a page. The heat map, the pairs, the network and the other results use all the items; to see more of this table, raise \"Items shown in the matrix table\"."), length(shown), length(labels)), init = FALSE)
+            private$.fillSim(S, labels, .)
 
             # What else the matrix says (docs/DESIGN.md, additional results).
             factor <- if (length(vars) > 0)
@@ -508,6 +409,147 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
+            cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
+            private$.setPlotStates(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .)
+            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy, sfa)
+
+            if (isTRUE(self$options$showRepro))
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
+
+            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
+        },
+
+        # The instructions, the card of each model, the table of the models of the list and
+        # the guides: everything that only depends on the options.
+        # ES: Las instrucciones, la ficha de cada modelo, la tabla de los modelos de la lista
+        # y las guías: todo lo que solo depende de las opciones.
+        .describeModels = function(model, lang) {
+            . <- lang$tr
+            # The instructions are shown while the analysis has no results yet; they are
+            # hidden once the calculation goes ahead (in .run(), after the button).
+            # ES: Las instrucciones se muestran mientras el análisis no tiene resultados;
+            # se ocultan cuando el cálculo sigue adelante (en .run(), tras el botón).
+            self$results$instructions$setContent(.is_instructions_html(.))
+            self$results$instructions$setVisible(TRUE)
+            # One card for the main model and, when two models are compared, one for the second.
+            # ES: Una ficha para el modelo principal y, si se comparan dos modelos, otra para el segundo.
+            cm_info <- self$options$compareModel
+            two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
+            self$results$modelInfo$setContent(paste0(
+                .is_model_info_html(model, ., if (two) .("Main model")),
+                if (two) .is_model_info_html(.is_model(cm_info, .is_custom_path(self$options), self$options$customPrefix), ., .("Second model"))))
+            private$.fillModelsInfo(model, .)
+            private$.setGuides(lang)
+        },
+
+        # Check the main model and the second one, when there is one (and download them if
+        # allowed); each has its row in the status table. `ok` is FALSE when a model is not
+        # ready, and then the run stops there.
+        # ES: Comprobar el modelo principal y el segundo, si lo hay (y descargarlos si se
+        # permite); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
+        # no está listo, y entonces la ejecución se detiene ahí.
+        .checkModels = function(model, folder, .) {
+            ensured <- .is_ensure_model(
+                model, folder,
+                allow_download = self$options$allowDownload,
+                redownload     = self$options$redownload,
+                checkpoint     = function() private$.checkpoint(),
+                note           = function(text) private$.note(text),
+                . = .)
+            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
+
+            model2 <- NULL; ensured2 <- NULL
+            cm <- self$options$compareModel
+            if (!identical(cm, "none")) {
+                if (identical(cm, model$id)) {
+                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
+                } else {
+                    model2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    ensured2 <- .is_ensure_model(
+                        model2, folder,
+                        allow_download = self$options$allowDownload,
+                        redownload     = FALSE,
+                        checkpoint     = function() private$.checkpoint(),
+                        note           = function(text) private$.note(text),
+                        . = .)
+                    private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
+                }
+            }
+            # The warnings of a model file of the user, as jamovi notices.
+            # ES: Las advertencias de un archivo de modelo del usuario, como avisos de jamovi.
+            if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
+                .is_insert_notices(self$results, self$options,
+                                   c(.is_custom_notices(model, ., model2),
+                                     .is_custom_source_notice(.is_custom_source(self$options), model, ., model2)),
+                                   tag = "islModel")
+            ready <- c("cached", "downloaded", "custom")
+            ok <- ensured$code %in% ready && (is.null(ensured2) || ensured2$code %in% ready)
+            list(ok = ok, ensured = ensured, model2 = model2, ensured2 = ensured2)
+        },
+
+        # Without the button, the results are still shown when every embedding they need is
+        # already in memory (the texts and the models did not change): then only options that
+        # do not call a model changed (cutoff, guides, psychometric link...) and recalculating
+        # is instantaneous. Otherwise a notice asks for the button and the run stops.
+        # ES: Sin el botón, los resultados se muestran igual si todas las incrustaciones
+        # necesarias ya están en memoria (no cambiaron los textos ni los modelos): entonces
+        # solo cambiaron opciones que no llaman a un modelo y recalcular es instantáneo. Si
+        # no, un aviso pide el botón y la ejecución se detiene.
+        .readyWithoutButton = function(model, linked, problem, .) {
+            # Matrices saved with the file (state of the heat map): they let a reopened
+            # file show its results without pressing the button. They hold numbers only,
+            # never the texts.
+            # ES: Matrices guardadas con el archivo (estado del mapa de calor): permiten
+            # que un archivo reabierto muestre sus resultados sin pulsar el botón. Solo
+            # contienen números, nunca los textos.
+            saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
+            for (k in names(saved))
+                if (is.null(.is_state$cache[[k]]))
+                    .is_state$cache <- c(stats::setNames(list(saved[[k]]), k), .is_state$cache)
+            ready <- !nzchar(problem) && nrow(linked$items) >= 2
+            if (ready) {
+                t0_texts <- linked$items$text
+                p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
+                keys <- list(.is_sim_key(t0_texts, model, p0))
+                cm <- self$options$compareModel
+                if (!identical(cm, "none") && !identical(cm, model$id)) {
+                    m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
+                }
+                ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
+            }
+            if (!ready) {
+                private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
+                # The state of the results, as a jamovi notice (it follows the theme).
+                # ES: El estado de los resultados, como aviso de jamovi (sigue el tema).
+                if (!nzchar(problem) && nrow(linked$items) >= 2)
+                    .is_insert_notices(self$results, self$options,
+                                       paste(.("The results are not calculated yet."),
+                                             .("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
+                                       tag = "islPress", type = jmvcore::NoticeType$INFO)
+            }
+            ready
+        },
+
+        # The values of the similarity matrix table (its rows and columns come from
+        # .prepareSim()).
+        # ES: Los valores de la tabla de la matriz de similitud.
+        .fillSim = function(S, labels, .) {
+            private$.prepareSim(labels)
+            sim <- self$results$sim
+            shown <- seq_len(min(length(labels), max(2L, self$options$maxMatrix)))
+            for (i in shown) {
+                vals <- as.list(S[i, shown])
+                names(vals) <- paste0("c", shown)
+                sim$setRow(rowKey = i, values = vals)
+            }
+            if (length(shown) < length(labels))
+                sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items so that it fits on a page. The heat map, the pairs, the network and the other results use all the items; to see more of this table, raise \"Items shown in the matrix table\"."), length(shown), length(labels)), init = FALSE)
+        },
+
+        # The states that the graphics draw from (small pieces only, so that exports work).
+        # ES: Los estados de los que dibujan los gráficos (solo piezas pequeñas).
+        .setPlotStates = function(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .) {
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
             mats <- stats::setNames(list(S), .is_sim_key(texts, model, prefix))
@@ -538,7 +580,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                        factor = factor[idx], cutoff = cutoff, only = f))
                 }
 
-            cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
             if (!is.null(cmp)) {
                 lo <- lower.tri(S)
                 idx2 <- which(lo, arr.ind = TRUE)
@@ -549,12 +590,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     v1 = v1, v2 = v2, rho = cmp$rho, name1 = model$name, name2 = model2$name,
                     worst = worst, pair = paste(labels[idx2[, 2]], labels[idx2[, 1]], sep = " \u2013 ")))
             }
-            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy, sfa)
-
-            if (isTRUE(self$options$showRepro))
-                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
-
-            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
 
         # Cosine matrix of the texts with one model; kept in memory per texts, model
@@ -675,119 +710,132 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$addRow(rowKey = 1, values = if (!is.null(key)) stats::setNames(list("-"), key) else list())
                 tbl$setNote("explain", text, init = FALSE)
             }
-            fmt_p <- function(p) sub("^= ", "", .is_fmt_p(p))
             has_vars <- all(!is.na(factor))
             data <- if (has_vars) private$.itemData(items$variable) else NULL
             no_data <- if (!has_vars) .("These tables need the variables of the data set in the factor boxes, linked to the item texts.")
                        else if (is.null(data)) .("The data of the items could not be read.")
+            if (want_cfa)
+                out <- private$.fillCfa(out, S, labels, factor, cutoff, data, no_data, say, .)
+            if (isTRUE(opt$showDif))
+                out <- private$.fillDif(out, S, labels, data, no_data, say, .)
+            out
+        },
+
+        # The factor model of the answers: fit, link of its residual correlations with the
+        # similarity, the largest residuals, and the states of the two graphics that use it.
+        # ES: El modelo factorial de las respuestas: ajuste, vínculo de sus correlaciones
+        # residuales con la similitud, los mayores residuales y los estados de sus gráficos.
+        .fillCfa = function(out, S, labels, factor, cutoff, data, no_data, say, .) {
+            opt <- self$options
             sims <- S[lower.tri(S)]
             idx <- which(lower.tri(S), arr.ind = TRUE)
-
-            if (want_cfa) {
-                tbl <- self$results$residualFit
-                ltbl <- self$results$residualLink
-                if (!is.null(no_data)) {
-                    say(tbl, no_data); say(ltbl, no_data); out$failed <- TRUE
+            tbl <- self$results$residualFit
+            ltbl <- self$results$residualLink
+            if (!is.null(no_data)) {
+                say(tbl, no_data); say(ltbl, no_data); out$failed <- TRUE
+            } else {
+                ck <- function() private$.checkpoint()
+                ord <- identical(opt$itemScale, "ordinal")
+                fit <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, FALSE), {
+                                    t0 <- proc.time()[["elapsed"]]
+                                    r <- .is_cfa_residuals(data, labels, factor, ordinal = ord, checkpoint = ck)
+                                    r$seconds <- proc.time()[["elapsed"]] - t0
+                                    r
+                                }),
+                                error = function(e) { .is_keep_restart(e); e })
+                fit_diag <- fit
+                # The diagram uses a second-order model only when it is asked for.
+                if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
+                    fit$factors >= 3)
+                    fit_diag <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, TRUE),
+                                                  .is_cfa_residuals(data, labels, factor, ordinal = ord,
+                                                                    second = TRUE, checkpoint = ck)),
+                                         error = function(e) { .is_keep_restart(e); fit })
+                if (inherits(fit, "error")) {
+                    msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
+                    say(tbl, msg); say(ltbl, msg)
+                    out$failed <- TRUE
                 } else {
-                    ck <- function() private$.checkpoint()
-                    ord <- identical(opt$itemScale, "ordinal")
-                    fit <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, FALSE), {
-                                        t0 <- proc.time()[["elapsed"]]
-                                        r <- .is_cfa_residuals(data, labels, factor, ordinal = ord, checkpoint = ck)
-                                        r$seconds <- proc.time()[["elapsed"]] - t0
-                                        r
-                                    }),
-                                    error = function(e) { .is_keep_restart(e); e })
-                    fit_diag <- fit
-                    # The diagram uses a second-order model only when it is asked for.
-                    if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
-                        fit$factors >= 3)
-                        fit_diag <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, TRUE),
-                                                      .is_cfa_residuals(data, labels, factor, ordinal = ord,
-                                                                        second = TRUE, checkpoint = ck)),
-                                             error = function(e) { .is_keep_restart(e); fit })
-                    if (inherits(fit, "error")) {
-                        msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
-                        say(tbl, msg); say(ltbl, msg)
-                        out$failed <- TRUE
-                    } else {
-                        mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed), checkpoint = ck)
-                        res <- fit$R[lower.tri(fit$R)]
-                        cut <- opt$residualCut
-                        sim_thr <- if (!is.na(cutoff)) cutoff else unname(stats::quantile(sims, 0.75))
-                        cand <- which(sims >= sim_thr & !is.na(res) & res >= cut)
-                        pair_label <- function(k) paste(labels[idx[k, 2]], labels[idx[k, 1]], sep = " \u2013 ")
-                        tbl$addRow(rowKey = 1, values = list(
-                            n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
-                            rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
-                        # A long fit (many items) is said and explained: it is kept, so changing
-                        # the options of the graphics does not repeat it.
-                        # ES: Un ajuste largo (muchos ítems) se dice y se explica: se conserva, así
-                        # que cambiar las opciones de los gráficos no lo repite.
-                        if (!is.null(fit$seconds) && fit$seconds > 60)
-                            tbl$setNote("slow", sprintf(.("Fitting this factor model took %.0f minutes. With many items lavaan can take that long; the fit is kept while the data, the factors and the scale of the items do not change, so changing the options of the graphics does not fit it again."), fit$seconds / 60), init = FALSE)
-                        ltbl$addRow(rowKey = 1, values = list(
-                            rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
-                            pairs = sum(!is.na(res)), flagged = sum(.is_residual_rule(res, cut)),
-                            candidates = length(cand)))
-                        ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
-                                                    sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
-                                                    format(cut)), init = FALSE)
-                        ord <- order(abs(res), decreasing = TRUE, na.last = NA)
-                        ptbl <- self$results$residualPairs
-                        yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
-                        for (j in seq_len(min(length(ord), max(1, opt$topN))))
-                            ptbl$addRow(rowKey = j, values = list(
-                                pair = pair_label(ord[j]), similarity = sims[ord[j]], residual = res[ord[j]],
-                                candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
-                        out$link <- mt
-                        out$cut <- cut
-                        # The diagram needs room for one box for each item: its width grows with them.
-                        # ES: El diagrama necesita sitio para una caja por ítem: su ancho crece con ellos.
-                        self$results$cfaDiagram$setSize(max(760, 36 * sum(!is.na(factor)) + 120), 540)
-                        self$results$cfaDiagram$setState(list(
-                            S = S, labels = labels, factor = factor, R = fit_diag$R, cut = cut,
-                            loadings = fit_diag$loadings, fcor = fit_diag$fcor, second = fit_diag$second))
-                        same <- factor[idx[, 2]] == factor[idx[, 1]]
-                        self$results$simResidualPlot$setState(list(
-                            sim = sims, res = res, pair = vapply(seq_along(sims), pair_label, ""),
-                            same = !is.na(same) & same, rho = if (!is.null(mt)) mt$rho, p = if (!is.null(mt)) mt$p,
-                            cand = cand, cut = cut))
-                        out$fit <- fit$fit
-                        out$n_fit <- fit$n
-                        out$n_factors <- fit$factors
-                        out$warnings <- fit$warnings
-                        out$candidates <- vapply(cand, pair_label, "")
-                    }
+                    mt <- .is_mantel(S, fit$R, seed = as.integer(opt$seed), checkpoint = ck)
+                    res <- fit$R[lower.tri(fit$R)]
+                    cut <- opt$residualCut
+                    sim_thr <- if (!is.na(cutoff)) cutoff else unname(stats::quantile(sims, 0.75))
+                    cand <- which(sims >= sim_thr & !is.na(res) & res >= cut)
+                    pair_label <- function(k) paste(labels[idx[k, 2]], labels[idx[k, 1]], sep = " \u2013 ")
+                    tbl$addRow(rowKey = 1, values = list(
+                        n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
+                        rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
+                    # A long fit (many items) is said and explained: it is kept, so changing
+                    # the options of the graphics does not repeat it.
+                    # ES: Un ajuste largo (muchos ítems) se dice y se explica: se conserva, así
+                    # que cambiar las opciones de los gráficos no lo repite.
+                    if (!is.null(fit$seconds) && fit$seconds > 60)
+                        tbl$setNote("slow", sprintf(.("Fitting this factor model took %.0f minutes. With many items lavaan can take that long; the fit is kept while the data, the factors and the scale of the items do not change, so changing the options of the graphics does not fit it again."), fit$seconds / 60), init = FALSE)
+                    ltbl$addRow(rowKey = 1, values = list(
+                        rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
+                        pairs = sum(!is.na(res)), flagged = sum(.is_residual_rule(res, cut)),
+                        candidates = length(cand)))
+                    ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
+                                                sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
+                                                format(cut)), init = FALSE)
+                    ord <- order(abs(res), decreasing = TRUE, na.last = NA)
+                    ptbl <- self$results$residualPairs
+                    yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
+                    for (j in seq_len(min(length(ord), max(1, opt$topN))))
+                        ptbl$addRow(rowKey = j, values = list(
+                            pair = pair_label(ord[j]), similarity = sims[ord[j]], residual = res[ord[j]],
+                            candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
+                    out$link <- mt
+                    out$cut <- cut
+                    # The diagram needs room for one box for each item: its width grows with them.
+                    # ES: El diagrama necesita sitio para una caja por ítem: su ancho crece con ellos.
+                    self$results$cfaDiagram$setSize(max(760, 36 * sum(!is.na(factor)) + 120), 540)
+                    self$results$cfaDiagram$setState(list(
+                        S = S, labels = labels, factor = factor, R = fit_diag$R, cut = cut,
+                        loadings = fit_diag$loadings, fcor = fit_diag$fcor, second = fit_diag$second))
+                    same <- factor[idx[, 2]] == factor[idx[, 1]]
+                    self$results$simResidualPlot$setState(list(
+                        sim = sims, res = res, pair = vapply(seq_along(sims), pair_label, ""),
+                        same = !is.na(same) & same, rho = if (!is.null(mt)) mt$rho, p = if (!is.null(mt)) mt$p,
+                        cand = cand, cut = cut))
+                    out$fit <- fit$fit
+                    out$n_fit <- fit$n
+                    out$n_factors <- fit$factors
+                    out$warnings <- fit$warnings
+                    out$candidates <- vapply(cand, pair_label, "")
                 }
             }
+            out
+        },
 
-            if (isTRUE(opt$showDif)) {
-                tbl <- self$results$dif
-                gv <- opt$groupVar
-                if (!is.null(no_data))
-                    say(tbl, no_data)
-                else if (is.null(gv) || !nzchar(gv))
-                    say(tbl, .("Place a grouping variable in its box to compute this table."))
-                else {
-                    full <- tryCatch(self$data, error = function(e) NULL)
-                    grp <- if (!is.null(full) && gv %in% names(full)) full[[gv]] else NULL
-                    sizes <- if (!is.null(grp)) table(grp)
-                    if (is.null(grp) || sum(sizes >= 10) < 2) {
-                        say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
-                    } else {
-                        d <- .is_memo(.is_memo_key("dif", data, grp, labels),
-                                      .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint()))
-                        msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
-                        for (i in seq_len(nrow(d)))
-                            tbl$addRow(rowKey = i, values = list(
-                                item = d$item[i], similarity = msim[i], chi2 = d$chi2[i], df = d$df[i],
-                                p = d$p[i], p_holm = d$p_holm[i], delta_r2 = d$delta_r2[i],
-                                size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
-                        tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
-                        out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
-                        out$warnings <- c(out$warnings, attr(d, "warnings"))
-                    }
+        # Differential item functioning by the grouping variable.
+        # ES: Funcionamiento diferencial de los ítems según la variable de agrupación.
+        .fillDif = function(out, S, labels, data, no_data, say, .) {
+            opt <- self$options
+            tbl <- self$results$dif
+            gv <- opt$groupVar
+            if (!is.null(no_data))
+                say(tbl, no_data)
+            else if (is.null(gv) || !nzchar(gv))
+                say(tbl, .("Place a grouping variable in its box to compute this table."))
+            else {
+                full <- tryCatch(self$data, error = function(e) NULL)
+                grp <- if (!is.null(full) && gv %in% names(full)) full[[gv]] else NULL
+                sizes <- if (!is.null(grp)) table(grp)
+                if (is.null(grp) || sum(sizes >= 10) < 2) {
+                    say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
+                } else {
+                    d <- .is_memo(.is_memo_key("dif", data, grp, labels),
+                                  .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint()))
+                    msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
+                    for (i in seq_len(nrow(d)))
+                        tbl$addRow(rowKey = i, values = list(
+                            item = d$item[i], similarity = msim[i], chi2 = d$chi2[i], df = d$df[i],
+                            p = d$p[i], p_holm = d$p_holm[i], delta_r2 = d$delta_r2[i],
+                            size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
+                    tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
+                    out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
+                    out$warnings <- c(out$warnings, attr(d, "warnings"))
                 }
             }
             out
