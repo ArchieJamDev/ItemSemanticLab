@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.3-E6AC40" alt="Version 1.0.3">
+  <img src="https://img.shields.io/badge/version-1.0.4-E6AC40" alt="Version 1.0.4">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,7 +15,7 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.3.** Semantic similarity of the items of a scale with local embedding
+> **Version 1.0.4.** Semantic similarity of the items of a scale with local embedding
 > models, comparison between two models (or your own model file), an optional semantic
 > factor analysis, and the link with the answers (residual correlations of a factor
 > model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
@@ -182,14 +182,14 @@ Ho3) I can think of many ways to reach my current goals.
 
 ## How to cite
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662379.svg)](https://doi.org/10.5281/zenodo.24662379)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
-of scale items* (Version 1.0.3) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24662379
+of scale items* (Version 1.0.4) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24652634
 
-The DOI above is the one of version 1.0.3; the DOI of all the versions, which always
-points to the latest one, is [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
+The DOI above is the one of all the versions, which always points to the latest one. Version
+1.0.3 has its own DOI, [10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
 give the same reference.
