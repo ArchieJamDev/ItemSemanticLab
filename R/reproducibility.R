@@ -169,9 +169,14 @@
 # -----------------------------------------------------------------------------
 .is_method_text <- function(., i) {
     fmt_p <- function(p) .is_fmt_p(p)
-    parts <- sprintf(.("The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)%s."),
-                     i$n, i$model, as.integer(i$dim), i$edgemodelr,
-                     if (nzchar(i$prefix)) sprintf(.(", with the text prefix \"%s\""), i$prefix) else "")
+    # Two whole sentences, so that a translator never sees a clause on its own.
+    # ES: Dos oraciones completas, para que quien traduce nunca vea una cláusula suelta.
+    parts <- if (nzchar(i$prefix))
+        sprintf(.("The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s) and the text prefix \"%s\"."),
+                i$n, i$model, as.integer(i$dim), i$edgemodelr, i$prefix)
+    else
+        sprintf(.("The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)."),
+                i$n, i$model, as.integer(i$dim), i$edgemodelr)
     parts <- c(parts, if (is.na(i$cutoff)) .("The pairs of items were ranked by similarity, without a cutoff.")
                       else if (identical(i$cutoff_type, "top"))
                           sprintf(.("The pairs of items were examined at the top %s %% of the pairs (cosine of %s or higher)."),

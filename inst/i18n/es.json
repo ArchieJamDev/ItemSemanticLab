@@ -8,14 +8,11 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
-            ", with the text prefix \"%s\"": [
-                ", con el prefijo de texto «%s»"
-            ],
             "\"Activate calculations\" is only needed to run the model, which takes time: press it the first time and every time you change the item texts or the model. Every other option (cutoff, guides, psychometric link, grouping variable...) updates the results by itself, without the model running again, and a saved file shows its results when you reopen it.": [
                 "«Activar cálculos» solo hace falta para ejecutar el modelo, que tarda: púlsalo la primera vez y cada vez que cambies los textos de los ítems o el modelo. Todas las demás opciones (umbral, guías, vínculo psicométrico, variable de agrupación...) actualizan los resultados por sí solas, sin volver a ejecutar el modelo, y un archivo guardado muestra sus resultados al reabrirlo."
             ],
-            "(jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.": [
-                "(jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
+            "This module cannot be used in the cloud (jamovi cloud or hosted versions): it needs the desktop version of jamovi, because the model is downloaded and run on the same computer.": [
+                "Este módulo no se puede usar en la nube (jamovi en la nube o versiones alojadas): necesita la versión de escritorio de jamovi, porque el modelo se descarga y se ejecuta en la misma computadora."
             ],
             "(none)": [
                 "(ninguno)"
@@ -50,7 +47,7 @@
             "A large model needs much memory and time: the module calculates with the processor, without a graphics card, and the texts are embedded one by one.": [
                 "Un modelo grande necesita mucha memoria y tiempo: el módulo calcula con el procesador, sin tarjeta gráfica, y los textos se procesan uno a uno."
             ],
-            "A model file that you provide. The module did not choose it, has not tested it and cannot verify its origin, its licence or its quality: you are responsible for using a GGUF model made to produce text embeddings.": [
+            "A model file that you provide. The module did not choose it, has not tested it and cannot verify its origin, its license or its quality: you are responsible for using a GGUF model made to produce text embeddings.": [
                 "Un archivo de modelo que aportas tú. El módulo no lo eligió, no lo ha probado y no puede verificar su origen, su licencia ni su calidad: eres responsable de usar un modelo GGUF hecho para producir incrustaciones de texto."
             ],
             "A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model.": [
@@ -122,7 +119,7 @@
             "Applied interpretation": [
                 "Interpretación aplicada"
             ],
-            "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual.": [
+            "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; color = similarity of the wording of the pair, thickness = size of the residual.": [
                 "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
             ],
             "At least four items are needed for a factor analysis.": [
@@ -194,9 +191,6 @@
             "Cache folder:": [
                 "Carpeta de caché:"
             ],
-            "Calculation needed": [
-                "Hace falta calcular"
-            ],
             "Candidate for local dependence": [
                 "Candidato a dependencia local"
             ],
@@ -230,10 +224,10 @@
             "Circle grouped by factor": [
                 "Círculo agrupado por factor"
             ],
-            "Colour of the jamovi palette": [
+            "Color of the jamovi palette": [
                 "Color de la paleta de jamovi"
             ],
-            "Colour of the strongest lines": [
+            "Color of the strongest lines": [
                 "Color de las líneas más fuertes"
             ],
             "Common misreading: a different scale is not a disagreement. A model whose cosines are all higher than those of the other shifts the points but not their order.": [
@@ -263,10 +257,10 @@
             "Common misreading: reading the matrix as if it were a correlation matrix of responses. It describes the wording only; the answers of the respondents are not involved.": [
                 "Error de lectura frecuente: leer la matriz como si fuera una matriz de correlaciones de respuestas. Describe solo la redacción; las respuestas de los participantes no intervienen."
             ],
-            "Common misreading: the colour scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same colour means a different cosine with other items or with another model.": [
+            "Common misreading: the color scale is relative to this matrix (it goes from the lowest to the highest similarity found), so the same color means a different cosine with other items or with another model.": [
                 "Error de lectura frecuente: la escala de color es relativa a esta matriz (va de la similitud más baja a la más alta encontrada), de modo que el mismo color significa un coseno distinto con otros ítems o con otro modelo."
             ],
-            "Common misreading: the colours show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).": [
+            "Common misreading: the colors show the wording, not the cause of the residual, and the residuals only mean something if the factor model fits reasonably (see the fit measures in the table).": [
                 "Error de lectura frecuente: los colores muestran la redacción, no la causa del residuo, y los residuos solo significan algo si el modelo factorial ajusta razonablemente (ver las medidas de ajuste de la tabla)."
             ],
             "Common misreading: the distances on the map are approximate, because two dimensions cannot hold all the distances between the items, and the axes have no meaning; read the lines and the sizes, not the exact positions. A cluster in this map is a cluster of wording, not of answers.": [
@@ -506,7 +500,7 @@
             "Highest similarity": [
                 "Similitud más alta"
             ],
-            "How far to trust the numbers: every model has its own scale. Embedding spaces are not centred, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.": [
+            "How far to trust the numbers: every model has its own scale. Embedding spaces are not centered, so unrelated texts do not get a cosine near 0 (Ethayarajh, 2019; see references), and the multilingual-e5 models concentrate their cosines between about 0.7 and 1.0, as their authors state in the model card. Compare the items with each other within one model, never absolute values across models, and repeat the analysis with a second model before drawing conclusions about specific items.": [
                 "Cuánto fiarse de los números: cada modelo tiene su propia escala. Los espacios de incrustación no están centrados, de modo que textos sin relación no obtienen un coseno cercano a 0 (Ethayarajh, 2019; ver referencias), y los modelos multilingual-e5 concentran sus cosenos entre aproximadamente 0.7 y 1.0, como indican sus autores en la ficha del modelo. Compara los ítems entre sí dentro de un mismo modelo, nunca valores absolutos entre modelos, y repite el análisis con un segundo modelo antes de sacar conclusiones sobre ítems concretos."
             ],
             "How far to trust the numbers: the residuals are only meaningful if the factor model fits reasonably (for example CFI and TLI near .95 or more and RMSEA near .06 or less; Hu & Bentler, 1999; see references). With ordered categories the module uses WLSMV with polychoric correlations, the usual choice for few response categories (Li, 2016; see references); use the continuous option only for scales with many categories.": [
@@ -707,7 +701,7 @@
             "Its extra functions (sparse and multi-vector retrieval) are not used here, only its dense vectors.": [
                 "Sus funciones adicionales (recuperación dispersa y multivectorial) no se usan aquí, solo sus vectores densos."
             ],
-            "Its licence and origin are yours to check before you report or publish results.": [
+            "Its license and origin are yours to check before you report or publish results.": [
                 "Su licencia y su origen te toca comprobarlos antes de informar o publicar resultados."
             ],
             "Key findings": [
@@ -719,7 +713,7 @@
             "known after the calculation": [
                 "se conoce tras el cálculo"
             ],
-            "Label colour": [
+            "Label color": [
                 "Color de las etiquetas"
             ],
             "Label size": [
@@ -755,10 +749,10 @@
             "Lexical closeness is a known source of inflated correlations (Gefen & Larsen, 2017; see references): a high similarity with a high word overlap points to repeated words, whereas a high similarity with little overlap points to a paraphrase. Shared words are a clue about the wording, not an explanation of what the model did.": [
                 "La cercanía léxica es una fuente conocida de correlaciones infladas (Gefen y Larsen, 2017; ver referencias): una similitud alta con mucho solapamiento de palabras apunta a palabras repetidas, mientras que una similitud alta con poco solapamiento apunta a una paráfrasis. Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo."
             ],
-            "Licence": [
+            "License": [
                 "Licencia"
             ],
-            "Licence:": [
+            "License:": [
                 "Licencia:"
             ],
             "Lines": [
@@ -833,7 +827,7 @@
             "Models compared: %s and %s.": [
                 "Modelos comparados: %s y %s."
             ],
-            "Models of the List": [
+            "Models of the list": [
                 "Modelos de la lista"
             ],
             "More than 100 languages": [
@@ -1199,8 +1193,8 @@
             "Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase.": [
                 "Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo: un significado parecido con pocas palabras compartidas sugiere una paráfrasis."
             ],
-            "Show the link table": [
-                "Mostrar la tabla de vínculo"
+            "Link table": [
+                "Tabla de vínculo"
             ],
             "Similarity": [
                 "Similitud"
@@ -1331,7 +1325,7 @@
             "The cutoff keeps almost every pair, so these groups cannot be read as redundancy: raise the cutoff.": [
                 "El umbral conserva casi todos los pares, así que estos grupos no se pueden leer como redundancia: sube el umbral."
             ],
-            "The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The colour of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references).": [
+            "The dashed arcs under the items are the residual correlations at or above the value you chose: what the model leaves unexplained between two items. The color of an arc is the similarity of the wording of the pair, so a thick, dark arc is a pair that the factors leave unexplained and whose wording is alike, a candidate for local dependence (Yen, 1993; see references).": [
                 "Los arcos discontinuos bajo los ítems son las correlaciones residuales iguales o superiores al valor que elegiste: lo que el modelo deja sin explicar entre dos ítems. El color de un arco es la similitud de la redacción del par, así que un arco grueso y oscuro es un par que los factores dejan sin explicar y cuya redacción es parecida, un candidato a dependencia local (Yen, 1993; ver referencias)."
             ],
             "The data of the items could not be read.": [
@@ -1457,13 +1451,13 @@
             "The seed starts the random generator of the permutation test of the comparison within and between factors, so that the same data and the same seed always give the same p value. The module restores the random state of jamovi afterwards.": [
                 "La semilla inicia el generador aleatorio de la prueba de permutación de la comparación dentro y entre factores, de modo que los mismos datos y la misma semilla dan siempre el mismo valor p. El módulo restaura después el estado aleatorio de jamovi."
             ],
-            "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)%s.": [
-                "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s)%s."
+            "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s).": [
+                "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s)."
             ],
             "The SHA-256 does not match; the downloaded file was deleted.": [
                 "El SHA-256 no coincide; se borró el archivo descargado."
             ],
-            "The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the colour is the factor you gave the item. Items of one colour that form a clump are worded alike; a node of one colour sitting inside the clump of another is worded like the other factor.": [
+            "The size of a node is the mean cosine of the item with all the others, so a large node is worded like the rest of the scale and a small one stands apart from it; the color is the factor you gave the item. Items of one color that form a clump are worded alike; a node of one color sitting inside the clump of another is worded like the other factor.": [
                 "El tamaño de un nodo es el coseno medio del ítem con todos los demás, así que un nodo grande está redactado como el resto de la escala y uno pequeño se aparta de ella; el color es el factor que diste al ítem. Los ítems de un mismo color que forman un grupo están redactados de forma parecida; un nodo de un color dentro del grupo de otro está redactado como el otro factor."
             ],
             "The table shows the first %d of the %d items so that it fits on a page. The heat map, the pairs, the network and the other results use all the items; to see more of this table, raise \"Items shown in the matrix table\".": [
@@ -1513,9 +1507,6 @@
             ],
             "This model is not hosted yet.": [
                 "Este modelo aún no está alojado."
-            ],
-            "This module cannot be used in the cloud": [
-                "Este módulo no se puede usar en la nube"
             ],
             "Title and Layout": [
                 "Título y Disposición"
@@ -1631,10 +1622,10 @@
             "What the plot shows: every pair of items is a point; the horizontal axis is its cosine with the first model and the vertical axis its cosine with the second. The dashed line is the linear trend; the Spearman correlation of the table says how well the order of the pairs agrees.": [
                 "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es su coseno con el primer modelo y el vertical su coseno con el segundo. La línea discontinua es la tendencia lineal; la correlación de Spearman de la tabla dice qué tan bien coincide el orden de los pares."
             ],
-            "What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colours, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table.": [
+            "What the plot shows: every pair of items is a point; the horizontal axis is the similarity of the wording and the vertical axis the residual correlation of the pair in the factor model. Pairs from the same factor and pairs from different factors have different colors, the dashed line is the linear trend, and the Spearman correlation and the permutation p value are the ones of the table.": [
                 "Qué muestra el gráfico: cada par de ítems es un punto; el eje horizontal es la similitud de la redacción y el vertical la correlación residual del par en el modelo factorial. Los pares del mismo factor y los de factores distintos tienen colores distintos, la línea discontinua es la tendencia lineal, y la correlación de Spearman y el valor p de permutación son los de la tabla."
             ],
-            "What the plot shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items are. The colours follow the palette of jamovi.": [
+            "What the plot shows: the similarity matrix as colors; the darker the cell, the closer in meaning the two items are. The colors follow the palette of jamovi.": [
                 "Qué muestra el gráfico: la matriz de similitud como colores; cuanto más oscura la celda, más cerca en significado están los dos ítems. Los colores siguen la paleta de jamovi."
             ],
             "What the table shows: for each item, whether respondents of different groups who have the same level on the rest of the scale answer it differently (differential item functioning, DIF). An ordinal logistic regression compares three models: the item on the rest score, then adding the group (uniform DIF) and then the interaction (non-uniform DIF); the chi-square tests the group and the interaction together (Zumbo, 1999; Swaminathan & Rogers, 1990; see references).": [
@@ -1757,11 +1748,23 @@
             "Your own model (.gguf file)": [
                 "Tu propio modelo (archivo .gguf)"
             ],
-            "Your own model: the module has not tested it and cannot verify its origin, its licence or its quality.": [
+            "Your own model: the module has not tested it and cannot verify its origin, its license or its quality.": [
                 "Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen, su licencia ni su calidad."
             ],
             "z of the mean": [
                 "z de la media"
+            ],
+            "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s) and the text prefix \"%s\".": [
+                "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s) y el prefijo de texto «%s»."
+            ],
+            "Run": [
+                "Ejecutar"
+            ],
+            "Ctrl + Shift + Enter to run": [
+                "Ctrl + Mayús + Enter para ejecutar"
+            ],
+            "⌘ + Shift + Enter to run": [
+                "⌘ + Mayús + Enter para ejecutar"
             ]
         }
     }

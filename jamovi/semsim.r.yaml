@@ -35,14 +35,6 @@ items:
       title: Before you start
       type: Html
 
-    # A visible reminder when the results are missing because the texts or the model
-    # changed: the button has to be pressed.
-    # ES: Un aviso visible cuando faltan los resultados porque cambiaron los textos o el
-    # modelo: hay que pulsar el botón.
-    - name: pressNotice
-      title: Calculation needed
-      type: Html
-
     - name: modelInfo
       title: About the chosen model
       type: Html
@@ -114,7 +106,7 @@ items:
           type: text
 
     - name: modelsInfo
-      title: Models of the List
+      title: Models of the list
       type: Table
       rows: 0
       visible: (showModelsInfo)
@@ -148,7 +140,7 @@ items:
           title: Download size
           type: text
         - name: license
-          title: Licence
+          title: License
           type: text
 
     - name: guideLink
@@ -701,6 +693,7 @@ items:
       refs:
         - kaufman_1990
         - guenole_2024
+        - murtagh_2012
       clearWith:
         - model
         - prefix
@@ -739,7 +732,7 @@ items:
       visible: (showGuides && showSfa)
 
     - name: sfaFit
-      title: Semantic Factor Analysis
+      title: Semantic factor analysis
       type: Table
       rows: 0
       visible: (showSfa)
@@ -884,6 +877,8 @@ items:
       width: 560
       height: 420
       renderFun: .dendrogram
+      refs:
+        - murtagh_2012
       clearWith:
         - model
         - prefix

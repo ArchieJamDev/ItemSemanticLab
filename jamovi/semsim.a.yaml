@@ -151,7 +151,7 @@ options:
     # Shows the table that says which text went with which variable. It is shown
     # anyway when the link has a problem.
     - name: showLink
-      title: Show the link table
+      title: Link table
       type: Bool
       default: true
 
@@ -347,7 +347,7 @@ options:
       default: 3.4
 
     - name: labelColor
-      title: Label colour
+      title: Label color
       type: List
       options:
         - title: Black
@@ -366,10 +366,10 @@ options:
       default: 2.8
 
     - name: edgeColor
-      title: Colour of the strongest lines
+      title: Color of the strongest lines
       type: List
       options:
-        - title: Colour of the jamovi palette
+        - title: Color of the jamovi palette
           name:  theme
         - title: Dark gray
           name:  dark

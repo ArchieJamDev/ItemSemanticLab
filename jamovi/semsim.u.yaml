@@ -64,6 +64,7 @@ children:
             name: allowDownload
           - type: CheckBox
             name: redownload
+            enable: (allowDownload)
   - type: CollapseBox
     label: Data
     collapsed: false

@@ -571,7 +571,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Group,
     active = list(
         instructions = function() private$.items[["instructions"]],
-        pressNotice = function() private$.items[["pressNotice"]],
         modelInfo = function() private$.items[["modelInfo"]],
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
@@ -632,10 +631,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="instructions",
                 title="Before you start"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="pressNotice",
-                title="Calculation needed"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="modelInfo",
@@ -713,7 +708,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelsInfo",
-                title="Models of the List",
+                title="Models of the list",
                 rows=0,
                 visible="(showModelsInfo)",
                 refs=list(
@@ -753,7 +748,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="license", 
-                        `title`="Licence", 
+                        `title`="License", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -1362,7 +1357,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=0,
                 refs=list(
                     "kaufman_1990",
-                    "guenole_2024"),
+                    "guenole_2024",
+                    "murtagh_2012"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -1409,7 +1405,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sfaFit",
-                title="Semantic Factor Analysis",
+                title="Semantic factor analysis",
                 rows=0,
                 visible="(showSfa)",
                 refs=list(
@@ -1569,6 +1565,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=560,
                 height=420,
                 renderFun=".dendrogram",
+                refs=list(
+                    "murtagh_2012"),
                 clearWith=list(
                     "model",
                     "prefix",
@@ -1779,7 +1777,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$instructions} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$pressNotice} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$modelInfo} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr

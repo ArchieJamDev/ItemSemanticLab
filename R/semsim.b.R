@@ -333,8 +333,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model, self$options$customPath, self$options$customPrefix)
-            self$results$pressNotice$setContent("")
+            # The instructions are shown while the analysis has no results yet; they are
+            # hidden once the calculation goes ahead (below, after the button).
+            # ES: Las instrucciones se muestran mientras el análisis no tiene resultados;
+            # se ocultan cuando el cálculo sigue adelante (más abajo, tras el botón).
             self$results$instructions$setContent(.is_instructions_html(.))
+            self$results$instructions$setVisible(TRUE)
             # One card for the main model and, when two models are compared, one for the second.
             # ES: Una ficha para el modelo principal y, si se comparan dos modelos, otra para el segundo.
             cm_info <- self$options$compareModel
@@ -434,15 +438,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 }
                 if (!ready) {
                     private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
+                    # The state of the results, as a jamovi notice (it follows the theme).
+                    # ES: El estado de los resultados, como aviso de jamovi (sigue el tema).
                     if (!nzchar(problem) && nrow(linked$items) >= 2)
-                        self$results$pressNotice$setContent(paste0(
-                            "<div style=\"border: 1px solid #c9a227; background: #fff8e1; padding: 8px 12px; margin: 6px 0;\"><b>",
-                            .is_html_escape(.("The results are not calculated yet.")), "</b> ",
-                            .is_html_escape(.("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
-                            "</div>"))
+                        .is_insert_notices(self$results, self$options,
+                                           paste(.("The results are not calculated yet."),
+                                                 .("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
+                                           tag = "islPress", type = jmvcore::NoticeType$INFO)
                     return()
                 }
             }
+
+            self$results$instructions$setVisible(FALSE)
 
             # 3. Item texts, linked to the variables (Category A when the link is
             #    incomplete: the message says exactly what is missing).
@@ -1087,7 +1094,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     else ""
             note <- paste(note, model_note)
             caption <- paste(strwrap(paste(
-                .("Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; colour = similarity of the wording of the pair, thickness = size of the residual."),
+                .("Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; color = similarity of the wording of the pair, thickness = size of the residual."),
                 note), width = 120), collapse = "\n")
             g <- g + ggtheme +
                 ggplot2::scale_linewidth_identity() +

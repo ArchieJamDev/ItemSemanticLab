@@ -287,13 +287,13 @@ const events = {
             <div class="isl-editor-box">
                 <div class="isl-editor"></div>
                 <div class="isl-placeholder"></div>
-                <div class="isl-toolbar"><div class="isl-run" title="Run"></div></div>
-                <div class="isl-info">Ctrl + Shift + Enter to run</div>
+                <div class="isl-toolbar"><div class="isl-run"></div></div>
+                <div class="isl-info"></div>
             </div>`);
 
+        $contents.querySelector('.isl-run').title = _('Run');
         let $info = $contents.querySelector('.isl-info');
-        if (navigator.platform === 'MacIntel')
-            $info.textContent = '⌘ + Shift + Enter to run';
+        $info.textContent = navigator.platform === 'MacIntel' ? _('⌘ + Shift + Enter to run') : _('Ctrl + Shift + Enter to run');
 
         $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
 
