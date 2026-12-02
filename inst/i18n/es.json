@@ -1361,8 +1361,8 @@
             "The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items.": [
                 "Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos por pares que lo alcanzan, no necesariamente ítems intercambiables; un grupo en el que todos los pares alcanzan el umbral es un candidato a redundancia, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias). Decide con el contenido de los ítems."
             ],
-            "The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.": [
-                "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+            "The item texts or the model are new: press \"Activate calculations\" to run the model. Until then the tables below show the items without values.": [
+                "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» para ejecutar el modelo. Hasta entonces, las tablas de abajo muestran los ítems sin valores."
             ],
             "The items are grouped into %d factors, as you placed them. The factors only classify the pairs as within or between; they do not change the similarity.": [
                 "Los ítems se agrupan en %d factores, tal como los colocaste. Los factores solo clasifican los pares como dentro o entre; no cambian la similitud."

@@ -126,7 +126,10 @@ options <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "e
                                 cutoffType = "cosine", cutoffValue = 0.88, showResiduals = TRUE, groupVar = "sex")
 again <- ns$semsimClass$new(options = options, data = responses)
 again$run()
-check("results come back from memory without pressing the button", nrow(as.data.frame(again$results$sim)) == 12)
+# .init() lays out the 12 rows anyway, so the check is on the values.
+# ES: .init() crea las 12 filas de todos modos, así que se comprueban los valores.
+check("results come back from memory without pressing the button",
+      nrow(as.data.frame(again$results$sim)) == 12 && !anyNA(as.data.frame(again$results$sim)$c1))
 
 # A model file of the user: the same file as the catalog model must give the same matrix.
 # ES: Un archivo de modelo del usuario: el mismo archivo que un modelo del catálogo debe dar la misma matriz.

@@ -36,7 +36,10 @@ test_that("a model that is not in the cache is reported and nothing is computed"
                                    allowDownload = FALSE, run = TRUE)
     status <- as.data.frame(res$status)
     expect_match(status$state, "Not downloaded")
-    expect_equal(nrow(as.data.frame(res$sim)), 0)
+    # .init() lays out the items of the matrix; no similarity is computed.
+    sim <- as.data.frame(res$sim)
+    expect_equal(sim$item, c("a", "b", "c"))
+    expect_true(all(is.na(sim[setdiff(names(sim), "item")])))
 })
 
 test_that("the status table names the chosen model", {

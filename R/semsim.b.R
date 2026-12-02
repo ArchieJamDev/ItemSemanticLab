@@ -292,10 +292,59 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     how = unname(how[items$how[i]]), text = items$text[i]))
         },
 
-        # Build the matrix table: columns and rows must be built in .run()
-        # because .init() receives header-only data (zero rows).
-        # ES: Construir la tabla de la matriz en .run(): .init() recibe datos
-        # sin filas.
+        # The structure of the results that only depends on the options: the link table,
+        # the rows and columns of the matrix, the items of the summary and of the agreement
+        # between models, and one network for each factor. The labels come from the factor
+        # boxes and the item texts, so no data row is needed, and the tables show the items
+        # before the button is pressed. .run() fills in the values.
+        # ES: La estructura de los resultados que solo depende de las opciones: la tabla de
+        # vínculo, las filas y columnas de la matriz, los ítems del resumen y del acuerdo
+        # entre modelos, y una red por factor. Las etiquetas salen de las cajas de factores
+        # y de los textos de los ítems, así que no hace falta ninguna fila de datos, y las
+        # tablas muestran los ítems antes de pulsar el botón. .run() llena los valores.
+        .init = function() {
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            vars <- .is_factor_variables(self$options$factors)
+            linked <- tryCatch(.is_link_items(self$options$itemsText, vars, .("Item %d")),
+                               error = function(e) NULL)
+            if (is.null(linked))
+                return()
+            problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
+            private$.fillLink(linked, problem, .)
+            items <- linked$items
+            if (nzchar(problem) || is.null(items) || nrow(items) < 2)
+                return()
+            labels <- make.unique(items$variable, sep = "_")
+            factor <- if (length(vars) > 0) .is_factor_of(items$variable, self$options$factors, NA_character_)
+                      else rep(NA_character_, length(labels))
+
+            private$.prepareSim(labels)
+            summary <- self$results$summary
+            for (i in seq_along(labels))
+                summary$addRow(rowKey = i, values = list(
+                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
+            cm <- self$options$compareModel
+            if (!identical(cm, "none") && !identical(cm, self$options$model)) {
+                compare <- self$results$compareItems
+                for (i in seq_along(labels))
+                    compare$addRow(rowKey = i, values = list(item = labels[i]))
+            }
+            levels_f <- unique(stats::na.omit(factor))
+            if (length(levels_f) >= 2) {
+                arr <- self$results$semNetworkFactors
+                for (f in levels_f)
+                    if (sum(factor == f, na.rm = TRUE) >= 3) {
+                        arr$addItem(key = f)
+                        arr$get(key = f)$setTitle(sprintf(.("Network of the factor %s"), f))
+                    }
+            }
+        },
+
+        # Build the matrix table (columns and rows, labelled with the items); it is called
+        # from .init() and again from .run(), which keeps what is already there.
+        # ES: Construir la tabla de la matriz (columnas y filas con los ítems); se llama
+        # desde .init() y de nuevo desde .run(), que conserva lo que ya existe.
         .prepareSim = function(labels) {
             sim <- self$results$sim
             labels <- utils::head(labels, max(2L, self$options$maxMatrix))
@@ -327,8 +376,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # an earlier run (options that do not clear a table) must not be added twice.
             # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
             # restauró de una ejecución anterior no deben añadirse dos veces.
-            for (nm in c("modelsInfo", "status", "link", "summary", "pairs", "withinBetween", "groups", "modelCompare",
-                         "compareItems", "residualFit", "residualLink", "residualPairs", "dif",
+            # The rows that .init() built from the options (summary and agreement by item)
+            # stay until the calculation goes ahead, so that the items are shown before it.
+            # ES: Las filas que .init() construyó con las opciones (resumen y acuerdo por
+            # ítem) se quedan hasta que el cálculo sigue, para que los ítems se vean antes.
+            for (nm in c("modelsInfo", "status", "link", "pairs", "withinBetween", "groups", "modelCompare",
+                         "residualFit", "residualLink", "residualPairs", "dif",
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
@@ -362,6 +415,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 return()
 
             self$results$instructions$setVisible(FALSE)
+            for (nm in c("summary", "compareItems"))
+                self$results[[nm]]$deleteRows()
 
             # 3. Item texts, linked to the variables (Category A when the link is
             #    incomplete: the message says exactly what is missing).
@@ -525,7 +580,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (!nzchar(problem) && nrow(linked$items) >= 2)
                     .is_insert_notices(self$results, self$options,
                                        paste(.("The results are not calculated yet."),
-                                             .("The item texts or the model are new: press \"Activate calculations\" to run the model. The tables below stay empty until then.")),
+                                             .("The item texts or the model are new: press \"Activate calculations\" to run the model. Until then the tables below show the items without values.")),
                                        tag = "islPress", type = jmvcore::NoticeType$INFO)
             }
             ready

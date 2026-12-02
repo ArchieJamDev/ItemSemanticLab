@@ -2661,10 +2661,11 @@ msgstr ""
 #: R/semsim.b.R
 msgid ""
 "The item texts or the model are new: press \"Activate calculations\" to run "
-"the model. The tables below stay empty until then."
+"the model. Until then the tables below show the items without values."
 msgstr ""
 "Los textos de los ítems o el modelo son nuevos: pulsa «Activar cálculos» "
-"para ejecutar el modelo. Las tablas de abajo quedan vacías hasta entonces."
+"para ejecutar el modelo. Hasta entonces, las tablas de abajo muestran los "
+"ítems sin valores."
 
 #: R/texts.R
 msgid ""
