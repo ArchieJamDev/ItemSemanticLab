@@ -125,6 +125,12 @@ draw("diagram with a second-order factor", an2$.__enclos_env__$private$.cfadiagr
 options <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "e5small", run = FALSE,
                                 cutoffType = "cosine", cutoffValue = 0.88, showResiduals = TRUE, groupVar = "sex")
 again <- ns$semsimClass$new(options = options, data = responses)
+# jamovi gives a new run the states of the results it keeps; here the state of the heat map
+# (the similarity matrices) is handed over the same way.
+# ES: jamovi entrega a una ejecución nueva los estados de los resultados que conserva; aquí se
+# pasa del mismo modo el estado del mapa de calor (las matrices de similitud).
+again$init()
+again$results$heatmap$setState(an$results$heatmap$state)
 again$run()
 # .init() lays out the 12 rows anyway, so the check is on the values.
 # ES: .init() crea las 12 filas de todos modos, así que se comprueban los valores.

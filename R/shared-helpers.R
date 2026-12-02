@@ -42,17 +42,19 @@
 # a los demás módulos Lab en la misma sesión de R sin choques de nombres.
 # -----------------------------------------------------------------------------
 
-# Package-level state that lives while jamovi's R engine lives: the loaded
-# model context, the forced re-download marks and a small in-memory cache of
-# embedding matrices.
-# ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi:
-# el contexto del modelo cargado, las marcas de descarga forzada y una caché
-# pequeña en memoria de matrices de incrustaciones.
+# Package-level state that lives while jamovi's R engine lives: only what cannot
+# be a result state. The loaded model context (a native handle that cannot be
+# serialised), the forced re-download marks and the SHA-256 of the user's model
+# files. The results (similarity matrices, factor model, DIF) are kept in the
+# $state of the results elements instead.
+# ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi: solo lo
+# que no puede ser un estado de resultados. El contexto del modelo cargado (un
+# recurso nativo que no se puede serializar), las marcas de descarga forzada y el
+# SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
+# $state de los elementos de resultados.
 .is_state <- new.env(parent = emptyenv())
 .is_state$forced <- list()
 .is_state$sha <- list()
-.is_state$memo <- list()
-.is_state$cache  <- list()
 
 # -----------------------------------------------------------------------------
 # .is_lang()
@@ -175,21 +177,28 @@
 }
 
 # .is_memo(): keeps the result of a slow calculation (the factor model, the DIF regressions) while
-# the data and the options that feed it do not change, so that changing a colour or a label does
-# not fit the model again. Only a result that was computed without error is kept, and only the
-# last three. `key` identifies the inputs (see .is_memo_key()).
+# the data and the options that feed it do not change, so that changing a color or a label does
+# not fit the model again. The result is kept in the $state of the results element that shows it
+# (jamovi's own mechanism: the state is dropped when an option of its clearWith changes, and it is
+# saved with the file), never in the R process. Only a result that was computed without error is
+# kept, and only the last two (the first- and the second-order factor model). `key` identifies the
+# inputs (see .is_memo_key()), so a state left from other inputs is never used.
 # ES: .is_memo(): conserva el resultado de un cálculo lento (el modelo factorial, las regresiones
 # del DIF) mientras no cambien los datos ni las opciones que lo alimentan, para que cambiar un
-# color o una etiqueta no vuelva a ajustar el modelo. Solo se conserva un resultado calculado sin
-# error, y solo los tres últimos.
-.is_memo <- function(key, expr) {
-    hit <- .is_state$memo[[key]]
+# color o una etiqueta no vuelva a ajustar el modelo. Se guarda en el $state del elemento de
+# resultados que lo muestra (el mecanismo de jamovi: el estado se descarta cuando cambia una
+# opción de su clearWith y se guarda con el archivo), nunca en el proceso de R. Solo se conserva
+# un resultado calculado sin error, y solo los dos últimos. `key` identifica las entradas.
+.is_memo <- function(element, key, expr) {
+    kept <- tryCatch(element$state, error = function(e) NULL)
+    if (!is.list(kept))
+        kept <- list()
+    hit <- kept[[key]]
     if (!is.null(hit))
         return(hit)
     value <- expr
-    kept <- list(value)
-    names(kept) <- key
-    .is_state$memo <- c(kept, utils::head(.is_state$memo, 2))
+    kept[[key]] <- value
+    element$setState(utils::tail(kept, 2))
     value
 }
 

@@ -32,6 +32,17 @@ results do not change and no option is renamed, so saved analyses are not affect
   HTML entity, which a future jamovi will show literally.
 * The cache folder on Windows is computed without changing the environment of the engine.
 
+## How the analysis runs
+
+* **The tables show the items before the button is pressed.** An `.init()` lays out, from the
+  options alone, the link table, the rows and columns of the similarity matrix, the rows of the item
+  summary and of the agreement by item, and one network per factor; the run fills in the values.
+* **Results are kept the jamovi way.** The factor model, the DIF regressions and the similarity
+  matrices are kept in the state of the results that show them (and saved with the file), no longer
+  in memory of the R engine; only the loaded model stays there. Changing a color or a cutoff still
+  does not fit the factor model or run the language model again.
+* `.run()` and `.fillPsychometrics()` are split into smaller steps (no change in the results).
+
 ## Polish
 
 * **The options panel starts with the data:** the factor boxes and the grouping variable are at the

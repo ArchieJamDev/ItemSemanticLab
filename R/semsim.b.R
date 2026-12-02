@@ -557,10 +557,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Matrices guardadas con el archivo (estado del mapa de calor): permiten
             # que un archivo reabierto muestre sus resultados sin pulsar el botón. Solo
             # contienen números, nunca los textos.
-            saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
-            for (k in names(saved))
-                if (is.null(.is_state$cache[[k]]))
-                    .is_state$cache <- c(stats::setNames(list(saved[[k]]), k), .is_state$cache)
+            saved <- private$.savedMatrices()
             ready <- !nzchar(problem) && nrow(linked$items) >= 2
             if (ready) {
                 t0_texts <- linked$items$text
@@ -571,7 +568,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
                     keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                 }
-                ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))
+                ready <- all(vapply(keys, function(k) !is.null(saved[[k]]), logical(1)))
             }
             if (!ready) {
                 private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
@@ -653,7 +650,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # textos, modelo y prefijo.
         .similarity = function(model, path, texts, prefix, .) {
             key <- .is_sim_key(texts, model, prefix)
-            cached <- .is_state$cache[[key]]
+            cached <- private$.savedMatrices()[[key]]
             if (!is.null(cached)) {
                 private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
                 return(cached)
@@ -674,11 +671,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                   if (emb$loaded) .("new load") else .("context reused")))
             private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
                                   nrow(emb$E), ncol(emb$E), emb$seconds_embed))
-            S <- .is_cosine(emb$E)
-            fresh <- list()
-            fresh[[key]] <- S
-            .is_state$cache <- c(fresh, utils::head(.is_state$cache, 3))
-            S
+            .is_cosine(emb$E)
+        },
+
+        # The similarity matrices kept in the state of the heat map (by texts, model and
+        # prefix): jamovi keeps that state while none of the options of its clearWith change
+        # and saves it with the file, so it is the only cache of the matrices.
+        # ES: Las matrices de similitud guardadas en el estado del mapa de calor (por textos,
+        # modelo y prefijo): jamovi conserva ese estado mientras no cambie ninguna opción de su
+        # clearWith y lo guarda con el archivo, así que es la única caché de las matrices.
+        .savedMatrices = function() {
+            saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
+            if (is.list(saved)) saved else list()
         },
 
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
@@ -791,7 +795,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             } else {
                 ck <- function() private$.checkpoint()
                 ord <- identical(opt$itemScale, "ordinal")
-                fit <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, FALSE), {
+                fit <- tryCatch(.is_memo(self$results$residualFit, .is_memo_key("cfa", data, labels, factor, ord, FALSE), {
                                     t0 <- proc.time()[["elapsed"]]
                                     r <- .is_cfa_residuals(data, labels, factor, ordinal = ord, checkpoint = ck)
                                     r$seconds <- proc.time()[["elapsed"]] - t0
@@ -802,7 +806,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 # The diagram uses a second-order model only when it is asked for.
                 if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
                     fit$factors >= 3)
-                    fit_diag <- tryCatch(.is_memo(.is_memo_key("cfa", data, labels, factor, ord, TRUE),
+                    fit_diag <- tryCatch(.is_memo(self$results$residualFit, .is_memo_key("cfa", data, labels, factor, ord, TRUE),
                                                   .is_cfa_residuals(data, labels, factor, ordinal = ord,
                                                                     second = TRUE, checkpoint = ck)),
                                          error = function(e) { .is_keep_restart(e); fit })
@@ -880,7 +884,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (is.null(grp) || sum(sizes >= 10) < 2) {
                     say(tbl, .("The grouping variable needs at least two groups with 10 respondents each."))
                 } else {
-                    d <- .is_memo(.is_memo_key("dif", data, grp, labels),
+                    d <- .is_memo(self$results$dif, .is_memo_key("dif", data, grp, labels),
                                   .is_dif(data, grp, labels, checkpoint = function() private$.checkpoint()))
                     msim <- vapply(seq_along(labels), function(i) mean(S[i, -i]), numeric(1))
                     for (i in seq_len(nrow(d)))

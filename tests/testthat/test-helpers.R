@@ -252,14 +252,19 @@ test_that("a slow result is computed once while its inputs do not change, and er
     runs <- 0
     key <- ns$.is_memo_key("test", data.frame(a = 1:3), c("x", "y"))
     f <- function() { runs <<- runs + 1; list(value = runs) }
-    expect_equal(ns$.is_memo(key, f())$value, 1)
-    expect_equal(ns$.is_memo(key, f())$value, 1)
+    # A stand-in for a results element: it only needs $state and $setState().
+    el <- new.env()
+    el$state <- NULL
+    el$setState <- function(s) el$state <- s
+    expect_equal(ns$.is_memo(el, key, f())$value, 1)
+    expect_equal(ns$.is_memo(el, key, f())$value, 1)
     expect_equal(runs, 1)
     other <- ns$.is_memo_key("test", data.frame(a = 1:4), c("x", "y"))
-    expect_equal(ns$.is_memo(other, f())$value, 2)
+    expect_equal(ns$.is_memo(el, other, f())$value, 2)
     bad <- ns$.is_memo_key("bad")
-    expect_error(ns$.is_memo(bad, stop("boom")), "boom")
-    expect_null(ns$.is_state$memo[[bad]])
+    expect_error(ns$.is_memo(el, bad, stop("boom")), "boom")
+    expect_null(el$state[[bad]])
+    expect_length(el$state, 2)
 })
 
 test_that("the lines of the editor are linked by name with a colon, a period, a parenthesis, a tab or a hyphen", {
