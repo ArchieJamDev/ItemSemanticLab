@@ -300,3 +300,17 @@ test_that("R code as html keeps its lines and its indentation, and gives the cod
     back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
 })
+
+test_that("the user's model comes from the chosen file first, then from the typed path", {
+    path <- ItemSemanticLab:::.is_custom_path
+    src <- ItemSemanticLab:::.is_custom_source
+    both <- list(customFile = list(path = "/session/m.gguf", filename = "m.gguf"), customPath = "D:/models/m.gguf")
+    expect_equal(path(both), "/session/m.gguf")
+    expect_equal(src(both), "file")
+    typed <- list(customFile = NULL, customPath = "  D:/models/m.gguf ")
+    expect_equal(path(typed), "D:/models/m.gguf")
+    expect_equal(src(typed), "path")
+    none <- list(customFile = "", customPath = "")
+    expect_equal(path(none), "")
+    expect_equal(src(none), "")
+})

@@ -93,8 +93,12 @@ version of jamovi: it **cannot be used in the cloud**.
 | LaBSE | 489 MB | Apache-2.0 |
 | bge-m3 | 605 MB | MIT |
 
-You can also use a model file of your own: choose "Your own model (.gguf file)" and write the
-full path of the file. The module does not verify it and shows warnings.
+You can also use a model file of your own: choose "Your own model (.gguf file)" and either pick
+the file with jamovi's file dialog (it is copied into the analysis and saved inside the `.omv`,
+which grows by the size of the model, so the analysis travels with its model), or write the full
+path of the file (it is read in place and the `.omv` stays small, but the path only works on that
+computer). If both are given, the chosen file is used. The module does not verify the model and
+shows warnings. The file dialog needs jamovi 28.4 or newer.
 
 ## Example datasets
 

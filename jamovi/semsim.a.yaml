@@ -61,11 +61,24 @@ options:
           name:  custom
       default: e5small
 
-    # A model file that the user provides (a GGUF embedding model on the computer).
-    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF).
+    # A model file that the user provides (a GGUF embedding model), in one of two ways:
+    # chosen with jamovi's file dialog (copied into the session and saved in the .omv, so
+    # the analysis travels with its model), or as a full path to a file that is read in
+    # place (the .omv stays small but the path only works on this computer). When both
+    # are given, the chosen file is used.
+    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF), de
+    # dos formas: elegido con el diálogo de archivos de jamovi (se copia a la sesión y se
+    # guarda en el .omv, así que el análisis viaja con su modelo) o como ruta completa a un
+    # archivo que se lee en su sitio (el .omv queda pequeño, pero la ruta solo sirve en este
+    # computador). Si se dan ambos, se usa el archivo elegido.
+    - name: customFile
+      title: Your model file (.gguf), saved with the analysis
+      type: File
+      extensions:
+        - gguf
+
     - name: customPath
-      hidden: true
-      title: Full path of your model file (.gguf)
+      title: Or the full path of a large model file, read in place
       type: String
       default: ""
 

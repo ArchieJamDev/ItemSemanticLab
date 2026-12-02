@@ -112,14 +112,6 @@ const css = `
 .isl-run:hover {
     background-color: #EEEEEE;
 }
-.isl-path {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 4px 6px;
-    border: 1px solid #AAAAAA;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 13px;
-}
 .isl-info {
     position: absolute;
     bottom: 4px;
@@ -227,60 +219,12 @@ const showSession = function(context, ui, id) {
     context.togglePlaceholder();
 };
 
-// The box for the full path of the file of the user's own model: a one-line input as wide as
-// the editor above (a path is long and a jamovi TextBox is narrow). The option `customPath`
-// has no control of its own, like `itemsText`. Every analysis has its own input, so no
-// shared state is needed: the handlers work on the `ui` they receive.
-// ES: La caja para la ruta completa del archivo del modelo propio: un campo de una línea tan
-// ancho como el editor de arriba (una ruta es larga y un TextBox de jamovi es angosto). La
-// opción `customPath` no tiene control propio, como `itemsText`. Cada análisis tiene su
-// propio campo, así que no hace falta estado compartido: los manejadores trabajan con el
-// `ui` que reciben.
-const syncPath = function(ui) {
-    try {
-        let input = ui.pathEditor.el.querySelector('input');
-        if (input === null || document.activeElement === input)
-            return;
-        let value = ui.customPath.value();
-        input.value = (value === null || value === undefined) ? '' : String(value);
-    }
-    catch (e) {
-        console.error('ItemSemanticLab path box: could not read the option', e);
-    }
-};
-
 const events = {
-
-    creatingPath: safely('creatingPath', function(ui) {
-        let $box = ui.pathEditor.el;
-        $box.style.width = '100%';
-        $box.style.minWidth = '520px';
-        $box.insertAdjacentHTML('beforeend',
-            '<input type="text" class="isl-path" spellcheck="false" placeholder="D:\\models\\my-model-Q8_0.gguf">');
-        let input = $box.querySelector('input');
-        const commit = function() {
-            try {
-                let text = input.value.trim();
-                if (ui.customPath.value() !== text)
-                    ui.customPath.setValue(text);
-            }
-            catch (e) {
-                console.error('ItemSemanticLab path box: could not write the option', e);
-            }
-        };
-        input.addEventListener('blur', commit);
-        input.addEventListener('keydown', function(event) {
-            if (event.key === 'Enter')
-                commit();
-        });
-        syncPath(ui);
-    }),
 
     creating: safely('creating', function(ui) {
 
         let $contents = ui.itemsEditor.el;
         $contents.style.width = '100%';
-        $contents.style.minWidth = '520px';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
         $contents.insertAdjacentHTML('beforeend', `
@@ -307,7 +251,6 @@ const events = {
 
     loaded: safely('loaded', function(ui) {
 
-        syncPath(ui);
         try {
             ui.factors.el.classList.add('isl-factors');
         }
@@ -355,7 +298,6 @@ const events = {
     }),
 
     update: safely('update', function(ui, event) {
-        syncPath(ui);
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
         if (this.editor === undefined || this.editor === null)
             this.pending = { ui: ui, id: id };

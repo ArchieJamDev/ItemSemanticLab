@@ -9,6 +9,16 @@ results do not change and no option is renamed, so saved analyses are not affect
   of the item texts requires, is now included in `jamovi/js/node_modules/brace` (only the files the
   editor uses, unchanged; see `docs/THIRD_PARTY.md`), as Rj and SEMLj do.
 
+## Your own model file: two ways
+
+* **The model file can be chosen with jamovi's own file dialog** (a `File` option, jamovi 28.4 or
+  newer). jamovi copies the file into the analysis and saves it inside the `.omv`, so the file grows
+  by the size of the model and the analysis travels with it. A notice says so, with the size.
+* **Or its full path can be written** in a native text box, for large models: the file is read in
+  place and the `.omv` stays small, but the path only works on that computer (a notice says so).
+  When both are given, the chosen file is used. The hand-built path box and its JavaScript are gone.
+* The module now needs jamovi 28.4 or newer (`minApp: 28.4.0`).
+
 ## Fixes
 
 * **Results of an earlier model file no longer stay on screen.** Changing the path or the prefix of

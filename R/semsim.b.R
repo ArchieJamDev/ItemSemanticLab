@@ -233,7 +233,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             txt <- function(k) .is_text(lang, "choices", k)
             . <- lang$tr
             opt <- self$options
-            model <- .is_model(opt$model, opt$customPath, opt$customPrefix)
+            model <- .is_model(opt$model, .is_custom_path(opt), opt$customPrefix)
             out <- list(
                 c(sprintf(txt("h_model"), model$name), txt("model_body")),
                 c(sprintf(txt("h_prefix"),
@@ -332,7 +332,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
-            model <- .is_model(self$options$model, self$options$customPath, self$options$customPrefix)
+            model <- .is_model(self$options$model, .is_custom_path(self$options), self$options$customPrefix)
             # The instructions are shown while the analysis has no results yet; they are
             # hidden once the calculation goes ahead (below, after the button).
             # ES: Las instrucciones se muestran mientras el análisis no tiene resultados;
@@ -345,7 +345,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
             self$results$modelInfo$setContent(paste0(
                 .is_model_info_html(model, ., if (two) .("Main model")),
-                if (two) .is_model_info_html(.is_model(cm_info, self$options$customPath, self$options$customPrefix), ., .("Second model"))))
+                if (two) .is_model_info_html(.is_model(cm_info, .is_custom_path(self$options), self$options$customPrefix), ., .("Second model"))))
             private$.fillModelsInfo(model, .)
             private$.setGuides(lang)
 
@@ -383,7 +383,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (identical(cm, model$id)) {
                     private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
                 } else {
-                    model2 <- .is_model(cm, self$options$customPath, self$options$customPrefix)
+                    model2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
                     ensured2 <- .is_ensure_model(
                         model2, folder,
                         allow_download = self$options$allowDownload,
@@ -397,7 +397,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # The warnings of a model file of the user, as jamovi notices.
             # ES: Las advertencias de un archivo de modelo del usuario, como avisos de jamovi.
             if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
-                .is_insert_notices(self$results, self$options, .is_custom_notices(model, ., model2),
+                .is_insert_notices(self$results, self$options,
+                                   c(.is_custom_notices(model, ., model2),
+                                     .is_custom_source_notice(.is_custom_source(self$options), model, ., model2)),
                                    tag = "islModel")
             if (!ensured$code %in% c("cached", "downloaded", "custom") ||
                 (!is.null(ensured2) && !ensured2$code %in% c("cached", "downloaded", "custom")))
@@ -431,7 +433,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     keys <- list(.is_sim_key(t0_texts, model, p0))
                     cm <- self$options$compareModel
                     if (!identical(cm, "none") && !identical(cm, model$id)) {
-                        m2 <- .is_model(cm, self$options$customPath, self$options$customPrefix)
+                        m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
                         keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                     }
                     ready <- all(vapply(keys, function(k) !is.null(.is_state$cache[[k]]), logical(1)))

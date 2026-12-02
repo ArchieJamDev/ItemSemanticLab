@@ -42,14 +42,17 @@ children:
             name: model
           - type: ComboBox
             name: compareModel
-      - type: Label
-        label: Full path of your own model file (.gguf)
+      - type: LayoutBox
+        margin: large
         children:
-          - type: CustomControl
-            name: pathEditor
-            stretchFactor: 1
-            events:
-              creating: ./items-editor::creatingPath
+          - type: File
+            name: customFile
+            enable: (model:custom || compareModel:custom)
+          - type: TextBox
+            name: customPath
+            format: string
+            width: largest
+            enable: (model:custom || compareModel:custom)
       - type: LayoutBox
         margin: large
         children:

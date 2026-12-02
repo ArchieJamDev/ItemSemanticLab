@@ -353,6 +353,30 @@
          dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
 }
 
+# .is_custom_path(): the file of the user's own model. The file chosen with jamovi's dialog
+# (option customFile, copied into the session) comes first; otherwise the full path typed in
+# customPath (a file read in place). "" when there is neither.
+# ES: El archivo del modelo propio. Primero el archivo elegido con el diálogo de jamovi
+# (opción customFile, copiado a la sesión); si no, la ruta completa escrita en customPath
+# (un archivo que se lee en su sitio). "" si no hay ninguno.
+.is_custom_path <- function(options) {
+    f <- tryCatch(options$customFile, error = function(e) NULL)
+    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
+        return(as.character(f$path))
+    p <- tryCatch(options$customPath, error = function(e) "")
+    if (is.null(p)) "" else trimws(as.character(p))
+}
+
+# .is_custom_source(): "file" when the model comes from customFile, "path" when it comes
+# from customPath, "" otherwise.
+# ES: "file" si el modelo viene de customFile, "path" si viene de customPath, "" si no.
+.is_custom_source <- function(options) {
+    f <- tryCatch(options$customFile, error = function(e) NULL)
+    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
+        return("file")
+    if (nzchar(.is_custom_path(options))) "path" else ""
+}
+
 .is_model <- function(id, path = "", prefix = "") {
     if (identical(id, "custom"))
         return(.is_custom_model(path, prefix))

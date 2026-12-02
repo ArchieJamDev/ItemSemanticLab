@@ -7,6 +7,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             model = "e5small",
+            customFile = NULL,
             customPath = "",
             customPrefix = "",
             compareModel = "none",
@@ -80,10 +81,24 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "bgem3",
                     "custom"),
                 default="e5small")
+            # File options need jmvcore 28.4 (jamovi 28.4, the minApp of the module); an
+            # older jmvcore, as in a plain R session, gets an empty text option instead.
+            # ES: Las opciones File necesitan jmvcore 28.4; con uno anterior, como en una
+            # sesión de R sin jamovi, se usa una opción de texto vacía.
+            private$..customFile <- if (exists("OptionFile", envir=asNamespace("jmvcore"), inherits=FALSE))
+                jmvcore::OptionFile$new(
+                    "customFile",
+                    customFile,
+                    extensions=list(
+                        "gguf"))
+            else
+                jmvcore::OptionString$new(
+                    "customFile",
+                    "",
+                    default="")
             private$..customPath <- jmvcore::OptionString$new(
                 "customPath",
                 customPath,
-                hidden=TRUE,
                 default="")
             private$..customPrefix <- jmvcore::OptionString$new(
                 "customPrefix",
@@ -394,6 +409,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 run)
 
             self$.addOption(private$..model)
+            self$.addOption(private$..customFile)
             self$.addOption(private$..customPath)
             self$.addOption(private$..customPrefix)
             self$.addOption(private$..compareModel)
@@ -452,6 +468,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         model = function() private$..model$value,
+        customFile = function() private$..customFile$value,
         customPath = function() private$..customPath$value,
         customPrefix = function() private$..customPrefix$value,
         compareModel = function() private$..compareModel$value,
@@ -509,6 +526,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         run = function() private$..run$value),
     private = list(
         ..model = NA,
+        ..customFile = NA,
         ..customPath = NA,
         ..customPrefix = NA,
         ..compareModel = NA,
@@ -637,6 +655,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="About the chosen model",
                 clearWith=list(
                     "model",
+                    "customFile",
                     "customPath",
                     "customPrefix")))
             self$add(jmvcore::Html$new(
@@ -648,6 +667,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -684,6 +704,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "compareModel",
@@ -718,6 +739,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "chen_2024"),
                 clearWith=list(
                     "model",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "compareModel"),
@@ -799,6 +821,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -823,6 +846,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -878,6 +902,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -930,6 +955,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -979,6 +1005,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1010,6 +1037,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1049,6 +1077,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1090,6 +1119,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1134,6 +1164,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1176,6 +1207,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1219,6 +1251,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1265,6 +1298,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1322,6 +1356,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1362,6 +1397,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1414,6 +1450,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1454,6 +1491,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1482,6 +1520,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1520,6 +1559,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1550,6 +1590,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText")))
@@ -1570,6 +1611,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1590,6 +1632,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1625,6 +1668,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "itemsText",
@@ -1665,6 +1709,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customFile",
                     "customPath",
                     "customPrefix",
                     "factors",
@@ -1719,6 +1764,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param model .
+#' @param customFile .
 #' @param customPath .
 #' @param customPrefix .
 #' @param compareModel .
@@ -1838,6 +1884,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 semsim <- function(
     data,
     model = "e5small",
+    customFile = NULL,
     customPath = "",
     customPrefix = "",
     compareModel = "none",
@@ -1908,6 +1955,7 @@ semsim <- function(
 
     options <- semsimOptions$new(
         model = model,
+        customFile = customFile,
         customPath = customPath,
         customPrefix = customPrefix,
         compareModel = compareModel,

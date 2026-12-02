@@ -40,6 +40,7 @@ items:
       type: Html
       clearWith:
         - model
+        - customFile
         - customPath
         - customPrefix
 
@@ -51,6 +52,7 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -87,6 +89,7 @@ items:
         - edgemodelr_pkg
       clearWith:
         - model
+        - customFile
         - customPath
         - customPrefix
         - compareModel
@@ -117,6 +120,7 @@ items:
         - chen_2024
       clearWith:
         - model
+        - customFile
         - customPath
         - customPrefix
         - compareModel
@@ -187,6 +191,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -210,6 +215,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -257,6 +263,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -302,6 +309,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -345,6 +353,7 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -372,6 +381,7 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -407,6 +417,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -442,6 +453,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -481,6 +493,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -519,6 +532,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -562,6 +576,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -608,6 +623,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -657,6 +673,7 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -697,6 +714,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -742,6 +760,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -776,6 +795,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -801,6 +821,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -834,6 +855,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors
@@ -862,6 +884,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -882,6 +905,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -902,6 +926,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -937,6 +962,7 @@ items:
       clearWith:
         - model
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - itemsText
@@ -977,6 +1003,7 @@ items:
         - model
         - compareModel
         - prefix
+        - customFile
         - customPath
         - customPrefix
         - factors

@@ -461,12 +461,6 @@
             "Forced download: the cached model will be replaced.": [
                 "Descarga forzada: se reemplazará el modelo en caché."
             ],
-            "Full path of your model file (.gguf)": [
-                "Ruta completa del archivo de tu modelo (.gguf)"
-            ],
-            "Full path of your own model file (.gguf)": [
-                "Ruta completa del archivo de tu propio modelo (.gguf)"
-            ],
             "Group": [
                 "Grupo"
             ],
@@ -1724,8 +1718,8 @@
             "Write at least two items in the editor, one per line, as \"name: text\".": [
                 "Escribe al menos dos ítems en el editor, uno por línea, como «nombre: texto»."
             ],
-            "Write the full path of the .gguf file of your model.": [
-                "Escribe la ruta completa del archivo .gguf de tu modelo."
+            "Choose the .gguf file of your model, or write its full path.": [
+                "Elige el archivo .gguf de tu modelo o escribe su ruta completa."
             ],
             "Yes": [
                 "Sí"
@@ -1765,6 +1759,18 @@
             ],
             "⌘ + Shift + Enter to run": [
                 "⌘ + Mayús + Enter para ejecutar"
+            ],
+            "The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB). For a large model, give its full path instead: the file is then read in place.": [
+                "El archivo del modelo se copia al análisis y se guarda dentro del archivo .omv, que crece en su tamaño (%.0f MB). Para un modelo grande, da en su lugar su ruta completa: el archivo se lee entonces en su sitio."
+            ],
+            "The model file is read in place from its full path, so the .omv file does not carry it: on another computer, or if the file is moved, the path has to be given again.": [
+                "El archivo del modelo se lee en su sitio desde su ruta completa, así que el archivo .omv no lo lleva: en otro computador, o si el archivo se mueve, hay que dar la ruta de nuevo."
+            ],
+            "Your model file (.gguf), saved with the analysis": [
+                "Tu archivo de modelo (.gguf), guardado con el análisis"
+            ],
+            "Or the full path of a large model file, read in place": [
+                "O la ruta completa de un archivo de modelo grande, leído en su sitio"
             ]
         }
     }
