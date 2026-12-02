@@ -20,6 +20,8 @@ gguf/
 .DS_Store
 Thumbs.db
 
-# Third-party JavaScript used to build the editor (npm package brace)
-# ES: JavaScript de terceros usado para construir el editor (paquete npm brace)
-node_modules/
+# Third-party JavaScript: only the copy of the npm package brace in
+# jamovi/js/node_modules is kept (jmvtools bundles it into the editor).
+# ES: JavaScript de terceros: solo se guarda la copia del paquete npm brace en
+# jamovi/js/node_modules (jmvtools la empaqueta en el editor).
+/node_modules/
