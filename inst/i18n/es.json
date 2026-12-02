@@ -1751,15 +1751,6 @@
             "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s) and the text prefix \"%s\".": [
                 "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s) y el prefijo de texto «%s»."
             ],
-            "Run": [
-                "Ejecutar"
-            ],
-            "Ctrl + Shift + Enter to run": [
-                "Ctrl + Mayús + Enter para ejecutar"
-            ],
-            "⌘ + Shift + Enter to run": [
-                "⌘ + Mayús + Enter para ejecutar"
-            ],
             "The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB). For a large model, give its full path instead: the file is then read in place.": [
                 "El archivo del modelo se copia al análisis y se guarda dentro del archivo .omv, que crece en su tamaño (%.0f MB). Para un modelo grande, da en su lugar su ruta completa: el archivo se lee entonces en su sitio."
             ],

@@ -14,7 +14,7 @@
 // -----------------------------------------------------------------------------
 // jamovi has no multi-line text control, so the editor is a custom control: an
 // empty `CustomControl` of the analysis' user interface (name `itemsEditor`) in
-// which this script builds an Ace editor with line numbers and a run button.
+// which this script builds an Ace editor with line numbers.
 // The text is kept in the hidden String option `itemsText`, which has no control
 // of its own and is reached as `ui.itemsText` (a control that shares the name of
 // an option would be a duplicate and jamovi would not load the options panel).
@@ -24,18 +24,20 @@
 // ES: jamovi no tiene un control de texto de varias líneas, así que el editor
 // es un control personalizado: un `CustomControl` vacío de la interfaz del
 // análisis (nombre `itemsEditor`) en el que este script construye un editor
-// Ace con números de línea y un botón de ejecutar. El texto se guarda en la
+// Ace con números de línea. El texto se guarda en la
 // opción oculta de tipo texto `itemsText`, que no tiene control propio y se
 // alcanza como `ui.itemsText` (un control con el nombre de una opción sería un
 // duplicado y jamovi no cargaría el panel de opciones). El patrón es el de los
 // módulos con editor de sintaxis (SEMLj, Rj); el código es propio.
 //
-// The option is updated when the editor loses focus and with Ctrl + Shift +
-// Enter or the run button (not on every key press, because jamovi runs the
-// analysis on every change of an option).
-// ES: La opción se actualiza al salir del editor y con Ctrl + Mayús + Enter o
-// el botón de ejecutar (no con cada tecla, porque jamovi ejecuta el análisis
-// en cada cambio de una opción).
+// The option is updated when the editor loses focus (not on every key press,
+// because jamovi runs the analysis on every change of an option). The editor
+// never runs the analysis itself: the user presses "Activate calculations",
+// which also takes the focus away from the editor and so writes the text first.
+// ES: La opción se actualiza al salir del editor (no con cada tecla, porque
+// jamovi ejecuta el análisis en cada cambio de una opción). El editor nunca
+// ejecuta el análisis: el usuario pulsa «Activar cálculos», que además quita el
+// foco del editor y así escribe antes el texto.
 // -----------------------------------------------------------------------------
 
 const ace = require('brace');
@@ -93,34 +95,6 @@ const css = `
     pointer-events: none;
     z-index: 5;
 }
-.isl-toolbar {
-    position: absolute;
-    top: 4px;
-    right: 24px;
-    z-index: 10;
-}
-.isl-run {
-    width: 21px;
-    height: 21px;
-    border-radius: 2px;
-    cursor: pointer;
-    background-size: 80% auto;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><polygon points="4,2 17,10 4,18" fill="%23228B22"/></svg>');
-}
-.isl-run:hover {
-    background-color: #EEEEEE;
-}
-.isl-info {
-    position: absolute;
-    bottom: 4px;
-    right: 18px;
-    color: #666666;
-    font-size: 11px;
-    pointer-events: none;
-    z-index: 10;
-}
 `;
 
 let node = document.createElement('style');
@@ -165,20 +139,6 @@ const writeOption = function(ui, text) {
     }
     catch (e) {
         console.error('ItemSemanticLab editor: could not write the option', e);
-    }
-};
-
-// Press the "Activate calculations" button of the analysis.
-// ES: Pulsar el botón «Activar cálculos» del análisis.
-const runCalculations = function(ui) {
-    try {
-        if (ui.run === undefined || ui.run.el === undefined)
-            return;
-        let button = ui.run.el.querySelector('button, [role=button]') || ui.run.el;
-        button.click();
-    }
-    catch (e) {
-        console.error('ItemSemanticLab editor: could not press the run button', e);
     }
 };
 
@@ -231,22 +191,9 @@ const events = {
             <div class="isl-editor-box">
                 <div class="isl-editor"></div>
                 <div class="isl-placeholder"></div>
-                <div class="isl-toolbar"><div class="isl-run"></div></div>
-                <div class="isl-info"></div>
             </div>`);
 
-        $contents.querySelector('.isl-run').title = _('Run');
-        let $info = $contents.querySelector('.isl-info');
-        $info.textContent = navigator.platform === 'MacIntel' ? _('⌘ + Shift + Enter to run') : _('Ctrl + Shift + Enter to run');
-
         $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
-
-        $contents.querySelector('.isl-run').addEventListener('click', () => {
-            if (this.editor !== undefined && this.editor !== null && this.ui !== undefined) {
-                writeOption(this.ui, this.editor.getValue());
-                runCalculations(this.ui);
-            }
-        });
     }),
 
     loaded: safely('loaded', function(ui) {
@@ -279,15 +226,6 @@ const events = {
         this.editor.on('blur', () => {
             if (this.ui !== undefined)
                 writeOption(this.ui, this.editor.getValue());
-        });
-
-        this.editor.commands.addCommand({
-            name: 'runCalculations',
-            bindKey: { win: 'Ctrl-Shift-Enter', mac: 'Command-Shift-Enter' },
-            exec: () => {
-                writeOption(this.ui, this.editor.getValue());
-                runCalculations(this.ui);
-            }
         });
 
         // an `update` that arrived before the editor existed

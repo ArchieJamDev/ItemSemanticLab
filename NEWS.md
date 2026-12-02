@@ -54,6 +54,9 @@ results do not change and no option is renamed, so saved analyses are not affect
 * The dendrogram and the groups cite Murtagh and Contreras (2012); four references gained a link.
 * Whole translatable sentences for the method paragraph and the cloud warning; the editor's hints
   are translated. "Link table" as the checkbox label, sentence-case titles and American spelling.
+* The editor of the item texts no longer runs the analysis itself (its run icon and the Ctrl/⌘ +
+  Shift + Enter shortcut pressed the "Activate calculations" button through the page): it writes the
+  texts when it loses the focus, and the calculation starts with the button.
 * "Download the model again" is enabled only when downloads are allowed.
 * Provenance metadata removed from the SVG icon and logos.
 

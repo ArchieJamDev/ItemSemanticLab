@@ -3788,7 +3788,6 @@ msgstr ""
 msgid "z of the mean"
 msgstr "z de la media"
 
-
 #: R/reproducibility.R
 msgid ""
 "The semantic similarity of the %d items was computed as the cosine between "
@@ -3798,22 +3797,6 @@ msgstr ""
 "La similitud semántica de los %d ítems se calculó como el coseno entre las "
 "incrustaciones de sus textos, obtenidas en un computador local con el modelo"
 " %s (%d dimensiones; edgemodelr %s) y el prefijo de texto «%s»."
-
-
-#: jamovi/js/items-editor.js
-msgid "Run"
-msgstr "Ejecutar"
-
-
-#: jamovi/js/items-editor.js
-msgid "Ctrl + Shift + Enter to run"
-msgstr "Ctrl + Mayús + Enter para ejecutar"
-
-
-#: jamovi/js/items-editor.js
-msgid "⌘ + Shift + Enter to run"
-msgstr "⌘ + Mayús + Enter para ejecutar"
-
 
 #: R/texts.R
 msgid ""
@@ -3825,7 +3808,6 @@ msgstr ""
 ".omv, que crece en su tamaño (%.0f MB). Para un modelo grande, da en su "
 "lugar su ruta completa: el archivo se lee entonces en su sitio."
 
-
 #: R/texts.R
 msgid ""
 "The model file is read in place from its full path, so the .omv file does "
@@ -3836,16 +3818,13 @@ msgstr ""
 "archivo .omv no lo lleva: en otro computador, o si el archivo se mueve, hay "
 "que dar la ruta de nuevo."
 
-
 #: jamovi/semsim.a.yaml
 msgid "Your model file (.gguf), saved with the analysis"
 msgstr "Tu archivo de modelo (.gguf), guardado con el análisis"
 
-
 #: jamovi/semsim.a.yaml
 msgid "Or the full path of a large model file, read in place"
 msgstr "O la ruta completa de un archivo de modelo grande, leído en su sitio"
-
 
 #: jamovi/semsim.u.yaml
 msgid "Pairs and Cutoff"
