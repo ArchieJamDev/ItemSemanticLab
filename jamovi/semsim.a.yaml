@@ -25,7 +25,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.0.3'
+version: '1.0.4'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and

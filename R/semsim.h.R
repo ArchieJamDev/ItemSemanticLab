@@ -1701,7 +1701,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,0,3),
+                version = c(1,0,4),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,

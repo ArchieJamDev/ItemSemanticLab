@@ -1,3 +1,37 @@
+# ItemSemanticLab 1.0.4
+
+Corrections asked for by the review of the jamovi Library (audit of 1.0.3). The numbers of the
+results do not change and no option is renamed, so saved analyses are not affected.
+
+## Build
+
+* **The module builds from a fresh clone.** The npm package `brace` (Ace editor), which the editor
+  of the item texts requires, is now included in `jamovi/js/node_modules/brace` (only the files the
+  editor uses, unchanged; see `docs/THIRD_PARTY.md`), as Rj and SEMLj do.
+
+## Fixes
+
+* **Results of an earlier model file no longer stay on screen.** Changing the path or the prefix of
+  your own model now clears every result that depends on the model.
+* **The within/between table explains itself with one factor:** the message that it needs at least
+  two factors is now a note of the table (it was lost, leaving an empty row).
+* **A download that ended abnormally no longer blocks the analysis for two hours.** A lock left by a
+  closed jamovi or a stopped engine is removed when its process no longer exists (macOS and Linux),
+  when it belongs to the same engine, or when the download has shown no progress for 3 minutes.
+* **Indentation of the equivalent R code** uses the non-breaking space character instead of the
+  HTML entity, which a future jamovi will show literally.
+* The cache folder on Windows is computed without changing the environment of the engine.
+
+## Polish
+
+* "Calculation needed" is a jamovi notice (it follows the theme); "Before you start" is hidden once
+  the analysis has results.
+* The dendrogram and the groups cite Murtagh and Contreras (2012); four references gained a link.
+* Whole translatable sentences for the method paragraph and the cloud warning; the editor's hints
+  are translated. "Link table" as the checkbox label, sentence-case titles and American spelling.
+* "Download the model again" is enabled only when downloads are allowed.
+* Provenance metadata removed from the SVG icon and logos.
+
 # ItemSemanticLab 1.0.3 (released 2026-11-29, DOI 10.5281/zenodo.24662379)
 
 Example data and a guide to try the module, found while checking the repository against the
