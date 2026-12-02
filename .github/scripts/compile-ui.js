@@ -11,9 +11,16 @@ const [jc, src, out] = process.argv.slice(2);
 const req = (m) => require(require.resolve(m, { paths: [jc] }));
 const fse = req('fs-extra');
 const browserify = req('browserify');
-const uicompiler = require(path.join(jc, 'uicompiler.js'));
-const compiler = require(path.join(jc, 'compiler.js'));
 const yaml = req('js-yaml');
+const { pathToFileURL } = require('url');
+// Older compilers are CommonJS, newer ones are ES modules (export default).
+// ES: Los compiladores antiguos son CommonJS y los nuevos módulos ES.
+const load = async (file) => {
+    let m;
+    try { m = require(file); }
+    catch (e) { m = await import(pathToFileURL(file).href); }
+    return (m && m.default) ? m.default : m;
+};
 
 const defDir = path.join(src, 'jamovi');
 const jsSrc = path.join(defDir, 'js');
@@ -29,6 +36,8 @@ if (fs.existsSync(refsPath))
     refs = yaml.load(fs.readFileSync(refsPath, 'utf-8')).refs || {};
 
 (async () => {
+    const uicompiler = await load(path.join(jc, 'uicompiler.js'));
+    const compiler = await load(path.join(jc, 'compiler.js'));
     for (const f of fs.readdirSync(defDir).filter((f) => f.endsWith('.a.yaml'))) {
         const b = path.basename(f, '.a.yaml');
         const a = path.join(defDir, f);
