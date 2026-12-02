@@ -41,6 +41,30 @@ jobs:
           Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
           Rscript -e "jmvtools::check()"
 
+      # The jamovi Library builds the module from a fresh clone with jmvtools. This step
+      # compiles the options panel (YAML and JavaScript, bundled with browserify) with the
+      # compiler that jmvtools ships, so a missing JavaScript dependency or a control the
+      # compiler does not know fails here. It also shows how the generated R header differs
+      # from the committed one.
+      # ES: La biblioteca de jamovi construye el módulo desde un clon nuevo con jmvtools.
+      # Este paso compila el panel de opciones con el compilador que trae jmvtools, así que
+      # una dependencia de JavaScript que falte o un control que el compilador no conozca
+      # fallan aquí. También muestra en qué difiere el encabezado de R generado del guardado.
+      - name: Compile the options panel with the jamovi compiler of jmvtools
+        run: |
+          JT=$(Rscript -e "cat(system.file(package = 'jmvtools'))")
+          UIC=$(find "$JT" -name uicompiler.js | head -n 1)
+          if [ -z "$UIC" ]; then
+            echo "::error title=Compiler not found::uicompiler.js is not in $JT"
+            find "$JT" -maxdepth 3 | head -n 80
+            exit 1
+          fi
+          JC=$(dirname "$UIC")
+          echo "Compiler: $JC"
+          grep '"version"' "$JC/package.json" || true
+          node .github/scripts/compile-ui.js "$JC" "$PWD" "$RUNNER_TEMP/isl-build"
+          diff "$RUNNER_TEMP/isl-build/R/semsim.h.R" R/semsim.h.R || true
+
       # jmvtools::check() never runs tests/, so this step installs ItemSemanticLab
       # as a plain R package and runs the edge-case suite explicitly. A green
       # check therefore proves every analysis degrades gracefully on the

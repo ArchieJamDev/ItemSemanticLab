@@ -1,0 +1,49 @@
+'use strict';
+// Compile the analyses of the module (YAML -> options panel JavaScript, bundled with
+// browserify) with the jamovi compiler that jmvtools ships, the way `jmc --build` does,
+// and write the R header it generates next to the committed one for comparison.
+// Usage: node compile-ui.js <compiler dir> <module dir> <output dir>
+// ES: Compila los análisis del módulo con el compilador de jamovi que trae jmvtools,
+// como hace `jmc --build`, y escribe el encabezado de R que genera para compararlo.
+const path = require('path');
+const fs = require('fs');
+const [jc, src, out] = process.argv.slice(2);
+const req = (m) => require(require.resolve(m, { paths: [jc] }));
+const fse = req('fs-extra');
+const browserify = req('browserify');
+const uicompiler = require(path.join(jc, 'uicompiler.js'));
+const compiler = require(path.join(jc, 'compiler.js'));
+const yaml = req('js-yaml');
+
+const defDir = path.join(src, 'jamovi');
+const jsSrc = path.join(defDir, 'js');
+const jsBuild = path.join(out, 'js');
+fse.removeSync(out);
+fse.copySync(jsSrc, jsBuild);   // as jmc does: jamovi/js, with its node_modules, goes to build/js
+fse.mkdirpSync(path.join(out, 'ui'));
+fse.mkdirpSync(path.join(out, 'R'));
+
+let refs = {};
+const refsPath = path.join(defDir, '00refs.yaml');
+if (fs.existsSync(refsPath))
+    refs = yaml.load(fs.readFileSync(refsPath, 'utf-8')).refs || {};
+
+(async () => {
+    for (const f of fs.readdirSync(defDir).filter((f) => f.endsWith('.a.yaml'))) {
+        const b = path.basename(f, '.a.yaml');
+        const a = path.join(defDir, f);
+        compiler(path.basename(src), a, path.join(defDir, b + '.r.yaml'),
+                 path.join(jc, 'header.template'), path.join(out, 'R', b + '.h.R'), refs);
+        const s = path.join(jsBuild, b + '.src.js');
+        uicompiler(a, path.join(defDir, b + '.u.yaml'), path.join(jsSrc, b + '.js'), b,
+                   path.join(jc, 'src.template'), s);
+        const u = path.join(out, 'ui', b + '.js');
+        await new Promise((resolve, reject) =>
+            browserify(s, { standalone: 'module' }).bundle((e, buf) => {
+                if (e) return reject(e);
+                fs.writeFileSync(u, buf);
+                resolve();
+            }));
+        console.log('compiled ' + b + ': ' + fs.statSync(u).size + ' bytes');
+    }
+})().catch((e) => { console.error('FAILED: ' + (e && e.stack ? e.stack : e)); process.exit(1); });
