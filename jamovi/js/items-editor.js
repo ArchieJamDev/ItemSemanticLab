@@ -53,6 +53,11 @@ const PLACEHOLDER =
     'Ho3) I can think of many ways to reach my current goals.\n' +
     '...';
 
+// The only rule that has to reach an element jamovi builds (the list of factors), so it is the
+// only style sheet of the module; the editor's own styles are set on its elements below.
+// ES: La única regla que tiene que alcanzar un elemento que construye jamovi (la lista de
+// factores), así que es la única hoja de estilos del módulo; los estilos del editor se
+// ponen en sus propios elementos más abajo.
 const css = `
 /* The "Add New Factor" button is a sticky cell at the bottom of the list of factors with a stacking
    level (10) below that of the items of the list (111), so the name of a factor and the icons of
@@ -63,37 +68,6 @@ const css = `
    esta lista. */
 .isl-factors .silky-option-list-filler {
     z-index: 200 !important;
-}
-.isl-editor-box {
-    margin-bottom: 6px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    width: 100%;
-    height: 300px;
-}
-.isl-editor {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border: 1px solid #AAAAAA;
-    font-size: 13px;
-}
-.isl-placeholder {
-    position: absolute;
-    top: 4px;
-    left: 56px;
-    right: 40px;
-    color: #AAAAAA;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 13px;
-    line-height: 1.4;
-    white-space: pre-wrap;
-    pointer-events: none;
-    z-index: 5;
 }
 `;
 
@@ -187,13 +161,28 @@ const events = {
         $contents.style.width = '100%';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
-        $contents.insertAdjacentHTML('beforeend', `
-            <div class="isl-editor-box">
-                <div class="isl-editor"></div>
-                <div class="isl-placeholder"></div>
-            </div>`);
-
-        $contents.querySelector('.isl-placeholder').textContent = PLACEHOLDER;
+        // The editor's styles are set on its own elements, so nothing outside it is affected.
+        // ES: Los estilos del editor se ponen en sus propios elementos, así que no afectan a nada más.
+        let box = document.createElement('div');
+        box.className = 'isl-editor-box';
+        Object.assign(box.style, {
+            marginBottom: '6px', flexGrow: '1', display: 'flex', flexDirection: 'column',
+            position: 'relative', width: '100%', height: '300px' });
+        let editor = document.createElement('div');
+        editor.className = 'isl-editor';
+        Object.assign(editor.style, {
+            position: 'absolute', top: '0', left: '0', right: '0', bottom: '0',
+            border: '1px solid #AAAAAA', fontSize: '13px' });
+        let placeholder = document.createElement('div');
+        placeholder.className = 'isl-placeholder';
+        Object.assign(placeholder.style, {
+            position: 'absolute', top: '4px', left: '56px', right: '40px', color: '#AAAAAA',
+            fontFamily: "Consolas, 'Courier New', monospace", fontSize: '13px', lineHeight: '1.4',
+            whiteSpace: 'pre-wrap', pointerEvents: 'none', zIndex: '5' });
+        placeholder.textContent = PLACEHOLDER;
+        box.appendChild(editor);
+        box.appendChild(placeholder);
+        $contents.appendChild(box);
     }),
 
     loaded: safely('loaded', function(ui) {
