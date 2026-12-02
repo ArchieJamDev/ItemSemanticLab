@@ -69,11 +69,13 @@ jamovi's interface (English and Spanish).
 
 Download `ItemSemanticLab_<version>_windows.jmo` from the
 [releases](https://github.com/ArchieJamDev/ItemSemanticLab/releases) and open it from jamovi
-(Modules > jamovi library > Install from file). It needs the desktop version of jamovi 2.7 or
+(Modules > jamovi library > Install from file). It needs the desktop version of jamovi 28.4 or
 later. The first time you choose a model of the list, tick "Allow downloading the model": the
 models are hosted at
 [ItemSemanticLab-models](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0)
-and are checked with their SHA-256. There is no `.jmo` for macOS or Linux yet: on those
+(a permanent release) and are checked with their SHA-256. Each model also has its origin in
+`inst/models.csv` (Hugging Face id and commit): if that release were ever unavailable, the same
+GGUF file can be converted from that commit and given to the module as your own model file. There is no `.jmo` for macOS or Linux yet: on those
 systems the module installs as an R package and passes its tests, but its installation inside
 jamovi has not been tested.
 
