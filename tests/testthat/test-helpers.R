@@ -46,6 +46,31 @@ test_that("the cache folder is a real path even without LOCALAPPDATA", {
     folder <- ItemSemanticLab:::.is_cache_dir()
     expect_match(folder, "^[A-Za-z]:/")
     expect_match(folder, "ItemSemanticLab$")
+    expect_equal(Sys.getenv("LOCALAPPDATA"), "")
+})
+
+test_that("a download lock left by a run that ended is stale, a live one is not", {
+    dir <- withr::local_tempdir()
+    lock <- file.path(dir, "m.gguf.lock")
+    part <- file.path(dir, "m.gguf.part")
+    stale <- ItemSemanticLab:::.is_lock_stale
+    # no lock
+    expect_false(stale(lock, part))
+    # a lock of this very process is left over
+    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
+    expect_true(stale(lock, part))
+    # a lock without a PID and with recent activity is live; without activity it is stale
+    writeLines(c("", format(Sys.time())), lock)
+    expect_false(stale(lock, part))
+    Sys.setFileTime(lock, Sys.time() - 600)
+    expect_true(stale(lock, part, last_change = Sys.time() - 600))
+    # a .part that keeps growing keeps the lock live
+    writeLines("x", part)
+    expect_false(stale(lock, part, last_change = Sys.time() - 600))
+    skip_if(.Platform$OS.type == "windows")
+    # a PID that belongs to no process
+    writeLines(c(as.character(.Machine$integer.max), format(Sys.time())), lock)
+    expect_true(stale(lock, part))
 })
 
 test_that("cosine similarity of normalized embeddings is symmetric with unit diagonal", {
@@ -268,9 +293,10 @@ test_that("R code as html keeps its lines and its indentation, and gives the cod
     code <- c("f <- function(x) {", "    if (x < 1 && x > 0) \"a & b\"", "}")
     h <- ns$.is_code_html(code)
     expect_equal(lengths(regmatches(h, gregexpr("<li>", h, fixed = TRUE))), 3)
-    expect_true(grepl("&nbsp;&nbsp;&nbsp;&nbsp;if", h, fixed = TRUE))
+    expect_true(grepl(paste0(strrep("\u00a0", 4), "if"), h, fixed = TRUE))
+    expect_false(grepl("&nbsp;", h, fixed = TRUE))
     back <- sub("</li></ul>$", "", sub("^<ul[^>]*><li>", "", h))
-    back <- gsub("&nbsp;", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
+    back <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
     back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
 })

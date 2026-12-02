@@ -641,7 +641,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="modelInfo",
                 title="About the chosen model",
                 clearWith=list(
-                    "model")))
+                    "model",
+                    "customPath",
+                    "customPrefix")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="keySummary",
@@ -651,6 +653,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "cutoffType",
@@ -685,6 +689,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
+                    "customPath",
+                    "customPrefix",
                     "compareModel",
                     "allowDownload"),
                 columns=list(
@@ -717,6 +723,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "chen_2024"),
                 clearWith=list(
                     "model",
+                    "customPath",
+                    "customPrefix",
                     "compareModel"),
                 columns=list(
                     list(
@@ -796,6 +804,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "maxMatrix"),
                 columns=list(
@@ -818,6 +828,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -871,6 +883,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "topN",
@@ -921,6 +935,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "seed"),
@@ -968,6 +984,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -997,6 +1015,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -1034,6 +1054,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "itemScale"),
@@ -1073,6 +1095,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "itemScale",
@@ -1115,6 +1139,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "itemScale",
@@ -1155,6 +1181,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "factors",
                     "itemScale",
@@ -1196,6 +1224,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "factors",
                     "itemScale",
@@ -1240,6 +1270,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "groupVar"),
@@ -1295,6 +1327,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "plotTitle",
                     "networkLayout",
@@ -1332,6 +1366,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "cutoffType",
@@ -1382,6 +1418,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1420,6 +1458,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1446,6 +1486,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1482,6 +1524,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1510,6 +1554,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText")))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -1526,6 +1572,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "factors")))
             self$add(jmvcore::Html$new(
@@ -1544,6 +1592,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "factors",
                     "cutoffType",
@@ -1577,6 +1627,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "itemsText",
                     "factors",
                     "cutoffType",
@@ -1615,6 +1667,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "compareModel",
                     "prefix",
+                    "customPath",
+                    "customPrefix",
                     "factors",
                     "itemsText",
                     "cutoffType",

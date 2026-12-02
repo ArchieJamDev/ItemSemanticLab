@@ -830,8 +830,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             tbl <- self$results$withinBetween
             wb <- .is_within_between(S, factor, seed = self$options$seed, checkpoint = function() private$.checkpoint())
             if (is.null(wb)) {
-                tbl$addRow(rowKey = 1, values = list(
-                    pairs = .("This comparison needs at least two factors, each with items.")))
+                # The table has no text column, so the explanation goes in a note.
+                # ES: La tabla no tiene columna de texto, así que la explicación va en una nota.
+                tbl$addRow(rowKey = 1, values = list())
+                tbl$setNote("na", .("This comparison needs at least two factors, each with items."), init = FALSE)
                 return(invisible(NULL))
             }
             tbl$addRow(rowKey = 1, values = list(
