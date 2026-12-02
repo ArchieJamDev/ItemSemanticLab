@@ -90,7 +90,7 @@ check("the reproducibility code is valid R", {
     # The code is html (so that the PDF export keeps its lines): back to text, as a copy would give it.
     # ES: El código es html (para que la exportación a PDF conserve sus líneas): de vuelta a texto.
     code <- res$reproducibilityCode$content
-    code <- gsub("&nbsp;", " ", gsub("</li>\n<li>", "\n", code, fixed = TRUE))
+    code <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", code, fixed = TRUE), fixed = TRUE)
     code <- gsub("<[^>]+>", "", code)
     code <- gsub("&lt;", "<", gsub("&gt;", ">", gsub("&amp;", "&", gsub("&quot;", "\"", code, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     nchar(code) > 200 && length(strsplit(code, "\n", fixed = TRUE)[[1]]) > 5 &&
