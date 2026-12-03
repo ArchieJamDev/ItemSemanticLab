@@ -7,8 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sSL -D - https://www.jamovi.org/download.html -o page.html | grep -i '^HTTP\|^location'
-          grep -c "" page.html; grep -o 'download[^<]\{0,200\}' page.html | head -20
-          curl -fsSL https://www.jamovi.org/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js -o cr.js
-          python3 -c "import re; t=open('cr.js').read(); [print('>>>', t[max(0,m.start()-500):m.start()+300]) for m in re.finditer(r'\.exe|\.dmg|downloads', t)]" | head -c 8000
-          for js in $(grep -oE '/_astro/[^"]*\.js' page.html | sort -u); do echo "== $js"; done
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+          for u in https://www.jamovi.org/download.html https://www.jamovi.org/download https://www.jamovi.org/downloads/ https://www.jamovi.org/download.html?platform=windows; do echo "== $u"; curl -sS -A "$UA" -D - "$u" -o p.html | grep -i '^HTTP\|^location'; wc -c < p.html; grep -oiE '[^"'"'"' ]*\.(exe|dmg|zip)[^"'"'"' ]*' p.html | sort -u | head; done
