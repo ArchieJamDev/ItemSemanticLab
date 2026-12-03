@@ -55,9 +55,24 @@ jobs:
       # .jmo matches the R of the users' jamovi (ES: el compilador construye las
       # dependencias de R con el R que trae jamovi, así que el .jmo coincide con el R del
       # jamovi de los usuarios).
+      # The newest Windows installer listed on the download page of jamovi (the
+      # Chocolatey package is out of date). ES: El instalador de Windows más nuevo de la
+      # página de descargas de jamovi (el paquete de Chocolatey está desactualizado).
       - name: Install jamovi (Windows)
         if: runner.os == 'Windows'
-        run: choco install jamovi -y --no-progress
+        run: |
+          curl -fsSL https://www.jamovi.org/download.html -o page.html
+          grep -oE '[^"'"'"' ]*jamovi-[0-9.]+-win[^"'"'"' ]*' page.html | sort -u
+          FILE=$(grep -oE 'jamovi-[0-9.]+-win[-a-z0-9]*\.(exe|zip)' page.html | sort -uV | tail -n 1)
+          LINK=$(grep -oE '[^"'"'"' ]*'"$FILE" page.html | head -n 1)
+          case "$LINK" in http*) URL="$LINK" ;; /*) URL="https://www.jamovi.org$LINK" ;; *) URL="https://www.jamovi.org/$LINK" ;; esac
+          echo "Installer: $URL"
+          curl -fL -o "$RUNNER_TEMP/$FILE" "$URL"
+          if [[ "$FILE" == *.zip ]]; then
+            mkdir -p "/c/jamovi" && unzip -q "$RUNNER_TEMP/$FILE" -d /c/jamovi
+          else
+            powershell -Command "Start-Process -FilePath '$(cygpath -w "$RUNNER_TEMP/$FILE")' -ArgumentList '/S' -Wait"
+          fi
 
       - name: Install jamovi (macOS)
         if: runner.os == 'macOS'
@@ -66,7 +81,7 @@ jobs:
       - name: Find jamovi and the compiler
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then
-            EXE=$(find "/c/Program Files" "/c/Program Files (x86)" "$LOCALAPPDATA" -maxdepth 4 -iname jamovi.exe -path '*bin*' 2>/dev/null | head -n 1)
+            EXE=$(find "/c/Program Files" "/c/Program Files (x86)" "$(cygpath -u "$LOCALAPPDATA")" /c/jamovi -maxdepth 5 -iname jamovi.exe -path '*bin*' 2>/dev/null | head -n 1)
             if [ -z "$EXE" ]; then
               echo "::error title=jamovi not found::jamovi.exe is not under Program Files"
               exit 1
