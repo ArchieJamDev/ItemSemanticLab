@@ -1,0 +1,148 @@
+name: Build the jamovi module (.jmo)
+
+# Builds the .jmo files of the module with the jamovi compiler of jmvtools and a real
+# jamovi, on Windows and macOS, the way `jmc --build` does on a desktop. Each .jmo is
+# kept as an artifact of the run. When a tag such as v1.0.4 is pushed, the .jmo files
+# are also attached to a draft GitHub Release of that tag, to be reviewed and published.
+# ES: Construye los archivos .jmo del módulo con el compilador de jamovi de jmvtools y un
+# jamovi real, en Windows y macOS, como hace `jmc --build` en un escritorio. Cada .jmo se
+# guarda como artefacto de la ejecución. Al empujar una etiqueta como v1.0.4, los .jmo se
+# adjuntan además a un borrador de Release de esa etiqueta, para revisarlo y publicarlo.
+
+on:
+  push:
+    tags: [ 'v*' ]
+  pull_request:
+    paths: [ '.github/workflows/build-jmo.yml' ]
+  # Manual runs from the Actions tab (ES: ejecuciones manuales desde la pestaña Actions).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      # A fresh clone, as the jamovi Library builds it (ES: un clon nuevo, como lo
+      # construye la biblioteca de jamovi).
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up R (for jmvtools)
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      - name: Install jmvtools
+        run: |
+          Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+
+      # The compiler builds the R dependencies with the R that jamovi itself ships, so the
+      # .jmo matches the R of the users' jamovi (ES: el compilador construye las
+      # dependencias de R con el R que trae jamovi, así que el .jmo coincide con el R del
+      # jamovi de los usuarios).
+      # The newest Windows installer listed on the download page of jamovi (the
+      # Chocolatey package is out of date). ES: El instalador de Windows más nuevo de la
+      # página de descargas de jamovi (el paquete de Chocolatey está desactualizado).
+      - name: Install jamovi (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          curl -fsSL https://www.jamovi.org/download.html -o page.html
+          grep -oE '[^"'"'"' ]*jamovi-[0-9.]+-win[^"'"'"' ]*' page.html | sort -u
+          FILE=$(grep -oE 'jamovi-[0-9.]+-win[-a-z0-9]*\.(exe|zip)' page.html | sort -uV | tail -n 1)
+          LINK=$(grep -oE '[^"'"'"' ]*'"$FILE" page.html | head -n 1)
+          case "$LINK" in http*) URL="$LINK" ;; /*) URL="https://www.jamovi.org$LINK" ;; *) URL="https://www.jamovi.org/$LINK" ;; esac
+          echo "Installer: $URL"
+          curl -fL -o "$RUNNER_TEMP/$FILE" "$URL"
+          if [[ "$FILE" == *.zip ]]; then
+            mkdir -p "/c/jamovi" && unzip -q "$RUNNER_TEMP/$FILE" -d /c/jamovi
+          else
+            powershell -Command "Start-Process -FilePath '$(cygpath -w "$RUNNER_TEMP/$FILE")' -ArgumentList '/S' -Wait"
+          fi
+
+      - name: Install jamovi (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask jamovi
+
+      - name: Find jamovi and the compiler
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            EXE=$(find "/c/Program Files" "/c/Program Files (x86)" "$(cygpath -u "$LOCALAPPDATA")" /c/jamovi -maxdepth 5 -iname jamovi.exe -path '*bin*' 2>/dev/null | head -n 1)
+            if [ -z "$EXE" ]; then
+              echo "::error title=jamovi not found::jamovi.exe is not under Program Files"
+              exit 1
+            fi
+            JHOME=$(cygpath -w "$(dirname "$(dirname "$EXE")")")
+          else
+            JHOME=/Applications/jamovi.app
+          fi
+          echo "jamovi: $JHOME"
+          JT=$(Rscript -e "cat(system.file(package = 'jmvtools'))")
+          IDX=$(find "$JT" -name uicompiler.js | head -n 1)
+          JC=$(dirname "$IDX")
+          echo "Compiler: $JC"
+          grep '"version"' "$JC/package.json" || true
+          echo "JHOME=$JHOME" >> "$GITHUB_ENV"
+          echo "JC=$JC" >> "$GITHUB_ENV"
+
+      - name: Build the .jmo
+        run: |
+          VERSION=$(sed -n 's/^version: *//p' jamovi/0000.yaml | tr -d "'\" \r")
+          JMO="ItemSemanticLab_${VERSION}_${{ matrix.platform }}.jmo"
+          echo "JMO=$JMO" >> "$GITHUB_ENV"
+          node "$JC/index.js" --build . --home "$JHOME" --jmo "$JMO"
+          ls -l "$JMO"
+
+      - name: Keep the .jmo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.JMO }}
+          path: ${{ env.JMO }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Download the .jmo files
+        uses: actions/download-artifact@v4
+        with:
+          path: jmo
+          merge-multiple: true
+
+      # The notes are the section of NEWS.md of this version. The release is a draft, so
+      # nothing is public until it is published by hand.
+      # ES: Las notas son la sección de NEWS.md de esta versión. La release es un borrador,
+      # así que nada es público hasta publicarla a mano.
+      - name: Attach them to a draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          awk -v v="# ItemSemanticLab $VERSION" '$0 == v {on = 1; print "#" v; next} /^# ItemSemanticLab / {on = 0} on' NEWS.md > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" jmo/*.jmo --clobber
+          else
+            gh release create "$TAG" jmo/*.jmo --draft --title "ItemSemanticLab $VERSION" --notes-file notes.md
+          fi
