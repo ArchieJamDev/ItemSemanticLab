@@ -7,10 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sI "https://www.jamovi.org/downloads/jamovi-2.7.6.0-win-x64.exe" | grep -i '^location\|^HTTP'
-          curl -sI "https://www.jamovi.org/downloads/jamovi-2.6.44.0-win64.exe" | grep -i '^location\|^HTTP'
           curl -fsSL https://www.jamovi.org/download.html -o page.html
-          grep -oiE '[a-z0-9:/._-]*(download|\.exe|\.dmg|win|macos)[a-z0-9:/._?=-]*' page.html | sort -u | head -60
-          for js in $(grep -oE '/_astro/[^"]*\.js' page.html | sort -u); do echo "== $js"; curl -fsSL "https://www.jamovi.org$js" | grep -oE '[^"'"'"'` ]*(\.exe|\.dmg|downloads/|win-x64|macos)[^"'"'"'` ]*' | sort -u | head -20; done
-          curl -fsSL https://www.jamovi.org/releases.html -o rel.html; grep -oiE '[^"'"'"' ]*\.(exe|dmg|zip)' rel.html | sort -u | head; grep -oE '2\.[0-9]+\.[0-9]+(\.[0-9]+)?' rel.html | sort -uV | tail -5
-          python3 -c "import re; t=open('page.html').read(); i=t.find('Windows'); print(re.sub(r'\s+',' ',t[max(0,i-1500):i+2500]))"
+          python3 -c "import re; t=open('page.html').read(); t=re.sub(r'<style.*?</style>','',t,flags=re.S); t=re.sub(r'class=\"[^\"]*\"','',t); [print('>>>', re.sub(r'\s+',' ',t[max(0,m.start()-300):m.start()+600])) for m in re.finditer(r'Windows|desktop|Desktop|version', t)]" | head -c 12000
+          curl -fsSL https://www.jamovi.org/releases.html | python3 -c "import re,sys; t=sys.stdin.read(); t=re.sub(r'<[^>]+>',' ',t); print(re.sub(r'\s+',' ',t)[:2500])"
