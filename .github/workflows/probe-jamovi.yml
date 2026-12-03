@@ -7,8 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          curl -sI "https://www.jamovi.org/downloads/jamovi-2.7.6.0-win-x64.exe" | grep -i '^location\|^HTTP'
+          curl -sI "https://www.jamovi.org/downloads/jamovi-2.6.44.0-win64.exe" | grep -i '^location\|^HTTP'
           curl -fsSL https://www.jamovi.org/download.html -o page.html
-          wc -c page.html
-          grep -oiE '(href|src)="[^"]*"' page.html | sort -u | head -80
-          grep -oiE '[^"'"'"' ]*\.(exe|dmg|zip|json|flatpakref)' page.html | sort -u | head -40
-          for v in 2.7.20.0 2.7.13.0 2.7.6.0 2.6.44.0 2.6.26.0; do for s in win-x64.exe win64.exe macos-arm64.dmg macos-x64.dmg; do c=$(curl -s -o /dev/null -w '%{http_code}' -I "https://www.jamovi.org/downloads/jamovi-$v-$s"); echo "$v $s $c"; done; done
+          grep -oiE '[a-z0-9:/._-]*(download|\.exe|\.dmg|win|macos)[a-z0-9:/._?=-]*' page.html | sort -u | head -60
+          for js in $(grep -oE '/_astro/[^"]*\.js' page.html | sort -u); do echo "== $js"; curl -fsSL "https://www.jamovi.org$js" | grep -oE '[^"'"'"'` ]*(\.exe|\.dmg|downloads/|win-x64|macos)[^"'"'"'` ]*' | sort -u | head -20; done
+          curl -fsSL https://www.jamovi.org/releases.html -o rel.html; grep -oiE '[^"'"'"' ]*\.(exe|dmg|zip)' rel.html | sort -u | head; grep -oE '2\.[0-9]+\.[0-9]+(\.[0-9]+)?' rel.html | sort -uV | tail -5
+          python3 -c "import re; t=open('page.html').read(); i=t.find('Windows'); print(re.sub(r'\s+',' ',t[max(0,i-1500):i+2500]))"
