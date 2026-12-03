@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -fsSL https://www.jamovi.org/download.html -o page.html
-          python3 -c "import re; t=open('page.html').read(); t=re.sub(r'<style.*?</style>','',t,flags=re.S); t=re.sub(r'class=\"[^\"]*\"','',t); [print('>>>', re.sub(r'\s+',' ',t[max(0,m.start()-300):m.start()+600])) for m in re.finditer(r'Windows|desktop|Desktop|version', t)]" | head -c 12000
-          curl -fsSL https://www.jamovi.org/releases.html | python3 -c "import re,sys; t=sys.stdin.read(); t=re.sub(r'<[^>]+>',' ',t); print(re.sub(r'\s+',' ',t)[:2500])"
+          curl -sSL -D - https://www.jamovi.org/download.html -o page.html | grep -i '^HTTP\|^location'
+          grep -c "" page.html; grep -o 'download[^<]\{0,200\}' page.html | head -20
+          curl -fsSL https://www.jamovi.org/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js -o cr.js
+          python3 -c "import re; t=open('cr.js').read(); [print('>>>', t[max(0,m.start()-500):m.start()+300]) for m in re.finditer(r'\.exe|\.dmg|downloads', t)]" | head -c 8000
+          for js in $(grep -oE '/_astro/[^"]*\.js' page.html | sort -u); do echo "== $js"; done
