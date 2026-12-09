@@ -44,9 +44,9 @@ const ace = require('brace');
 require('brace/mode/text');
 
 // The example shows the forms of name that are accepted (colon, period, parenthesis); the words
-// that explain them are in the instructions of the analysis, which are translated.
+// that explain them are in the module's help (docs/ayuda), not in the editor.
 // ES: El ejemplo muestra las formas de nombre que se aceptan (dos puntos, punto, paréntesis); las
-// palabras que las explican están en las instrucciones del análisis, que sí se traducen.
+// palabras que las explican están en la ayuda del módulo (docs/ayuda), no en el editor.
 const PLACEHOLDER =
     'Ho1: If I should find myself in a jam, I could think of many ways to get out of it.\n' +
     'Ho2. Right now, I see myself as being pretty successful.\n' +

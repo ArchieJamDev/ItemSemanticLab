@@ -70,7 +70,7 @@ run_analysis <- function(second) {
         cutoffType = "cosine", cutoffValue = 0.88,
         showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
         showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both", showSfa = TRUE,
-        secondOrder = second, showGuides = TRUE, showChoicesGuide = TRUE, residualCut = 0.05)
+        secondOrder = second, residualCut = 0.05)
     analysis <- ns$semsimClass$new(options = options, data = responses)
     analysis$run()
     analysis
@@ -99,7 +99,7 @@ check("the reproducibility code is valid R", {
 check("the differential item functioning has 12 rows", nrow(as.data.frame(res$dif)) == 12 &&
           !anyNA(as.data.frame(res$dif)$chi2))
 check("one network for each factor", length(res$semNetworkFactors$items) == 4)
-check("the key findings were written", nchar(res$keySummary$content) > 200)
+check("the item summary has 12 rows", nrow(as.data.frame(res$summary)) == 12)
 
 private <- an$.__enclos_env__$private
 draw <- function(label, fun, image) {
@@ -140,14 +140,30 @@ check("results come back from memory without pressing the button",
 # A model file of the user: the same file as the catalog model must give the same matrix.
 # ES: Un archivo de modelo del usuario: el mismo archivo que un modelo del catálogo debe dar la misma matriz.
 own_path <- file.path(folder, ns$.is_model("e5small")$file)
-own <- ns$semsimClass$new(options = ns$semsimOptions$new(
-    factors = factors, itemsText = texts, model = "custom", customPath = own_path,
-    customPrefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE), data = responses)
+# The file is given as jamovi gives a File option: its copy in the session and the name the user
+# chose. A jmvcore without OptionFile (before 28.4, as on CRAN) gets the value set by hand.
+# ES: El archivo se da como jamovi da una opción File: su copia en la sesión y el nombre que eligió
+# el usuario. Un jmvcore sin OptionFile (anterior a 28.4, como en CRAN) recibe el valor a mano.
+own_file <- list(path = own_path, filename = "my-e5-copy.gguf")
+own_options <- if (exists("OptionFile", envir = asNamespace("jmvcore"), inherits = FALSE)) {
+    ns$semsimOptions$new(factors = factors, itemsText = texts, model = "custom", customFile = own_file,
+                         prefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE)
+} else {
+    o <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "custom",
+                              prefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE)
+    o$.__enclos_env__$private$..customFile <- list(value = own_file)
+    o
+}
+own <- ns$semsimClass$new(options = own_options, data = responses)
 own$run()
 S_own <- as.matrix(as.data.frame(own$results$sim)[, -1])
 S_cat <- as.matrix(as.data.frame(an$results$sim)[, -1])
 check("a model file of the user gives the same matrix as the catalog model",
       isTRUE(all.equal(unname(S_own), unname(S_cat), tolerance = 1e-6)))
+check("the own model is named by its filename, not by the session path",
+      as.data.frame(own$results$status)$model == "my-e5-copy.gguf" &&
+          grepl("path/to/my-e5-copy.gguf", own$results$reproducibilityCode$content, fixed = TRUE) &&
+          grepl("384 dimensions", own$results$reproducibility$content, fixed = TRUE))
 check("the technical information holds the SHA-256 of the file",
       grepl(substr(ns$.is_sha256(own_path), 1, 16), paste(as.character(own$results$info$content), collapse = " "), fixed = TRUE))
 
