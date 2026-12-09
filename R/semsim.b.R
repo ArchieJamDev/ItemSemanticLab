@@ -53,6 +53,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     ),
     private = list(
         .log = character(),
+        # The dimension of the embeddings behind each matrix, by the key of the matrix; it is
+        # saved next to the matrices in the state of the heat map.
+        # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
+        # guarda junto a las matrices en el estado del mapa de calor.
+        .dims = list(),
 
         # Record a line of technical information.
         # ES: Registrar una línea de información técnica.
@@ -204,6 +209,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             lang <- .is_lang(self$options)
             . <- lang$tr
             private$.log <- character()
+            private$.dims <- list()
             t0 <- proc.time()[["elapsed"]]
 
             # Every run rebuilds its tables from scratch: rows that jamovi restored from
@@ -427,7 +433,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             mats <- stats::setNames(list(S), .is_sim_key(texts, model, prefix))
             if (!is.null(S2))
                 mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2
-            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats))
+            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats,
+                                               dims = private$.dims[intersect(names(mats), names(private$.dims))]))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
             self$results$semNetwork$setState(list(
@@ -472,6 +479,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             key <- .is_sim_key(texts, model, prefix)
             cached <- private$.savedMatrices()[[key]]
             if (!is.null(cached)) {
+                dim <- private$.savedDims()[[key]]
+                if (!is.null(dim))
+                    private$.dims[[key]] <- dim
                 private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
                 return(cached)
             }
@@ -484,13 +494,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               })
                 if (!all(is.finite(e$E)) || ncol(e$E) < 2 || all(apply(e$E, 2, stats::sd) < 1e-12))
                     jmvcore::reject(.("The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings."), code = "custom_model")
-                .is_state$custom_dim <- ncol(e$E)
                 e
             } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
             private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
                                   if (emb$loaded) .("new load") else .("context reused")))
             private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
                                   nrow(emb$E), ncol(emb$E), emb$seconds_embed))
+            private$.dims[[key]] <- ncol(emb$E)
             .is_cosine(emb$E)
         },
 
@@ -505,6 +515,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.list(saved)) saved else list()
         },
 
+        # The dimensions saved next to the matrices (by the same key).
+        # ES: Las dimensiones guardadas junto a las matrices (con la misma clave).
+        .savedDims = function() {
+            saved <- tryCatch(self$results$heatmap$state$dims, error = function(e) NULL)
+            if (is.list(saved)) saved else list()
+        },
+
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL) {
@@ -516,17 +533,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (!is.null(m) && isTRUE(m$custom) && file.exists(m$path)) {
                     if (is.null(.is_state$sha[[m$sha256]]))
                         .is_state$sha[[m$sha256]] <- .is_sha256(m$path)
-                    private$.note(sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$path,
+                    private$.note(sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$file,
                                           .is_fmt_size(file.size(m$path)), .is_state$sha[[m$sha256]]))
                 }
-            models <- list(list(path = ensured$path, prefix = prefix))
+            # A model file of the user is written as "path/to/<its name>": the copy that jamovi
+            # keeps in the session is not a file the user can find, and it is gone afterwards.
+            # ES: Un archivo de modelo del usuario se escribe como "path/to/<su nombre>": la copia
+            # que jamovi guarda en la sesión no es un archivo que el usuario pueda encontrar.
+            code_path <- function(m, e) if (isTRUE(m$custom)) paste0("path/to/", m$file) else e$path
+            models <- list(list(path = code_path(model, ensured), prefix = prefix, custom = isTRUE(model$custom)))
             if (!is.null(model2) && !is.null(ensured2))
-                models[[2]] <- list(path = ensured2$path, prefix = model2$prefix)
+                models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
+                                    custom = isTRUE(model2$custom))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
             seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
-                n = length(labels), model = model$name, dim = if (is.na(model$dim)) (if (is.null(.is_state$custom_dim)) NA_integer_ else .is_state$custom_dim) else model$dim, edgemodelr = version("edgemodelr"),
+                n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
+                      else { d <- private$.dims[[.is_sim_key(texts, model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
                 seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))

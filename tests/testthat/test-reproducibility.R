@@ -49,6 +49,16 @@ test_that("the equivalent R code is valid R and names what the run did", {
     expect_match(joined, "\\\"confident\\\"", fixed = TRUE)
 })
 
+test_that("the equivalent R code names the user's model by its filename, as a placeholder", {
+    code <- ItemSemanticLab:::.is_repro_code(c("a", "b"), c("x", "y"), rep(NA_character_, 2),
+                                              list(list(path = "path/to/my-model.gguf", prefix = "", custom = TRUE)),
+                                              cutoff = NA_real_, seed = 1L, opt = list(itemScale = "ordinal", residualCut = 0.1))
+    joined <- paste(code, collapse = "\n")
+    expect_match(joined, "similarity(\"path/to/my-model.gguf\"", fixed = TRUE)
+    expect_match(joined, "# Replace path/to/", fixed = TRUE)
+    expect_silent(parse(text = joined))
+})
+
 test_that("the equivalent R code leaves out what the run did not do", {
     code <- ItemSemanticLab:::.is_repro_code(c("a", "b", "c"), c("x", "y", "z"), rep(NA_character_, 3),
                                               list(list(path = "m.gguf", prefix = "")), cutoff = NA_real_,
