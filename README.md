@@ -82,7 +82,9 @@ on your computer. **Nothing is downloaded:** the module includes the GGUF model
 multilingual-e5-small (126 MB, MIT licence; stored in `inst/models` in three pieces that the
 module joins and checks with their SHA-256 before the first use; see
 [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
-API key. Calculation time depends on the model and your computer.
+API key. Calculation time depends on the model and your computer. It was chosen mainly for its
+size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
+Spanish).
 
 | Model | Size | Licence |
 |---|---|---|

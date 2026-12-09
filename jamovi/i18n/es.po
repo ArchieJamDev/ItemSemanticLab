@@ -467,6 +467,12 @@ msgstr "Similitud más alta"
 msgid "In use"
 msgstr "En uso"
 
+#: R/semsim.b.R
+msgid ""
+"Included for its small size among multilingual models; a larger model can be "
+"used as your own model file."
+msgstr "Incluido por ser pequeño entre los modelos multilingües; un modelo más grande se puede usar como archivo de modelo propio."
+
 #: semsim/results/modelsInfo.title
 msgid "Included model"
 msgstr "Modelo incluido"
@@ -569,7 +575,14 @@ msgid ""
 "to the scale's psychometrics: residual correlations of a factor model, "
 "differential item functioning and an optional semantic factor analysis. Full "
 "manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab"
-msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small) o con un archivo de modelo propio, ejecutados localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+msgstr ""
+"ItemSemanticLab calcula la similitud semántica de los ítems de una escala "
+"con un modelo de incrustación incluido en el módulo (multilingual-e5-small) "
+"o con un archivo de modelo propio, ejecutados localmente sin descargar nada, "
+"y la relaciona con la psicometría de la escala: correlaciones residuales de "
+"un modelo factorial, funcionamiento diferencial de los ítems y un análisis "
+"factorial semántico opcional. Manual completo y ejemplos: "
+"https://imetric.es/index.php/en/itemsemanticlab"
 
 #: semsim/results/sfaFit.columns.title
 msgid "KMO"
@@ -1334,7 +1347,9 @@ msgstr ""
 
 #: R/texts.R
 msgid "The model could not be unpacked into the folder shown (is the disk full?)."
-msgstr "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el disco?)."
+msgstr ""
+"No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el "
+"disco?)."
 
 #: R/texts.R
 msgid "The model file could not be found."
@@ -1342,7 +1357,9 @@ msgstr "No se encontró el archivo del modelo."
 
 #: R/shared-helpers.R
 msgid "The model file in the folder did not match its SHA-256 and was joined again."
-msgstr "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió a unir."
+msgstr ""
+"El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió "
+"a unir."
 
 #: R/texts.R
 msgid ""
@@ -1355,12 +1372,6 @@ msgstr ""
 #: R/texts.R
 msgid "The model file is not part of this installation of the module."
 msgstr "El archivo del modelo no forma parte de esta instalación del módulo."
-
-#: R/semsim.b.R
-msgid ""
-"The model is multilingual, so items in two languages can be compared with "
-"each other."
-msgstr "El modelo es multilingüe, así que se pueden comparar ítems escritos en dos idiomas."
 
 #: R/semsim.b.R
 msgid "The model is ready. Press \"Activate calculations\" to calculate."
@@ -1411,7 +1422,9 @@ msgstr "Los resultados aún no están calculados."
 msgid ""
 "The results are not comparable with those of another model: compare them "
 "with the included model before drawing conclusions."
-msgstr "Los resultados no son comparables con los de otro modelo: compáralos con el modelo incluido antes de sacar conclusiones."
+msgstr ""
+"Los resultados no son comparables con los de otro modelo: compáralos con el "
+"modelo incluido antes de sacar conclusiones."
 
 #: R/semsim.b.R
 msgid ""
