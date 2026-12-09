@@ -88,7 +88,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
                     license = models$license[i]))
             }
-            tbl$setNote("multi", .("The model is multilingual, so items in two languages can be compared with each other."), init = FALSE)
+            tbl$setNote("multi", .("Included for its small size among multilingual models; a larger model can be used as your own model file."), init = FALSE)
         },
 
         .setStatus = function(model, text, path, folder, key = 1) {

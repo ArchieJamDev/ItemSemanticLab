@@ -11,6 +11,10 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
   analysis no longer fetches anything, so it can also run where there is no network.
 * The options "Allow downloading the model" and "Download the model again", and the download
   code, are removed.
+* **Why this model:** mainly its size, the smallest of the four (with MiniLM); over MiniLM it
+  covers about 100 languages instead of about 50 and texts of 512 tokens instead of 128, it is
+  MIT licensed, and it was already the default, so earlier results stay comparable. See
+  `docs/MODEL.md`.
 * MiniLM-L12, LaBSE and bge-m3 are no longer in the list of models. Any of them can still be
   used as your own model file (their GGUF files stay in the release ItemSemanticLab-models v1.0.0).
 
