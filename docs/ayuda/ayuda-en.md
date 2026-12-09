@@ -2,6 +2,8 @@
 
 Until version 1.0.4 these texts were part of the results of the Semantic Similarity analysis. jamovi asked to take help, guides and interpretation out of the results (review of 1.0.4, December 2026), so they are kept here, word for word, for jamovi's help panel and for the manual. Text between %s, %d or %.2f marks is a template that the module filled with the results.
 
+> The help for jamovi's help panel is now `jamovi/docs/semsim.md` (with `jamovi/docs/index.md`), in the format of jamovi's own analyses. This file keeps the texts as they were in the results until 1.0.4.
+
 ## Before you start
 
 **What this module does.** ItemSemanticLab shows how much the items of a scale resemble each other in meaning, from their wording alone, and puts that next to the psychometrics of the scale. Items that say almost the same thing can share variance that the factor model does not explain (local dependence) or ask the same question twice.

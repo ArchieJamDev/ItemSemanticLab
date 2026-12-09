@@ -2,6 +2,8 @@
 
 Hasta la versión 1.0.4 estos textos formaban parte de los resultados del análisis de Similitud semántica. jamovi pidió sacar la ayuda, las guías y la interpretación de los resultados (revisión de la 1.0.4, diciembre de 2026), así que se conservan aquí, palabra por palabra, para el panel de ayuda de jamovi y para el manual. El texto con marcas %s, %d o %.2f es una plantilla que el módulo llenaba con los resultados.
 
+> La ayuda para el panel de ayuda de jamovi está ahora en `jamovi/docs/semsim.md` (con `jamovi/docs/index.md`), con el formato de los análisis propios de jamovi. Este archivo conserva los textos tal como estaban en los resultados hasta la 1.0.4.
+
 ## Antes de empezar
 
 **Qué hace este módulo.** ItemSemanticLab muestra cuánto se parecen entre sí en significado los ítems de una escala, solo por su redacción, y lo pone junto a la psicometría de la escala. Los ítems que dicen casi lo mismo pueden compartir una varianza que el modelo factorial no explica (dependencia local) o preguntar dos veces lo mismo.
