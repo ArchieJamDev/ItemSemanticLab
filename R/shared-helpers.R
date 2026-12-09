@@ -492,6 +492,7 @@
         return(list(code = code, path = model$path))
     }
 
+    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     path <- file.path(folder, model$file)
     if (file.exists(path)) {
         if (isTRUE(.is_state$verified[[path]]))

@@ -71,6 +71,12 @@ test_that("the included model is joined from its pieces, verified and then reuse
     expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "cached")
 })
 
+test_that("the included model is joined into a folder that does not exist yet", {
+    folder <- file.path(withr::local_tempdir(), "new", "folder")
+    res <- ItemSemanticLab:::.is_ensure_model(ItemSemanticLab:::.is_model("e5small"), folder)
+    expect_equal(res$code, "assembled")
+})
+
 test_that("a damaged or missing included model is reported and never used", {
     folder <- withr::local_tempdir()
     pieces <- withr::local_tempdir()
