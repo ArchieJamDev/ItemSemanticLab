@@ -1438,17 +1438,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     width=560,
                     height=460,
                     renderFun=".semnetwork")))
-            self$add(jmvcore::Html$new(
+            # Text results need jmvcore 28.12; an older jmvcore, as in a plain R session,
+            # gets an Html result with the same content instead.
+            # ES: Los resultados Text necesitan jmvcore 28.12; con uno anterior, como en una
+            # sesión de R sin jamovi, se usa un resultado Html con el mismo contenido.
+            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",
                 visible="(showRepro)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="reproducibilityCode",
                 title="Equivalent R code",
                 visible="(showRepro)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="info",
                 title="Technical information"))}))
@@ -1555,9 +1559,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
-#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$info} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
+#'   \code{results$info} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:

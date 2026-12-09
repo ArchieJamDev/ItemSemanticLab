@@ -76,20 +76,6 @@
     lang
 }
 
-# -----------------------------------------------------------------------------
-# .is_html_escape()
-# Escape text that goes into an HTML result.
-# ES: Escapar texto que va a un resultado HTML.
-# -----------------------------------------------------------------------------
-.is_html_escape <- function(x) {
-    x <- as.character(x)
-    x <- gsub("&", "&amp;", x, fixed = TRUE)
-    x <- gsub("<", "&lt;", x, fixed = TRUE)
-    x <- gsub(">", "&gt;", x, fixed = TRUE)
-    x <- gsub("\"", "&quot;", x, fixed = TRUE)
-    x
-}
-
 # Key of the in-memory (and saved) similarity matrix: the texts, the model and the
 # prefix that produced it.
 # ES: Clave de la matriz de similitud en memoria (y guardada): los textos, el modelo
@@ -149,26 +135,6 @@
                              linetype = "dashed", linewidth = 0.6)
     else NULL
 }
-# .is_code_html(): R code as html that keeps its lines and its indentation also in the PDF export of the
-# results, which ignores <br> and the line breaks of a preformatted block but keeps the items of a list on
-# separate lines (the technical information uses the same device): every line is an item of a list
-# without bullets and the leading spaces are non-breaking spaces. Copying it from jamovi gives the code
-# back, line by line.
-# ES: .is_code_html(): código R como html que conserva sus líneas y su sangría también en la exportación
-# a PDF de los resultados, que ignora <br> y los saltos de línea de un bloque preformateado pero mantiene
-# en líneas separadas los elementos de una lista (la información técnica usa el mismo recurso): cada línea
-# es un elemento de una lista sin viñetas y los espacios iniciales son espacios duros. Al copiarlo desde
-# jamovi se recupera el código, línea por línea.
-.is_code_html <- function(code) {
-    lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
-    lines <- vapply(lines, function(l) {
-        lead <- nchar(sub("^( *).*$", "\\1", l))
-        paste0(strrep("\u00a0", lead), .is_html_escape(substring(l, lead + 1)))
-    }, "")
-    paste0("<ul style=\"list-style: none; font-family: Consolas, 'Courier New', monospace; font-size: 85%; margin: 0; padding-left: 0;\">",
-           paste0("<li>", lines, "</li>", collapse = "\n"), "</ul>")
-}
-
 # .is_permute(): the draws of a permutation test, in the same order as replicate() would
 # give them (so the results do not change), calling `checkpoint` every `chunk` draws so that
 # jamovi can stop an out-of-date run. .is_keep_restart(): jamovi's checkpoint stops a run with
@@ -254,43 +220,27 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_html_block() / .is_html_list()
+# .is_md_escape() / .is_md_strong()
 #
-# HTML assembly for the blocks of the reproducibility record: a heading inside the block (jamovi does
-# not print the title of an Html result, and without a heading the reader cannot
-# tell one block from another), justified paragraphs with a maximum width, and
-# real <ul> lists instead of hyphen-prefixed prose. Text that goes into a native
-# Table cell is never escaped: Table cells are plain text.
-#
-# ES: Ensamblado HTML de los bloques del registro de reproducibilidad: un encabezado dentro del bloque
-# (jamovi no muestra el título de un resultado Html y, sin encabezado, el lector
-# no distingue un bloque de otro), párrafos justificados con ancho
-# máximo y listas <ul> reales. El texto de una celda de Table nativa nunca se
-# escapa: las celdas de Table son texto plano.
+# Text for jamovi's Text results (markdown, jamovi 28.12): the characters that
+# markdown would read as formatting are escaped, and a paragraph that starts like
+# a list, heading or quote stays plain text. Text that goes into a native Table
+# cell is never escaped: Table cells are plain text.
+# ES: Texto para los resultados Text de jamovi (markdown, jamovi 28.12): se escapan
+# los caracteres que markdown leería como formato, y un párrafo que empieza como
+# lista, encabezado o cita sigue siendo texto. El texto de una celda de Table
+# nunca se escapa.
 # -----------------------------------------------------------------------------
-.is_html_block <- function(title = NULL, text, raw = FALSE) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    body <- if (isTRUE(raw)) paste(text, collapse = "\n")
-            else paste0("<p style=\"", p_style, "\">", .is_html_escape(text), "</p>", collapse = "\n")
-    if (!nzchar(body))
-        return("")
-    h_style <- "margin: 0.55em 0 0.50em 0; line-height: 1.25;"
-    div_style <- "max-width: 7.25in; width: 100%; box-sizing: border-box; text-align: justify;"
-    if (!is.null(title) && nzchar(title))
-        body <- paste0("<h3 style=\"", h_style, "\">", .is_html_escape(title), "</h3>\n", body)
-    paste0("<div style=\"", div_style, "\">\n", body, "\n</div>")
+.is_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-.is_html_list <- function(items) {
-    items <- items[nzchar(items)]
-    if (length(items) == 0)
-        return("")
-    li_style <- "margin: 0 0 0.30em 0; line-height: 1.40; text-align: justify;"
-    list_style <- "margin: 0.15em 0 0.65em 0; padding-left: 1.35em;"
-    paste0("<ul style=\"", list_style, "\">\n",
-           paste0("<li style=\"", li_style, "\">", .is_html_escape(items), "</li>", collapse = "\n"),
-           "\n</ul>")
-}
+.is_md_strong <- function(x) paste0("**", .is_md_escape(x), "**")
 
 # -----------------------------------------------------------------------------
 # .is_models_table() / .is_model()

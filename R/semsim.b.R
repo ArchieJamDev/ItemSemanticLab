@@ -64,17 +64,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Registrar una línea de información técnica.
         .note = function(...) {
             private$.log <- c(private$.log, paste0(...))
-            # One line per entry with explicit <br>: the PDF export of the results
-            # ignores the CSS that keeps line breaks.
-            # ES: Una línea por entrada con <br> explícito: la exportación a PDF de los
-            # resultados ignora el CSS que conserva los saltos de línea.
-            # A real list: the PDF export ignores both <br> and CSS line breaks, but it
-            # keeps the items of a list on separate lines.
-            # ES: Una lista real: la exportación a PDF ignora <br> y los saltos por CSS,
-            # pero mantiene en líneas separadas los elementos de una lista.
-            self$results$info$setContent(paste0(
-                "<ul style=\"font-family: monospace; font-size: 85%; margin: 0; padding-left: 1.2em;\">",
-                paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
+            # A Preformatted result: one line per entry, as jamovi shows any log.
+            # ES: Un resultado Preformatted: una línea por entrada, como jamovi muestra un registro.
+            self$results$info$setContent(paste(private$.log, collapse = "\n"))
         },
 
         # The table of the models included in the module (one row each); it marks the main
@@ -554,8 +546,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
                 dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
-            self$results$reproducibility$setContent(paste0(.is_repro_block(lang, seeds), .is_method_block(lang, method)))
-            self$results$reproducibilityCode$setContent(.is_code_html(code))
+            self$results$reproducibility$setContent(paste(.is_repro_text(lang, seeds), .is_method_md(lang, method), sep = "\n\n"))
+            self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
         },
 
         # Agreement between the two models: a short table and one row per item.

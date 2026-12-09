@@ -262,17 +262,13 @@ test_that("the lines of the editor are linked by name with a colon, a period, a 
     expect_equal(p$text, c("First", "Second", "plain text"))
 })
 
-test_that("R code as html keeps its lines and its indentation, and gives the code back", {
+test_that("text for jamovi's Text results escapes what markdown would read as formatting", {
     ns <- asNamespace("ItemSemanticLab")
-    code <- c("f <- function(x) {", "    if (x < 1 && x > 0) \"a & b\"", "}")
-    h <- ns$.is_code_html(code)
-    expect_equal(lengths(regmatches(h, gregexpr("<li>", h, fixed = TRUE))), 3)
-    expect_true(grepl(paste0(strrep("\u00a0", 4), "if"), h, fixed = TRUE))
-    expect_false(grepl("&nbsp;", h, fixed = TRUE))
-    back <- sub("</li></ul>$", "", sub("^<ul[^>]*><li>", "", h))
-    back <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
-    back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
-    expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
+    expect_equal(ns$.is_md_escape("a_b *c* [d] <e>"), "a\\_b \\*c\\* \\[d\\] &lt;e>")
+    expect_equal(ns$.is_md_escape("- not a list"), "\\- not a list")
+    expect_equal(ns$.is_md_escape("1. not a list"), "1\\. not a list")
+    expect_equal(ns$.is_md_escape("line\nbreak"), "line break")
+    expect_equal(ns$.is_md_strong("Method_x"), "**Method\\_x**")
 })
 
 test_that("the user's model is the file chosen with jamovi's dialog, named by its filename", {
