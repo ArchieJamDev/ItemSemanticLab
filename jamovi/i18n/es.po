@@ -103,14 +103,6 @@ msgstr "Ítems del BFI (25 ítems)"
 msgid "BFI responses (2800 respondents)"
 msgstr "Respuestas del BFI (2800 personas)"
 
-#: semsim/options/labelColor/black.title
-msgid "Black"
-msgstr "Negro"
-
-#: semsim/options/edgeColor/blue.title
-msgid "Blue"
-msgstr "Azul"
-
 #: semsim/options/networkScope/both.title
 msgid "Both"
 msgstr "Ambas"
@@ -175,14 +167,6 @@ msgstr "Círculo"
 #: semsim/options/networkLayout/factorCircle.title
 msgid "Circle grouped by factor"
 msgstr "Círculo agrupado por factor"
-
-#: semsim/options/edgeColor/theme.title
-msgid "Color of the jamovi palette"
-msgstr "Color de la paleta de jamovi"
-
-#: semsim/options/edgeColor.title
-msgid "Color of the strongest lines"
-msgstr "Color de las líneas más fuertes"
 
 #: semsim/options/compareModel.title
 msgid "Compare with a second model"
@@ -250,15 +234,6 @@ msgstr "Umbral"
 #: semsim/options/cutoffValue.title
 msgid "Cutoff value (0 = no cutoff)"
 msgstr "Valor del umbral (0 = sin umbral)"
-
-#: semsim/options/labelColor/grey30.title
-#: semsim/options/edgeColor/dark.title
-msgid "Dark gray"
-msgstr "Gris oscuro"
-
-#: semsim/options/edgeColor/green.title
-msgid "Dark green"
-msgstr "Verde oscuro"
 
 #: semsim/options/edgeLabelDigits.title
 msgid "Decimals of the values"
@@ -575,10 +550,6 @@ msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una esc
 msgid "KMO"
 msgstr "KMO"
 
-#: semsim/options/labelColor.title
-msgid "Label color"
-msgstr "Color de las etiquetas"
-
 #: semsim/options/labelSize.title
 msgid "Label size"
 msgstr "Tamaño de las etiquetas"
@@ -606,7 +577,7 @@ msgid "Left"
 msgstr "Izquierda"
 
 #: semsim/options/showLegend.title
-#: semsim/ui[7][3][0].label
+#: semsim/ui[7][4][0].label
 msgid "Legend"
 msgstr "Leyenda"
 
@@ -756,10 +727,6 @@ msgstr "Escalamiento multidimensional (por significado)"
 #: semsim/options/compareModel/e5small.title
 msgid "multilingual-e5-small (included)"
 msgstr "multilingual-e5-small (incluido)"
-
-#: semsim/options/labelColor/navy.title
-msgid "Navy"
-msgstr "Azul marino"
 
 #: semsim/results/semNetworkFactors.title
 msgid "Network of each factor"
@@ -990,10 +957,6 @@ msgstr ""
 #: semsim/results/modelsInfo.columns.title
 msgid "Recommended length (tokens)"
 msgstr "Longitud recomendada (tokens)"
-
-#: semsim/options/edgeColor/red.title
-msgid "Red"
-msgstr "Rojo"
 
 #: semsim/options/sfaCenter.title
 msgid "Remove what all the texts share (center on the mean item)"
@@ -1658,3 +1621,27 @@ msgstr ""
 #: semsim/results/summary.columns.title
 msgid "z of the mean"
 msgstr "z de la media"
+
+#: semsim/options/highlight.title
+msgid "Highlight with a color"
+msgstr "Resaltar con un color"
+
+#: semsim/options/highlightColor.title
+msgid "Highlight color"
+msgstr "Color de resalte"
+
+#: semsim/ui[7][3][0].label
+msgid "Highlight"
+msgstr "Resalte"
+
+#: R/semsim.b.R
+msgid "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."
+msgstr "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
+
+#: R/semsim.b.R
+msgid "Highlighted: the pairs where the two models disagree most, named on the plot."
+msgstr "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
+
+#: R/semsim.b.R
+msgid "Highlighted and dashed: pairs of items from different factors."
+msgstr "Resaltadas y discontinuas: pares de ítems de factores distintos."

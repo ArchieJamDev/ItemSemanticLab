@@ -62,12 +62,6 @@
             "BFI responses (2800 respondents)": [
                 "Respuestas del BFI (2800 personas)"
             ],
-            "Black": [
-                "Negro"
-            ],
-            "Blue": [
-                "Azul"
-            ],
             "Both": [
                 "Ambas"
             ],
@@ -113,12 +107,6 @@
             "Circle grouped by factor": [
                 "Círculo agrupado por factor"
             ],
-            "Color of the jamovi palette": [
-                "Color de la paleta de jamovi"
-            ],
-            "Color of the strongest lines": [
-                "Color de las líneas más fuertes"
-            ],
             "Compare with a second model": [
                 "Comparar con un segundo modelo"
             ],
@@ -160,12 +148,6 @@
             ],
             "Cutoff value (0 = no cutoff)": [
                 "Valor del umbral (0 = sin umbral)"
-            ],
-            "Dark gray": [
-                "Gris oscuro"
-            ],
-            "Dark green": [
-                "Verde oscuro"
             ],
             "Decimals of the values": [
                 "Decimales de los valores"
@@ -226,9 +208,6 @@
             ],
             "Equivalent R code": [
                 "Código R equivalente"
-            ],
-            "Equivalent R code (the calculations of this run with direct calls to edgemodelr and lavaan, with its current options):": [
-                "Código R equivalente (los cálculos de esta ejecución con llamadas directas a edgemodelr y lavaan, con sus opciones actuales):"
             ],
             "Exploratory factor analysis of the cosine matrix (minimum residual, oblimin); RMSR is the root mean square of its residuals.": [
                 "Análisis factorial exploratorio de la matriz de cosenos (residuo mínimo, oblimin); RMSR es la raíz cuadrática media de sus residuos."
@@ -359,9 +338,6 @@
             "KMO": [
                 "KMO"
             ],
-            "Label color": [
-                "Color de las etiquetas"
-            ],
             "Label size": [
                 "Tamaño de las etiquetas"
             ],
@@ -478,9 +454,6 @@
             ],
             "multilingual-e5-small (included)": [
                 "multilingual-e5-small (incluido)"
-            ],
-            "Navy": [
-                "Azul marino"
             ],
             "Network of each factor": [
                 "Red de cada factor"
@@ -634,9 +607,6 @@
             ],
             "Recommended length (tokens)": [
                 "Longitud recomendada (tokens)"
-            ],
-            "Red": [
-                "Rojo"
             ],
             "Remove what all the texts share (center on the mean item)": [
                 "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
@@ -1021,6 +991,24 @@
             ],
             "z of the mean": [
                 "z de la media"
+            ],
+            "Highlight with a color": [
+                "Resaltar con un color"
+            ],
+            "Highlight color": [
+                "Color de resalte"
+            ],
+            "Highlight": [
+                "Resalte"
+            ],
+            "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot.": [
+                "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
+            ],
+            "Highlighted: the pairs where the two models disagree most, named on the plot.": [
+                "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
+            ],
+            "Highlighted and dashed: pairs of items from different factors.": [
+                "Resaltadas y discontinuas: pares de ítems de factores distintos."
             ]
         }
     }
