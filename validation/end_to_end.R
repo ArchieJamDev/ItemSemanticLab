@@ -179,8 +179,8 @@ check("the own model is named by its filename, not by the session path",
       as.data.frame(own$results$status)$model == "my-e5-copy.gguf" &&
           grepl("path/to/my-e5-copy.gguf", own$results$reproducibilityCode$content, fixed = TRUE) &&
           grepl("384 dimensions", own$results$reproducibility$content, fixed = TRUE))
-check("the technical information holds the SHA-256 of the file",
-      grepl(substr(ns$.is_sha256(own_path), 1, 16), paste(as.character(own$results$info$content), collapse = " "), fixed = TRUE))
+check("the reproducibility record holds the SHA-256 of the file",
+      grepl(substr(ns$.is_sha256(own_path), 1, 16), own$results$reproducibility$content, fixed = TRUE))
 
 if (length(failures) > 0) {
     cat("\nFailed checks:\n"); cat(paste0(" - ", failures), sep = "\n")

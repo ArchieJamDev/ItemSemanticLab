@@ -180,10 +180,6 @@ msgstr "Componente"
 msgid "Congruence between your factors and the semantic factors"
 msgstr "Congruencia entre tus factores y los factores semánticos"
 
-#: R/semsim.b.R
-msgid "context reused"
-msgstr "contexto reutilizado"
-
 #: semsim/options/itemScale/continuous.title
 msgid "Continuous (MLR)"
 msgstr "Continua (MLR)"
@@ -318,14 +314,6 @@ msgstr "Valor propio"
 #: semsim/results/sfaEigen.title
 msgid "Eigenvalues of the similarity matrix"
 msgstr "Valores propios de la matriz de similitud"
-
-#: R/semsim.b.R
-msgid "Embeddings reused from this session (%s)."
-msgstr "Incrustaciones reutilizadas de esta sesión (%s)."
-
-#: R/semsim.b.R
-msgid "Embeddings: %d items x %d dimensions in %.2f s"
-msgstr "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
 
 #: semsim/results/reproducibilityCode.title
 msgid "Equivalent R code"
@@ -716,17 +704,9 @@ msgstr "MLR, ítems continuos"
 msgid "Model"
 msgstr "Modelo"
 
-#: R/semsim.b.R
-msgid "Model folder:"
-msgstr "Carpeta del modelo:"
-
 #: R/shared-helpers.R
 msgid "Model joined from its %d pieces and verified (SHA-256) in %.1f s."
 msgstr "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
-
-#: R/semsim.b.R
-msgid "Model loading: %.2f s (%s)"
-msgstr "Carga del modelo: %.2f s (%s)"
 
 #: semsim/results/status.title
 msgid "Model status"
@@ -785,10 +765,6 @@ msgstr "Red de los ítems"
 #: semsim/options/networkScope.title
 msgid "Network to draw"
 msgstr "Red que se dibuja"
-
-#: R/semsim.b.R
-msgid "new load"
-msgstr "carga nueva"
 
 #: R/semsim.b.R
 msgid "No"
@@ -899,10 +875,6 @@ msgstr "Categorías ordenadas (WLSMV)"
 msgid "Own model file: %s (%s); SHA-256: %s"
 msgstr "Archivo del modelo propio: %s (%s); SHA-256: %s"
 
-#: R/semsim.b.R
-msgid "Own model: the file was not verified by the module."
-msgstr "Modelo propio: el módulo no verificó el archivo."
-
 #: semsim/results/dif.columns.title
 msgid "p (Holm)"
 msgstr "p (Holm)"
@@ -968,10 +940,6 @@ msgstr "Tamaño de los puntos (diagramas de dispersión)"
 #: semsim/ui[5].label
 msgid "Psychometric Link"
 msgstr "Vínculo Psicométrico"
-
-#: R/semsim.b.R
-msgid "R:"
-msgstr "R:"
 
 #: R/texts.R
 msgid "Ready"
@@ -1211,10 +1179,6 @@ msgstr "SRMR"
 msgid "Status"
 msgstr "Estado"
 
-#: semsim/results/info.title
-msgid "Technical information"
-msgstr "Información técnica"
-
 #: semsim/results/link.columns.title
 msgid "Text"
 msgstr "Texto"
@@ -1358,10 +1322,6 @@ msgstr ""
 #: R/texts.R
 msgid "The model file is not part of this installation of the module."
 msgstr "El archivo del modelo no forma parte de esta instalación del módulo."
-
-#: R/semsim.b.R
-msgid "The model is ready. Press \"Activate calculations\" to calculate."
-msgstr "El modelo está listo. Pulsa «Activar cálculos» para calcular."
 
 #: R/semsim.b.R
 msgid ""
@@ -1526,10 +1486,6 @@ msgstr "Arriba"
 #: semsim/options/cutoffType/top.title
 msgid "Top percent of the pairs"
 msgstr "Porcentaje superior de los pares"
-
-#: R/semsim.b.R
-msgid "Total time: %.2f s"
-msgstr "Tiempo total: %.2f s"
 
 #: semsim/options/showTrend.title
 msgid "Trend line (scatter plots)"

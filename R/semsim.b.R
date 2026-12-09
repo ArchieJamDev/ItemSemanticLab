@@ -62,7 +62,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         }
     ),
     private = list(
-        .log = character(),
+        .noteN = 0L,
         # The dimension of the embeddings behind each matrix, by the key of the matrix; it is
         # saved next to the matrices in the state of the heat map.
         # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
@@ -72,13 +72,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
         .migrated = list(),
 
-        # Record a line of technical information.
-        # ES: Registrar una línea de información técnica.
-        .note = function(...) {
-            private$.log <- c(private$.log, paste0(...))
-            # A Preformatted result: one line per entry, as jamovi shows any log.
-            # ES: Un resultado Preformatted: una línea por entrada, como jamovi muestra un registro.
-            self$results$info$setContent(paste(private$.log, collapse = "\n"))
+        # A message of the run that the user should see (joining the model, a comparison
+        # model equal to the main one, repeated identifiers): a note of the status table.
+        # Versions and times are not shown: the versions are in the reproducibility record.
+        # ES: Un mensaje de la ejecución que el usuario debe ver: una nota de la tabla de
+        # estado. Las versiones y los tiempos no se muestran: las versiones están en el
+        # registro de reproducibilidad.
+        .note = function(text) {
+            private$.noteN <- private$.noteN + 1L
+            self$results$status$setNote(paste0("run", private$.noteN), text, init = FALSE)
         },
 
         # The table of the models included in the module (one row each); it marks the main
@@ -214,9 +216,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             lang <- .is_lang(self$options)
             . <- lang$tr
-            private$.log <- character()
+            private$.noteN <- 0L
             private$.dims <- list()
-            t0 <- proc.time()[["elapsed"]]
 
             # Every run rebuilds its tables from scratch: rows that jamovi restored from
             # an earlier run (options that do not clear a table) must not be added twice.
@@ -240,9 +241,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.describeModels(model, lang)
 
             folder <- .is_model_folder()
-            private$.note(.("R:"), " ", R.version.string)
-            private$.note("edgemodelr: ", as.character(utils::packageVersion("edgemodelr")))
-            private$.note(.("Model folder:"), " ", folder)
 
             # 0. Link between the variables of the "Items" box and the texts of the
             #    editor. It is shown even before the model is ready.
@@ -325,7 +323,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showRepro))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
 
-            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
 
         # The table of the included model (it only depends on the options).
@@ -405,7 +402,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ready <- all(vapply(keys, function(k) !is.null(saved[[k]]), logical(1)))
             }
             if (!ready) {
-                private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
                 # The state of the results, as a jamovi notice (it follows the theme).
                 # ES: El estado de los resultados, como aviso de jamovi (sigue el tema).
                 if (!nzchar(problem) && nrow(linked$items) >= 2)
@@ -491,11 +487,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 dim <- private$.savedDims()[[key]]
                 if (!is.null(dim))
                     private$.dims[[key]] <- dim
-                private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
                 return(cached)
             }
             emb <- if (isTRUE(model$custom)) {
-                private$.note(.("Own model: the file was not verified by the module."))
                 e <- tryCatch(.is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint()),
                               error = function(e) {
                                   .is_keep_restart(e)
@@ -505,10 +499,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     jmvcore::reject(.("The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings."), code = "custom_model")
                 e
             } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
-            private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
-                                  if (emb$loaded) .("new load") else .("context reused")))
-            private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
-                                  nrow(emb$E), ncol(emb$E), emb$seconds_embed))
             private$.dims[[key]] <- ncol(emb$E)
             .is_cosine(emb$E)
         },
@@ -538,11 +528,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             opt <- self$options
             # A model file of the user: its SHA-256 goes in the record (computed once per file).
             # ES: Un archivo de modelo del usuario: su SHA-256 va en el registro (se calcula una vez).
+            own <- character(0)
             for (m in list(model, model2))
                 if (!is.null(m) && isTRUE(m$custom) && file.exists(m$path)) {
                     if (is.null(.is_state$sha[[m$sha256]]))
                         .is_state$sha[[m$sha256]] <- .is_sha256(m$path)
-                    private$.note(sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$file,
+                    own <- c(own, sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$file,
                                           .is_fmt_size(file.size(m$path)), .is_state$sha[[m$sha256]]))
                 }
             # A model file of the user is written as "path/to/<its name>": the copy that jamovi
@@ -555,7 +546,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
                                     custom = isTRUE(model2$custom))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
-            seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
+            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own)
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim

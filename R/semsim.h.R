@@ -552,8 +552,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         semNetwork = function() private$.items[["semNetwork"]],
         semNetworkFactors = function() private$.items[["semNetworkFactors"]],
         reproducibility = function() private$.items[["reproducibility"]],
-        reproducibilityCode = function() private$.items[["reproducibilityCode"]],
-        info = function() private$.items[["info"]]),
+        reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -1451,11 +1450,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="reproducibilityCode",
                 title="Equivalent R code",
-                visible="(showRepro)"))
-            self$add(jmvcore::Preformatted$new(
-                options=options,
-                name="info",
-                title="Technical information"))}))
+                visible="(showRepro)"))}))
 
 semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "semsimBase",
@@ -1561,7 +1556,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
-#'   \code{results$info} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:

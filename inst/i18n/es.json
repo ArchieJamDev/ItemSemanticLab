@@ -116,9 +116,6 @@
             "Congruence between your factors and the semantic factors": [
                 "Congruencia entre tus factores y los factores semánticos"
             ],
-            "context reused": [
-                "contexto reutilizado"
-            ],
             "Continuous (MLR)": [
                 "Continua (MLR)"
             ],
@@ -199,12 +196,6 @@
             ],
             "Eigenvalues of the similarity matrix": [
                 "Valores propios de la matriz de similitud"
-            ],
-            "Embeddings reused from this session (%s).": [
-                "Incrustaciones reutilizadas de esta sesión (%s)."
-            ],
-            "Embeddings: %d items x %d dimensions in %.2f s": [
-                "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
             ],
             "Equivalent R code": [
                 "Código R equivalente"
@@ -440,14 +431,8 @@
             "Model": [
                 "Modelo"
             ],
-            "Model folder:": [
-                "Carpeta del modelo:"
-            ],
             "Model joined from its %d pieces and verified (SHA-256) in %.1f s.": [
                 "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
-            ],
-            "Model loading: %.2f s (%s)": [
-                "Carga del modelo: %.2f s (%s)"
             ],
             "Model status": [
                 "Estado del modelo"
@@ -490,9 +475,6 @@
             ],
             "Network to draw": [
                 "Red que se dibuja"
-            ],
-            "new load": [
-                "carga nueva"
             ],
             "No": [
                 "No"
@@ -563,9 +545,6 @@
             "Own model file: %s (%s); SHA-256: %s": [
                 "Archivo del modelo propio: %s (%s); SHA-256: %s"
             ],
-            "Own model: the file was not verified by the module.": [
-                "Modelo propio: el módulo no verificó el archivo."
-            ],
             "p (Holm)": [
                 "p (Holm)"
             ],
@@ -613,9 +592,6 @@
             ],
             "Psychometric Link": [
                 "Vínculo Psicométrico"
-            ],
-            "R:": [
-                "R:"
             ],
             "Ready": [
                 "Listo"
@@ -773,9 +749,6 @@
             "Status": [
                 "Estado"
             ],
-            "Technical information": [
-                "Información técnica"
-            ],
             "Text": [
                 "Texto"
             ],
@@ -844,9 +817,6 @@
             ],
             "The model file is not part of this installation of the module.": [
                 "El archivo del modelo no forma parte de esta instalación del módulo."
-            ],
-            "The model is ready. Press \"Activate calculations\" to calculate.": [
-                "El modelo está listo. Pulsa «Activar cálculos» para calcular."
             ],
             "The number of semantic factors must be at least 1 and no more than half the number of items.": [
                 "El número de factores semánticos debe ser al menos 1 y no más de la mitad del número de ítems."
@@ -928,9 +898,6 @@
             ],
             "Top percent of the pairs": [
                 "Porcentaje superior de los pares"
-            ],
-            "Total time: %.2f s": [
-                "Tiempo total: %.2f s"
             ],
             "Trend line (scatter plots)": [
                 "Línea de tendencia (diagramas de dispersión)"

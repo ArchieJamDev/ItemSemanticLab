@@ -64,8 +64,14 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
   never the only cue (the marked points are named, the marked lines dashed), and a one-sentence
   caption says what it marks.
 * **Reproducibility in jamovi's own result types.** The record and the Method paragraph are a
-  Text result; the equivalent R code and the technical information are Preformatted. No html
-  and no inline styles are left in the results.
+  Text result; the equivalent R code is Preformatted. No html and no inline styles are left in
+  the results.
+* **No "Technical information" at the end of the report.** The versions are in the
+  reproducibility record, the model folder in the status table, and the SHA-256 of your own
+  model file now goes in the reproducibility record. The few messages that matter (joining the
+  included model, a second model equal to the main one, repeated identifiers) are notes of the
+  status table; load and run times are no longer shown. It had no option, so saved analyses
+  are not affected.
 * The module now needs jamovi 28.14 or newer (`minApp: 28.14.0`), for the Color option.
 
 ## Panel
@@ -82,7 +88,7 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
 ## Your own model in the record
 
 * The model is named by the name of the file you chose, not by jamovi's copy of it in the session,
-  in the status table, the technical information and the method paragraph. The equivalent R code
+  in the status table, the reproducibility record and the method paragraph. The equivalent R code
   writes `path/to/<file name>` with a comment to replace the folder.
 * Its saved matrices are found again when a saved file is reopened: their key is the file name,
   its size and a hash of its first and last megabyte, not the session path.

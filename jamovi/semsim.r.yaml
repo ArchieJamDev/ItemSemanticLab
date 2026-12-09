@@ -814,10 +814,10 @@ items:
           renderFun: .semnetwork
 
     # jamovi's own result types (jamovi 28.12): the record and the Method paragraph
-    # are markdown in a Text result, the code and the log are Preformatted. No html and
-    # no inline styles.
+    # are markdown in a Text result, the code is Preformatted. No html and no inline
+    # styles.
     # ES: Los tipos de resultado propios de jamovi: el registro y el párrafo de Método
-    # son markdown en un resultado Text; el código y el registro técnico, Preformatted.
+    # son markdown en un resultado Text; el código, Preformatted.
     - name: reproducibility
       title: Reproducibility
       type: Text
@@ -828,7 +828,4 @@ items:
       type: Preformatted
       visible: (showRepro)
 
-    - name: info
-      title: Technical information
-      type: Preformatted
 ...
