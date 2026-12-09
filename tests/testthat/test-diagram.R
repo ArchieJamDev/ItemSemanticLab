@@ -169,3 +169,10 @@ test_that("a theme that sets the axis elements one by one cannot bring the axes 
                  "axis.line.x.bottom", "axis.title.y.left"))
         expect_true(inherits(ggplot2::calc_element(el, th), "element_blank"), info = el)
 })
+
+test_that("a plot caption joins its sentence and the highlight sentence, and skips what is empty", {
+    cap <- ItemSemanticLab:::.is_caption("One sentence.", NULL, "", "Another one.")
+    expect_equal(cap[[1]]$caption, "One sentence. Another one.")
+    cap1 <- ItemSemanticLab:::.is_caption("Only this.", if (FALSE) "never")
+    expect_equal(cap1[[1]]$caption, "Only this.")
+})

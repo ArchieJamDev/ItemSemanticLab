@@ -971,6 +971,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             state <- image$state
             if (is.null(state))
                 return(FALSE)
+            . <- .is_lang(self$options)$tr
             ord <- if (is.null(state$order)) seq_along(state$labels) else state$order
             state$S <- state$S[ord, ord, drop = FALSE]
             state$labels <- state$labels[ord]
@@ -992,7 +993,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::labs(x = NULL, y = NULL) +
                 ggtheme +
                 ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
-                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
+                .is_caption(.("Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor."))
             print(plot)
             TRUE
         },
@@ -1155,10 +1157,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Resalte: los pares candidatos (también nombrados en el gráfico) toman el
             # color, más grandes y encima del resto.
             cand <- which(keep) %in% state$cand
-            if (!is.null(po$hl) && any(cand))
+            hl_cand <- !is.null(po$hl) && any(cand)
+            if (hl_cand)
                 g <- g + ggplot2::geom_point(data = df[cand, , drop = FALSE], shape = 21, fill = po$hl,
-                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5) +
-                    .is_hl_caption(.("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+            g <- g + .is_caption(.("Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag."),
+                                 if (hl_cand) .("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
             print(g)
             TRUE
         },
@@ -1188,10 +1192,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggtheme
             # Highlight: the pairs where the two models disagree most (also named) take the colour.
             # ES: Resalte: los pares en que los dos modelos discrepan más (también nombrados).
-            if (!is.null(po$hl) && length(state$worst) > 0)
+            hl_worst <- !is.null(po$hl) && length(state$worst) > 0
+            if (hl_worst)
                 g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
-                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5) +
-                    .is_hl_caption(.("Highlighted: the pairs where the two models disagree most, named on the plot."))
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+            g <- g + .is_caption(.("Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most."),
+                                 if (hl_worst) .("Highlighted: the pairs where the two models disagree most, named on the plot."))
             print(g)
             TRUE
         },
@@ -1283,7 +1289,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                             expand = c(0.04, 0.04)) +
                 ggplot2::labs(x = NULL, y = .("Distance (1 - cosine)")) +
                 ggtheme +
-                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
+                .is_caption(.("Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them."))
             print(plot)
             TRUE
         })

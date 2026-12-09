@@ -124,11 +124,15 @@
     if (ok) colour else "#3e6da9"
 }
 
-# A caption that says what the highlight colour marks, in the style of the other captions.
-# ES: Un pie que dice qué marca el color de resalte, con el estilo de los demás pies.
-.is_hl_caption <- function(text)
+# A one-sentence caption under a plot, plus the sentence that says what the highlight colour
+# marks when it is on; in the style of the other captions.
+# ES: Un pie de una frase bajo un gráfico, más la frase que dice qué marca el color de resalte
+# cuando está activado; con el estilo de los demás pies.
+.is_caption <- function(...) {
+    text <- paste(Filter(function(x) !is.null(x) && nzchar(x), c(...)), collapse = " ")
     list(ggplot2::labs(caption = paste(strwrap(text, width = 110), collapse = "\n")),
          ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8)))
+}
 
 # Value labels and trend lines that the user can switch off: a NULL layer adds nothing.
 # ES: Etiquetas de valores y líneas de tendencia que el usuario puede apagar: una capa
