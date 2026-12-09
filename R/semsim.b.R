@@ -27,14 +27,15 @@
 # ES: Análisis de Similitud semántica.
 #
 # Computes the cosine similarity between the items of a scale with one local
-# sentence-embedding model. The model is checked (and downloaded if allowed)
-# on every run, but the embeddings are only computed when the user presses
-# "Activate calculations" (an `Action` option, which fires one calculation).
+# sentence-embedding model, included in the module or chosen by the user. The
+# model is checked on every run (nothing is downloaded), but the embeddings are
+# only computed when the user presses "Activate calculations" (an `Action`
+# option, which fires one calculation).
 #
 # ES: Calcula la similitud coseno entre los ítems de una escala con un modelo
-# local de incrustación de oraciones. El modelo se revisa (y se descarga si se
-# permite) en cada ejecución, pero las incrustaciones solo se calculan cuando
-# el usuario pulsa «Activar cálculos» (una opción `Action`, que dispara un solo
+# local de incrustación de oraciones, incluido en el módulo o elegido por el
+# usuario. El modelo se revisa en cada ejecución (no se descarga nada), pero las
+# incrustaciones solo se calculan cuando el usuario pulsa «Activar cálculos» (una opción `Action`, que dispara un solo
 # cálculo).
 # -----------------------------------------------------------------------------
 semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
@@ -76,10 +77,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
         },
 
-        # The table with the four models and what each is useful for; it marks the main
+        # The table of the models included in the module (one row each); it marks the main
         # model and the second one.
-        # ES: La tabla con los cuatro modelos y para qué sirve cada uno; marca el modelo
-        # principal y el segundo.
+        # ES: La tabla de los modelos incluidos en el módulo (una fila cada uno); marca el
+        # modelo principal y el segundo.
         .fillModelsInfo = function(model, .) {
             tbl <- self$results$modelsInfo
             models <- .is_models_table()
@@ -95,7 +96,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
                     license = models$license[i]))
             }
-            tbl$setNote("multi", .("All the models of the list are multilingual, so items in two languages can be compared with each other."), init = FALSE)
+            tbl$setNote("multi", .("The model is multilingual, so items in two languages can be compared with each other."), init = FALSE)
         },
 
         .setStatus = function(model, text, path, folder, key = 1) {
@@ -104,7 +105,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 model  = model$name,
                 size   = .is_fmt_size(size),
                 state  = text,
-                folder = folder))
+                folder = if (isTRUE(model$custom)) "" else folder))
         },
 
         # Fill the link table, or explain what is wrong with the link.
@@ -228,10 +229,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             model <- .is_model(self$options$model, .is_custom_file(self$options), self$options$prefix)
             private$.describeModels(model, lang)
 
-            folder <- .is_cache_dir()
+            folder <- .is_model_folder()
             private$.note(.("R:"), " ", R.version.string)
             private$.note("edgemodelr: ", as.character(utils::packageVersion("edgemodelr")))
-            private$.note(.("Cache folder:"), " ", folder)
+            private$.note(.("Model folder:"), " ", folder)
 
             # 0. Link between the variables of the "Items" box and the texts of the
             #    editor. It is shown even before the model is ready.
@@ -242,8 +243,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
             private$.fillLink(linked, problem, .)
 
-            # 1. Check the models (and download them if allowed).
-            # ES: Comprobar los modelos (y descargarlos si se permite).
+            # 1. Check the models (the included one is unpacked before its first use).
+            # ES: Comprobar los modelos (el incluido se desempaqueta antes de su primer uso).
             checked <- private$.checkModels(model, folder, .)
             if (!checked$ok)
                 return()
@@ -317,23 +318,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
 
-        # The table of the models of the list (it only depends on the options).
-        # ES: La tabla de los modelos de la lista (solo depende de las opciones).
+        # The table of the included model (it only depends on the options).
+        # ES: La tabla del modelo incluido (solo depende de las opciones).
         .describeModels = function(model, lang) {
             private$.fillModelsInfo(model, lang$tr)
         },
 
-        # Check the main model and the second one, when there is one (and download them if
-        # allowed); each has its row in the status table. `ok` is FALSE when a model is not
-        # ready, and then the run stops there.
-        # ES: Comprobar el modelo principal y el segundo, si lo hay (y descargarlos si se
-        # permite); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
+        # Check the main model and the second one, when there is one (the included model is
+        # unpacked before its first use); each has its row in the status table. `ok` is FALSE
+        # when a model is not ready, and then the run stops there.
+        # ES: Comprobar el modelo principal y el segundo, si lo hay (el incluido se desempaqueta
+        # antes de su primer uso); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
         # no está listo, y entonces la ejecución se detiene ahí.
         .checkModels = function(model, folder, .) {
             ensured <- .is_ensure_model(
                 model, folder,
-                allow_download = self$options$allowDownload,
-                redownload     = self$options$redownload,
                 checkpoint     = function() private$.checkpoint(),
                 note           = function(text) private$.note(text),
                 . = .)
@@ -348,8 +347,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     model2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
                     ensured2 <- .is_ensure_model(
                         model2, folder,
-                        allow_download = self$options$allowDownload,
-                        redownload     = FALSE,
                         checkpoint     = function() private$.checkpoint(),
                         note           = function(text) private$.note(text),
                         . = .)
@@ -363,7 +360,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                    c(.is_custom_notices(model, ., model2),
                                      .is_custom_file_notice(model, ., model2)),
                                    tag = "islModel")
-            ready <- c("cached", "downloaded", "custom")
+            ready <- c("cached", "assembled", "custom")
             ok <- ensured$code %in% ready && (is.null(ensured2) || ensured2$code %in% ready)
             list(ok = ok, ensured = ensured, model2 = model2, ensured2 = ensured2)
         },

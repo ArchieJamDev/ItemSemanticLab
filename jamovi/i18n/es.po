@@ -21,14 +21,6 @@ msgstr ""
 msgid "100 languages"
 msgstr "100 idiomas"
 
-#: R/texts.R
-msgid "109 languages"
-msgstr "109 idiomas"
-
-#: R/shared-helpers.R
-msgid "A .part file from an earlier incomplete download was found (%s)."
-msgstr "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
-
 #: R/reproducibility.R
 msgid ""
 "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, "
@@ -40,14 +32,6 @@ msgstr ""
 "(%s, %d participantes) y las correlaciones residuales se compararon con la "
 "similitud mediante una prueba de permutación de los ítems (2000 "
 "permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
-
-#: R/shared-helpers.R
-msgid "A download of this model that did not finish left a lock; it was removed."
-msgstr "Una descarga de este modelo que no terminó dejó un bloqueo; se eliminó."
-
-#: R/texts.R
-msgid "About 50 languages"
-msgstr "Unos 50 idiomas"
 
 #: semsim/options/run.title
 msgid "Activate calculations"
@@ -72,20 +56,6 @@ msgstr "Acuerdo entre los dos modelos, ítem por ítem"
 #: R/semsim.b.R
 msgid "Agreement by item needs at least four items."
 msgstr "El acuerdo por ítem necesita al menos cuatro ítems."
-
-#: R/semsim.b.R
-msgid ""
-"All the models of the list are multilingual, so items in two languages can "
-"be compared with each other."
-msgstr "Todos los modelos de la lista son multilingües, así que se pueden comparar ítems escritos en dos idiomas."
-
-#: semsim/options/allowDownload.title
-msgid "Allow downloading the model"
-msgstr "Permitir descargar el modelo"
-
-#: R/shared-helpers.R
-msgid "Another run is downloading this model; waiting for it to finish."
-msgstr "Otra ejecución está descargando este modelo; se espera a que termine."
 
 #: R/semsim.b.R
 msgid ""
@@ -133,11 +103,6 @@ msgstr "Ítems del BFI (25 ítems)"
 msgid "BFI responses (2800 respondents)"
 msgstr "Respuestas del BFI (2800 personas)"
 
-#: semsim/options/model/bgem3.title
-#: semsim/options/compareModel/bgem3.title
-msgid "bge-m3 (605 MB)"
-msgstr "bge-m3 (605 MB)"
-
 #: semsim/options/labelColor/black.title
 msgid "Black"
 msgstr "Negro"
@@ -165,10 +130,6 @@ msgstr "Por nombre"
 #: R/semsim.b.R
 msgid "By position"
 msgstr "Por posición"
-
-#: R/semsim.b.R
-msgid "Cache folder:"
-msgstr "Carpeta de caché:"
 
 #: semsim/results/residualPairs.columns.title
 msgid "Candidate for local dependence"
@@ -258,7 +219,13 @@ msgid ""
 "connected items and dendrogram; comparison of two models; link with the "
 "residual correlations of a factor model and with differential item "
 "functioning; network and diagrams; and an optional semantic factor analysis."
-msgstr "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz, mapa de calor, pares más similares, grupos de ítems conectados y dendrograma; comparación de dos modelos; vínculo con las correlaciones residuales de un modelo factorial y con el funcionamiento diferencial de los ítems; red y diagramas; y un análisis factorial semántico opcional."
+msgstr ""
+"Similitud coseno entre los ítems de una escala calculada con un modelo local "
+"de incrustación de oraciones: matriz, mapa de calor, pares más similares, "
+"grupos de ítems conectados y dendrograma; comparación de dos modelos; "
+"vínculo con las correlaciones residuales de un modelo factorial y con el "
+"funcionamiento diferencial de los ítems; red y diagramas; y un análisis "
+"factorial semántico opcional."
 
 #: semsim/options/cutoffType/cosine.title
 msgid "Cosine value"
@@ -348,25 +315,9 @@ msgstr "Funcionamiento diferencial de los ítems por grupo"
 msgid "Distance (1 - cosine)"
 msgstr "Distancia (1 - coseno)"
 
-#: R/shared-helpers.R
-msgid "Download error:"
-msgstr "Error de descarga:"
-
-#: R/texts.R
-msgid "Download failed (see Technical information)."
-msgstr "La descarga falló (ver Información técnica)."
-
 #: semsim/results/modelsInfo.columns.title
 msgid "Download size"
 msgstr "Tamaño de descarga"
-
-#: semsim/options/redownload.title
-msgid "Download the model again"
-msgstr "Volver a descargar el modelo"
-
-#: R/shared-helpers.R
-msgid "Download: %.1f s"
-msgstr "Descarga: %.1f s"
 
 #: semsim/ui[0][1]/groupVar.ghostText
 msgid "drag a variable here"
@@ -380,7 +331,10 @@ msgstr "arrastra las variables aquí"
 msgid ""
 "Each group is a set of items linked by pairs at or above the cutoff; only a "
 "group whose pairs all reach it (share 1) is a candidate for redundancy."
-msgstr "Cada grupo es un conjunto de ítems unidos por pares iguales o superiores al umbral; solo un grupo cuyos pares lo alcanzan todos (proporción 1) es candidato a redundancia."
+msgstr ""
+"Cada grupo es un conjunto de ítems unidos por pares iguales o superiores al "
+"umbral; solo un grupo cuyos pares lo alcanzan todos (proporción 1) es "
+"candidato a redundancia."
 
 #: semsim/results/sfaEigen.columns.title
 msgid "Eigenvalue"
@@ -414,7 +368,9 @@ msgstr ""
 msgid ""
 "Exploratory factor analysis of the cosine matrix (minimum residual, "
 "oblimin); RMSR is the root mean square of its residuals."
-msgstr "Análisis factorial exploratorio de la matriz de cosenos (residuo mínimo, oblimin); RMSR es la raíz cuadrática media de sus residuos."
+msgstr ""
+"Análisis factorial exploratorio de la matriz de cosenos (residuo mínimo, "
+"oblimin); RMSR es la raíz cuadrática media de sus residuos."
 
 #: R/semsim.b.R
 #: semsim/results/link.columns.title
@@ -455,7 +411,9 @@ msgstr "Ajuste del modelo factorial"
 msgid ""
 "Fitting this factor model took %.0f minutes; the fit is kept while the data, "
 "the factors and the scale of the items do not change."
-msgstr "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems."
+msgstr ""
+"Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva "
+"mientras no cambien los datos, los factores ni la escala de los ítems."
 
 #: semsim/results/status.columns.title
 msgid "Folder"
@@ -464,10 +422,6 @@ msgstr "Carpeta"
 #: R/semsim.b.R
 msgid "For orientation only: no rule for the number of factors is applied."
 msgstr "Solo como orientación: no se aplica ninguna regla para el número de factores."
-
-#: R/shared-helpers.R
-msgid "Forced download: the cached model will be replaced."
-msgstr "Descarga forzada: se reemplazará el modelo en caché."
 
 #: semsim/results/groups.columns.title
 msgid "Group"
@@ -509,21 +463,17 @@ msgstr "Factor semántico más alto"
 msgid "Highest similarity"
 msgstr "Similitud más alta"
 
-#: R/texts.R
-msgid "In cache"
-msgstr "En caché"
-
-#: R/texts.R
-msgid "In cache (downloaded now)"
-msgstr "En caché (descargado ahora)"
-
 #: semsim/results/modelsInfo.columns.title
 msgid "In use"
 msgstr "En uso"
 
+#: semsim/results/modelsInfo.title
+msgid "Included model"
+msgstr "Modelo incluido"
+
 #: semsim/options/showModelsInfo.title
-msgid "Information about the models of the list"
-msgstr "Información sobre los modelos de la lista"
+msgid "Information about the included model"
+msgstr "Información sobre el modelo incluido"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).name
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
@@ -613,13 +563,13 @@ msgstr "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
 
 #: package.description
 msgid ""
-"ItemSemanticLab computes the semantic similarity of scale items with "
-"embedding models that run on your own computer, and relates it to the "
-"scale's psychometrics: residual correlations of a factor model, differential "
-"item functioning and an optional semantic factor analysis. Desktop jamovi "
-"only. Full manual and worked examples: "
-"https://imetric.es/index.php/en/itemsemanticlab"
-msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación que se ejecutan en tu propia computadora, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Solo jamovi de escritorio. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+"ItemSemanticLab computes the semantic similarity of scale items with an "
+"embedding model included in the module (multilingual-e5-small) or a model "
+"file of your own, run locally without downloading anything, and relates it "
+"to the scale's psychometrics: residual correlations of a factor model, "
+"differential item functioning and an optional semantic factor analysis. Full "
+"manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab"
+msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small) o con un archivo de modelo propio, ejecutados localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
 
 #: semsim/results/sfaFit.columns.title
 msgid "KMO"
@@ -632,11 +582,6 @@ msgstr "Color de las etiquetas"
 #: semsim/options/labelSize.title
 msgid "Label size"
 msgstr "Tamaño de las etiquetas"
-
-#: semsim/options/model/labse.title
-#: semsim/options/compareModel/labse.title
-msgid "LaBSE (489 MB)"
-msgstr "LaBSE (489 MB)"
 
 #: semsim/results/modelsInfo.columns.title
 msgid "Languages"
@@ -764,6 +709,14 @@ msgid "Model"
 msgstr "Modelo"
 
 #: R/semsim.b.R
+msgid "Model folder:"
+msgstr "Carpeta del modelo:"
+
+#: R/shared-helpers.R
+msgid "Model joined from its %d pieces and verified (SHA-256) in %.1f s."
+msgstr "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
+
+#: R/semsim.b.R
 msgid "Model loading: %.2f s (%s)"
 msgstr "Carga del modelo: %.2f s (%s)"
 
@@ -774,14 +727,6 @@ msgstr "Estado del modelo"
 #: R/semsim.b.R
 msgid "Models compared: %s and %s."
 msgstr "Modelos comparados: %s y %s."
-
-#: semsim/results/modelsInfo.title
-msgid "Models of the list"
-msgstr "Modelos de la lista"
-
-#: R/texts.R
-msgid "More than 100 languages"
-msgstr "Más de 100 idiomas"
 
 #: semsim/results/summary.columns.title
 msgid "Most similar item"
@@ -809,13 +754,8 @@ msgstr "Escalamiento multidimensional (por significado)"
 
 #: semsim/options/model/e5small.title
 #: semsim/options/compareModel/e5small.title
-msgid "multilingual-e5-small (126 MB)"
-msgstr "multilingual-e5-small (126 MB)"
-
-#: semsim/options/model/minilm.title
-#: semsim/options/compareModel/minilm.title
-msgid "multilingual-MiniLM-L12 (126 MB)"
-msgstr "multilingual-MiniLM-L12 (126 MB)"
+msgid "multilingual-e5-small (included)"
+msgstr "multilingual-e5-small (incluido)"
 
 #: semsim/options/labelColor/navy.title
 msgid "Navy"
@@ -904,10 +844,6 @@ msgstr "Ninguno"
 #: R/semsim.b.R
 msgid "not computable"
 msgstr "no calculable"
-
-#: R/texts.R
-msgid "Not downloaded. Tick \"Allow downloading the model\"."
-msgstr "No descargado. Marca «Permitir descargar el modelo»."
 
 #: semsim/options/topN.title
 msgid "Number of pairs to list"
@@ -1032,6 +968,14 @@ msgstr "Vínculo Psicométrico"
 #: R/semsim.b.R
 msgid "R:"
 msgstr "R:"
+
+#: R/texts.R
+msgid "Ready"
+msgstr "Listo"
+
+#: R/texts.R
+msgid "Ready (unpacked now)"
+msgstr "Listo (desempaquetado ahora)"
 
 #: package/datasets/BFIresponses(2800respondents).description
 msgid ""
@@ -1166,14 +1110,6 @@ msgstr "Similitud semántica"
 msgid "Set a cutoff in the options to find groups of connected items."
 msgstr "Fija un umbral en las opciones para encontrar grupos de ítems conectados."
 
-#: R/shared-helpers.R
-msgid "SHA-256 obtained:"
-msgstr "SHA-256 obtenido:"
-
-#: R/shared-helpers.R
-msgid "SHA-256 verified and file renamed."
-msgstr "SHA-256 verificado y archivo renombrado."
-
 #: semsim/results/groups.columns.title
 msgid "Share of pairs at the cutoff"
 msgstr "Proporción de pares que alcanzan el umbral"
@@ -1305,10 +1241,6 @@ msgstr ""
 "El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las "
 "similitudes de los pares (rho = %.2f)."
 
-#: R/texts.R
-msgid "The cached model could not be deleted (is it in use?)."
-msgstr "No se pudo borrar el modelo en caché (¿está en uso?)."
-
 #: R/semsim.b.R
 msgid ""
 "The comparison model is the same as the main model, so there is nothing to "
@@ -1350,10 +1282,6 @@ msgstr ""
 #: R/semsim.b.R
 msgid "The data of the items could not be read."
 msgstr "No se pudieron leer los datos de los ítems."
-
-#: R/texts.R
-msgid "The downloaded file could not be renamed."
-msgstr "No se pudo renombrar el archivo descargado."
 
 #: R/semsim.b.R
 msgid "The factor analysis could not be computed: %s"
@@ -1405,14 +1333,34 @@ msgstr ""
 "permutaciones de las etiquetas de factor, semilla %d; p %s)."
 
 #: R/texts.R
+msgid "The model could not be unpacked into the folder shown (is the disk full?)."
+msgstr "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el disco?)."
+
+#: R/texts.R
 msgid "The model file could not be found."
 msgstr "No se encontró el archivo del modelo."
+
+#: R/shared-helpers.R
+msgid "The model file in the folder did not match its SHA-256 and was joined again."
+msgstr "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió a unir."
 
 #: R/texts.R
 msgid ""
 "The model file is copied into the analysis and saved inside the .omv file, "
 "which grows by its size (%.0f MB)."
-msgstr "El archivo del modelo se copia al análisis y se guarda dentro del archivo .omv, que crece en su tamaño (%.0f MB)."
+msgstr ""
+"El archivo del modelo se copia al análisis y se guarda dentro del archivo "
+".omv, que crece en su tamaño (%.0f MB)."
+
+#: R/texts.R
+msgid "The model file is not part of this installation of the module."
+msgstr "El archivo del modelo no forma parte de esta instalación del módulo."
+
+#: R/semsim.b.R
+msgid ""
+"The model is multilingual, so items in two languages can be compared with "
+"each other."
+msgstr "El modelo es multilingüe, así que se pueden comparar ítems escritos en dos idiomas."
 
 #: R/semsim.b.R
 msgid "The model is ready. Press \"Activate calculations\" to calculate."
@@ -1451,6 +1399,10 @@ msgstr ""
 msgid "The pairs of items were ranked by similarity, without a cutoff."
 msgstr "Los pares de ítems se ordenaron por similitud, sin umbral."
 
+#: R/shared-helpers.R
+msgid "The pieces of the model could not be joined:"
+msgstr "No se pudieron unir las piezas del modelo:"
+
 #: R/semsim.b.R
 msgid "The results are not calculated yet."
 msgstr "Los resultados aún no están calculados."
@@ -1458,10 +1410,8 @@ msgstr "Los resultados aún no están calculados."
 #: R/texts.R
 msgid ""
 "The results are not comparable with those of another model: compare them "
-"with a model of the list before drawing conclusions."
-msgstr ""
-"Los resultados no son comparables con los de otro modelo: compáralos con un "
-"modelo de la lista antes de sacar conclusiones."
+"with the included model before drawing conclusions."
+msgstr "Los resultados no son comparables con los de otro modelo: compáralos con el modelo incluido antes de sacar conclusiones."
 
 #: R/semsim.b.R
 msgid ""
@@ -1491,19 +1441,21 @@ msgstr ""
 "incrustaciones de sus textos, obtenidas en un computador local con el modelo "
 "%s (%d dimensiones; edgemodelr %s)."
 
-#: R/texts.R
-msgid "The SHA-256 does not match; the downloaded file was deleted."
-msgstr "El SHA-256 no coincide; se borró el archivo descargado."
-
 #: R/semsim.b.R
 msgid ""
 "The table shows the first %d of the %d items; the other results use all the "
 "items."
-msgstr "La tabla muestra los primeros %d de los %d ítems; los demás resultados usan todos los ítems."
+msgstr ""
+"La tabla muestra los primeros %d de los %d ítems; los demás resultados usan "
+"todos los ítems."
 
 #: R/semsim.b.R
 msgid "the top quarter of the pairs"
 msgstr "el cuarto superior de los pares"
+
+#: R/texts.R
+msgid "The unpacked model does not match its SHA-256; it was deleted."
+msgstr "El modelo desempaquetado no coincide con su SHA-256; se eliminó."
 
 #: R/shared-helpers.R
 msgid ""
@@ -1553,10 +1505,6 @@ msgstr ""
 "Este diagrama usa el modelo con un factor de segundo orden, así que sus "
 "residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
 
-#: R/texts.R
-msgid "This model is not hosted yet."
-msgstr "Este modelo aún no está alojado."
-
 #: semsim/ui[7][0][0].label
 msgid "Title and Layout"
 msgstr "Título y Disposición"
@@ -1564,10 +1512,6 @@ msgstr "Título y Disposición"
 #: semsim/results/residualFit.columns.title
 msgid "TLI"
 msgstr "TLI"
-
-#: R/texts.R
-msgid "To download again, also tick \"Allow downloading the model\"."
-msgstr "Para volver a descargar, marca también «Permitir descargar el modelo»."
 
 #: semsim/options/legendPosition/top.title
 msgid "Top"
@@ -1593,7 +1537,9 @@ msgstr "Triángulo"
 msgid ""
 "Tucker's congruence between each of your factors and the semantic factor it "
 "resembles most; near 1 means the same pattern."
-msgstr "Congruencia de Tucker entre cada uno de tus factores y el factor semántico al que más se parece; cerca de 1 significa el mismo patrón."
+msgstr ""
+"Congruencia de Tucker entre cada uno de tus factores y el factor semántico "
+"al que más se parece; cerca de 1 significa el mismo patrón."
 
 #: R/texts.R
 msgid ""

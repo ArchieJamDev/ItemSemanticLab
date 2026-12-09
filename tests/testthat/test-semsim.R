@@ -30,28 +30,29 @@
 
 items <- paste(c("a: I feel hopeful.", "b: I feel confident.", "c: I am tired."), collapse = "\n")
 
-test_that("a model that is not in the cache is reported and nothing is computed", {
+test_that("without the button nothing is computed, and the table shows the items", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small",
-                                   allowDownload = FALSE, run = TRUE)
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
     status <- as.data.frame(res$status)
-    expect_match(status$state, "Not downloaded")
+    expect_equal(status$model, "multilingual-e5-small")
+    expect_match(status$state, "Ready")
     # .init() lays out the items of the matrix; no similarity is computed.
     sim <- as.data.frame(res$sim)
     expect_equal(sim$item, c("a", "b", "c"))
     expect_true(all(is.na(sim[setdiff(names(sim), "item")])))
 })
 
-test_that("the status table names the chosen model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "labse",
-                                   allowDownload = FALSE, run = FALSE)
-    expect_equal(as.data.frame(res$status)$model, "LaBSE")
+test_that("an own model without a file says what to do and computes nothing", {
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "custom", run = TRUE)
+    expect_match(as.data.frame(res$status)$state, "Choose the .gguf file")
 })
 
-test_that("every model of the catalog has a download address in the models repository", {
+test_that("the included model is in the module, in pieces small enough for GitHub", {
     models <- ItemSemanticLab:::.is_models_table()
-    expect_false(anyNA(models$url))
-    expect_true(all(startsWith(models$url, "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/")))
-    expect_equal(basename(models$url), models$file)
+    dir <- ItemSemanticLab:::.is_bundled_dir()
+    for (f in models$file) {
+        parts <- list.files(dir, pattern = paste0("^", gsub(".", "\\.", f, fixed = TRUE), "\\.part[0-9]+$"), full.names = TRUE)
+        expect_gte(length(parts), 1)
+        expect_true(all(file.size(parts) < 100 * 1024^2))
+    }
 })

@@ -1,12 +1,33 @@
 # Third-party components
 
 ItemSemanticLab is distributed under the GNU General Public License v3.0 or later.
-The compiled module (`.jmo`) bundles the following third-party component. The
-files that the build needs are stored in this repository, in
-`jamovi/js/node_modules/brace`, so that the module builds from a fresh clone
-(the same arrangement as Rj and SEMLj).
+The compiled module (`.jmo`) bundles the following third-party components. The
+files that the build needs are stored in this repository, so that the module
+builds from a fresh clone.
+
+## multilingual-e5-small (embedding model)
+
+- Used by the Semantic Similarity analysis as its included model, so that the
+  analysis runs without downloading anything.
+- Model: `intfloat/multilingual-e5-small` (commit
+  `614241f622f53c4eeff9890bdc4f31cfecc418b3`), by Liang Wang, Nan Yang, Xiaolong
+  Huang, Linjun Yang, Rangan Majumder and Furu Wei. MIT licence (see
+  `inst/models/LICENSE-multilingual-e5-small.txt`).
+- File: `multilingual-e5-small-Q8_0.gguf`, the model converted to GGUF with Q8_0
+  quantisation, 132,440,576 bytes, SHA-256
+  `c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425` (the same file
+  that versions 1.0.0 to 1.0.4 downloaded).
+- Stored in `inst/models` as three pieces made with `split -n 3`
+  (`.part1` to `.part3`, under 50 MB each, because GitHub does not accept files of
+  more than 100 MB). The module joins them in order before the first use and
+  checks the SHA-256 of the result. To rebuild the pieces:
+  `split -n 3 -d -a 1 multilingual-e5-small-Q8_0.gguf p` and rename `p0`, `p1`,
+  `p2` to `.part1`, `.part2`, `.part3`.
+
 
 ## Ace editor, through the npm package `brace`
+
+- Stored in `jamovi/js/node_modules/brace` (the same arrangement as Rj and SEMLj).
 
 - Used by `jamovi/js/items-editor.js` for the editor of the item texts.
 - Package: `brace` 0.11.1, a browserify-compatible build of the Ace editor.

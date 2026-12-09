@@ -33,16 +33,12 @@ items:
       rows: 0
       refs:
         - wang_2024
-        - reimers_2020
-        - feng_2022
-        - chen_2024
         - edgemodelr_pkg
       clearWith:
         - model
         - customFile
         - prefix
         - compareModel
-        - allowDownload
       columns:
         - name: model
           title: Model
@@ -58,15 +54,12 @@ items:
           type: text
 
     - name: modelsInfo
-      title: Models of the list
+      title: Included model
       type: Table
       rows: 0
       visible: (showModelsInfo)
       refs:
         - wang_2024
-        - reimers_2020
-        - feng_2022
-        - chen_2024
       clearWith:
         - model
         - customFile
@@ -255,7 +248,7 @@ items:
       title: Agreement between the two models
       type: Table
       rows: 0
-      visible: (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)
+      visible: (compareModel:e5small || compareModel:custom)
       refs:
         - reimers_2019
         - ethayarajh_2019
@@ -284,7 +277,7 @@ items:
       title: Agreement between the two models, item by item
       type: Table
       rows: 0
-      visible: (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)
+      visible: (compareModel:e5small || compareModel:custom)
       clearWith:
         - model
         - compareModel
@@ -537,7 +530,7 @@ items:
       width: 560
       height: 460
       renderFun: .modelscatter
-      visible: (showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
+      visible: (showModelScatter && (compareModel:e5small || compareModel:custom))
       clearWith:
         - model
         - compareModel

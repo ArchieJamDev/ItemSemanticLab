@@ -25,7 +25,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.0.4'
+version: '1.0.5'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and
@@ -42,21 +42,17 @@ options:
     - name: data
       type: Data
 
-    # Which embedding model computes the similarity. One model per
-    # calculation: changing it clears the results and recalculates nothing
-    # until the button is pressed again.
+    # Which embedding model computes the similarity: the model included in the module
+    # (inst/models, nothing is downloaded) or a model file of the user. Changing it clears
+    # the results and recalculates nothing until the button is pressed again.
+    # ES: Qué modelo calcula la similitud: el modelo incluido en el módulo (inst/models, no
+    # se descarga nada) o un archivo de modelo del usuario.
     - name: model
       title: Model
       type: List
       options:
-        - title: multilingual-e5-small (126 MB)
+        - title: multilingual-e5-small (included)
           name:  e5small
-        - title: multilingual-MiniLM-L12 (126 MB)
-          name:  minilm
-        - title: LaBSE (489 MB)
-          name:  labse
-        - title: bge-m3 (605 MB)
-          name:  bgem3
         - title: Your own model (.gguf file)
           name:  custom
       default: e5small
@@ -81,14 +77,8 @@ options:
       options:
         - title: None
           name:  none
-        - title: multilingual-e5-small (126 MB)
+        - title: multilingual-e5-small (included)
           name:  e5small
-        - title: multilingual-MiniLM-L12 (126 MB)
-          name:  minilm
-        - title: LaBSE (489 MB)
-          name:  labse
-        - title: bge-m3 (605 MB)
-          name:  bgem3
         - title: Your own model (.gguf file)
           name:  custom
       default: none
@@ -102,18 +92,6 @@ options:
       title: Text prefix (empty = the model's own)
       type: String
       default: ""
-
-    # Downloads a missing model once to the user's cache folder.
-    - name: allowDownload
-      title: Allow downloading the model
-      type: Bool
-      default: false
-
-    # Replaces the cached file once each time the box is ticked.
-    - name: redownload
-      title: Download the model again
-      type: Bool
-      default: false
 
     # The factors and their items: every box holds the items (the response
     # columns of the data set) of one factor, as in the CFA of jamovi and in
@@ -465,7 +443,7 @@ options:
       default: false
 
     - name: showModelsInfo
-      title: Information about the models of the list
+      title: Information about the included model
       type: Bool
       default: true
 

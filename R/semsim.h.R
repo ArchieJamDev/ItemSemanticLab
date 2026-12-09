@@ -10,8 +10,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             customFile = NULL,
             compareModel = "none",
             prefix = "",
-            allowDownload = FALSE,
-            redownload = FALSE,
             factors = list(
                 list(label="Factor 1", vars=list())),
             itemsText = "",
@@ -71,9 +69,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 model,
                 options=list(
                     "e5small",
-                    "minilm",
-                    "labse",
-                    "bgem3",
                     "custom"),
                 default="e5small")
             # File options need jmvcore 28.4 (jamovi 28.4, the minApp of the module); an
@@ -97,23 +92,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=list(
                     "none",
                     "e5small",
-                    "minilm",
-                    "labse",
-                    "bgem3",
                     "custom"),
                 default="none")
             private$..prefix <- jmvcore::OptionString$new(
                 "prefix",
                 prefix,
                 default="")
-            private$..allowDownload <- jmvcore::OptionBool$new(
-                "allowDownload",
-                allowDownload,
-                default=FALSE)
-            private$..redownload <- jmvcore::OptionBool$new(
-                "redownload",
-                redownload,
-                default=FALSE)
             private$..factors <- jmvcore::OptionArray$new(
                 "factors",
                 factors,
@@ -387,8 +371,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..customFile)
             self$.addOption(private$..compareModel)
             self$.addOption(private$..prefix)
-            self$.addOption(private$..allowDownload)
-            self$.addOption(private$..redownload)
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
             self$.addOption(private$..showLink)
@@ -441,8 +423,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         customFile = function() private$..customFile$value,
         compareModel = function() private$..compareModel$value,
         prefix = function() private$..prefix$value,
-        allowDownload = function() private$..allowDownload$value,
-        redownload = function() private$..redownload$value,
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
         showLink = function() private$..showLink$value,
@@ -494,8 +474,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..customFile = NA,
         ..compareModel = NA,
         ..prefix = NA,
-        ..allowDownload = NA,
-        ..redownload = NA,
         ..factors = NA,
         ..itemsText = NA,
         ..showLink = NA,
@@ -590,16 +568,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=0,
                 refs=list(
                     "wang_2024",
-                    "reimers_2020",
-                    "feng_2022",
-                    "chen_2024",
                     "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
                     "customFile",
                     "prefix",
-                    "compareModel",
-                    "allowDownload"),
+                    "compareModel"),
                 columns=list(
                     list(
                         `name`="model", 
@@ -620,14 +594,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelsInfo",
-                title="Models of the list",
+                title="Included model",
                 rows=0,
                 visible="(showModelsInfo)",
                 refs=list(
-                    "wang_2024",
-                    "reimers_2020",
-                    "feng_2022",
-                    "chen_2024"),
+                    "wang_2024"),
                 clearWith=list(
                     "model",
                     "customFile",
@@ -849,7 +820,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="modelCompare",
                 title="Agreement between the two models",
                 rows=0,
-                visible="(compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)",
+                visible="(compareModel:e5small || compareModel:custom)",
                 refs=list(
                     "reimers_2019",
                     "ethayarajh_2019"),
@@ -882,7 +853,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="compareItems",
                 title="Agreement between the two models, item by item",
                 rows=0,
-                visible="(compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom)",
+                visible="(compareModel:e5small || compareModel:custom)",
                 clearWith=list(
                     "model",
                     "compareModel",
@@ -1162,7 +1133,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=560,
                 height=460,
                 renderFun=".modelscatter",
-                visible="(showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))",
+                visible="(showModelScatter && (compareModel:e5small || compareModel:custom))",
                 clearWith=list(
                     "model",
                     "compareModel",
@@ -1490,7 +1461,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,0,4),
+                version = c(1,0,5),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -1511,8 +1482,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param customFile .
 #' @param compareModel .
 #' @param prefix .
-#' @param allowDownload .
-#' @param redownload .
 #' @param factors .
 #' @param itemsText .
 #' @param showLink .
@@ -1604,8 +1573,6 @@ semsim <- function(
     customFile = NULL,
     compareModel = "none",
     prefix = "",
-    allowDownload = FALSE,
-    redownload = FALSE,
     factors = list(
                 list(label="Factor 1", vars=list())),
     itemsText = "",
@@ -1670,8 +1637,6 @@ semsim <- function(
         customFile = customFile,
         compareModel = compareModel,
         prefix = prefix,
-        allowDownload = allowDownload,
-        redownload = redownload,
         factors = factors,
         itemsText = itemsText,
         showLink = showLink,

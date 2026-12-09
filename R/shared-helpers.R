@@ -28,15 +28,15 @@
 # .b.R del módulo.
 #
 # Same contract as MokkenLab's shared-helpers.R: this file holds plumbing
-# (translation, HTML assembly, the model catalog, the model cache and its
-# download, embeddings, similarity, palettes). Narrative text lives in
+# (translation, HTML assembly, the model catalog, the included model and its
+# unpacking, embeddings, similarity, palettes). Narrative text lives in
 # texts.R; statistical decisions live in each analysis' .b.R. Every helper
 # uses the `.is_` prefix so that this module can be loaded next to the other
 # Lab modules in the same R session without name clashes.
 #
 # ES: Mismo contrato que el shared-helpers.R de MokkenLab: este archivo
 # contiene plomería (traducción, HTML, catálogo de modelos, caché de modelos
-# y su descarga, incrustaciones, similitud, paletas). El texto narrativo vive
+# y su desempaquetado, incrustaciones, similitud, paletas). El texto narrativo vive
 # en texts.R; las decisiones estadísticas viven en el .b.R de cada análisis.
 # Cada helper usa el prefijo `.is_` para que este módulo pueda cargarse junto
 # a los demás módulos Lab en la misma sesión de R sin choques de nombres.
@@ -44,16 +44,16 @@
 
 # Package-level state that lives while jamovi's R engine lives: only what cannot
 # be a result state. The loaded model context (a native handle that cannot be
-# serialised), the forced re-download marks and the SHA-256 of the user's model
-# files. The results (similarity matrices, factor model, DIF) are kept in the
+# serialised), the model files already verified and the SHA-256 of the user's
+# model files. The results (similarity matrices, factor model, DIF) are kept in the
 # $state of the results elements instead.
 # ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi: solo lo
 # que no puede ser un estado de resultados. El contexto del modelo cargado (un
-# recurso nativo que no se puede serializar), las marcas de descarga forzada y el
-# SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
+# recurso nativo que no se puede serializar), los archivos de modelo ya verificados
+# y el SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
 # $state de los elementos de resultados.
 .is_state <- new.env(parent = emptyenv())
-.is_state$forced <- list()
+.is_state$verified <- list()
 .is_state$sha <- list()
 
 # -----------------------------------------------------------------------------
@@ -284,11 +284,11 @@
 # .is_models_table() / .is_model()
 #
 # The model catalog: inst/models.csv (id, name, origin, commit, file, size,
-# SHA-256, licence, prefix, dimension, download URL). A model without a URL
-# is not hosted yet.
+# SHA-256, licence, prefix, dimension). Every model of the catalog is part of
+# the module (inst/models).
 #
-# ES: El catálogo de modelos: inst/models.csv. Un modelo sin URL aún no está
-# alojado.
+# ES: El catálogo de modelos: inst/models.csv. Cada modelo del catálogo forma
+# parte del módulo (inst/models).
 # -----------------------------------------------------------------------------
 .is_models_table <- function() {
     path <- system.file("models.csv", package = "ItemSemanticLab")
@@ -323,7 +323,7 @@
          size_mb = size / 1024^2,
          sha256 = digest::digest(list(filename, size, if (have) .is_file_ends(path, size))),
          license = NA_character_, prefix = if (is.null(prefix) || is.na(prefix)) "" else prefix,
-         dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
+         dim = NA_integer_, custom = TRUE, path = path)
 }
 
 # The first and the last megabyte of a file, as a hash (a cheap fingerprint of a large file).
@@ -425,81 +425,65 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_lock_stale()
+# .is_bundled_dir() / .is_model_folder()
 #
-# Input: lock (path of the .lock file), part (path of the .part file),
-#   last_change (time at which the waiting run last saw the .part change),
-#   quiet (seconds without any sign of progress).
-# Output: TRUE when the lock was left by a download that is no longer running.
+# The included model is part of the module: its GGUF file is stored in
+# inst/models in pieces of about 42 MB (GitHub does not accept files of more
+# than 100 MB, and jamovi builds the module from the repository). Before the
+# first use the pieces are joined into one file in the user's cache folder, or
+# in the temporary folder of R when the cache folder cannot be written, because
+# the library that runs the model reads one file. Nothing is downloaded.
 #
-# The lock is removed by on.exit(), which does not run when jamovi is closed or
-# the engine is stopped during a download, so a lock can be left behind. It is
-# stale when the process whose PID it holds is no longer alive (checked only
-# outside Windows: there tools::pskill() terminates the process instead of
-# testing it), when that PID is this very process (runs of one engine do not
-# overlap), or when neither the lock nor the .part file has changed for `quiet`
-# seconds (a live download keeps writing to the .part file).
-#
-# ES: El bloqueo lo elimina on.exit(), que no se ejecuta si se cierra jamovi o
-# se detiene el motor durante una descarga, así que puede quedar un bloqueo. Es
-# obsoleto si el proceso cuyo PID contiene ya no está vivo (solo se comprueba
-# fuera de Windows: allí tools::pskill() termina el proceso en lugar de
-# comprobarlo), si ese PID es este mismo proceso (las ejecuciones de un motor no
-# se solapan) o si ni el bloqueo ni el .part han cambiado en `quiet` segundos
-# (una descarga viva sigue escribiendo en el .part).
+# ES: El modelo incluido forma parte del módulo: su archivo GGUF se guarda en
+# inst/models en piezas de unos 42 MB (GitHub no acepta archivos de más de 100 MB
+# y jamovi compila el módulo desde el repositorio). Antes del primer uso las
+# piezas se unen en un solo archivo en la carpeta de caché del usuario, o en la
+# carpeta temporal de R si la de caché no se puede escribir, porque la biblioteca
+# que ejecuta el modelo lee un solo archivo. No se descarga nada.
 # -----------------------------------------------------------------------------
-.is_lock_stale <- function(lock, part, last_change = Sys.time(), quiet = 180) {
-    if (!file.exists(lock))
-        return(FALSE)
-    info <- tryCatch(readLines(lock, warn = FALSE), error = function(e) character())
-    pid <- suppressWarnings(as.integer(info[1]))
-    if (!is.na(pid)) {
-        if (pid == Sys.getpid())
-            return(TRUE)
-        if (.Platform$OS.type != "windows") {
-            alive <- tryCatch(isTRUE(tools::pskill(pid, 0L)), error = function(e) TRUE)
-            if (!alive)
-                return(TRUE)
-        }
-    }
-    times <- c(last_change, file.mtime(lock))
-    if (file.exists(part))
-        times <- c(times, file.mtime(part))
-    last <- max(times, na.rm = TRUE)
-    as.numeric(difftime(Sys.time(), last, units = "secs")) > quiet
+.is_bundled_dir <- function() {
+    path <- system.file("models", package = "ItemSemanticLab")
+    if (!nzchar(path))
+        path <- file.path("inst", "models")
+    path
+}
+
+.is_model_folder <- function(folder = .is_cache_dir()) {
+    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+    if (dir.exists(folder) && file.access(folder, 2) == 0)
+        return(folder)
+    tmp <- file.path(tempdir(), "ItemSemanticLab")
+    dir.create(tmp, recursive = TRUE, showWarnings = FALSE)
+    normalizePath(tmp, winslash = "/", mustWork = FALSE)
 }
 
 # -----------------------------------------------------------------------------
 # .is_ensure_model()
 #
-# Input: model (an entry of the catalog), folder (cache folder),
-#   allow_download, redownload, checkpoint (a function called between slow
-#   steps), note (a function that records a line of technical information),
-#   tr (translator).
-# Output: list(code, path). `code` is one of "cached", "missing",
-#   "not_hosted", "downloaded", "bad_hash", "download_error", "delete_error",
-#   "rename_error", "needs_allow".
+# Input: model (an entry of the catalog), folder (where the joined file is
+#   kept), checkpoint (a function called between slow steps), note (a function
+#   that records a line of technical information), tr (translator).
+# Output: list(code, path). `code` is one of "cached", "assembled",
+#   "not_included", "bad_hash", "write_error", or for a model file of the user
+#   "custom", "custom_empty", "custom_missing", "custom_ext".
 #
-# The model file name only ever holds a verified model: the file is downloaded
-# to <name>.part, its SHA-256 is compared with the catalog and only then it is
-# renamed. A <name>.lock file allows one download at a time: a run started
-# while another downloads waits instead of deleting the other's .part. A
-# forced re-download happens once per ticking of its box (the mark is reset
-# when the box is cleared).
+# The model file name only ever holds a verified model: the pieces are joined
+# into a temporary file of this process, its SHA-256 is compared with the
+# catalog and only then it is renamed. A file that is already there is checked
+# once per engine.
 #
-# ES: El archivo con el nombre final solo contiene un modelo verificado: se
-# descarga a <nombre>.part, se compara su SHA-256 con el catálogo y solo
-# entonces se renombra. Un archivo .lock permite una sola descarga a la vez:
-# una ejecución nueva espera en lugar de borrar el .part ajeno. La descarga
-# forzada ocurre una vez por marcado de su casilla.
+# ES: El archivo con el nombre final solo contiene un modelo verificado: las
+# piezas se unen en un archivo temporal de este proceso, se compara su SHA-256
+# con el catálogo y solo entonces se renombra. Un archivo que ya existe se
+# comprueba una vez por motor.
 # -----------------------------------------------------------------------------
-.is_ensure_model <- function(model, folder, allow_download, redownload,
+.is_ensure_model <- function(model, folder,
                              checkpoint = function() NULL,
                              note = function(...) NULL,
                              . = identity) {
 
-    # A model file of the user: nothing is downloaded and nothing is deleted.
-    # ES: Un archivo de modelo del usuario: no se descarga ni se borra nada.
+    # A model file of the user: nothing is joined and nothing is deleted.
+    # ES: Un archivo de modelo del usuario: no se une ni se borra nada.
     if (isTRUE(model$custom)) {
         code <- if (!nzchar(model$path)) "custom_empty"
                 else if (dir.exists(model$path) || !file.exists(model$path)) "custom_missing"
@@ -508,95 +492,52 @@
         return(list(code = code, path = model$path))
     }
 
-    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     path <- file.path(folder, model$file)
-    part <- paste0(path, ".part")
-    lock <- paste0(path, ".lock")
-
-    if (file.exists(part))
-        note(sprintf(.("A .part file from an earlier incomplete download was found (%s)."),
-                     .is_fmt_size(file.size(part))))
-
-    # Forced re-download: once per ticking of the box.
-    if (!isTRUE(redownload)) {
-        .is_state$forced[[model$id]] <- FALSE
-    } else if (!isTRUE(.is_state$forced[[model$id]]) && file.exists(path)) {
-        if (!isTRUE(allow_download))
-            return(list(code = "needs_allow", path = path))
-        note(.("Forced download: the cached model will be replaced."))
+    if (file.exists(path)) {
+        if (isTRUE(.is_state$verified[[path]]))
+            return(list(code = "cached", path = path))
+        checkpoint()
+        if (identical(tolower(.is_sha256(path)), tolower(model$sha256))) {
+            .is_state$verified[[path]] <- TRUE
+            return(list(code = "cached", path = path))
+        }
+        note(.("The model file in the folder did not match its SHA-256 and was joined again."))
         .is_free_context()
         unlink(path)
-        if (file.exists(path))
-            return(list(code = "delete_error", path = path))
-        .is_state$forced[[model$id]] <- TRUE
     }
 
-    # Another run is downloading this model: wait for it.
-    if (!file.exists(path) && file.exists(lock)) {
-        note(.("Another run is downloading this model; waiting for it to finish."))
-        last_size <- NA_real_
-        last_change <- Sys.time()
-        while (file.exists(lock)) {
-            size <- if (file.exists(part)) file.size(part) else NA_real_
-            if (!identical(size, last_size)) {
-                last_size <- size
-                last_change <- Sys.time()
-            }
-            if (.is_lock_stale(lock, part, last_change))
-                break
-            checkpoint()
-            Sys.sleep(1)
-        }
-        # A lock left by a run that ended abnormally (jamovi closed or the engine
-        # stopped during the download) is removed so that this run can go on.
-        # ES: Un bloqueo dejado por una ejecución que terminó de forma anormal
-        # (jamovi cerrado o el motor detenido durante la descarga) se elimina para
-        # que esta ejecución pueda seguir.
-        if (file.exists(lock)) {
-            note(.("A download of this model that did not finish left a lock; it was removed."))
-            unlink(lock)
-        }
-    }
-
-    if (file.exists(path))
-        return(list(code = "cached", path = path))
-
-    if (!isTRUE(allow_download))
-        return(list(code = "missing", path = path))
-    if (is.na(model$url))
-        return(list(code = "not_hosted", path = path))
+    parts <- list.files(.is_bundled_dir(), pattern = paste0("^", gsub(".", "\\.", model$file, fixed = TRUE),
+                                                            "\\.part[0-9]+$"), full.names = TRUE)
+    parts <- parts[order(as.integer(sub(".*\\.part", "", parts)))]
+    if (length(parts) == 0)
+        return(list(code = "not_included", path = path))
 
     checkpoint()
-    if (file.exists(part))
-        unlink(part)
-    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
-    on.exit(unlink(lock), add = TRUE)
-    old <- options(timeout = 3600)
-    on.exit(options(old), add = TRUE)
-
     started <- proc.time()[["elapsed"]]
+    tmp <- paste0(path, ".", Sys.getpid(), ".tmp")
+    on.exit(unlink(tmp), add = TRUE)
     ok <- tryCatch({
-        utils::download.file(model$url, part, mode = "wb", quiet = TRUE)
+        out <- file(tmp, "wb")
+        for (piece in parts)
+            writeBin(readBin(piece, "raw", file.size(piece)), out)
+        close(out)
         TRUE
     }, error = function(e) {
-        note(paste(.("Download error:"), conditionMessage(e)))
+        note(paste(.("The pieces of the model could not be joined:"), conditionMessage(e)))
         FALSE
     })
     if (!ok)
-        return(list(code = "download_error", path = path))
-    note(sprintf(.("Download: %.1f s"), proc.time()[["elapsed"]] - started))
-
+        return(list(code = "write_error", path = path))
     checkpoint()
-    hash <- .is_sha256(part)
-    note(paste(.("SHA-256 obtained:"), hash))
-    if (!identical(tolower(hash), tolower(model$sha256))) {
-        unlink(part)
+    hash <- .is_sha256(tmp)
+    if (!identical(tolower(hash), tolower(model$sha256)))
         return(list(code = "bad_hash", path = path))
-    }
-    if (!file.rename(part, path))
-        return(list(code = "rename_error", path = path))
-    note(.("SHA-256 verified and file renamed."))
-    list(code = "downloaded", path = path)
+    if (!file.rename(tmp, path) && !file.exists(path))
+        return(list(code = "write_error", path = path))
+    .is_state$verified[[path]] <- TRUE
+    note(sprintf(.("Model joined from its %d pieces and verified (SHA-256) in %.1f s."),
+                 length(parts), proc.time()[["elapsed"]] - started))
+    list(code = "assembled", path = path)
 }
 
 # -----------------------------------------------------------------------------

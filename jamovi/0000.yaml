@@ -1,18 +1,18 @@
 ---
 name: ItemSemanticLab
 title: Item Semantic Lab
-version: 1.0.4
+version: 1.0.5
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
-  ItemSemanticLab computes the semantic similarity of scale items with embedding
-  models that run on your own computer, and relates it to the scale's
-  psychometrics: residual correlations of a factor model, differential item
-  functioning and an optional semantic factor analysis. Desktop jamovi only.
-  Full manual and worked examples:
-  https://imetric.es/index.php/en/itemsemanticlab
+  ItemSemanticLab computes the semantic similarity of scale items with an
+  embedding model included in the module (multilingual-e5-small) or a model file
+  of your own, run locally without downloading anything, and relates it to the
+  scale's psychometrics: residual correlations of a factor model, differential
+  item functioning and an optional semantic factor analysis. Full manual and
+  worked examples: https://imetric.es/index.php/en/itemsemanticlab
 usesNative: false
 minApp: 28.4.0
 menuIcons:

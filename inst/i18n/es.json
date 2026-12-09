@@ -17,20 +17,8 @@
             "100 languages": [
                 "100 idiomas"
             ],
-            "109 languages": [
-                "109 idiomas"
-            ],
-            "A .part file from an earlier incomplete download was found (%s).": [
-                "Se encontró un archivo .part de una descarga anterior incompleta (%s)."
-            ],
             "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s).": [
                 "Se ajustó un modelo factorial confirmatorio con %d factores con lavaan %s (%s, %d participantes) y las correlaciones residuales se compararon con la similitud mediante una prueba de permutación de los ítems (2000 permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
-            ],
-            "A download of this model that did not finish left a lock; it was removed.": [
-                "Una descarga de este modelo que no terminó dejó un bloqueo; se eliminó."
-            ],
-            "About 50 languages": [
-                "Unos 50 idiomas"
             ],
             "Activate calculations": [
                 "Activar cálculos"
@@ -49,15 +37,6 @@
             ],
             "Agreement by item needs at least four items.": [
                 "El acuerdo por ítem necesita al menos cuatro ítems."
-            ],
-            "All the models of the list are multilingual, so items in two languages can be compared with each other.": [
-                "Todos los modelos de la lista son multilingües, así que se pueden comparar ítems escritos en dos idiomas."
-            ],
-            "Allow downloading the model": [
-                "Permitir descargar el modelo"
-            ],
-            "Another run is downloading this model; waiting for it to finish.": [
-                "Otra ejecución está descargando este modelo; se espera a que termine."
             ],
             "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; color = similarity of the wording of the pair, thickness = size of the residual.": [
                 "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
@@ -83,9 +62,6 @@
             "BFI responses (2800 respondents)": [
                 "Respuestas del BFI (2800 personas)"
             ],
-            "bge-m3 (605 MB)": [
-                "bge-m3 (605 MB)"
-            ],
             "Black": [
                 "Negro"
             ],
@@ -106,9 +82,6 @@
             ],
             "By position": [
                 "Por posición"
-            ],
-            "Cache folder:": [
-                "Carpeta de caché:"
             ],
             "Candidate for local dependence": [
                 "Candidato a dependencia local"
@@ -227,20 +200,8 @@
             "Distance (1 - cosine)": [
                 "Distancia (1 - coseno)"
             ],
-            "Download error:": [
-                "Error de descarga:"
-            ],
-            "Download failed (see Technical information).": [
-                "La descarga falló (ver Información técnica)."
-            ],
             "Download size": [
                 "Tamaño de descarga"
-            ],
-            "Download the model again": [
-                "Volver a descargar el modelo"
-            ],
-            "Download: %.1f s": [
-                "Descarga: %.1f s"
             ],
             "drag a variable here": [
                 "arrastra una variable aquí"
@@ -305,9 +266,6 @@
             "For orientation only: no rule for the number of factors is applied.": [
                 "Solo como orientación: no se aplica ninguna regla para el número de factores."
             ],
-            "Forced download: the cached model will be replaced.": [
-                "Descarga forzada: se reemplazará el modelo en caché."
-            ],
             "Group": [
                 "Grupo"
             ],
@@ -338,17 +296,14 @@
             "Highest similarity": [
                 "Similitud más alta"
             ],
-            "In cache": [
-                "En caché"
-            ],
-            "In cache (downloaded now)": [
-                "En caché (descargado ahora)"
-            ],
             "In use": [
                 "En uso"
             ],
-            "Information about the models of the list": [
-                "Información sobre los modelos de la lista"
+            "Included model": [
+                "Modelo incluido"
+            ],
+            "Information about the included model": [
+                "Información sobre el modelo incluido"
             ],
             "IPIP Big Five items from the SAPA Personality Inventory (70 items)": [
                 "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
@@ -398,8 +353,8 @@
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
-            "ItemSemanticLab computes the semantic similarity of scale items with embedding models that run on your own computer, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Desktop jamovi only. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
-                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con modelos de incrustación que se ejecutan en tu propia computadora, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Solo jamovi de escritorio. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+            "ItemSemanticLab computes the semantic similarity of scale items with an embedding model included in the module (multilingual-e5-small) or a model file of your own, run locally without downloading anything, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
+                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small) o con un archivo de modelo propio, ejecutados localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
             ],
             "KMO": [
                 "KMO"
@@ -409,9 +364,6 @@
             ],
             "Label size": [
                 "Tamaño de las etiquetas"
-            ],
-            "LaBSE (489 MB)": [
-                "LaBSE (489 MB)"
             ],
             "Languages": [
                 "Idiomas"
@@ -491,6 +443,12 @@
             "Model": [
                 "Modelo"
             ],
+            "Model folder:": [
+                "Carpeta del modelo:"
+            ],
+            "Model joined from its %d pieces and verified (SHA-256) in %.1f s.": [
+                "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
+            ],
             "Model loading: %.2f s (%s)": [
                 "Carga del modelo: %.2f s (%s)"
             ],
@@ -499,12 +457,6 @@
             ],
             "Models compared: %s and %s.": [
                 "Modelos comparados: %s y %s."
-            ],
-            "Models of the list": [
-                "Modelos de la lista"
-            ],
-            "More than 100 languages": [
-                "Más de 100 idiomas"
             ],
             "Most similar item": [
                 "Ítem más parecido"
@@ -524,11 +476,8 @@
             "Multidimensional scaling (by meaning)": [
                 "Escalamiento multidimensional (por significado)"
             ],
-            "multilingual-e5-small (126 MB)": [
-                "multilingual-e5-small (126 MB)"
-            ],
-            "multilingual-MiniLM-L12 (126 MB)": [
-                "multilingual-MiniLM-L12 (126 MB)"
+            "multilingual-e5-small (included)": [
+                "multilingual-e5-small (incluido)"
             ],
             "Navy": [
                 "Azul marino"
@@ -586,9 +535,6 @@
             ],
             "not computable": [
                 "no calculable"
-            ],
-            "Not downloaded. Tick \"Allow downloading the model\".": [
-                "No descargado. Marca «Permitir descargar el modelo»."
             ],
             "Number of pairs to list": [
                 "Número de pares a listar"
@@ -676,6 +622,12 @@
             ],
             "R:": [
                 "R:"
+            ],
+            "Ready": [
+                "Listo"
+            ],
+            "Ready (unpacked now)": [
+                "Listo (desempaquetado ahora)"
             ],
             "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
                 "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
@@ -767,12 +719,6 @@
             "Set a cutoff in the options to find groups of connected items.": [
                 "Fija un umbral en las opciones para encontrar grupos de ítems conectados."
             ],
-            "SHA-256 obtained:": [
-                "SHA-256 obtenido:"
-            ],
-            "SHA-256 verified and file renamed.": [
-                "SHA-256 verificado y archivo renombrado."
-            ],
             "Share of pairs at the cutoff": [
                 "Proporción de pares que alcanzan el umbral"
             ],
@@ -851,9 +797,6 @@
             "The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f).": [
                 "El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las similitudes de los pares (rho = %.2f)."
             ],
-            "The cached model could not be deleted (is it in use?).": [
-                "No se pudo borrar el modelo en caché (¿está en uso?)."
-            ],
             "The comparison model is the same as the main model, so there is nothing to compare.": [
                 "El modelo de comparación es el mismo que el principal, así que no hay nada que comparar."
             ],
@@ -871,9 +814,6 @@
             ],
             "The data of the items could not be read.": [
                 "No se pudieron leer los datos de los ítems."
-            ],
-            "The downloaded file could not be renamed.": [
-                "No se pudo renombrar el archivo descargado."
             ],
             "The factor analysis could not be computed: %s": [
                 "No se pudo calcular el análisis factorial: %s"
@@ -899,11 +839,23 @@
             "The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s).": [
                 "La similitud media de los pares de ítems del mismo factor (%.2f) y de factores distintos (%.2f) se comparó con una prueba de permutación (2000 permutaciones de las etiquetas de factor, semilla %d; p %s)."
             ],
+            "The model could not be unpacked into the folder shown (is the disk full?).": [
+                "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el disco?)."
+            ],
             "The model file could not be found.": [
                 "No se encontró el archivo del modelo."
             ],
+            "The model file in the folder did not match its SHA-256 and was joined again.": [
+                "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió a unir."
+            ],
             "The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB).": [
                 "El archivo del modelo se copia al análisis y se guarda dentro del archivo .omv, que crece en su tamaño (%.0f MB)."
+            ],
+            "The model file is not part of this installation of the module.": [
+                "El archivo del modelo no forma parte de esta instalación del módulo."
+            ],
+            "The model is multilingual, so items in two languages can be compared with each other.": [
+                "El modelo es multilingüe, así que se pueden comparar ítems escritos en dos idiomas."
             ],
             "The model is ready. Press \"Activate calculations\" to calculate.": [
                 "El modelo está listo. Pulsa «Activar cálculos» para calcular."
@@ -923,11 +875,14 @@
             "The pairs of items were ranked by similarity, without a cutoff.": [
                 "Los pares de ítems se ordenaron por similitud, sin umbral."
             ],
+            "The pieces of the model could not be joined:": [
+                "No se pudieron unir las piezas del modelo:"
+            ],
             "The results are not calculated yet.": [
                 "Los resultados aún no están calculados."
             ],
-            "The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions.": [
-                "Los resultados no son comparables con los de otro modelo: compáralos con un modelo de la lista antes de sacar conclusiones."
+            "The results are not comparable with those of another model: compare them with the included model before drawing conclusions.": [
+                "Los resultados no son comparables con los de otro modelo: compáralos con el modelo incluido antes de sacar conclusiones."
             ],
             "The rotation (oblimin) did not converge, so the factors may change slightly with the starting point; read the loadings with caution.": [
                 "La rotación (oblimin) no convergió, así que los factores pueden cambiar un poco según el punto de partida; lee las cargas con cuidado."
@@ -938,14 +893,14 @@
             "The semantic similarity of the %d items was computed as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s).": [
                 "La similitud semántica de los %d ítems se calculó como el coseno entre las incrustaciones de sus textos, obtenidas en un computador local con el modelo %s (%d dimensiones; edgemodelr %s)."
             ],
-            "The SHA-256 does not match; the downloaded file was deleted.": [
-                "El SHA-256 no coincide; se borró el archivo descargado."
-            ],
             "The table shows the first %d of the %d items; the other results use all the items.": [
                 "La tabla muestra los primeros %d de los %d ítems; los demás resultados usan todos los ítems."
             ],
             "the top quarter of the pairs": [
                 "el cuarto superior de los pares"
+            ],
+            "The unpacked model does not match its SHA-256; it was deleted.": [
+                "El modelo desempaquetado no coincide con su SHA-256; se eliminó."
             ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
@@ -971,17 +926,11 @@
             "This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.": [
                 "Este diagrama usa el modelo con un factor de segundo orden, así que sus residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
             ],
-            "This model is not hosted yet.": [
-                "Este modelo aún no está alojado."
-            ],
             "Title and Layout": [
                 "Título y Disposición"
             ],
             "TLI": [
                 "TLI"
-            ],
-            "To download again, also tick \"Allow downloading the model\".": [
-                "Para volver a descargar, marca también «Permitir descargar el modelo»."
             ],
             "Top": [
                 "Arriba"

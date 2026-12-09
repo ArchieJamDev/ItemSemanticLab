@@ -232,7 +232,7 @@ Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.is_*()`) duplicated identically across two or more analysis files —
 translation, HTML block builders, row-adding wrappers, number cleaning, plot
 palettes and shared plot settings, text and response preparation, the model
-cache and download helpers, and error capture. A new duplicate belongs there,
+folder and the unpacking of the included model, and error capture. A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -246,8 +246,8 @@ read an `icon:` key), and the translations in `jamovi/i18n/`.
 
 Package-installed resources: the translations (`inst/i18n/`), the plain-text `CITATION` file and `inst/models.csv`,
 the catalog of embedding models (origin, commit, file, size, SHA-256, licence,
-prefix, dimension, download URL) that feeds the model list and the description
-of the chosen model.
+prefix, dimension) that feeds the model list, and `inst/models/`, the included
+model in pieces of under 50 MB with its licence (see docs/THIRD_PARTY.md).
 
 ### data/ and data-raw/
 
@@ -359,7 +359,7 @@ Model choice (one model per calculation, from models.csv)
 
 ↓
 
-Model check: cache folder, download if allowed, SHA-256, lock
+Model check: the included model joined from its pieces, SHA-256
 (a calculation never starts without a verified model file)
 
 ↓
@@ -835,13 +835,12 @@ Five conditions shape every ItemSemanticLab analysis.
 
 **Local models only.** Embeddings are computed on the user's computer with
 edgemodelr and a GGUF model; no text leaves the computer and no API key
-exists. Models are downloaded once to `tools::R_user_dir("ItemSemanticLab",
-"cache")` (rebuilt from `USERPROFILE` when jamovi's engine does not pass
-`LOCALAPPDATA`), verified against the SHA-256 in `models.csv`, and renamed from
-`.part` only when the hash matches. The module cannot run in jamovi Cloud or
-other hosted versions, and says so before the user chooses a model. The
-instructions explain that download time depends on the model's size and the
-connection, and calculation time on the model and the computer.
+exists. Nothing is downloaded: the included model is stored in `inst/models` in
+pieces and joined once into `tools::R_user_dir("ItemSemanticLab", "cache")`
+(rebuilt from `USERPROFILE` when jamovi's engine does not pass `LOCALAPPDATA`;
+R's temporary folder when the cache folder cannot be written), verified against
+the SHA-256 in `models.csv`, and renamed only when the hash matches. A model file
+of the user comes through jamovi's File option.
 
 **One model per calculation.** The "Activar cálculos" button (an `Action`
 option) fires one calculation and is available again when it ends. Changing

@@ -106,14 +106,6 @@ children:
           - type: TextBox
             name: prefix
             format: string
-      - type: LayoutBox
-        margin: large
-        children:
-          - type: CheckBox
-            name: allowDownload
-          - type: CheckBox
-            name: redownload
-            enable: (allowDownload)
   # The button runs the model, so it comes after everything the calculation uses: the
   # factors, the item texts and the model settings.
   # ES: El botón ejecuta el modelo, así que va después de todo lo que usa el cálculo: los

@@ -40,15 +40,11 @@
 # ES: Estado del modelo, como texto de la columna «Status».
 .is_status_text <- function(code, .) {
     switch(code,
-        cached         = .("In cache"),
-        downloaded     = .("In cache (downloaded now)"),
-        missing        = .("Not downloaded. Tick \"Allow downloading the model\"."),
-        not_hosted     = .("This model is not hosted yet."),
-        bad_hash       = .("The SHA-256 does not match; the downloaded file was deleted."),
-        download_error = .("Download failed (see Technical information)."),
-        delete_error   = .("The cached model could not be deleted (is it in use?)."),
-        rename_error   = .("The downloaded file could not be renamed."),
-        needs_allow    = .("To download again, also tick \"Allow downloading the model\"."),
+        cached         = .("Ready"),
+        assembled      = .("Ready (unpacked now)"),
+        not_included   = .("The model file is not part of this installation of the module."),
+        bad_hash       = .("The unpacked model does not match its SHA-256; it was deleted."),
+        write_error    = .("The model could not be unpacked into the folder shown (is the disk full?)."),
         custom         = .("Your file"),
         custom_empty   = .("Choose the .gguf file of your model."),
         custom_missing = .("The model file could not be found."),
@@ -63,9 +59,6 @@
 .is_model_facts <- function(id, .) {
     switch(id,
         e5small = list(languages = .("100 languages"), tokens = 512L),
-        minilm = list(languages = .("About 50 languages"), tokens = 128L),
-        labse = list(languages = .("109 languages"), tokens = 256L),
-        bgem3 = list(languages = .("More than 100 languages"), tokens = 8192L),
         list(languages = "", tokens = NA_integer_))
 }
 
@@ -80,7 +73,7 @@
       .("Use a GGUF model made to produce text embeddings, with the text prefix that its card asks for; a model with an architecture newer than the library that runs the models may not load."),
       if (isTRUE(size > 1500))
           sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), size / 1024),
-      .("The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions."))
+      .("The results are not comparable with those of another model: compare them with the included model before drawing conclusions."))
 }
 
 # The user's model file is copied into the analysis and saved in the .omv file.

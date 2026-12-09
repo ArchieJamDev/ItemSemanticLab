@@ -34,9 +34,9 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
 
 ## Panel of options
 
-- **Semantic Model:** the model of the list (four multilingual models), an optional second
-  model to compare with, the full path and prefix of a model file of the user, the text
-  prefix, and the download options.
+- **Semantic Model:** the included model (multilingual-e5-small) or a model file of the
+  user, an optional second model to compare with, the user's file (jamovi's File option) and
+  one text prefix. "Activate calculations" comes after this box.
 - **Data:** the factor boxes ("Factors and Items") with the response variables, the editor
   of the item texts (`name: text`, one per line), a grouping variable for DIF, the number
   of pairs to list, the cutoff, and the *Activate calculations* button.
@@ -114,8 +114,8 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
   `tools::R_user_dir()` finds the cache folder.
 - Everything that depends on the data is computed in `.run()`, because `.init()` receives
   a data set without rows.
-- Downloads go to `<name>.part`, are checked with SHA-256 and renamed, with a `.lock`
-  file so that only one run downloads a model at a time.
+- Nothing is downloaded: the included model is stored in `inst/models` in pieces, joined
+  into a temporary file of the process, checked with SHA-256 and renamed.
 - Long calculations call jamovi's checkpoint, and the handlers that turn errors into
   notices let jamovi's stop request through.
 
