@@ -15,6 +15,10 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
   covers about 100 languages instead of about 50 and texts of 512 tokens instead of 128, it is
   MIT licensed, and it was already the default, so earlier results stay comparable. See
   `docs/MODEL.md`.
+* **Saved analyses still open.** An analysis saved with MiniLM-L12, LaBSE or bge-m3 as the main
+  or the second model opens with the included model and no second model, and a notice names the
+  model that left the list (jamovi would otherwise stop with "Argument 'compareModel' must be
+  one of ...").
 * MiniLM-L12, LaBSE and bge-m3 are no longer in the list of models. Any of them can still be
   used as your own model file (their GGUF files stay in the release ItemSemanticLab-models v1.0.0).
 

@@ -42,6 +42,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     "semsimClass",
     inherit = semsimBase,
     public = list(
+        # A model saved with an earlier version that is no longer in the list is replaced
+        # before jmvcore checks the options (see .is_migrate_options()).
+        # ES: Un modelo guardado con una versión anterior que ya no está en la lista se
+        # reemplaza antes de que jmvcore compruebe las opciones.
+        init = function(noThrow = FALSE) {
+            private$.migrated <- .is_migrate_options(self$options)
+            super$init(noThrow)
+        },
+
         # With no variable required (the texts-only mode) jmvcore fails to read a
         # data set without columns, so an empty data frame is returned instead.
         # ES: Sin ninguna variable requerida (modo solo textos) jmvcore falla al leer
@@ -59,6 +68,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
         # guarda junto a las matrices en el estado del mapa de calor.
         .dims = list(),
+        # Model values of a saved analysis replaced by .is_migrate_options().
+        # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
+        .migrated = list(),
 
         # Record a line of technical information.
         # ES: Registrar una línea de información técnica.
@@ -218,6 +230,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
+            if (length(private$.migrated) > 0)
+                .is_insert_notices(self$results, self$options,
+                                   sprintf(.("This analysis was saved with a model that is no longer included in the module (%s); choose the model again, or give that model as your own model file."),
+                                           paste(unique(unlist(private$.migrated)), collapse = ", ")),
+                                   tag = "islMigrated")
             model <- .is_model(self$options$model, .is_custom_file(self$options), self$options$prefix)
             private$.describeModels(model, lang)
 

@@ -331,14 +331,6 @@ msgstr "Incrustaciones: %d ítems × %d dimensiones en %.2f s"
 msgid "Equivalent R code"
 msgstr "Código R equivalente"
 
-#: R/reproducibility.R
-msgid ""
-"Equivalent R code (the calculations of this run with direct calls to "
-"edgemodelr and lavaan, with its current options):"
-msgstr ""
-"Código R equivalente (los cálculos de esta ejecución con llamadas directas a "
-"edgemodelr y lavaan, con sus opciones actuales):"
-
 #: R/semsim.b.R
 msgid ""
 "Exploratory factor analysis of the cosine matrix (minimum residual, "
@@ -438,6 +430,36 @@ msgstr "Factor semántico más alto"
 msgid "Highest similarity"
 msgstr "Similitud más alta"
 
+#: semsim/ui[7][3][0].label
+msgid "Highlight"
+msgstr "Resalte"
+
+#: semsim/options/highlightColor.title
+msgid "Highlight color"
+msgstr "Color de resalte"
+
+#: semsim/options/highlight.title
+msgid "Highlight with a color"
+msgstr "Resaltar con un color"
+
+#: R/semsim.b.R
+msgid "Highlighted and dashed: pairs of items from different factors."
+msgstr "Resaltadas y discontinuas: pares de ítems de factores distintos."
+
+#: R/semsim.b.R
+msgid ""
+"Highlighted: the candidate pairs (high similarity and high residual "
+"correlation), named on the plot."
+msgstr ""
+"Resaltados: los pares candidatos (similitud alta y correlación residual "
+"alta), nombrados en el gráfico."
+
+#: R/semsim.b.R
+msgid "Highlighted: the pairs where the two models disagree most, named on the plot."
+msgstr ""
+"Resaltados: los pares en que los dos modelos discrepan más, nombrados en el "
+"gráfico."
+
 #: semsim/results/modelsInfo.columns.title
 msgid "In use"
 msgstr "En uso"
@@ -446,7 +468,9 @@ msgstr "En uso"
 msgid ""
 "Included for its small size among multilingual models; a larger model can be "
 "used as your own model file."
-msgstr "Incluido por ser pequeño entre los modelos multilingües; un modelo más grande se puede usar como archivo de modelo propio."
+msgstr ""
+"Incluido por ser pequeño entre los modelos multilingües; un modelo más "
+"grande se puede usar como archivo de modelo propio."
 
 #: semsim/results/modelsInfo.title
 msgid "Included model"
@@ -983,7 +1007,6 @@ msgstr "Los identificadores repetidos se hicieron únicos."
 msgid "Report Content"
 msgstr "Contenido del Informe"
 
-#: R/reproducibility.R
 #: semsim/results/reproducibility.title
 msgid "Reproducibility"
 msgstr "Reproducibilidad"
@@ -1470,6 +1493,13 @@ msgstr ""
 "factores, vinculadas a los textos de los ítems."
 
 #: R/semsim.b.R
+msgid ""
+"This analysis was saved with a model that is no longer included in the "
+"module (%s); choose the model again, or give that model as your own model "
+"file."
+msgstr "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s); vuelve a elegir el modelo o usa ese modelo como archivo de modelo propio."
+
+#: R/semsim.b.R
 msgid "This comparison needs at least two factors, each with items."
 msgstr "Esta comparación necesita al menos dos factores, cada uno con ítems."
 
@@ -1634,27 +1664,3 @@ msgstr ""
 #: semsim/results/summary.columns.title
 msgid "z of the mean"
 msgstr "z de la media"
-
-#: semsim/options/highlight.title
-msgid "Highlight with a color"
-msgstr "Resaltar con un color"
-
-#: semsim/options/highlightColor.title
-msgid "Highlight color"
-msgstr "Color de resalte"
-
-#: semsim/ui[7][3][0].label
-msgid "Highlight"
-msgstr "Resalte"
-
-#: R/semsim.b.R
-msgid "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."
-msgstr "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
-
-#: R/semsim.b.R
-msgid "Highlighted: the pairs where the two models disagree most, named on the plot."
-msgstr "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
-
-#: R/semsim.b.R
-msgid "Highlighted and dashed: pairs of items from different factors."
-msgstr "Resaltadas y discontinuas: pares de ítems de factores distintos."

@@ -275,6 +275,24 @@
             "Highest similarity": [
                 "Similitud más alta"
             ],
+            "Highlight": [
+                "Resalte"
+            ],
+            "Highlight color": [
+                "Color de resalte"
+            ],
+            "Highlight with a color": [
+                "Resaltar con un color"
+            ],
+            "Highlighted and dashed: pairs of items from different factors.": [
+                "Resaltadas y discontinuas: pares de ítems de factores distintos."
+            ],
+            "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot.": [
+                "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
+            ],
+            "Highlighted: the pairs where the two models disagree most, named on the plot.": [
+                "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
+            ],
             "In use": [
                 "En uso"
             ],
@@ -890,6 +908,9 @@
             "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
                 "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
             ],
+            "This analysis was saved with a model that is no longer included in the module (%s); choose the model again, or give that model as your own model file.": [
+                "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s); vuelve a elegir el modelo o usa ese modelo como archivo de modelo propio."
+            ],
             "This comparison needs at least two factors, each with items.": [
                 "Esta comparación necesita al menos dos factores, cada uno con ítems."
             ],
@@ -991,24 +1012,6 @@
             ],
             "z of the mean": [
                 "z de la media"
-            ],
-            "Highlight with a color": [
-                "Resaltar con un color"
-            ],
-            "Highlight color": [
-                "Color de resalte"
-            ],
-            "Highlight": [
-                "Resalte"
-            ],
-            "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot.": [
-                "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
-            ],
-            "Highlighted: the pairs where the two models disagree most, named on the plot.": [
-                "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
-            ],
-            "Highlighted and dashed: pairs of items from different factors.": [
-                "Resaltadas y discontinuas: pares de ítems de factores distintos."
             ]
         }
     }

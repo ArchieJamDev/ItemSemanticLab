@@ -56,3 +56,20 @@ test_that("the included model is in the module, in pieces small enough for GitHu
         expect_true(all(file.size(parts) < 100 * 1024^2))
     }
 })
+
+test_that("an analysis saved with a model that left the list opens with the included model", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
+    # jamovi hands over the saved values as they are (1.0.4 offered minilm, labse and bgem3)
+    saved_model <- options$option("model"); saved_model$value <- "labse"
+    saved_second <- options$option("compareModel"); saved_second$value <- "minilm"
+    analysis <- ns$semsimClass$new(options = options, data = data.frame())
+    expect_error(analysis$init(), NA)
+    analysis$run()
+    expect_equal(analysis$options$model, "e5small")
+    expect_equal(analysis$options$compareModel, "none")
+    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
+    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
+    expect_true(any(vapply(notices, function(n) grepl("labse, minilm", n$content, fixed = TRUE), logical(1))))
+})
