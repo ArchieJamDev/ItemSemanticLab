@@ -1096,7 +1096,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             cand <- which(keep) %in% state$cand
             if (!is.null(po$hl) && any(cand))
                 g <- g + ggplot2::geom_point(data = df[cand, , drop = FALSE], shape = 21, fill = po$hl,
-                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5) +
+                    .is_hl_caption(.("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
             print(g)
             TRUE
         },
@@ -1128,7 +1129,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Resalte: los pares en que los dos modelos discrepan más (también nombrados).
             if (!is.null(po$hl) && length(state$worst) > 0)
                 g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
-                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5) +
+                    .is_hl_caption(.("Highlighted: the pairs where the two models disagree most, named on the plot."))
             print(g)
             TRUE
         },
@@ -1192,7 +1194,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 .is_no_axes() +
