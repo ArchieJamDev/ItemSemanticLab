@@ -326,18 +326,6 @@ options:
       max: 10
       default: 3.4
 
-    - name: labelColor
-      title: Label color
-      type: List
-      options:
-        - title: Black
-          name:  black
-        - title: Dark gray
-          name:  grey30
-        - title: Navy
-          name:  navy
-      default: black
-
     - name: edgeSize
       title: Maximum line width
       type: Number
@@ -345,21 +333,23 @@ options:
       max: 10
       default: 2.8
 
-    - name: edgeColor
-      title: Color of the strongest lines
-      type: List
-      options:
-        - title: Color of the jamovi palette
-          name:  theme
-        - title: Dark gray
-          name:  dark
-        - title: Blue
-          name:  blue
-        - title: Dark green
-          name:  green
-        - title: Red
-          name:  red
-      default: theme
+    # Optional highlight colour (jamovi 28.14 Color option). Off by default: every
+    # graphic follows jamovi's theme. On, only what deserves attention takes the colour
+    # (candidate pairs, pairs across factors, the closest pairs, the pairs where the two
+    # models disagree most); the colour is never the only cue and each caption says
+    # what it marks.
+    # ES: Color de resalte opcional (opción Color de jamovi 28.14). Desactivado por
+    # defecto: todo sigue el tema de jamovi. Activado, solo lo que merece atención toma
+    # el color; el color nunca es la única señal y cada pie dice qué marca.
+    - name: highlight
+      title: Highlight with a color
+      type: Bool
+      default: false
+
+    - name: highlightColor
+      title: Highlight color
+      type: Color
+      default: '#3e6da9'
 
     # Lines of the diagrams and of the network whose cosine is below this value are
     # hidden from the graphic only; the tables do not change.

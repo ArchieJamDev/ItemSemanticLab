@@ -14,7 +14,7 @@ description: >
   item functioning and an optional semantic factor analysis. Full manual and
   worked examples: https://imetric.es/index.php/en/itemsemanticlab
 usesNative: false
-minApp: 28.4.0
+minApp: 28.14.0
 menuIcons:
   Item Semantic Lab: icons/itemsemanticlab.svg
 analyses:

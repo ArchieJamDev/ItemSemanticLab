@@ -111,8 +111,9 @@
     list(title = chr(o$plotTitle, ""), layout = chr(o$networkLayout, "mds"),
          node = num(o$nodeSize, 12), shape = chr(o$nodeShape, "circle"), alpha = num(o$nodeAlpha, 0.85),
          psize = num(o$pointSize, 2.4), trend = !identical(o$showTrend, FALSE),
-         lsize = num(o$labelSize, 3.4), lcol = chr(o$labelColor, "black"),
-         esize = num(o$edgeSize, 2.8), ecol = chr(o$edgeColor, "theme"), emin = num(o$edgeMin, 0),
+         lsize = num(o$labelSize, 3.4),
+         esize = num(o$edgeSize, 2.8), emin = num(o$edgeMin, 0),
+         hl = .is_highlight(o),
          maxlines = as.integer(num(o$maxLines, 30)),
          elabels = !identical(o$showEdgeLabels, FALSE), nlabels = isTRUE(o$showNetworkLabels),
          elsize = num(o$edgeLabelSize, 2.8), digits = as.integer(num(o$edgeLabelDigits, 2)),
@@ -120,11 +121,22 @@
          ltitle = chr(o$legendTitle, ""))
 }
 
-# Colour of the strongest lines.
-# ES: Color de las líneas más fuertes.
-.is_edge_colour <- function(name, pal)
-    switch(name, theme = pal[1], dark = "grey20", blue = "#2166AC", green = "darkgreen",
-           red = "firebrick", pal[1])
+# The optional highlight colour: NULL when the option is off, so that every graphic
+# follows jamovi's theme. jamovi 28.14 hands the Color option over as "#rrggbb"; a value
+# in another form, or an older jmvcore that has no Color option, falls back to the
+# default blue instead of switching the highlight off without a word.
+# ES: El color de resalte opcional: NULL con la opción apagada, para que todo siga el
+# tema de jamovi. jamovi 28.14 entrega la opción Color como "#rrggbb"; un valor en otra
+# forma, o un jmvcore anterior sin opción Color, vuelve al azul por defecto en lugar de
+# apagar el resalte sin avisar.
+.is_highlight <- function(o) {
+    if (!isTRUE(o$highlight))
+        return(NULL)
+    colour <- tryCatch(as.character(unlist(o$highlightColor))[1], error = function(e) NA_character_)
+    ok <- length(colour) == 1 && !is.na(colour) && nzchar(colour) &&
+          !is.null(tryCatch(grDevices::col2rgb(colour), error = function(e) NULL))
+    if (ok) colour else "#3e6da9"
+}
 
 # Value labels and trend lines that the user can switch off: a NULL layer adds nothing.
 # ES: Etiquetas de valores y líneas de tendencia que el usuario puede apagar: una capa

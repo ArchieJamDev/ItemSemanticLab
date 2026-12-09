@@ -39,9 +39,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             pointSize = 2.4,
             showTrend = TRUE,
             labelSize = 3.4,
-            labelColor = "black",
             edgeSize = 2.8,
-            edgeColor = "theme",
+            highlight = FALSE,
+            highlightColor = "#3e6da9",
             edgeMin = 0,
             maxLines = 30,
             showEdgeLabels = TRUE,
@@ -266,30 +266,30 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=1,
                 max=10,
                 default=3.4)
-            private$..labelColor <- jmvcore::OptionList$new(
-                "labelColor",
-                labelColor,
-                options=list(
-                    "black",
-                    "grey30",
-                    "navy"),
-                default="black")
             private$..edgeSize <- jmvcore::OptionNumber$new(
                 "edgeSize",
                 edgeSize,
                 min=1,
                 max=10,
                 default=2.8)
-            private$..edgeColor <- jmvcore::OptionList$new(
-                "edgeColor",
-                edgeColor,
-                options=list(
-                    "theme",
-                    "dark",
-                    "blue",
-                    "green",
-                    "red"),
-                default="theme")
+            private$..highlight <- jmvcore::OptionBool$new(
+                "highlight",
+                highlight,
+                default=FALSE)
+            # Color options need jmvcore 28.14; an older jmvcore, as in a plain R session,
+            # gets a text option with the same default instead.
+            # ES: Las opciones Color necesitan jmvcore 28.14; con uno anterior, como en una
+            # sesión de R sin jamovi, se usa una opción de texto con el mismo valor.
+            private$..highlightColor <- if (exists("OptionColor", envir=asNamespace("jmvcore"), inherits=FALSE))
+                jmvcore::OptionColor$new(
+                    "highlightColor",
+                    highlightColor,
+                    default="#3e6da9")
+            else
+                jmvcore::OptionString$new(
+                    "highlightColor",
+                    highlightColor,
+                    default="#3e6da9")
             private$..edgeMin <- jmvcore::OptionNumber$new(
                 "edgeMin",
                 edgeMin,
@@ -399,9 +399,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..pointSize)
             self$.addOption(private$..showTrend)
             self$.addOption(private$..labelSize)
-            self$.addOption(private$..labelColor)
             self$.addOption(private$..edgeSize)
-            self$.addOption(private$..edgeColor)
+            self$.addOption(private$..highlight)
+            self$.addOption(private$..highlightColor)
             self$.addOption(private$..edgeMin)
             self$.addOption(private$..maxLines)
             self$.addOption(private$..showEdgeLabels)
@@ -451,9 +451,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         pointSize = function() private$..pointSize$value,
         showTrend = function() private$..showTrend$value,
         labelSize = function() private$..labelSize$value,
-        labelColor = function() private$..labelColor$value,
         edgeSize = function() private$..edgeSize$value,
-        edgeColor = function() private$..edgeColor$value,
+        highlight = function() private$..highlight$value,
+        highlightColor = function() private$..highlightColor$value,
         edgeMin = function() private$..edgeMin$value,
         maxLines = function() private$..maxLines$value,
         showEdgeLabels = function() private$..showEdgeLabels$value,
@@ -502,9 +502,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..pointSize = NA,
         ..showTrend = NA,
         ..labelSize = NA,
-        ..labelColor = NA,
         ..edgeSize = NA,
-        ..edgeColor = NA,
+        ..highlight = NA,
+        ..highlightColor = NA,
         ..edgeMin = NA,
         ..maxLines = NA,
         ..showEdgeLabels = NA,
@@ -1022,9 +1022,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nodeShape",
                     "nodeAlpha",
                     "labelSize",
-                    "labelColor",
                     "edgeSize",
-                    "edgeColor",
+                    "highlight",
+                    "highlightColor",
                     "edgeMin",
                     "maxLines",
                     "showEdgeLabels",
@@ -1059,9 +1059,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nodeShape",
                     "nodeAlpha",
                     "labelSize",
-                    "labelColor",
                     "edgeSize",
-                    "edgeColor",
+                    "highlight",
+                    "highlightColor",
                     "edgeMin",
                     "maxLines",
                     "showEdgeLabels",
@@ -1146,9 +1146,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nodeShape",
                     "nodeAlpha",
                     "labelSize",
-                    "labelColor",
                     "edgeSize",
-                    "edgeColor",
+                    "highlight",
+                    "highlightColor",
                     "edgeMin",
                     "maxLines",
                     "showEdgeLabels",
@@ -1384,9 +1384,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nodeShape",
                     "nodeAlpha",
                     "labelSize",
-                    "labelColor",
                     "edgeSize",
-                    "edgeColor",
+                    "highlight",
+                    "highlightColor",
                     "edgeMin",
                     "maxLines",
                     "showEdgeLabels",
@@ -1418,9 +1418,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nodeShape",
                     "nodeAlpha",
                     "labelSize",
-                    "labelColor",
                     "edgeSize",
-                    "edgeColor",
+                    "highlight",
+                    "highlightColor",
                     "edgeMin",
                     "maxLines",
                     "showEdgeLabels",
@@ -1510,9 +1510,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param pointSize .
 #' @param showTrend .
 #' @param labelSize .
-#' @param labelColor .
 #' @param edgeSize .
-#' @param edgeColor .
+#' @param highlight .
+#' @param highlightColor .
 #' @param edgeMin .
 #' @param maxLines .
 #' @param showEdgeLabels .
@@ -1602,9 +1602,9 @@ semsim <- function(
     pointSize = 2.4,
     showTrend = TRUE,
     labelSize = 3.4,
-    labelColor = "black",
     edgeSize = 2.8,
-    edgeColor = "theme",
+    highlight = FALSE,
+    highlightColor = "#3e6da9",
     edgeMin = 0,
     maxLines = 30,
     showEdgeLabels = TRUE,
@@ -1665,9 +1665,9 @@ semsim <- function(
         pointSize = pointSize,
         showTrend = showTrend,
         labelSize = labelSize,
-        labelColor = labelColor,
         edgeSize = edgeSize,
-        edgeColor = edgeColor,
+        highlight = highlight,
+        highlightColor = highlightColor,
         edgeMin = edgeMin,
         maxLines = maxLines,
         showEdgeLabels = showEdgeLabels,

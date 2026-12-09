@@ -427,9 +427,9 @@ items:
         - nodeShape
         - nodeAlpha
         - labelSize
-        - labelColor
         - edgeSize
-        - edgeColor
+        - highlight
+        - highlightColor
         - edgeMin
         - maxLines
         - showEdgeLabels
@@ -464,9 +464,9 @@ items:
         - nodeShape
         - nodeAlpha
         - labelSize
-        - labelColor
         - edgeSize
-        - edgeColor
+        - highlight
+        - highlightColor
         - edgeMin
         - maxLines
         - showEdgeLabels
@@ -543,9 +543,9 @@ items:
         - nodeShape
         - nodeAlpha
         - labelSize
-        - labelColor
         - edgeSize
-        - edgeColor
+        - highlight
+        - highlightColor
         - edgeMin
         - maxLines
         - showEdgeLabels
@@ -758,9 +758,9 @@ items:
         - nodeShape
         - nodeAlpha
         - labelSize
-        - labelColor
         - edgeSize
-        - edgeColor
+        - highlight
+        - highlightColor
         - edgeMin
         - maxLines
         - showEdgeLabels
@@ -792,9 +792,9 @@ items:
         - nodeShape
         - nodeAlpha
         - labelSize
-        - labelColor
         - edgeSize
-        - edgeColor
+        - highlight
+        - highlightColor
         - edgeMin
         - maxLines
         - showEdgeLabels

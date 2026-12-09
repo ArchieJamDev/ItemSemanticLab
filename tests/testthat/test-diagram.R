@@ -124,7 +124,13 @@ test_that("the plot options are read with a value for every empty option", {
     expect_equal(po2$title, "T")
     expect_false(po2$trend)
     expect_null(ItemSemanticLab:::.is_vlabel(FALSE, label = "x"))
-    expect_equal(ItemSemanticLab:::.is_edge_colour("dark", "red"), "grey20")
+    # The highlight colour: NULL when off; the chosen colour when on; the default blue
+    # when the value is not a colour.
+    expect_null(po$hl)
+    expect_null(ItemSemanticLab:::.is_highlight(list(highlight = FALSE, highlightColor = "#ff0000")))
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE, highlightColor = "#ff0000")), "#ff0000")
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE, highlightColor = "not a colour")), "#3e6da9")
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE)), "#3e6da9")
 })
 
 test_that("nodes that overlap are pushed apart and the rest stay where they are", {

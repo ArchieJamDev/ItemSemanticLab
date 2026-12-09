@@ -963,7 +963,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             lay$arcs <- .is_strongest(lay$arcs, "res", po_cap$maxlines)
             pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
-            hi <- .is_edge_colour(po$ecol, pal)
+            hi <- if (is.null(po$hl)) pal[1] else po$hl
             lab <- function(v) formatC(v, format = "f", digits = po$digits)
             w <- function(v) 0.4 + (po$esize - 0.4) * pmin(abs(v), 1)
             arrow_end <- grid::arrow(length = grid::unit(0.09, "inches"))
@@ -987,12 +987,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
             g <- g + ggplot2::geom_rect(data = lay$items, ggplot2::aes(xmin = x - 0.4, xmax = x + 0.4, ymin = -0.35, ymax = 0.35),
                                         fill = "white", colour = "grey20") +
-                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = po$lsize, colour = po$lcol)
+                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = po$lsize)
             for (k in seq_len(nrow(lay$factors))) {
                 e <- .is_ellipse(lay$factors$x[k], lay$factors$y[k], lay$factors$rx[k], lay$factors$ry[k])
                 g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20")
             }
-            g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = po$lsize * 1.06, colour = po$lcol)
+            g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = po$lsize * 1.06)
             if (nrow(lay$loadings) > 0) {
                 l <- lay$loadings
                 l$lw <- w(l$label)
@@ -1028,7 +1028,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 te$lw <- w(te$label)
                 g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20") +
                     ggplot2::geom_text(data = data.frame(x = lay$top$node$x, y = lay$top$node$y, label = .("Second order")),
-                                       ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06, colour = po$lcol) +
+                                       ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06) +
                     ggplot2::geom_segment(data = te, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
                                           arrow = arrow_end, colour = "grey30") +
                     .is_vlabel(po$elabels, 
@@ -1087,7 +1087,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_trend(po$trend) +
                 ggplot2::geom_point(ggplot2::aes(colour = type), size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[named, , drop = FALSE], ggplot2::aes(label = pair),
-                                   size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
+                                   size = po$lsize * 0.9, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
                 ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = .("Similarity of the wording (cosine)"), y = .("Residual correlation"),
                               subtitle = sub, title = if (nzchar(po$title)) po$title,
@@ -1097,6 +1097,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_legend_theme(po)
             if (!use_types)
                 g <- g + ggplot2::guides(colour = "none")
+            # Highlight: the candidate pairs (also named on the plot) take the colour, drawn
+            # larger and over the rest.
+            # ES: Resalte: los pares candidatos (también nombrados en el gráfico) toman el
+            # color, más grandes y encima del resto.
+            cand <- which(keep) %in% state$cand
+            if (!is.null(po$hl) && any(cand))
+                g <- g + ggplot2::geom_point(data = df[cand, , drop = FALSE], shape = 21, fill = po$hl,
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
             print(g)
             TRUE
         },
@@ -1119,11 +1127,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_trend(po$trend) +
                 ggplot2::geom_point(colour = pal[1], size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[state$worst, , drop = FALSE], ggplot2::aes(label = pair),
-                                   size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
+                                   size = po$lsize * 0.9, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
                 ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = sprintf(.("Cosine with %s"), state$name1), y = sprintf(.("Cosine with %s"), state$name2),
                               subtitle = sub, title = if (nzchar(po$title)) po$title) +
                 ggtheme
+            # Highlight: the pairs where the two models disagree most (also named) take the colour.
+            # ES: Resalte: los pares en que los dos modelos discrepan más (también nombrados).
+            if (!is.null(po$hl) && length(state$worst) > 0)
+                g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
             print(g)
             TRUE
         },
@@ -1146,16 +1159,28 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             groups <- unique(lay$nodes$group)
             cols <- stats::setNames(ggplot2::alpha(.is_global_palette(length(groups), theme), po$alpha), groups)
             pal <- .is_global_palette(1, theme, type = "color")
-            hi <- .is_edge_colour(po$ecol, pal)
+            # Lines follow the theme. With the highlight on, the lines between items of
+            # different factors take the colour and are dashed (never colour alone).
+            # ES: Las líneas siguen el tema. Con el resalte, las líneas entre ítems de
+            # factores distintos toman el color y van discontinuas.
+            fac <- lay$nodes$group
+            fi <- fac[lay$edges$i]; fj <- fac[lay$edges$j]
+            lay$edges$across <- !is.na(fi) & !is.na(fj) & fi != "" & fj != "" & fi != fj
+            mark <- !is.null(po$hl) && any(lay$edges$across)
             lims <- if (nrow(lay$edges) > 0) range(lay$edges$sim) else c(0, 1)
             if (diff(lims) < 1e-9) lims <- lims + c(-0.01, 0.01)
             shape <- c(circle = 21, square = 22, diamond = 23, triangle = 24)[[po$shape]]
             g <- ggplot2::ggplot()
             if (nrow(lay$edges) > 0) {
                 g <- g + ggplot2::geom_segment(
-                    data = lay$edges,
+                    data = lay$edges[!(mark & lay$edges$across), , drop = FALSE],
                     ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = sim, alpha = sim),
-                    colour = hi, lineend = "round")
+                    colour = pal[1], lineend = "round")
+                if (mark)
+                    g <- g + ggplot2::geom_segment(
+                        data = lay$edges[lay$edges$across, , drop = FALSE],
+                        ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = sim, alpha = sim),
+                        colour = po$hl, linetype = "22", lineend = "round", show.legend = FALSE)
                 g <- g + .is_vtext(po$nlabels,
                     data = data.frame(x = (lay$edges$x + lay$edges$xend) / 2, y = (lay$edges$y + lay$edges$yend) / 2,
                                       label = formatC(lay$edges$sim, format = "f", digits = po$digits)),
@@ -1165,7 +1190,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     data = lay$nodes, ggplot2::aes(x = x, y = y, size = strength, fill = group),
                     shape = shape, colour = "grey20", stroke = 0.6) +
                 ggplot2::geom_text(data = lay$nodes, ggplot2::aes(x = x, y = y, label = item),
-                                   size = po$lsize * 0.94, colour = po$lcol) +
+                                   size = po$lsize * 0.94) +
                 ggplot2::scale_linewidth(range = c(0.3, po$esize), limits = lims,
                                          name = if (nzchar(po$ltitle)) po$ltitle else .("Cosine")) +
                 ggplot2::scale_alpha(range = c(0.35, 0.95), limits = lims, guide = "none") +

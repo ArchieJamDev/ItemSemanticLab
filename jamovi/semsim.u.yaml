@@ -218,8 +218,6 @@ children:
               - type: TextBox
                 name: labelSize
                 format: number
-              - type: ComboBox
-                name: labelColor
       - type: LayoutBox
         margin: large
         children:
@@ -229,8 +227,6 @@ children:
               - type: TextBox
                 name: edgeSize
                 format: number
-              - type: ComboBox
-                name: edgeColor
               - type: TextBox
                 name: edgeMin
                 format: number
@@ -247,6 +243,18 @@ children:
               - type: TextBox
                 name: edgeLabelDigits
                 format: number
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Highlight
+            children:
+              - type: CheckBox
+                name: highlight
+                children:
+                  - type: ColorPicker
+                    name: highlightColor
+                    enable: (highlight)
       - type: LayoutBox
         margin: large
         children:
