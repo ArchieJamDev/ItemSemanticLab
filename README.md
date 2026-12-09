@@ -71,7 +71,7 @@ read each result, kept out of the results since 1.0.5, are in
 
 Download `ItemSemanticLab_<version>_windows.jmo` from the
 [releases](https://github.com/ArchieJamDev/ItemSemanticLab/releases) and open it from jamovi
-(Modules > jamovi library > Install from file). It needs jamovi 28.4 or later. There is no `.jmo` for macOS or Linux yet: on those
+(Modules > jamovi library > Install from file). It needs jamovi 28.14 or later. There is no `.jmo` for macOS or Linux yet: on those
 systems the module installs as an R package and passes its tests, but its installation inside
 jamovi has not been tested.
 

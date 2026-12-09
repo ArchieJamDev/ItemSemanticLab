@@ -29,6 +29,21 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
 * The quick checks of the item texts (duplicates, very short or long texts, negations) are now
   notes of the item summary, and the longest notes of the tables are one sentence.
 
+## Colour and jamovi's own result types (jamovi 28.14 or later)
+
+* **Optional highlight colour.** The "Label color" and "Color of the strongest lines" lists
+  are removed: labels and lines follow jamovi's theme. A new "Highlight with a color" check box
+  (Plot Options > Highlight, off by default) with a colour picker marks only what deserves
+  attention: the candidate pairs in the plot of similarity against residual correlation, the
+  pairs where the two models disagree most, the lines between items of different factors in the
+  network (also dashed) and the most similar residual arcs of the factor diagram. The colour is
+  never the only cue (the marked points are named, the marked lines dashed), and a one-sentence
+  caption says what it marks.
+* **Reproducibility in jamovi's own result types.** The record and the Method paragraph are a
+  Text result; the equivalent R code and the technical information are Preformatted. No html
+  and no inline styles are left in the results.
+* The module now needs jamovi 28.14 or newer (`minApp: 28.14.0`), for the Color option.
+
 ## Panel
 
 * **"Activate calculations" comes after everything it uses:** the factors, the item texts and the
