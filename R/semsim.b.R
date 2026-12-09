@@ -225,7 +225,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
-            model <- .is_model(self$options$model, .is_custom_path(self$options), self$options$customPrefix)
+            model <- .is_model(self$options$model, .is_custom_file(self$options), self$options$prefix)
             private$.describeModels(model, lang)
 
             folder <- .is_cache_dir()
@@ -345,7 +345,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (identical(cm, model$id)) {
                     private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
                 } else {
-                    model2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    model2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
                     ensured2 <- .is_ensure_model(
                         model2, folder,
                         allow_download = self$options$allowDownload,
@@ -361,7 +361,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
                 .is_insert_notices(self$results, self$options,
                                    c(.is_custom_notices(model, ., model2),
-                                     .is_custom_source_notice(.is_custom_source(self$options), model, ., model2)),
+                                     .is_custom_file_notice(model, ., model2)),
                                    tag = "islModel")
             ready <- c("cached", "downloaded", "custom")
             ok <- ensured$code %in% ready && (is.null(ensured2) || ensured2$code %in% ready)
@@ -391,7 +391,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 keys <- list(.is_sim_key(t0_texts, model, p0))
                 cm <- self$options$compareModel
                 if (!identical(cm, "none") && !identical(cm, model$id)) {
-                    m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    m2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
                     keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                 }
                 ready <- all(vapply(keys, function(k) !is.null(saved[[k]]), logical(1)))

@@ -40,8 +40,7 @@ items:
       clearWith:
         - model
         - customFile
-        - customPath
-        - customPrefix
+        - prefix
         - compareModel
         - allowDownload
       columns:
@@ -71,8 +70,7 @@ items:
       clearWith:
         - model
         - customFile
-        - customPath
-        - customPrefix
+        - prefix
         - compareModel
       columns:
         - name: model
@@ -132,8 +130,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - maxMatrix
       columns:
@@ -151,8 +147,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
       columns:
@@ -194,8 +188,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - topN
@@ -235,8 +227,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - seed
@@ -274,8 +264,6 @@ items:
         - compareModel
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
       columns:
@@ -302,8 +290,6 @@ items:
         - compareModel
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
       columns:
@@ -333,8 +319,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -369,8 +353,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -409,8 +391,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - itemScale
@@ -443,8 +423,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - factors
         - itemScale
@@ -482,8 +460,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - factors
         - itemScale
@@ -524,8 +500,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - groupVar
@@ -569,8 +543,6 @@ items:
         - compareModel
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - plotTitle
         - networkLayout
@@ -605,8 +577,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - cutoffType
@@ -646,8 +616,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -681,8 +649,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -707,8 +673,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -741,8 +705,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - factors
         - itemsText
         - sfaFactors
@@ -765,8 +727,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
 
     - name: dendrogram
@@ -781,8 +741,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - factors
 
@@ -797,8 +755,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - factors
         - cutoffType
@@ -833,8 +789,6 @@ items:
         - model
         - prefix
         - customFile
-        - customPath
-        - customPrefix
         - itemsText
         - factors
         - cutoffType

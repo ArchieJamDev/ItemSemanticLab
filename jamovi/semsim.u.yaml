@@ -83,11 +83,8 @@ children:
         stretchFactor: 1
         events:
           creating: ./items-editor::creating
-  - type: LayoutBox
-    margin: large
-    children:
-      - type: ActionButton
-        name: run
+      - type: CheckBox
+        name: showLink
   - type: CollapseBox
     label: Semantic Model
     collapsed: false
@@ -107,25 +104,25 @@ children:
             name: customFile
             enable: (model:custom || compareModel:custom)
           - type: TextBox
-            name: customPath
+            name: prefix
             format: string
-            width: largest
-            enable: (model:custom || compareModel:custom)
       - type: LayoutBox
         margin: large
         children:
-          - type: TextBox
-            name: customPrefix
-            format: string
-            enable: (model:custom || compareModel:custom)
-          - type: TextBox
-            name: prefix
-            format: string
           - type: CheckBox
             name: allowDownload
           - type: CheckBox
             name: redownload
             enable: (allowDownload)
+  # The button runs the model, so it comes after everything the calculation uses: the
+  # factors, the item texts and the model settings.
+  # ES: El botón ejecuta el modelo, así que va después de todo lo que usa el cálculo: los
+  # factores, los textos de los ítems y los ajustes del modelo.
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ActionButton
+        name: run
   - type: CollapseBox
     label: Pairs and Cutoff
     collapsed: false
@@ -140,8 +137,6 @@ children:
           - type: TextBox
             name: maxMatrix
             format: number
-          - type: CheckBox
-            name: showLink
           - type: ComboBox
             name: cutoffType
           - type: TextBox

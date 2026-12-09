@@ -47,7 +47,8 @@
 # .is_repro_code()
 #
 # Input: labels, texts, factor (factor of each item, NA = none), prefix, models
-#   (list of list(path, prefix) for the main and, if any, the second model),
+#   (list of list(path, prefix, custom) for the main and, if any, the second model;
+#   the path of a model file of the user is "path/to/<its name>"),
 #   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
 #   showResiduals, showDif, groupVar).
 # Output: the lines of R code that repeat the calculations of the run.
@@ -70,6 +71,8 @@
         "    E <- E / sqrt(rowSums(E^2))",
         "    E %*% t(E)",
         "}",
+        if (any(vapply(models, function(m) isTRUE(m$custom), logical(1))))
+            "# Replace path/to/ with the folder that holds your model file.",
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")

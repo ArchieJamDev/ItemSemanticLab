@@ -61,31 +61,17 @@ options:
           name:  custom
       default: e5small
 
-    # A model file that the user provides (a GGUF embedding model), in one of two ways:
-    # chosen with jamovi's file dialog (copied into the session and saved in the .omv, so
-    # the analysis travels with its model), or as a full path to a file that is read in
-    # place (the .omv stays small but the path only works on this computer). When both
-    # are given, the chosen file is used.
-    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF), de
-    # dos formas: elegido con el diálogo de archivos de jamovi (se copia a la sesión y se
-    # guarda en el .omv, así que el análisis viaja con su modelo) o como ruta completa a un
-    # archivo que se lee en su sitio (el .omv queda pequeño, pero la ruta solo sirve en este
-    # computador). Si se dan ambos, se usa el archivo elegido.
+    # A model file that the user provides (a GGUF embedding model), chosen with jamovi's file
+    # dialog: it is copied into the session and saved in the .omv, so the analysis travels
+    # with its model.
+    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF),
+    # elegido con el diálogo de archivos de jamovi: se copia a la sesión y se guarda en el
+    # .omv, así que el análisis viaja con su modelo.
     - name: customFile
-      title: Your model file (.gguf), saved with the analysis
+      title: Your model file (.gguf)
       type: File
       extensions:
         - gguf
-
-    - name: customPath
-      title: Or the full path of a large model file, read in place
-      type: String
-      default: ""
-
-    - name: customPrefix
-      title: Text prefix of your model (if it asks for one)
-      type: String
-      default: ""
 
     # Optional second model: both are computed in the same run and compared.
     # ES: Segundo modelo opcional: ambos se calculan en la misma corrida y se comparan.
@@ -107,10 +93,13 @@ options:
           name:  custom
       default: none
 
-    # Text added before every item. Empty uses the model's own prefix
-    # (inst/models.csv); e5 models need "query: ".
+    # Text added before every item by the main model and by your own model. Empty uses the
+    # model's own prefix (inst/models.csv; e5 models need "query: "), and none for your own
+    # model.
+    # ES: Texto que se añade antes de cada ítem en el modelo principal y en el modelo propio.
+    # Vacío usa el prefijo del modelo (los e5 necesitan "query: ") y ninguno en el modelo propio.
     - name: prefix
-      title: Prefix (empty = the model's)
+      title: Text prefix (empty = the model's own)
       type: String
       default: ""
 

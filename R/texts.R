@@ -50,8 +50,8 @@
         rename_error   = .("The downloaded file could not be renamed."),
         needs_allow    = .("To download again, also tick \"Allow downloading the model\"."),
         custom         = .("Your file"),
-        custom_empty   = .("Choose the .gguf file of your model, or write its full path."),
-        custom_missing = .("The file does not exist at that path."),
+        custom_empty   = .("Choose the .gguf file of your model."),
+        custom_missing = .("The model file could not be found."),
         custom_ext     = .("The file is not a .gguf file."),
         code)
 }
@@ -83,16 +83,13 @@
       .("The results are not comparable with those of another model: compare them with a model of the list before drawing conclusions."))
 }
 
-# Where the user's model file lives, and what that means for the saved .omv file.
-# ES: Dónde está el archivo del modelo propio y qué significa para el archivo .omv guardado.
-.is_custom_source_notice <- function(source, model, ., model2 = NULL) {
+# The user's model file is copied into the analysis and saved in the .omv file.
+# ES: El archivo del modelo propio se copia al análisis y se guarda en el archivo .omv.
+.is_custom_file_notice <- function(model, ., model2 = NULL) {
     own <- Filter(function(m) !is.null(m) && isTRUE(m$custom), list(model, model2))
-    if (length(own) == 0 || !nzchar(source))
+    if (length(own) == 0)
         return(character(0))
     size <- own[[1]]$size_mb
-    if (identical(source, "file"))
-        sprintf(.("The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB). For a large model, give its full path instead: the file is then read in place."),
-                if (is.na(size)) 0 else size)
-    else
-        .("The model file is read in place from its full path, so the .omv file does not carry it: on another computer, or if the file is moved, the path has to be given again.")
+    sprintf(.("The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB)."),
+            if (is.na(size)) 0 else size)
 }

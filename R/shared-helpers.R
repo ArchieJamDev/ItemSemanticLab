@@ -298,51 +298,59 @@
                     colClasses = c(prefix = "character"))
 }
 
-# A model file that the user provides. Its identity for the cache is the path, the size and
-# the modification time (the SHA-256 of a large file is computed only for the record).
-# ES: Un archivo de modelo que aporta el usuario. Su identidad para la caché es la ruta, el
-# tamaño y la fecha de modificación (el SHA-256 de un archivo grande se calcula solo para el
-# registro).
-.is_custom_model <- function(path = "", prefix = "") {
-    path <- trimws(gsub("^[\"']|[\"']$", "", trimws(path)))
+# A model file that the user provides, chosen with jamovi's File option. jamovi gives two
+# values: $path, where its copy of the file lives inside the session, and $filename, the name
+# the user chose. Everything the user reads (the name of the model, the record) uses the
+# filename; only the loading of the model uses the path. The identity of the file for the
+# saved matrices is its name, its size and a hash of its first and last megabyte, so that a
+# reopened .omv whose copy is restored at another location still finds its matrices (the
+# SHA-256 of the whole file, slow for a file of several GB, is only computed for the record).
+# ES: Un archivo de modelo que aporta el usuario, elegido con la opción File de jamovi. jamovi
+# da dos valores: $path, donde vive su copia dentro de la sesión, y $filename, el nombre que
+# eligió el usuario. Todo lo que lee el usuario usa el nombre; solo la carga del modelo usa la
+# ruta. La identidad del archivo para las matrices guardadas es su nombre, su tamaño y un hash
+# de su primer y último megabyte, así un .omv reabierto cuya copia se restaura en otro sitio
+# sigue encontrando sus matrices (el SHA-256 de todo el archivo, lento para varios GB, solo se
+# calcula para el registro).
+.is_custom_model <- function(file = NULL, prefix = "") {
+    path <- if (is.null(file$path)) "" else as.character(file$path)
+    filename <- if (is.null(file$filename) || !nzchar(file$filename)) basename(path)
+                else basename(as.character(file$filename))
     have <- nzchar(path) && file.exists(path) && !dir.exists(path)
-    info <- if (have) file.info(path) else NULL
-    list(id = "custom", name = if (nzchar(path)) basename(path) else "Your own model",
-         hf_id = path, hf_commit = "", file = basename(path),
-         size_mb = if (have) info$size / 1024^2 else NA_real_,
-         sha256 = digest::digest(list(normalizePath(path, winslash = "/", mustWork = FALSE),
-                                      if (have) info$size, if (have) as.numeric(info$mtime))),
+    size <- if (have) file.size(path) else NA_real_
+    list(id = "custom", name = if (nzchar(filename)) filename else "Your own model",
+         hf_id = filename, hf_commit = "", file = filename,
+         size_mb = size / 1024^2,
+         sha256 = digest::digest(list(filename, size, if (have) .is_file_ends(path, size))),
          license = NA_character_, prefix = if (is.null(prefix) || is.na(prefix)) "" else prefix,
          dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
 }
 
-# .is_custom_path(): the file of the user's own model. The file chosen with jamovi's dialog
-# (option customFile, copied into the session) comes first; otherwise the full path typed in
-# customPath (a file read in place). "" when there is neither.
-# ES: El archivo del modelo propio. Primero el archivo elegido con el diálogo de jamovi
-# (opción customFile, copiado a la sesión); si no, la ruta completa escrita en customPath
-# (un archivo que se lee en su sitio). "" si no hay ninguno.
-.is_custom_path <- function(options) {
-    f <- tryCatch(options$customFile, error = function(e) NULL)
-    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
-        return(as.character(f$path))
-    p <- tryCatch(options$customPath, error = function(e) "")
-    if (is.null(p)) "" else trimws(as.character(p))
+# The first and the last megabyte of a file, as a hash (a cheap fingerprint of a large file).
+# ES: El primer y el último megabyte de un archivo, como hash (huella barata de un archivo grande).
+.is_file_ends <- function(path, size, n = 1048576) {
+    con <- file(path, "rb")
+    on.exit(close(con))
+    head <- readBin(con, "raw", n)
+    tail <- if (size > n) { seek(con, max(0, size - n)); readBin(con, "raw", n) } else raw(0)
+    digest::digest(list(head, tail), algo = "md5")
 }
 
-# .is_custom_source(): "file" when the model comes from customFile, "path" when it comes
-# from customPath, "" otherwise.
-# ES: "file" si el modelo viene de customFile, "path" si viene de customPath, "" si no.
-.is_custom_source <- function(options) {
+# .is_custom_file(): the model file chosen with jamovi's dialog (option customFile, copied into
+# the session), as list(path, filename), or NULL when there is none.
+# ES: El archivo de modelo elegido con el diálogo de jamovi (opción customFile, copiado a la
+# sesión), como list(path, filename), o NULL si no hay ninguno.
+.is_custom_file <- function(options) {
     f <- tryCatch(options$customFile, error = function(e) NULL)
     if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
-        return("file")
-    if (nzchar(.is_custom_path(options))) "path" else ""
+        return(list(path = as.character(f$path),
+                    filename = if (is.null(f$filename)) "" else as.character(f$filename)))
+    NULL
 }
 
-.is_model <- function(id, path = "", prefix = "") {
+.is_model <- function(id, file = NULL, prefix = "") {
     if (identical(id, "custom"))
-        return(.is_custom_model(path, prefix))
+        return(.is_custom_model(file, prefix))
     models <- .is_models_table()
     row <- models[models$id == id, , drop = FALSE]
     if (nrow(row) != 1)
