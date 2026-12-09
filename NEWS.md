@@ -1,3 +1,59 @@
+# ItemSemanticLab 1.0.5
+
+Changes asked for by the review of the jamovi Library (review of 1.0.4, December 2026).
+
+## Nothing is downloaded
+
+* **The model is part of the module.** multilingual-e5-small (Q8_0, 126 MB, MIT licence), the
+  same file that earlier versions downloaded, is included in `inst/models` in three pieces of
+  about 42 MB (GitHub does not accept files of more than 100 MB). Before its first use the module
+  joins them in the user's cache folder (or R's temporary folder) and checks the SHA-256. The
+  analysis no longer fetches anything, so it can also run where there is no network.
+* The options "Allow downloading the model" and "Download the model again", and the download
+  code, are removed.
+* MiniLM-L12, LaBSE and bge-m3 are no longer in the list of models. Any of them can still be
+  used as your own model file (their GGUF files stay in the release ItemSemanticLab-models v1.0.0).
+
+## Item-text editor
+
+* **The editor has its full width in jamovi 28.11.** jamovi's panel grid gave its column the
+  width of its content, which is zero for the editor; the box now stretches and has a minimum width.
+
+## Results without help text
+
+* "Before you start", "About the chosen model", "About your choices", "Key findings",
+  "Applied interpretation" and the 17 "How to read…" guides are no longer part of the results,
+  with their options ("Key findings", "About your choices", "How to read each table"). Their texts
+  are kept word for word in `docs/ayuda/ayuda-en.md` and `docs/ayuda/ayuda-es.md`, for jamovi's
+  help panel and the manual.
+* The quick checks of the item texts (duplicates, very short or long texts, negations) are now
+  notes of the item summary, and the longest notes of the tables are one sentence.
+
+## Panel
+
+* **"Activate calculations" comes after everything it uses:** the factors, the item texts and the
+  Semantic Model box.
+* **One way to give each input.** Your own model is chosen only with jamovi's file dialog (the box
+  for a typed path is removed), and there is one prefix field ("Text prefix", which applies to the
+  main model and to your own model). Saved analyses that used the typed path or the second prefix
+  field need the file and the prefix to be given again.
+* "Link table" sits directly under the item-text editor; two titles of the network options are
+  shorter.
+
+## Your own model in the record
+
+* The model is named by the name of the file you chose, not by jamovi's copy of it in the session,
+  in the status table, the technical information and the method paragraph. The equivalent R code
+  writes `path/to/<file name>` with a comment to replace the folder.
+* Its saved matrices are found again when a saved file is reopened: their key is the file name,
+  its size and a hash of its first and last megabyte, not the session path.
+* The number of dimensions of the method paragraph is saved with the matrices, so a reopened
+  file no longer says "NA dimensions" and two analyses with different models keep their own value.
+
+## Translation
+
+* The Spanish catalogue is complete again (one message of 1.0.4 had no translation).
+
 # ItemSemanticLab 1.0.4
 
 Corrections asked for by the review of the jamovi Library (audit of 1.0.3). The numbers of the
