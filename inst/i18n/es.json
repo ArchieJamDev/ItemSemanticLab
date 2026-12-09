@@ -1012,6 +1012,60 @@
             ],
             "z of the mean": [
                 "z de la media"
+            ],
+            "The model runs on this computer: the item texts are not sent anywhere.": [
+                "El modelo se ejecuta en este computador: los textos de los ítems no se envían a ninguna parte."
+            ],
+            "Check that each text is next to its variable: a wrong link changes every other result.": [
+                "Comprueba que cada texto esté junto a su variable: un vínculo equivocado cambia todos los demás resultados."
+            ],
+            "Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero.": [
+                "Coseno entre las incrustaciones de los textos: 1 es el mismo significado. Con estos modelos la mayoría de los pares tiene valores altos, así que compara los valores entre sí y no con cero."
+            ],
+            "%s is the item least like the rest (z = %.2f): check whether it measures the same as the others.": [
+                "%s es el ítem menos parecido al resto (z = %.2f): revisa si mide lo mismo que los demás."
+            ],
+            "The most similar pair, %s (%.3f), joins items of different factors: it can weaken discriminant validity.": [
+                "El par más parecido, %s (%.3f), une ítems de factores distintos: puede debilitar la validez discriminante."
+            ],
+            "The wording is more alike within the factors than between them, as expected when the factors are well defined.": [
+                "La redacción es más parecida dentro de los factores que entre ellos, como se espera cuando los factores están bien definidos."
+            ],
+            "The wording is not clearly more alike within the factors than between them: the texts alone do not reflect the factor structure.": [
+                "La redacción no es claramente más parecida dentro de los factores que entre ellos: los textos por sí solos no reflejan la estructura factorial."
+            ],
+            "As a reference, CFI and TLI of .95 or more, RMSEA of .06 or less and SRMR of .08 or less indicate a good fit (Hu & Bentler, 1999).": [
+                "Como referencia, CFI y TLI de .95 o más, RMSEA de .06 o menos y SRMR de .08 o menos indican un buen ajuste (Hu y Bentler, 1999)."
+            ],
+            "Pairs worded more alike have higher residual correlations: part of the local dependence may come from the wording.": [
+                "Los pares con una redacción más parecida tienen correlaciones residuales más altas: parte de la dependencia local puede venir de la redacción."
+            ],
+            "A residual correlation of %s or more suggests local dependence; when the pair is also worded alike, the wording is a likely cause.": [
+                "Una correlación residual de %s o más sugiere dependencia local; si además el par tiene una redacción parecida, la redacción es una causa probable."
+            ],
+            "%d pairs meet both conditions; the five most alike: %s.": [
+                "%d pares cumplen ambas condiciones; los cinco más parecidos: %s."
+            ],
+            "Pairs that meet both conditions: %s.": [
+                "Pares que cumplen ambas condiciones: %s."
+            ],
+            "Items with moderate or large DIF by %s: %s. Compare how their wording may read in each group.": [
+                "Ítems con DIF moderado o grande según %s: %s. Compara cómo puede leerse su redacción en cada grupo."
+            ],
+            "The first component holds %.0f%% of the total: it is what all the texts share, and it does not separate your factors. The option to remove what all the texts share takes it out.": [
+                "El primer componente reúne el %.0f%% del total: es lo que comparten todos los textos y no separa tus factores. La opción para quitar lo que comparten todos los textos lo elimina."
+            ],
+            "Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor.": [
+                "Las celdas más oscuras son pares con una redacción más parecida; las celdas oscuras fuera de los bloques de un factor son ítems que se parecen a los de otro factor."
+            ],
+            "Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them.": [
+                "Los ítems que se unen más abajo tienen una redacción más parecida; una rama que mezcla factores señala solapamiento entre ellos."
+            ],
+            "Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag.": [
+                "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local; la línea punteada es la correlación residual que se marca."
+            ],
+            "Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most.": [
+                "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos; los pares nombrados son aquellos en que más discrepan."
             ]
         }
     }

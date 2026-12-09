@@ -37,6 +37,22 @@ Changes asked for by the review of the jamovi Library (review of 1.0.4, December
 * The quick checks of the item texts (duplicates, very short or long texts, negations) are now
   notes of the item summary, and the longest notes of the tables are one sentence.
 
+## Short explanations where jamovi allows them
+
+* **A note on every table.** Tables that had no note now say in one sentence how to read
+  them: model status (the model runs on this computer), link table, similarity matrix, fit
+  of the factor model (reference values of Hu & Bentler, 1999) and residual pairs.
+* **One-sentence notes about the result**, shown only when they apply: the least typical
+  item, a most similar pair across factors, the within/between comparison, the link with the
+  residuals, the pairs that meet both conditions (at most five named), items with moderate or
+  large DIF, and a first component that holds most of the similarity.
+* **A one-sentence caption under every plot** (heat map, dendrogram, similarity against
+  residuals, one model against the other), next to the existing ones of the network and the
+  factor diagram.
+* **Help for jamovi's help panel** in `jamovi/docs/index.md` and `jamovi/docs/semsim.md`,
+  in the layout of jamovi's own analyses (Overview, When to use it, Assumptions, Options,
+  Results, Example, References). `docs/ayuda` keeps the texts as they were in the results.
+
 ## Colour and jamovi's own result types (jamovi 28.14 or later)
 
 * **Optional highlight colour.** The "Label color" and "Color of the strongest lines" lists
