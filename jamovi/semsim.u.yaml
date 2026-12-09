@@ -76,6 +76,7 @@ children:
             ghostText: drag a variable here
   - type: Label
     label: 'Item Texts (one per line, as name: text)'
+    stretchFactor: 1
     children:
       - type: CustomControl
         name: itemsEditor
