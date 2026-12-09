@@ -27,56 +27,6 @@ title: Semantic Similarity
 jrs:   '1.1'
 
 items:
-    # The content is written in R (.is_instructions_html) so that it is translated:
-    # jamovi translates titles, not the static content of an Html result.
-    # ES: El contenido se escribe en R (.is_instructions_html) para que se traduzca:
-    # jamovi traduce los títulos, no el contenido estático de un resultado Html.
-    - name: instructions
-      title: Before you start
-      type: Html
-
-    - name: modelInfo
-      title: About the chosen model
-      type: Html
-      clearWith:
-        - model
-        - customFile
-        - customPath
-        - customPrefix
-
-    - name: keySummary
-      title: Key findings
-      type: Html
-      visible: (showKeySummary)
-      clearWith:
-        - model
-        - compareModel
-        - prefix
-        - customFile
-        - customPath
-        - customPrefix
-        - factors
-        - itemsText
-        - cutoffType
-        - cutoffValue
-        - seed
-        - itemScale
-        - residualCut
-        - groupVar
-        - showResiduals
-        - showDif
-        - topN
-
-    - name: choicesGuide
-      title: About your choices
-      type: Html
-      visible: (showChoicesGuide)
-
-    - name: guideIntro
-      title: What this analysis does
-      type: Html
-      visible: (showGuides)
-
     - name: status
       title: Model status
       type: Table
@@ -147,11 +97,6 @@ items:
           title: License
           type: text
 
-    - name: guideLink
-      title: How to read the link between variables and texts
-      type: Html
-      visible: (showGuides && showLink)
-
     - name: link
       title: Link between the variables and the texts
       type: Table
@@ -174,11 +119,6 @@ items:
           title: Text
           type: text
 
-    - name: guideMatrix
-      title: How to read the similarity matrix
-      type: Html
-      visible: (showGuides)
-
     - name: sim
       title: Cosine similarity between items
       type: Table
@@ -200,11 +140,6 @@ items:
         - name: item
           title: ""
           type: text
-
-    - name: guideSummary
-      title: How to read the item summary
-      type: Html
-      visible: (showGuides)
 
     - name: summary
       title: Items compared with the rest of the scale
@@ -245,11 +180,6 @@ items:
         - name: atypical
           title: Atypical
           type: text
-
-    - name: guidePairs
-      title: How to read the pairs
-      type: Html
-      visible: (showGuides)
 
     - name: pairs
       title: Most similar pairs
@@ -294,11 +224,6 @@ items:
           title: Shared words
           type: text
 
-    - name: guideWithin
-      title: How to read the comparison within and between factors
-      type: Html
-      visible: (showGuides)
-
     - name: withinBetween
       title: Similarity within and between factors
       type: Table
@@ -335,11 +260,6 @@ items:
         - name: nBetween
           title: Pairs between factors
           type: integer
-
-    - name: guideCompare
-      title: How to read the comparison between models
-      type: Html
-      visible: (showGuides && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
 
     - name: modelCompare
       title: Agreement between the two models
@@ -399,11 +319,6 @@ items:
         - name: partner2
           title: Most similar item, second model
           type: text
-
-    - name: guideResiduals
-      title: How to read the residual correlations
-      type: Html
-      visible: (showGuides && showResiduals)
 
     - name: residualFit
       title: Fit of the factor model
@@ -517,11 +432,6 @@ items:
           title: Candidate for local dependence
           type: text
 
-    - name: guideFitted
-      title: How to read the diagram of the factor model
-      type: Html
-      visible: (showGuides && showFittedDiagram)
-
     - name: cfaDiagram
       title: Diagram of the factor model
       type: Image
@@ -561,11 +471,6 @@ items:
         - pointSize
         - showTrend
 
-    - name: guideScatter
-      title: How to read the plot of similarity and residuals
-      type: Html
-      visible: (showGuides && showSimResidual)
-
     - name: simResidualPlot
       title: Similarity and residual correlation of the pairs
       type: Image
@@ -604,11 +509,6 @@ items:
         - legendTitle
         - pointSize
         - showTrend
-
-    - name: guideDif
-      title: How to read the differential item functioning
-      type: Html
-      visible: (showGuides && showDif)
 
     - name: dif
       title: Differential item functioning by group
@@ -657,11 +557,6 @@ items:
           title: Size of the effect
           type: text
 
-    - name: guideModelScatter
-      title: How to read the plot of one model against the other
-      type: Html
-      visible: (showGuides && showModelScatter && (compareModel:e5small || compareModel:minilm || compareModel:labse || compareModel:bgem3 || compareModel:custom))
-
     - name: modelScatter
       title: One model against the other
       type: Image
@@ -697,11 +592,6 @@ items:
         - legendTitle
         - pointSize
         - showTrend
-
-    - name: guideGroups
-      title: How to read the groups of items connected at the cutoff
-      type: Html
-      visible: (showGuides)
 
     - name: groups
       title: Groups of items connected at the cutoff
@@ -743,11 +633,6 @@ items:
         - name: candidate
           title: Candidate for redundancy
           type: text
-
-    - name: guideSfa
-      title: How to read the semantic factor analysis
-      type: Html
-      visible: (showGuides && showSfa)
 
     - name: sfaFit
       title: Semantic factor analysis
@@ -870,11 +755,6 @@ items:
           title: Matched semantic factor
           type: text
 
-    - name: guideHeat
-      title: How to read the heat map
-      type: Html
-      visible: (showGuides)
-
     - name: heatmap
       title: Heat map of the similarity
       type: Image
@@ -888,11 +768,6 @@ items:
         - customPath
         - customPrefix
         - itemsText
-
-    - name: guideDendro
-      title: How to read the dendrogram
-      type: Html
-      visible: (showGuides)
 
     - name: dendrogram
       title: Hierarchical clustering of the items
@@ -910,11 +785,6 @@ items:
         - customPrefix
         - itemsText
         - factors
-
-    - name: guideNetwork
-      title: How to read the network of the items
-      type: Html
-      visible: (showGuides && showNetwork)
 
     - name: semNetwork
       title: Network of the items
@@ -995,28 +865,6 @@ items:
           width: 560
           height: 460
           renderFun: .semnetwork
-
-    - name: interpretation
-      title: Applied interpretation
-      type: Html
-      clearWith:
-        - model
-        - compareModel
-        - prefix
-        - customFile
-        - customPath
-        - customPrefix
-        - factors
-        - itemsText
-        - cutoffType
-        - cutoffValue
-        - seed
-        - itemScale
-        - residualCut
-        - groupVar
-        - showResiduals
-        - showDif
-        - topN
 
     - name: reproducibility
       title: Reproducibility

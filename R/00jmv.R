@@ -196,13 +196,15 @@
         `publisher`="Cancer Research", 
         `volume`="27", 
         `issue`="2", 
-        `pages`="209-220"), 
+        `pages`="209-220", 
+        `url`="https://pubmed.ncbi.nlm.nih.gov/6018555/"), 
     `kline_2016`=list(
         `type`="book", 
         `author`="Kline, R. B.", 
         `year`=2016, 
         `title`="Principles and practice of structural equation modeling (4th ed.)", 
-        `publisher`="Guilford Press"), 
+        `publisher`="Guilford Press", 
+        `url`="https://www.guilford.com/books/Principles-and-Practice-of-Structural-Equation-Modeling/Rex-Kline/9781462523344"), 
     `revelle_psych`=list(
         `type`="software", 
         `author`="Revelle, W.", 
@@ -225,7 +227,8 @@
         `author`="Zumbo, B. D.", 
         `year`=1999, 
         `title`="A handbook on the theory and methods of differential item functioning (DIF): Logistic regression modelling as a unitary framework for binary and Likert-type (ordinal) item scores", 
-        `publisher`="Directorate of Human Resources Research and Evaluation, Department of National Defense"), 
+        `publisher`="Directorate of Human Resources Research and Evaluation, Department of National Defense", 
+        `url`="https://faculty.educ.ubc.ca/zumbo/DIF/"), 
     `swaminathan_1990`=list(
         `type`="article", 
         `author`="Swaminathan, H., & Rogers, H. J.", 
@@ -254,7 +257,8 @@
         `publisher`="Scandinavian Journal of Statistics", 
         `volume`="6", 
         `issue`="2", 
-        `pages`="65-70"), 
+        `pages`="65-70", 
+        `url`="https://www.jstor.org/stable/4615733"), 
     `guenole_2024`=list(
         `type`="article", 
         `author`="Guenole, N., D'Urso, E. D., Samo, A., & Sun, T.", 

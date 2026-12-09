@@ -7,8 +7,7 @@ Description: A jamovi module that computes the semantic similarity of the items
     GGUF models downloaded once to the user's computer, or a model file of the
     user), and relates it to residual correlations of a confirmatory factor
     analysis (local dependence) and to differential item functioning, with an
-    optional semantic factor analysis, pairing every result with plain-language
-    interpretation and educational support.
+    optional semantic factor analysis.
 License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)

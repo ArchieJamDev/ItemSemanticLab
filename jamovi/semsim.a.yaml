@@ -506,21 +506,6 @@ options:
       type: Bool
       default: true
 
-    - name: showKeySummary
-      title: Key findings
-      type: Bool
-      default: true
-
-    - name: showChoicesGuide
-      title: About your choices
-      type: Bool
-      default: false
-
-    - name: showGuides
-      title: How to read each table
-      type: Bool
-      default: false
-
     # Fires one calculation; available again when it ends.
     - name: run
       title: Activate calculations

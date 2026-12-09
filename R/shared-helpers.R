@@ -244,15 +244,15 @@
 # -----------------------------------------------------------------------------
 # .is_html_block() / .is_html_list()
 #
-# HTML assembly for the teaching blocks: a heading inside the block (jamovi does
+# HTML assembly for the blocks of the reproducibility record: a heading inside the block (jamovi does
 # not print the title of an Html result, and without a heading the reader cannot
-# tell a guide from a result), justified paragraphs with a maximum width, and
+# tell one block from another), justified paragraphs with a maximum width, and
 # real <ul> lists instead of hyphen-prefixed prose. Text that goes into a native
 # Table cell is never escaped: Table cells are plain text.
 #
-# ES: Ensamblado HTML de los bloques didácticos: un encabezado dentro del bloque
+# ES: Ensamblado HTML de los bloques del registro de reproducibilidad: un encabezado dentro del bloque
 # (jamovi no muestra el título de un resultado Html y, sin encabezado, el lector
-# no distingue una guía de un resultado), párrafos justificados con ancho
+# no distingue un bloque de otro), párrafos justificados con ancho
 # máximo y listas <ul> reales. El texto de una celda de Table nativa nunca se
 # escapa: las celdas de Table son texto plano.
 # -----------------------------------------------------------------------------
@@ -278,52 +278,6 @@
     paste0("<ul style=\"", list_style, "\">\n",
            paste0("<li style=\"", li_style, "\">", .is_html_escape(items), "</li>", collapse = "\n"),
            "\n</ul>")
-}
-
-# The block of one teaching guide (a section of texts.R "guide").
-# ES: El bloque de una guía didáctica (una sección de «guide» en texts.R).
-.is_guide_block <- function(lang, key)
-    .is_html_block(.is_text(lang, "guide_titles", key),
-                   .is_html_list(.is_text(lang, "guide", key)), raw = TRUE)
-
-# The applied interpretation: paragraphs under their heading.
-# ES: La interpretación aplicada: párrafos bajo su encabezado.
-.is_interpretation_block <- function(lang, parts)
-    .is_html_block(.is_text(lang, "common", "interp_title"), parts)
-
-# "About your choices": an introduction and one paragraph per decision, headed
-# by the decision and its selected value.
-# ES: «Acerca de tus elecciones»: una introducción y un párrafo por decisión,
-# encabezado por la decisión y su valor.
-.is_choices_block <- function(lang, paragraphs) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    parts <- paste0("<p style=\"", p_style, "\">",
-                    .is_html_escape(.is_text(lang, "choices", "intro")), "</p>")
-    for (p in paragraphs)
-        parts <- c(parts, paste0("<p style=\"", p_style, "\"><strong>", .is_html_escape(p[1]),
-                                 "</strong> ", .is_html_escape(p[2]), "</p>"))
-    .is_html_block(.is_text(lang, "choices", "title"), parts, raw = TRUE)
-}
-
-# The key findings: findings, points of uncertainty and warnings; an empty list
-# says so, so the reader knows that it was checked.
-# ES: Los hallazgos clave: hallazgos, puntos de incertidumbre y advertencias; una
-# lista vacía lo dice, para que el lector sepa que se revisó.
-.is_key_block <- function(lang, key) {
-    txt <- function(k) .is_text(lang, "key", k)
-    p_style <- "margin: 0.15em 0 0.65em 0;"
-    h_style <- "margin: 0.65em 0 0.20em 0; font-weight: bold;"
-    section <- function(heading, lines, empty) {
-        lines <- unique(lines)
-        body <- if (length(lines) > 0) .is_html_list(lines)
-                else paste0("<p style=\"", p_style, "\">", .is_html_escape(empty), "</p>")
-        paste0("<p style=\"", h_style, "\">", .is_html_escape(heading), "</p>\n", body)
-    }
-    parts <- c(paste0("<p style=\"", p_style, "\">", .is_html_escape(txt("intro")), "</p>"),
-               section(txt("h_findings"), key$findings, txt("none_findings")),
-               section(txt("h_uncertain"), key$uncertain, txt("none_uncertain")),
-               section(txt("h_warnings"), key$warnings, txt("none_warnings")))
-    .is_html_block(.is_text(lang, "common", "key_title"), parts, raw = TRUE)
 }
 
 # -----------------------------------------------------------------------------

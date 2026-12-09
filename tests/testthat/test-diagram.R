@@ -152,20 +152,6 @@ test_that("only the strongest lines are kept when there is a cap", {
     expect_equal(ItemSemanticLab:::.is_plot_opts(list(maxLines = 0))$maxlines, 0L)
 })
 
-test_that("every model has advantages and points to take into account, and its card is complete", {
-    lang <- function(x) x
-    for (id in ItemSemanticLab:::.is_models_table()$id) {
-        expect_gte(length(ItemSemanticLab:::.is_model_pros(id, lang)), 2)
-        expect_gte(length(ItemSemanticLab:::.is_model_cons(id, lang)), 2)
-    }
-    html <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("labse"), lang, "Second model")
-    expect_match(html, "Second model: LaBSE", fixed = TRUE)
-    expect_match(html, "Advantages", fixed = TRUE)
-    expect_match(html, "Take into account", fixed = TRUE)
-    plain <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("e5small"), lang)
-    expect_false(grepl("Main model", plain, fixed = TRUE))
-})
-
 test_that("a theme that sets the axis elements one by one cannot bring the axes back", {
     skip_if_not_installed("ggplot2")
     jam <- ggplot2::theme_classic() +
