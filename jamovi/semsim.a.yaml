@@ -481,14 +481,14 @@ options:
       default: true
 
     - name: showNetwork
-      title: Network of the items (style of a network plot)
+      title: Network of the items
       type: Bool
       default: false
 
     # With two or more factors the user chooses which network to draw.
     # ES: Con dos o más factores el usuario elige qué red dibujar.
     - name: networkScope
-      title: Network to draw (by factor needs two or more factors)
+      title: Network to draw
       type: List
       options:
         - title: One network with all the items
