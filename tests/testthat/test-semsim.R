@@ -73,3 +73,42 @@ test_that("an analysis saved with a model that left the list opens with the incl
     notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
     expect_true(any(vapply(notices, function(n) grepl("labse, minilm", n$content, fixed = TRUE), logical(1))))
 })
+
+test_that("each table gets a short note, and the notes about the result appear only when they apply", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    labels <- sprintf("i%02d", 1:12)
+    factor <- rep(c("A", "B", "C"), each = 4)
+    texts <- paste("text", labels)
+    # Pairs within a factor are alike; i01 is unlike every item; i04 and i05 (different
+    # factors) are the most alike pair.
+    S <- outer(factor, factor, function(a, b) ifelse(a == b, 0.80, 0.60))
+    S[1, ] <- S[, 1] <- 0.30
+    S[4, 5] <- S[5, 4] <- 0.95
+    diag(S) <- 1
+    options <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1)
+    an <- ns$semsimClass$new(options = options, data = data.frame())
+    an$init()
+    p <- an$.__enclos_env__$private
+    tr <- function(x) x
+    notes <- function(tbl) vapply(tbl$.__enclos_env__$private$.notes, function(n) n$note, "")
+    p$.fillSim(S, labels, tr)
+    expect_match(notes(an$results$sim)[["how"]], "compare the values with each other", fixed = TRUE)
+    p$.fillSummary(S, labels, factor, texts, tr)
+    expect_match(notes(an$results$summary)[["least"]], "^i01 is the item least like the rest")
+    p$.fillPairs(S, labels, factor, texts, 0.7, tr)
+    expect_match(notes(an$results$pairs)[["top"]], "i04 – i05 (0.950), joins items of different factors", fixed = TRUE)
+    wb <- p$.fillWithinBetween(S, factor, tr)
+    expect_match(notes(an$results$withinBetween)[["read"]], "more alike within the factors", fixed = TRUE)
+    # Nothing flagged, nothing said about the result.
+    S2 <- outer(factor, factor, function(a, b) ifelse(a == b, 0.80, 0.60)); diag(S2) <- 1
+    an2 <- ns$semsimClass$new(options = options, data = data.frame())
+    an2$init()
+    an2$.__enclos_env__$private$.fillSummary(S2, labels, factor, texts, tr)
+    expect_false("least" %in% names(notes(an2$results$summary)))
+    an2$.__enclos_env__$private$.fillPairs(S2, labels, factor, texts, 0.7, tr)
+    expect_false("top" %in% names(notes(an2$results$pairs)))
+    # Every note is at most two sentences.
+    all_notes <- c(notes(an$results$sim), notes(an$results$summary), notes(an$results$pairs), notes(an$results$withinBetween))
+    expect_true(all(lengths(gregexpr("[.!?](\\s|$)", all_notes)) <= 3))
+})

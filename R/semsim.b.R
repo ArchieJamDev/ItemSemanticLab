@@ -134,6 +134,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$addRow(rowKey = i, values = list(
                     variable = items$variable[i], factor = factor[i],
                     how = unname(how[items$how[i]]), text = items$text[i]))
+            tbl$setNote("check", .("Check that each text is next to its variable: a wrong link changes every other result."), init = FALSE)
         },
 
         # The structure of the results that only depends on the options: the link table,
@@ -346,6 +347,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 note           = function(text) private$.note(text),
                 . = .)
             private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
+            self$results$status$setNote("local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
 
             model2 <- NULL; ensured2 <- NULL
             cm <- self$options$compareModel
@@ -427,6 +429,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 names(vals) <- paste0("c", shown)
                 sim$setRow(rowKey = i, values = vals)
             }
+            sim$setNote("how", .("Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero."), init = FALSE)
             if (length(shown) < length(labels))
                 sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items; the other results use all the items."), length(shown), length(labels)), init = FALSE)
         },
@@ -674,6 +677,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     tbl$addRow(rowKey = 1, values = list(
                         n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
                         rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
+                    tbl$setNote("ref", .("As a reference, CFI and TLI of .95 or more, RMSEA of .06 or less and SRMR of .08 or less indicate a good fit (Hu & Bentler, 1999)."), init = FALSE)
                     # A long fit (many items) is said and explained: it is kept, so changing
                     # the options of the graphics does not repeat it.
                     # ES: Un ajuste largo (muchos ítems) se dice y se explica: se conserva, así
@@ -687,6 +691,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
                                                 sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
                                                 format(cut)), init = FALSE)
+                    if (!is.null(mt) && !is.na(mt$p) && mt$p < 0.05 && mt$rho > 0)
+                        ltbl$setNote("read", .("Pairs worded more alike have higher residual correlations: part of the local dependence may come from the wording."), init = FALSE)
                     ord <- order(abs(res), decreasing = TRUE, na.last = NA)
                     ptbl <- self$results$residualPairs
                     yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
@@ -694,6 +700,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         ptbl$addRow(rowKey = j, values = list(
                             pair = pair_label(ord[j]), similarity = sims[ord[j]], residual = res[ord[j]],
                             candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
+                    ptbl$setNote("how", sprintf(.("A residual correlation of %s or more suggests local dependence; when the pair is also worded alike, the wording is a likely cause."), format(cut)), init = FALSE)
+                    # At most five pairs are named, the most similar first.
+                    # ES: Se nombran como máximo cinco pares, primero los más parecidos.
+                    if (length(cand) > 0) {
+                        named <- cand[order(sims[cand], decreasing = TRUE)]
+                        listed <- paste(vapply(utils::head(named, 5), pair_label, ""), collapse = ", ")
+                        ptbl$setNote("cand", if (length(named) > 5)
+                            sprintf(.("%d pairs meet both conditions; the five most alike: %s."), length(named), listed)
+                            else sprintf(.("Pairs that meet both conditions: %s."), listed), init = FALSE)
+                    }
                     out$link <- mt
                     out$cut <- cut
                     # The diagram needs room for one box for each item: its width grows with them.
@@ -744,6 +760,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
                     tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
                     out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
+                    if (length(out$dif) > 0)
+                        tbl$setNote("read", sprintf(.("Items with moderate or large DIF by %s: %s. Compare how their wording may read in each group."),
+                                                    gv, paste(out$dif, collapse = ", ")), init = FALSE)
                     out$warnings <- c(out$warnings, attr(d, "warnings"))
                 }
             }
@@ -764,8 +783,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     atypical = if (nrow(sm) >= 10) unname(yes_no[as.character(sm$atypical[i])]) else "-"))
             if (nrow(sm) < 10)
                 tbl$setNote("atypical", .("With fewer than 10 items the atypical flag is not applied: the z of the mean is unstable. It is a description, not a test."))
-            else
+            else {
                 tbl$setNote("atypical", .("Atypical: the mean similarity with the rest of the scale is more than two standard deviations below the average of the items. It is a description, not a test."))
+                # Result: the least typical item, only when one is flagged.
+                # ES: Resultado: el ítem menos típico, solo si alguno está marcado.
+                if (any(sm$atypical, na.rm = TRUE)) {
+                    k <- which.min(sm$z)
+                    tbl$setNote("least", sprintf(.("%s is the item least like the rest (z = %.2f): check whether it measures the same as the others."),
+                                                 sm$item[k], sm$z[k]), init = FALSE)
+                }
+            }
         },
 
         # The most similar pairs, or the pairs at or above the user's cutoff.
@@ -787,6 +814,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$setNote("cutoff", sprintf(.("%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed."),
                                               above, cutoff, self$options$topN))
             }
+            # Result: the most similar pair, when its items come from different factors.
+            # ES: Resultado: el par más parecido, cuando sus ítems son de factores distintos.
+            if (nrow(pairs) > 0 && identical(pairs$relation[1], "between"))
+                tbl$setNote("top", sprintf(.("The most similar pair, %s (%.3f), joins items of different factors: it can weaken discriminant validity."),
+                                           paste(pairs$item1[1], pairs$item2[1], sep = " \u2013 "), pairs$similarity[1]), init = FALSE)
             tbl$setNote("shared", .("Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase."))
         },
 
@@ -806,6 +838,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 within = wb$within, between = wb$between, difference = wb$difference,
                 p = wb$p, nWithin = wb$n_within, nBetween = wb$n_between))
             tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
+            # Result in one sentence.
+            # ES: El resultado en una frase.
+            if (!is.na(wb$p))
+                tbl$setNote("read", if (wb$p < 0.05 && wb$difference > 0)
+                    .("The wording is more alike within the factors than between them, as expected when the factors are well defined.")
+                    else .("The wording is not clearly more alike within the factors than between them: the texts alone do not reflect the factor structure."),
+                    init = FALSE)
             invisible(wb)
         },
 
@@ -855,6 +894,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (i in show)
                 ev$addRow(rowKey = i, values = list(k = i, eigen = sfa$eigen[i], share = sfa$eigen[i] / sum(sfa$eigen)))
             ev$setNote("how", .("For orientation only: no rule for the number of factors is applied."), init = FALSE)
+            # Result: a first component that holds most of the total is what all the texts share.
+            # ES: Resultado: un primer componente con la mayor parte del total es lo que comparten todos los textos.
+            first <- sfa$eigen[1] / sum(sfa$eigen)
+            if (!isTRUE(sfa$centered) && is.finite(first) && first > 0.5)
+                ev$setNote("first", sprintf(.("The first component holds %.0f%% of the total: it is what all the texts share, and it does not separate your factors. The option to remove what all the texts share takes it out."), 100 * first), init = FALSE)
 
             lo <- self$results$sfaLoadings
             have <- vapply(lo$columns, function(col) col$name, character(1))
