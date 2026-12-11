@@ -69,11 +69,32 @@ read each result, kept out of the results since 1.0.5, are in
 
 ## Install
 
-Download `ItemSemanticLab_<version>_windows.jmo` from the
-[releases](https://github.com/ArchieJamDev/ItemSemanticLab/releases) and open it from jamovi
-(Modules > jamovi library > Install from file). It needs jamovi 28.14 or later. There is no `.jmo` for macOS or Linux yet: on those
-systems the module installs as an R package and passes its tests, but its installation inside
-jamovi has not been tested.
+**Requirements:** jamovi **28.14 or later** (the module uses jamovi's native file option and
+colour option, which older versions do not have). Nothing else is needed: R comes with jamovi,
+edgemodelr and the embedding model come with the module, and the analysis runs offline.
+
+| ItemSemanticLab | jamovi | How to install |
+|---|---|---|
+| 1.0.5 (current) | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
+| 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
+
+- **From the jamovi Library (recommended).** Version 1.0.5 has been submitted to the jamovi
+  Library. When it appears there, open **Modules (+) > jamovi library**, search for
+  *ItemSemanticLab* and press *Install*. jamovi builds the module from this repository for every
+  system.
+- **From source.** With jamovi 28.14 or later and R installed, build and install it with
+  [jmvtools](https://github.com/jamovi/jmvtools): `jmvtools::install(home = "<jamovi folder>")`.
+  edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
+  `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
+  [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
+- **jamovi 2.7.x.** Version 1.0.5 does not install there. Use 1.0.3: download its `.jmo` and
+  open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
+  first time and still shows the interpretation texts in the results.
+
+The releases of 1.0.4 and 1.0.5 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
+and Linux the module installs as an R package and passes its tests, and the jamovi Library
+builds it for those systems.
 
 ## Local models
 
@@ -183,10 +204,12 @@ Ho3) I can think of many ways to reach my current goals.
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
 of scale items* (Version 1.0.5) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634
+https://doi.org/10.5281/zenodo.25081987
 
-The DOI above is the one of all the versions, which always points to the latest one. Version
-1.0.3 has its own DOI, [10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
+The reference above uses the DOI of version 1.0.5. The DOI of the badge,
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
+versions, which always points to the latest one. Version 1.0.3 has its own DOI,
+[10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
 give the same reference.
@@ -201,11 +224,25 @@ Andrés Bello (UCAB), Caracas, Venezuela.
 ## Resumen en español
 
 ItemSemanticLab es un módulo de jamovi que calcula la **similitud semántica de
-los ítems de una escala** con modelos de incrustación de oraciones que corren en
-tu propia computadora, y la relaciona con las correlaciones residuales de un
+los ítems de una escala** con un modelo de incrustación de oraciones que corre en
+su propia computadora, y la relaciona con las correlaciones residuales de un
 análisis factorial confirmatorio (dependencia local) y con el funcionamiento
-diferencial de los ítems. Los modelos se descargan una sola vez a tu
-computadora (de 126 MB a 605 MB); ningún texto sale de tu equipo y el módulo no
-funciona en la nube. Incluye comparación entre dos modelos (o un archivo de modelo propio), un
-análisis factorial semántico opcional y textos de interpretación en español e inglés. Las novedades
-están en `NEWS.md` y el diseño en `docs/DESIGN.md`.
+diferencial de los ítems. Desde la 1.0.5 **no se descarga nada**: el módulo incluye
+el modelo multilingual-e5-small (126 MB) y funciona sin conexión; ningún texto sale
+de su equipo. También admite comparar con un archivo de modelo propio (`.gguf`),
+elegido con la opción de archivo de jamovi, y ofrece un análisis factorial semántico
+opcional. Los textos de ayuda que antes aparecían en los resultados están en
+[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
+
+**Instalación.** La versión 1.0.5 necesita **jamovi 28.14 o posterior** y se instalará
+desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue enviada).
+Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
+[release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
+y se abre con **Módulos (+) > Sideload**.
+
+**Cómo citar.** De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the
+semantic similarity of scale items* (Versión 1.0.5) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25081987. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
+
+Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).

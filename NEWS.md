@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.0.5
+# ItemSemanticLab 1.0.5 (released 2026-12-11, DOI 10.5281/zenodo.25081987)
 
 Changes asked for by the review of the jamovi Library (review of 1.0.4, December 2026).
 
