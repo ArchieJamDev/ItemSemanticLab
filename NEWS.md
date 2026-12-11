@@ -1,3 +1,104 @@
+# ItemSemanticLab 1.0.5
+
+Changes asked for by the review of the jamovi Library (review of 1.0.4, December 2026).
+
+## Nothing is downloaded
+
+* **The model is part of the module.** multilingual-e5-small (Q8_0, 126 MB, MIT licence), the
+  same file that earlier versions downloaded, is included in `inst/models` in three pieces of
+  about 42 MB (GitHub does not accept files of more than 100 MB). Before its first use the module
+  joins them in the user's cache folder (or R's temporary folder) and checks the SHA-256. The
+  analysis no longer fetches anything, so it can also run where there is no network.
+* The options "Allow downloading the model" and "Download the model again", and the download
+  code, are removed.
+* **Why this model:** mainly its size, the smallest of the four (with MiniLM); over MiniLM it
+  covers about 100 languages instead of about 50 and texts of 512 tokens instead of 128, it is
+  MIT licensed, and it was already the default, so earlier results stay comparable. See
+  `docs/MODEL.md`.
+* **Saved analyses still open.** An analysis saved with MiniLM-L12, LaBSE or bge-m3 as the main
+  or the second model opens with the included model and no second model, and a notice names the
+  model that left the list (jamovi would otherwise stop with "Argument 'compareModel' must be
+  one of ...").
+* MiniLM-L12, LaBSE and bge-m3 are no longer in the list of models. Any of them can still be
+  used as your own model file (their GGUF files stay in the release ItemSemanticLab-models v1.0.0).
+
+## Item-text editor
+
+* **The editor has its full width in jamovi 28.11.** jamovi's panel grid gave its column the
+  width of its content, which is zero for the editor; the box now stretches and has a minimum width.
+
+## Results without help text
+
+* "Before you start", "About the chosen model", "About your choices", "Key findings",
+  "Applied interpretation" and the 17 "How to read…" guides are no longer part of the results,
+  with their options ("Key findings", "About your choices", "How to read each table"). Their texts
+  are kept word for word in `docs/ayuda/ayuda-en.md` and `docs/ayuda/ayuda-es.md`, for jamovi's
+  help panel and the manual.
+* The quick checks of the item texts (duplicates, very short or long texts, negations) are now
+  notes of the item summary, and the longest notes of the tables are one sentence.
+
+## Short explanations where jamovi allows them
+
+* **A note on every table.** Tables that had no note now say in one sentence how to read
+  them: model status (the model runs on this computer), link table, similarity matrix, fit
+  of the factor model (reference values of Hu & Bentler, 1999) and residual pairs.
+* **One-sentence notes about the result**, shown only when they apply: the least typical
+  item, a most similar pair across factors, the within/between comparison, the link with the
+  residuals, the pairs that meet both conditions (at most five named), items with moderate or
+  large DIF, and a first component that holds most of the similarity.
+* **A one-sentence caption under every plot** (heat map, dendrogram, similarity against
+  residuals, one model against the other), next to the existing ones of the network and the
+  factor diagram.
+* **Help for jamovi's help panel** in `jamovi/docs/index.md` and `jamovi/docs/semsim.md`,
+  in the layout of jamovi's own analyses (Overview, When to use it, Assumptions, Options,
+  Results, Example, References). `docs/ayuda` keeps the texts as they were in the results.
+
+## Colour and jamovi's own result types (jamovi 28.14 or later)
+
+* **Optional highlight colour.** The "Label color" and "Color of the strongest lines" lists
+  are removed: labels and lines follow jamovi's theme. A new "Highlight with a color" check box
+  (Plot Options > Highlight, off by default) with a colour picker marks only what deserves
+  attention: the candidate pairs in the plot of similarity against residual correlation, the
+  pairs where the two models disagree most, the lines between items of different factors in the
+  network (also dashed) and the most similar residual arcs of the factor diagram. The colour is
+  never the only cue (the marked points are named, the marked lines dashed), and a one-sentence
+  caption says what it marks.
+* **Reproducibility in jamovi's own result types.** The record and the Method paragraph are a
+  Text result; the equivalent R code is Preformatted. No html and no inline styles are left in
+  the results.
+* **No "Technical information" at the end of the report.** The versions are in the
+  reproducibility record, the model folder in the status table, and the SHA-256 of your own
+  model file now goes in the reproducibility record. The few messages that matter (joining the
+  included model, a second model equal to the main one, repeated identifiers) are notes of the
+  status table; load and run times are no longer shown. It had no option, so saved analyses
+  are not affected.
+* The module now needs jamovi 28.14 or newer (`minApp: 28.14.0`), for the Color option.
+
+## Panel
+
+* **"Activate calculations" comes after everything it uses:** the factors, the item texts and the
+  Semantic Model box.
+* **One way to give each input.** Your own model is chosen only with jamovi's file dialog (the box
+  for a typed path is removed), and there is one prefix field ("Text prefix", which applies to the
+  main model and to your own model). Saved analyses that used the typed path or the second prefix
+  field need the file and the prefix to be given again.
+* "Link table" sits directly under the item-text editor; two titles of the network options are
+  shorter.
+
+## Your own model in the record
+
+* The model is named by the name of the file you chose, not by jamovi's copy of it in the session,
+  in the status table, the reproducibility record and the method paragraph. The equivalent R code
+  writes `path/to/<file name>` with a comment to replace the folder.
+* Its saved matrices are found again when a saved file is reopened: their key is the file name,
+  its size and a hash of its first and last megabyte, not the session path.
+* The number of dimensions of the method paragraph is saved with the matrices, so a reopened
+  file no longer says "NA dimensions" and two analyses with different models keep their own value.
+
+## Translation
+
+* The Spanish catalogue is complete again (one message of 1.0.4 had no translation).
+
 # ItemSemanticLab 1.0.4
 
 Corrections asked for by the review of the jamovi Library (audit of 1.0.3). The numbers of the

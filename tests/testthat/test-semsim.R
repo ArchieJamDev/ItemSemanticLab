@@ -30,28 +30,85 @@
 
 items <- paste(c("a: I feel hopeful.", "b: I feel confident.", "c: I am tired."), collapse = "\n")
 
-test_that("a model that is not in the cache is reported and nothing is computed", {
+test_that("without the button nothing is computed, and the table shows the items", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small",
-                                   allowDownload = FALSE, run = TRUE)
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
     status <- as.data.frame(res$status)
-    expect_match(status$state, "Not downloaded")
+    expect_equal(status$model, "multilingual-e5-small")
+    expect_match(status$state, "Ready")
     # .init() lays out the items of the matrix; no similarity is computed.
     sim <- as.data.frame(res$sim)
     expect_equal(sim$item, c("a", "b", "c"))
     expect_true(all(is.na(sim[setdiff(names(sim), "item")])))
 })
 
-test_that("the status table names the chosen model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "labse",
-                                   allowDownload = FALSE, run = FALSE)
-    expect_equal(as.data.frame(res$status)$model, "LaBSE")
+test_that("an own model without a file says what to do and computes nothing", {
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "custom", run = TRUE)
+    expect_match(as.data.frame(res$status)$state, "Choose the .gguf file")
 })
 
-test_that("every model of the catalog has a download address in the models repository", {
+test_that("the included model is in the module, in pieces small enough for GitHub", {
     models <- ItemSemanticLab:::.is_models_table()
-    expect_false(anyNA(models$url))
-    expect_true(all(startsWith(models$url, "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/")))
-    expect_equal(basename(models$url), models$file)
+    dir <- ItemSemanticLab:::.is_bundled_dir()
+    for (f in models$file) {
+        parts <- list.files(dir, pattern = paste0("^", gsub(".", "\\.", f, fixed = TRUE), "\\.part[0-9]+$"), full.names = TRUE)
+        expect_gte(length(parts), 1)
+        expect_true(all(file.size(parts) < 100 * 1024^2))
+    }
+})
+
+test_that("an analysis saved with a model that left the list opens with the included model", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
+    # jamovi hands over the saved values as they are (1.0.4 offered minilm, labse and bgem3)
+    saved_model <- options$option("model"); saved_model$value <- "labse"
+    saved_second <- options$option("compareModel"); saved_second$value <- "minilm"
+    analysis <- ns$semsimClass$new(options = options, data = data.frame())
+    expect_error(analysis$init(), NA)
+    analysis$run()
+    expect_equal(analysis$options$model, "e5small")
+    expect_equal(analysis$options$compareModel, "none")
+    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
+    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
+    expect_true(any(vapply(notices, function(n) grepl("labse, minilm", n$content, fixed = TRUE), logical(1))))
+})
+
+test_that("each table gets a short note, and the notes about the result appear only when they apply", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    labels <- sprintf("i%02d", 1:12)
+    factor <- rep(c("A", "B", "C"), each = 4)
+    texts <- paste("text", labels)
+    # Pairs within a factor are alike; i01 is unlike every item; i04 and i05 (different
+    # factors) are the most alike pair.
+    S <- outer(factor, factor, function(a, b) ifelse(a == b, 0.80, 0.60))
+    S[1, ] <- S[, 1] <- 0.30
+    S[4, 5] <- S[5, 4] <- 0.95
+    diag(S) <- 1
+    options <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1)
+    an <- ns$semsimClass$new(options = options, data = data.frame())
+    an$init()
+    p <- an$.__enclos_env__$private
+    tr <- function(x) x
+    notes <- function(tbl) vapply(tbl$.__enclos_env__$private$.notes, function(n) n$note, "")
+    p$.fillSim(S, labels, tr)
+    expect_match(notes(an$results$sim)[["how"]], "compare the values with each other", fixed = TRUE)
+    p$.fillSummary(S, labels, factor, texts, tr)
+    expect_match(notes(an$results$summary)[["least"]], "^i01 is the item least like the rest")
+    p$.fillPairs(S, labels, factor, texts, 0.7, tr)
+    expect_match(notes(an$results$pairs)[["top"]], "i04 – i05 (0.950), joins items of different factors", fixed = TRUE)
+    wb <- p$.fillWithinBetween(S, factor, tr)
+    expect_match(notes(an$results$withinBetween)[["read"]], "more alike within the factors", fixed = TRUE)
+    # Nothing flagged, nothing said about the result.
+    S2 <- outer(factor, factor, function(a, b) ifelse(a == b, 0.80, 0.60)); diag(S2) <- 1
+    an2 <- ns$semsimClass$new(options = options, data = data.frame())
+    an2$init()
+    an2$.__enclos_env__$private$.fillSummary(S2, labels, factor, texts, tr)
+    expect_false("least" %in% names(notes(an2$results$summary)))
+    an2$.__enclos_env__$private$.fillPairs(S2, labels, factor, texts, 0.7, tr)
+    expect_false("top" %in% names(notes(an2$results$pairs)))
+    # Every note is at most two sentences.
+    all_notes <- c(notes(an$results$sim), notes(an$results$summary), notes(an$results$pairs), notes(an$results$withinBetween))
+    expect_true(all(lengths(gregexpr("[.!?](\\s|$)", all_notes)) <= 3))
 })

@@ -25,7 +25,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.0.4'
+version: '1.0.5'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and
@@ -42,50 +42,32 @@ options:
     - name: data
       type: Data
 
-    # Which embedding model computes the similarity. One model per
-    # calculation: changing it clears the results and recalculates nothing
-    # until the button is pressed again.
+    # Which embedding model computes the similarity: the model included in the module
+    # (inst/models, nothing is downloaded) or a model file of the user. Changing it clears
+    # the results and recalculates nothing until the button is pressed again.
+    # ES: Qué modelo calcula la similitud: el modelo incluido en el módulo (inst/models, no
+    # se descarga nada) o un archivo de modelo del usuario.
     - name: model
       title: Model
       type: List
       options:
-        - title: multilingual-e5-small (126 MB)
+        - title: multilingual-e5-small (included)
           name:  e5small
-        - title: multilingual-MiniLM-L12 (126 MB)
-          name:  minilm
-        - title: LaBSE (489 MB)
-          name:  labse
-        - title: bge-m3 (605 MB)
-          name:  bgem3
         - title: Your own model (.gguf file)
           name:  custom
       default: e5small
 
-    # A model file that the user provides (a GGUF embedding model), in one of two ways:
-    # chosen with jamovi's file dialog (copied into the session and saved in the .omv, so
-    # the analysis travels with its model), or as a full path to a file that is read in
-    # place (the .omv stays small but the path only works on this computer). When both
-    # are given, the chosen file is used.
-    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF), de
-    # dos formas: elegido con el diálogo de archivos de jamovi (se copia a la sesión y se
-    # guarda en el .omv, así que el análisis viaja con su modelo) o como ruta completa a un
-    # archivo que se lee en su sitio (el .omv queda pequeño, pero la ruta solo sirve en este
-    # computador). Si se dan ambos, se usa el archivo elegido.
+    # A model file that the user provides (a GGUF embedding model), chosen with jamovi's file
+    # dialog: it is copied into the session and saved in the .omv, so the analysis travels
+    # with its model.
+    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF),
+    # elegido con el diálogo de archivos de jamovi: se copia a la sesión y se guarda en el
+    # .omv, así que el análisis viaja con su modelo.
     - name: customFile
-      title: Your model file (.gguf), saved with the analysis
+      title: Your model file (.gguf)
       type: File
       extensions:
         - gguf
-
-    - name: customPath
-      title: Or the full path of a large model file, read in place
-      type: String
-      default: ""
-
-    - name: customPrefix
-      title: Text prefix of your model (if it asks for one)
-      type: String
-      default: ""
 
     # Optional second model: both are computed in the same run and compared.
     # ES: Segundo modelo opcional: ambos se calculan en la misma corrida y se comparan.
@@ -95,36 +77,21 @@ options:
       options:
         - title: None
           name:  none
-        - title: multilingual-e5-small (126 MB)
+        - title: multilingual-e5-small (included)
           name:  e5small
-        - title: multilingual-MiniLM-L12 (126 MB)
-          name:  minilm
-        - title: LaBSE (489 MB)
-          name:  labse
-        - title: bge-m3 (605 MB)
-          name:  bgem3
         - title: Your own model (.gguf file)
           name:  custom
       default: none
 
-    # Text added before every item. Empty uses the model's own prefix
-    # (inst/models.csv); e5 models need "query: ".
+    # Text added before every item by the main model and by your own model. Empty uses the
+    # model's own prefix (inst/models.csv; e5 models need "query: "), and none for your own
+    # model.
+    # ES: Texto que se añade antes de cada ítem en el modelo principal y en el modelo propio.
+    # Vacío usa el prefijo del modelo (los e5 necesitan "query: ") y ninguno en el modelo propio.
     - name: prefix
-      title: Prefix (empty = the model's)
+      title: Text prefix (empty = the model's own)
       type: String
       default: ""
-
-    # Downloads a missing model once to the user's cache folder.
-    - name: allowDownload
-      title: Allow downloading the model
-      type: Bool
-      default: false
-
-    # Replaces the cached file once each time the box is ticked.
-    - name: redownload
-      title: Download the model again
-      type: Bool
-      default: false
 
     # The factors and their items: every box holds the items (the response
     # columns of the data set) of one factor, as in the CFA of jamovi and in
@@ -359,18 +326,6 @@ options:
       max: 10
       default: 3.4
 
-    - name: labelColor
-      title: Label color
-      type: List
-      options:
-        - title: Black
-          name:  black
-        - title: Dark gray
-          name:  grey30
-        - title: Navy
-          name:  navy
-      default: black
-
     - name: edgeSize
       title: Maximum line width
       type: Number
@@ -378,21 +333,23 @@ options:
       max: 10
       default: 2.8
 
-    - name: edgeColor
-      title: Color of the strongest lines
-      type: List
-      options:
-        - title: Color of the jamovi palette
-          name:  theme
-        - title: Dark gray
-          name:  dark
-        - title: Blue
-          name:  blue
-        - title: Dark green
-          name:  green
-        - title: Red
-          name:  red
-      default: theme
+    # Optional highlight colour (jamovi 28.14 Color option). Off by default: every
+    # graphic follows jamovi's theme. On, only what deserves attention takes the colour
+    # (candidate pairs, pairs across factors, the closest pairs, the pairs where the two
+    # models disagree most); the colour is never the only cue and each caption says
+    # what it marks.
+    # ES: Color de resalte opcional (opción Color de jamovi 28.14). Desactivado por
+    # defecto: todo sigue el tema de jamovi. Activado, solo lo que merece atención toma
+    # el color; el color nunca es la única señal y cada pie dice qué marca.
+    - name: highlight
+      title: Highlight with a color
+      type: Bool
+      default: false
+
+    - name: highlightColor
+      title: Highlight color
+      type: Color
+      default: '#3e6da9'
 
     # Lines of the diagrams and of the network whose cosine is below this value are
     # hidden from the graphic only; the tables do not change.
@@ -476,19 +433,19 @@ options:
       default: false
 
     - name: showModelsInfo
-      title: Information about the models of the list
+      title: Information about the included model
       type: Bool
       default: true
 
     - name: showNetwork
-      title: Network of the items (style of a network plot)
+      title: Network of the items
       type: Bool
       default: false
 
     # With two or more factors the user chooses which network to draw.
     # ES: Con dos o más factores el usuario elige qué red dibujar.
     - name: networkScope
-      title: Network to draw (by factor needs two or more factors)
+      title: Network to draw
       type: List
       options:
         - title: One network with all the items
@@ -505,21 +462,6 @@ options:
       title: Reproducibility record
       type: Bool
       default: true
-
-    - name: showKeySummary
-      title: Key findings
-      type: Bool
-      default: true
-
-    - name: showChoicesGuide
-      title: About your choices
-      type: Bool
-      default: false
-
-    - name: showGuides
-      title: How to read each table
-      type: Bool
-      default: false
 
     # Fires one calculation; available again when it ends.
     - name: run

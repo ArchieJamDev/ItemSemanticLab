@@ -446,7 +446,7 @@ the user and reported)
 
 ↓
 
-Model check (cache folder, download, SHA-256, lock) and embedding calls,
+Model check (included model joined from its pieces, SHA-256) and embedding calls,
 wrapped in .is_capture() (errors -> reject or Category B, warnings ->
 translated jamovi notices, console output discarded)
 
@@ -895,12 +895,11 @@ These rules come from the packaging test of edgemodelr inside a jamovi module
   "cache")`. jamovi's engine on Windows does not pass `LOCALAPPDATA`, and then
   `R_user_dir()` returns `/R/cache/...` (`C:\R\...`). `.is_cache_dir()` rebuilds
   `LOCALAPPDATA` from `USERPROFILE` first.
-- **Downloads.** Download to `<model>.part`, verify the SHA-256 from
-  `models.csv`, then rename; the final file name only ever holds a verified
-  model. A `<model>.lock` file allows one download at a time: a run started
-  while another downloads waits (with `private$.checkpoint()` in the loop)
-  instead of deleting the other's `.part`. A forced re-download happens once
-  per ticking of its checkbox.
+- **No downloads.** The included model is stored in `inst/models` as
+  `<file>.part1`, `.part2`, ... (each under 50 MB, see docs/THIRD_PARTY.md).
+  `.is_ensure_model()` joins them into a temporary file of the process, verifies
+  the SHA-256 from `models.csv`, then renames it; the final file name only ever
+  holds a verified model, and an existing file is checked once per engine.
 - **Model memory.** The model context is kept in a package-level environment
   and reused while jamovi's R engine lives; it is freed
   (`edgemodelr::edge_free_model()`) before another model loads or the file is

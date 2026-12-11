@@ -25,18 +25,18 @@
 # ItemSemanticLab - tests of the shared helpers.
 # ES: Pruebas de los helpers compartidos.
 #
-# Nothing here needs a model file: the model cache, the catalog, the cosine
+# Nothing here needs a model file besides the one included in the module: the
+# unpacking of that model, the catalog, the cosine
 # similarity and the pairs are checked on their own.
 # ES: Nada aquí necesita un archivo de modelo.
 # -----------------------------------------------------------------------------
 
 test_that("the model catalog is complete and consistent", {
     models <- ItemSemanticLab:::.is_models_table()
-    expect_setequal(models$id, c("e5small", "minilm", "labse", "bgem3"))
+    expect_equal(models$id, "e5small")
     expect_true(all(nchar(models$sha256) == 64))
-    expect_true(all(models$dim %in% c(384, 768, 1024)))
+    expect_equal(models$dim, 384)
     expect_equal(ItemSemanticLab:::.is_model("e5small")$prefix, "query: ")
-    expect_equal(ItemSemanticLab:::.is_model("minilm")$prefix, "")
     expect_error(ItemSemanticLab:::.is_model("nope"), "Unknown model")
 })
 
@@ -49,30 +49,6 @@ test_that("the cache folder is a real path even without LOCALAPPDATA", {
     expect_equal(Sys.getenv("LOCALAPPDATA"), "")
 })
 
-test_that("a download lock left by a run that ended is stale, a live one is not", {
-    dir <- withr::local_tempdir()
-    lock <- file.path(dir, "m.gguf.lock")
-    part <- file.path(dir, "m.gguf.part")
-    stale <- ItemSemanticLab:::.is_lock_stale
-    # no lock
-    expect_false(stale(lock, part))
-    # a lock of this very process is left over
-    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
-    expect_true(stale(lock, part))
-    # a lock without a PID and with recent activity is live; without activity it is stale
-    writeLines(c("", format(Sys.time())), lock)
-    expect_false(stale(lock, part))
-    Sys.setFileTime(lock, Sys.time() - 600)
-    expect_true(stale(lock, part, last_change = Sys.time() - 600))
-    # a .part that keeps growing keeps the lock live
-    writeLines("x", part)
-    expect_false(stale(lock, part, last_change = Sys.time() - 600))
-    skip_if(.Platform$OS.type == "windows")
-    # a PID that belongs to no process
-    writeLines(c(as.character(.Machine$integer.max), format(Sys.time())), lock)
-    expect_true(stale(lock, part))
-})
-
 test_that("cosine similarity of normalized embeddings is symmetric with unit diagonal", {
     set.seed(1)
     E <- matrix(rnorm(5 * 8), 5, 8)
@@ -82,28 +58,40 @@ test_that("cosine similarity of normalized embeddings is symmetric with unit dia
     expect_true(all(S <= 1 & S >= -1))
 })
 
-test_that("a model that is not cached and not allowed to download reports it", {
+test_that("the included model is joined from its pieces, verified and then reused", {
     folder <- withr::local_tempdir()
     model <- ItemSemanticLab:::.is_model("e5small")
-    res <- ItemSemanticLab:::.is_ensure_model(model, folder, FALSE, FALSE)
-    expect_equal(res$code, "missing")
-    # A model without a download address says so (nothing is downloaded in the tests).
-    unhosted <- ItemSemanticLab:::.is_model("minilm")
-    unhosted$url <- NA_character_
-    res <- ItemSemanticLab:::.is_ensure_model(unhosted, folder, TRUE, FALSE)
-    expect_equal(res$code, "not_hosted")
+    parts <- list.files(ItemSemanticLab:::.is_bundled_dir(), pattern = "\\.part[0-9]+$")
+    expect_length(parts, 3)
+    expect_true(all(file.size(file.path(ItemSemanticLab:::.is_bundled_dir(), parts)) < 50 * 1024^2))
+    res <- ItemSemanticLab:::.is_ensure_model(model, folder)
+    expect_equal(res$code, "assembled")
+    expect_equal(ItemSemanticLab:::.is_sha256(res$path), model$sha256)
+    expect_equal(length(list.files(folder)), 1)          # no temporary file is left
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "cached")
 })
 
-test_that("a cached file is used and a stale download state is reported", {
+test_that("the included model is joined into a folder that does not exist yet", {
+    folder <- file.path(withr::local_tempdir(), "new", "folder")
+    res <- ItemSemanticLab:::.is_ensure_model(ItemSemanticLab:::.is_model("e5small"), folder)
+    expect_equal(res$code, "assembled")
+})
+
+test_that("a damaged or missing included model is reported and never used", {
     folder <- withr::local_tempdir()
+    pieces <- withr::local_tempdir()
     model <- ItemSemanticLab:::.is_model("e5small")
-    file.create(file.path(folder, model$file))
-    res <- ItemSemanticLab:::.is_ensure_model(model, folder, FALSE, FALSE)
-    expect_equal(res$code, "cached")
-    # Forced re-download needs the permission to download.
-    assign("forced", list(), envir = ItemSemanticLab:::.is_state)
-    res <- ItemSemanticLab:::.is_ensure_model(model, folder, FALSE, TRUE)
-    expect_equal(res$code, "needs_allow")
+    local_mocked_bindings(.is_bundled_dir = function() pieces, .package = "ItemSemanticLab")
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "not_included")
+    writeBin(as.raw(1:10), file.path(pieces, paste0(model$file, ".part1")))
+    writeBin(as.raw(11:20), file.path(pieces, paste0(model$file, ".part2")))
+    res <- ItemSemanticLab:::.is_ensure_model(model, folder)
+    expect_equal(res$code, "bad_hash")
+    expect_false(file.exists(res$path))
+    expect_equal(length(list.files(folder)), 0)
+    # a file in the folder that does not match is joined again (here: still damaged)
+    writeBin(as.raw(1:5), res$path)
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "bad_hash")
 })
 
 test_that("item lines are parsed as 'id: text' or as plain text", {
@@ -168,30 +156,10 @@ test_that("the items are the variables of the factor boxes, factor by factor, ea
         list(list(label = "Factor 1", vars = c("b", "a")))), c("b", "a"))
 })
 
-# ---- teaching texts ----------------------------------------------------------
-# ES: Textos didácticos.
+# ---- report formatting -------------------------------------------------------
+# ES: Formato del informe.
 
-test_that("teaching texts cite authors in prose and never with bracket numbers", {
-    lang <- new.env(parent = emptyenv())
-    lang$tr <- function(text) text
-    tab <- ItemSemanticLab:::.is_text_table(lang$tr)
-    strings <- unlist(tab, use.names = FALSE)
-    expect_true(length(strings) > 60)
-    expect_false(any(grepl(r"(\[[0-9]+\])", strings)))
-    # every author-year citation is followed by "see references"
-    cited <- strings[grepl(r"(\([^()]*[A-Z][a-z]+[^()]*(19|20)[0-9]{2}[^()]*\))", strings, perl = TRUE)]
-    expect_true(all(grepl("see references", cited)))
-    # the sections of the table are all reachable through .is_text()
-    expect_true(nzchar(ItemSemanticLab:::.is_text(lang, "guide", "matrix")[1]))
-    expect_true(nzchar(ItemSemanticLab:::.is_text(lang, "key", "u_model")))
-})
-
-test_that("blocks of teaching text are escaped HTML with a heading", {
-    lang <- new.env(parent = emptyenv())
-    lang$tr <- function(text) text
-    html <- ItemSemanticLab:::.is_guide_block(lang, "matrix")
-    expect_match(html, "<h3")
-    expect_match(html, "<ul")
+test_that("p values are formatted in APA style", {
     expect_equal(ItemSemanticLab:::.is_fmt_p(0.0004), "< .001")
     expect_equal(ItemSemanticLab:::.is_fmt_p(0.0071), "= .007")
 })
@@ -204,26 +172,27 @@ test_that("every model of the catalog has facts for the models table", {
         expect_true(nzchar(facts$languages), info = id)
         expect_true(facts$tokens >= 128, info = id)
     }
-    expect_equal(ItemSemanticLab:::.is_model_facts("bgem3", lang)$tokens, 8192L)
+    expect_equal(ItemSemanticLab:::.is_model_facts("e5small", lang)$tokens, 512L)
 })
 
 test_that("a model file of the user is checked without downloading anything", {
     ns <- asNamespace("ItemSemanticLab")
-    none <- ns$.is_model("custom", "", "")
+    file <- function(p) list(path = p, filename = basename(p))
+    none <- ns$.is_model("custom", NULL, "")
     expect_true(none$custom)
-    expect_equal(ns$.is_ensure_model(none, tempdir(), FALSE, FALSE)$code, "custom_empty")
-    gone <- ns$.is_model("custom", file.path(tempdir(), "nothing.gguf"), "")
-    expect_equal(ns$.is_ensure_model(gone, tempdir(), FALSE, FALSE)$code, "custom_missing")
+    expect_equal(ns$.is_ensure_model(none, tempdir())$code, "custom_empty")
+    gone <- ns$.is_model("custom", file(file.path(tempdir(), "nothing.gguf")), "")
+    expect_equal(ns$.is_ensure_model(gone, tempdir())$code, "custom_missing")
     txt <- tempfile(fileext = ".txt"); writeLines("x", txt)
-    expect_equal(ns$.is_ensure_model(ns$.is_model("custom", txt, ""), tempdir(), FALSE, FALSE)$code, "custom_ext")
+    expect_equal(ns$.is_ensure_model(ns$.is_model("custom", file(txt), ""), tempdir())$code, "custom_ext")
     gg <- tempfile(fileext = ".gguf"); writeLines("x", gg)
-    m <- ns$.is_model("custom", gg, "query: ")
-    expect_equal(ns$.is_ensure_model(m, tempdir(), FALSE, FALSE)$code, "custom")
+    m <- ns$.is_model("custom", file(gg), "query: ")
+    expect_equal(ns$.is_ensure_model(m, tempdir())$code, "custom")
     expect_equal(m$prefix, "query: ")
     # the cache key changes when the file changes
     k1 <- ns$.is_sim_key("a", m, "")
-    Sys.sleep(1.1); writeLines("yy", gg)
-    expect_false(identical(k1, ns$.is_sim_key("a", ns$.is_model("custom", gg, "query: "), "")))
+    writeLines("yy", gg)
+    expect_false(identical(k1, ns$.is_sim_key("a", ns$.is_model("custom", file(gg), "query: "), "")))
 })
 
 test_that("the permutation draws equal replicate() and call the checkpoint", {
@@ -293,29 +262,34 @@ test_that("the lines of the editor are linked by name with a colon, a period, a 
     expect_equal(p$text, c("First", "Second", "plain text"))
 })
 
-test_that("R code as html keeps its lines and its indentation, and gives the code back", {
+test_that("text for jamovi's Text results escapes what markdown would read as formatting", {
     ns <- asNamespace("ItemSemanticLab")
-    code <- c("f <- function(x) {", "    if (x < 1 && x > 0) \"a & b\"", "}")
-    h <- ns$.is_code_html(code)
-    expect_equal(lengths(regmatches(h, gregexpr("<li>", h, fixed = TRUE))), 3)
-    expect_true(grepl(paste0(strrep("\u00a0", 4), "if"), h, fixed = TRUE))
-    expect_false(grepl("&nbsp;", h, fixed = TRUE))
-    back <- sub("</li></ul>$", "", sub("^<ul[^>]*><li>", "", h))
-    back <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", back, fixed = TRUE))
-    back <- gsub("&amp;", "&", gsub("&gt;", ">", gsub("&lt;", "<", gsub("&quot;", "\"", back, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
-    expect_equal(strsplit(back, "\n", fixed = TRUE)[[1]], code)
+    expect_equal(ns$.is_md_escape("a_b *c* [d] <e>"), "a\\_b \\*c\\* \\[d\\] &lt;e>")
+    expect_equal(ns$.is_md_escape("- not a list"), "\\- not a list")
+    expect_equal(ns$.is_md_escape("1. not a list"), "1\\. not a list")
+    expect_equal(ns$.is_md_escape("line\nbreak"), "line break")
+    expect_equal(ns$.is_md_strong("Method_x"), "**Method\\_x**")
 })
 
-test_that("the user's model comes from the chosen file first, then from the typed path", {
-    path <- ItemSemanticLab:::.is_custom_path
-    src <- ItemSemanticLab:::.is_custom_source
-    both <- list(customFile = list(path = "/session/m.gguf", filename = "m.gguf"), customPath = "D:/models/m.gguf")
-    expect_equal(path(both), "/session/m.gguf")
-    expect_equal(src(both), "file")
-    typed <- list(customFile = NULL, customPath = "  D:/models/m.gguf ")
-    expect_equal(path(typed), "D:/models/m.gguf")
-    expect_equal(src(typed), "path")
-    none <- list(customFile = "", customPath = "")
-    expect_equal(path(none), "")
-    expect_equal(src(none), "")
+test_that("the user's model is the file chosen with jamovi's dialog, named by its filename", {
+    cf <- ItemSemanticLab:::.is_custom_file
+    chosen <- list(customFile = list(path = "/session/abc123", filename = "bge-small.gguf"))
+    expect_equal(cf(chosen), list(path = "/session/abc123", filename = "bge-small.gguf"))
+    expect_null(cf(list(customFile = "")))
+    expect_null(cf(list(customFile = NULL)))
+    m <- ItemSemanticLab:::.is_model("custom", cf(chosen), "")
+    expect_equal(m$name, "bge-small.gguf")
+    expect_equal(m$file, "bge-small.gguf")
+    expect_equal(m$path, "/session/abc123")
+})
+
+test_that("the cache key of the user's model does not depend on where jamovi keeps its copy", {
+    ns <- asNamespace("ItemSemanticLab")
+    a <- tempfile(fileext = ".bin"); b <- tempfile(fileext = ".bin")
+    writeBin(as.raw(rep(1:200, 50)), a); file.copy(a, b)
+    ma <- ns$.is_model("custom", list(path = a, filename = "m.gguf"), "")
+    mb <- ns$.is_model("custom", list(path = b, filename = "m.gguf"), "")
+    expect_identical(ns$.is_sim_key("t", ma, ""), ns$.is_sim_key("t", mb, ""))
+    other <- ns$.is_model("custom", list(path = b, filename = "other.gguf"), "")
+    expect_false(identical(ns$.is_sim_key("t", ma, ""), ns$.is_sim_key("t", other, "")))
 })

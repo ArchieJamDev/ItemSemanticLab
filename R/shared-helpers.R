@@ -28,15 +28,15 @@
 # .b.R del módulo.
 #
 # Same contract as MokkenLab's shared-helpers.R: this file holds plumbing
-# (translation, HTML assembly, the model catalog, the model cache and its
-# download, embeddings, similarity, palettes). Narrative text lives in
+# (translation, HTML assembly, the model catalog, the included model and its
+# unpacking, embeddings, similarity, palettes). Narrative text lives in
 # texts.R; statistical decisions live in each analysis' .b.R. Every helper
 # uses the `.is_` prefix so that this module can be loaded next to the other
 # Lab modules in the same R session without name clashes.
 #
 # ES: Mismo contrato que el shared-helpers.R de MokkenLab: este archivo
 # contiene plomería (traducción, HTML, catálogo de modelos, caché de modelos
-# y su descarga, incrustaciones, similitud, paletas). El texto narrativo vive
+# y su desempaquetado, incrustaciones, similitud, paletas). El texto narrativo vive
 # en texts.R; las decisiones estadísticas viven en el .b.R de cada análisis.
 # Cada helper usa el prefijo `.is_` para que este módulo pueda cargarse junto
 # a los demás módulos Lab en la misma sesión de R sin choques de nombres.
@@ -44,16 +44,16 @@
 
 # Package-level state that lives while jamovi's R engine lives: only what cannot
 # be a result state. The loaded model context (a native handle that cannot be
-# serialised), the forced re-download marks and the SHA-256 of the user's model
-# files. The results (similarity matrices, factor model, DIF) are kept in the
+# serialised), the model files already verified and the SHA-256 of the user's
+# model files. The results (similarity matrices, factor model, DIF) are kept in the
 # $state of the results elements instead.
 # ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi: solo lo
 # que no puede ser un estado de resultados. El contexto del modelo cargado (un
-# recurso nativo que no se puede serializar), las marcas de descarga forzada y el
-# SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
+# recurso nativo que no se puede serializar), los archivos de modelo ya verificados
+# y el SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
 # $state de los elementos de resultados.
 .is_state <- new.env(parent = emptyenv())
-.is_state$forced <- list()
+.is_state$verified <- list()
 .is_state$sha <- list()
 
 # -----------------------------------------------------------------------------
@@ -74,20 +74,6 @@
         tryCatch(options$translate(text), error = function(e) text)
     }
     lang
-}
-
-# -----------------------------------------------------------------------------
-# .is_html_escape()
-# Escape text that goes into an HTML result.
-# ES: Escapar texto que va a un resultado HTML.
-# -----------------------------------------------------------------------------
-.is_html_escape <- function(x) {
-    x <- as.character(x)
-    x <- gsub("&", "&amp;", x, fixed = TRUE)
-    x <- gsub("<", "&lt;", x, fixed = TRUE)
-    x <- gsub(">", "&gt;", x, fixed = TRUE)
-    x <- gsub("\"", "&quot;", x, fixed = TRUE)
-    x
 }
 
 # Key of the in-memory (and saved) similarity matrix: the texts, the model and the
@@ -111,8 +97,9 @@
     list(title = chr(o$plotTitle, ""), layout = chr(o$networkLayout, "mds"),
          node = num(o$nodeSize, 12), shape = chr(o$nodeShape, "circle"), alpha = num(o$nodeAlpha, 0.85),
          psize = num(o$pointSize, 2.4), trend = !identical(o$showTrend, FALSE),
-         lsize = num(o$labelSize, 3.4), lcol = chr(o$labelColor, "black"),
-         esize = num(o$edgeSize, 2.8), ecol = chr(o$edgeColor, "theme"), emin = num(o$edgeMin, 0),
+         lsize = num(o$labelSize, 3.4),
+         esize = num(o$edgeSize, 2.8), emin = num(o$edgeMin, 0),
+         hl = .is_highlight(o),
          maxlines = as.integer(num(o$maxLines, 30)),
          elabels = !identical(o$showEdgeLabels, FALSE), nlabels = isTRUE(o$showNetworkLabels),
          elsize = num(o$edgeLabelSize, 2.8), digits = as.integer(num(o$edgeLabelDigits, 2)),
@@ -120,11 +107,32 @@
          ltitle = chr(o$legendTitle, ""))
 }
 
-# Colour of the strongest lines.
-# ES: Color de las líneas más fuertes.
-.is_edge_colour <- function(name, pal)
-    switch(name, theme = pal[1], dark = "grey20", blue = "#2166AC", green = "darkgreen",
-           red = "firebrick", pal[1])
+# The optional highlight colour: NULL when the option is off, so that every graphic
+# follows jamovi's theme. jamovi 28.14 hands the Color option over as "#rrggbb"; a value
+# in another form, or an older jmvcore that has no Color option, falls back to the
+# default blue instead of switching the highlight off without a word.
+# ES: El color de resalte opcional: NULL con la opción apagada, para que todo siga el
+# tema de jamovi. jamovi 28.14 entrega la opción Color como "#rrggbb"; un valor en otra
+# forma, o un jmvcore anterior sin opción Color, vuelve al azul por defecto en lugar de
+# apagar el resalte sin avisar.
+.is_highlight <- function(o) {
+    if (!isTRUE(o$highlight))
+        return(NULL)
+    colour <- tryCatch(as.character(unlist(o$highlightColor))[1], error = function(e) NA_character_)
+    ok <- length(colour) == 1 && !is.na(colour) && nzchar(colour) &&
+          !is.null(tryCatch(grDevices::col2rgb(colour), error = function(e) NULL))
+    if (ok) colour else "#3e6da9"
+}
+
+# A one-sentence caption under a plot, plus the sentence that says what the highlight colour
+# marks when it is on; in the style of the other captions.
+# ES: Un pie de una frase bajo un gráfico, más la frase que dice qué marca el color de resalte
+# cuando está activado; con el estilo de los demás pies.
+.is_caption <- function(...) {
+    text <- paste(Filter(function(x) !is.null(x) && nzchar(x), c(...)), collapse = " ")
+    list(ggplot2::labs(caption = paste(strwrap(text, width = 110), collapse = "\n")),
+         ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8)))
+}
 
 # Value labels and trend lines that the user can switch off: a NULL layer adds nothing.
 # ES: Etiquetas de valores y líneas de tendencia que el usuario puede apagar: una capa
@@ -137,26 +145,6 @@
                              linetype = "dashed", linewidth = 0.6)
     else NULL
 }
-# .is_code_html(): R code as html that keeps its lines and its indentation also in the PDF export of the
-# results, which ignores <br> and the line breaks of a preformatted block but keeps the items of a list on
-# separate lines (the technical information uses the same device): every line is an item of a list
-# without bullets and the leading spaces are non-breaking spaces. Copying it from jamovi gives the code
-# back, line by line.
-# ES: .is_code_html(): código R como html que conserva sus líneas y su sangría también en la exportación
-# a PDF de los resultados, que ignora <br> y los saltos de línea de un bloque preformateado pero mantiene
-# en líneas separadas los elementos de una lista (la información técnica usa el mismo recurso): cada línea
-# es un elemento de una lista sin viñetas y los espacios iniciales son espacios duros. Al copiarlo desde
-# jamovi se recupera el código, línea por línea.
-.is_code_html <- function(code) {
-    lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
-    lines <- vapply(lines, function(l) {
-        lead <- nchar(sub("^( *).*$", "\\1", l))
-        paste0(strrep("\u00a0", lead), .is_html_escape(substring(l, lead + 1)))
-    }, "")
-    paste0("<ul style=\"list-style: none; font-family: Consolas, 'Courier New', monospace; font-size: 85%; margin: 0; padding-left: 0;\">",
-           paste0("<li>", lines, "</li>", collapse = "\n"), "</ul>")
-}
-
 # .is_permute(): the draws of a permutation test, in the same order as replicate() would
 # give them (so the results do not change), calling `checkpoint` every `chunk` draws so that
 # jamovi can stop an out-of-date run. .is_keep_restart(): jamovi's checkpoint stops a run with
@@ -242,99 +230,37 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_html_block() / .is_html_list()
+# .is_md_escape() / .is_md_strong()
 #
-# HTML assembly for the teaching blocks: a heading inside the block (jamovi does
-# not print the title of an Html result, and without a heading the reader cannot
-# tell a guide from a result), justified paragraphs with a maximum width, and
-# real <ul> lists instead of hyphen-prefixed prose. Text that goes into a native
-# Table cell is never escaped: Table cells are plain text.
-#
-# ES: Ensamblado HTML de los bloques didácticos: un encabezado dentro del bloque
-# (jamovi no muestra el título de un resultado Html y, sin encabezado, el lector
-# no distingue una guía de un resultado), párrafos justificados con ancho
-# máximo y listas <ul> reales. El texto de una celda de Table nativa nunca se
-# escapa: las celdas de Table son texto plano.
+# Text for jamovi's Text results (markdown, jamovi 28.12): the characters that
+# markdown would read as formatting are escaped, and a paragraph that starts like
+# a list, heading or quote stays plain text. Text that goes into a native Table
+# cell is never escaped: Table cells are plain text.
+# ES: Texto para los resultados Text de jamovi (markdown, jamovi 28.12): se escapan
+# los caracteres que markdown leería como formato, y un párrafo que empieza como
+# lista, encabezado o cita sigue siendo texto. El texto de una celda de Table
+# nunca se escapa.
 # -----------------------------------------------------------------------------
-.is_html_block <- function(title = NULL, text, raw = FALSE) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    body <- if (isTRUE(raw)) paste(text, collapse = "\n")
-            else paste0("<p style=\"", p_style, "\">", .is_html_escape(text), "</p>", collapse = "\n")
-    if (!nzchar(body))
-        return("")
-    h_style <- "margin: 0.55em 0 0.50em 0; line-height: 1.25;"
-    div_style <- "max-width: 7.25in; width: 100%; box-sizing: border-box; text-align: justify;"
-    if (!is.null(title) && nzchar(title))
-        body <- paste0("<h3 style=\"", h_style, "\">", .is_html_escape(title), "</h3>\n", body)
-    paste0("<div style=\"", div_style, "\">\n", body, "\n</div>")
+.is_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-.is_html_list <- function(items) {
-    items <- items[nzchar(items)]
-    if (length(items) == 0)
-        return("")
-    li_style <- "margin: 0 0 0.30em 0; line-height: 1.40; text-align: justify;"
-    list_style <- "margin: 0.15em 0 0.65em 0; padding-left: 1.35em;"
-    paste0("<ul style=\"", list_style, "\">\n",
-           paste0("<li style=\"", li_style, "\">", .is_html_escape(items), "</li>", collapse = "\n"),
-           "\n</ul>")
-}
-
-# The block of one teaching guide (a section of texts.R "guide").
-# ES: El bloque de una guía didáctica (una sección de «guide» en texts.R).
-.is_guide_block <- function(lang, key)
-    .is_html_block(.is_text(lang, "guide_titles", key),
-                   .is_html_list(.is_text(lang, "guide", key)), raw = TRUE)
-
-# The applied interpretation: paragraphs under their heading.
-# ES: La interpretación aplicada: párrafos bajo su encabezado.
-.is_interpretation_block <- function(lang, parts)
-    .is_html_block(.is_text(lang, "common", "interp_title"), parts)
-
-# "About your choices": an introduction and one paragraph per decision, headed
-# by the decision and its selected value.
-# ES: «Acerca de tus elecciones»: una introducción y un párrafo por decisión,
-# encabezado por la decisión y su valor.
-.is_choices_block <- function(lang, paragraphs) {
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    parts <- paste0("<p style=\"", p_style, "\">",
-                    .is_html_escape(.is_text(lang, "choices", "intro")), "</p>")
-    for (p in paragraphs)
-        parts <- c(parts, paste0("<p style=\"", p_style, "\"><strong>", .is_html_escape(p[1]),
-                                 "</strong> ", .is_html_escape(p[2]), "</p>"))
-    .is_html_block(.is_text(lang, "choices", "title"), parts, raw = TRUE)
-}
-
-# The key findings: findings, points of uncertainty and warnings; an empty list
-# says so, so the reader knows that it was checked.
-# ES: Los hallazgos clave: hallazgos, puntos de incertidumbre y advertencias; una
-# lista vacía lo dice, para que el lector sepa que se revisó.
-.is_key_block <- function(lang, key) {
-    txt <- function(k) .is_text(lang, "key", k)
-    p_style <- "margin: 0.15em 0 0.65em 0;"
-    h_style <- "margin: 0.65em 0 0.20em 0; font-weight: bold;"
-    section <- function(heading, lines, empty) {
-        lines <- unique(lines)
-        body <- if (length(lines) > 0) .is_html_list(lines)
-                else paste0("<p style=\"", p_style, "\">", .is_html_escape(empty), "</p>")
-        paste0("<p style=\"", h_style, "\">", .is_html_escape(heading), "</p>\n", body)
-    }
-    parts <- c(paste0("<p style=\"", p_style, "\">", .is_html_escape(txt("intro")), "</p>"),
-               section(txt("h_findings"), key$findings, txt("none_findings")),
-               section(txt("h_uncertain"), key$uncertain, txt("none_uncertain")),
-               section(txt("h_warnings"), key$warnings, txt("none_warnings")))
-    .is_html_block(.is_text(lang, "common", "key_title"), parts, raw = TRUE)
-}
+.is_md_strong <- function(x) paste0("**", .is_md_escape(x), "**")
 
 # -----------------------------------------------------------------------------
 # .is_models_table() / .is_model()
 #
 # The model catalog: inst/models.csv (id, name, origin, commit, file, size,
-# SHA-256, licence, prefix, dimension, download URL). A model without a URL
-# is not hosted yet.
+# SHA-256, licence, prefix, dimension). Every model of the catalog is part of
+# the module (inst/models).
 #
-# ES: El catálogo de modelos: inst/models.csv. Un modelo sin URL aún no está
-# alojado.
+# ES: El catálogo de modelos: inst/models.csv. Cada modelo del catálogo forma
+# parte del módulo (inst/models).
 # -----------------------------------------------------------------------------
 .is_models_table <- function() {
     path <- system.file("models.csv", package = "ItemSemanticLab")
@@ -344,51 +270,59 @@
                     colClasses = c(prefix = "character"))
 }
 
-# A model file that the user provides. Its identity for the cache is the path, the size and
-# the modification time (the SHA-256 of a large file is computed only for the record).
-# ES: Un archivo de modelo que aporta el usuario. Su identidad para la caché es la ruta, el
-# tamaño y la fecha de modificación (el SHA-256 de un archivo grande se calcula solo para el
-# registro).
-.is_custom_model <- function(path = "", prefix = "") {
-    path <- trimws(gsub("^[\"']|[\"']$", "", trimws(path)))
+# A model file that the user provides, chosen with jamovi's File option. jamovi gives two
+# values: $path, where its copy of the file lives inside the session, and $filename, the name
+# the user chose. Everything the user reads (the name of the model, the record) uses the
+# filename; only the loading of the model uses the path. The identity of the file for the
+# saved matrices is its name, its size and a hash of its first and last megabyte, so that a
+# reopened .omv whose copy is restored at another location still finds its matrices (the
+# SHA-256 of the whole file, slow for a file of several GB, is only computed for the record).
+# ES: Un archivo de modelo que aporta el usuario, elegido con la opción File de jamovi. jamovi
+# da dos valores: $path, donde vive su copia dentro de la sesión, y $filename, el nombre que
+# eligió el usuario. Todo lo que lee el usuario usa el nombre; solo la carga del modelo usa la
+# ruta. La identidad del archivo para las matrices guardadas es su nombre, su tamaño y un hash
+# de su primer y último megabyte, así un .omv reabierto cuya copia se restaura en otro sitio
+# sigue encontrando sus matrices (el SHA-256 de todo el archivo, lento para varios GB, solo se
+# calcula para el registro).
+.is_custom_model <- function(file = NULL, prefix = "") {
+    path <- if (is.null(file$path)) "" else as.character(file$path)
+    filename <- if (is.null(file$filename) || !nzchar(file$filename)) basename(path)
+                else basename(as.character(file$filename))
     have <- nzchar(path) && file.exists(path) && !dir.exists(path)
-    info <- if (have) file.info(path) else NULL
-    list(id = "custom", name = if (nzchar(path)) basename(path) else "Your own model",
-         hf_id = path, hf_commit = "", file = basename(path),
-         size_mb = if (have) info$size / 1024^2 else NA_real_,
-         sha256 = digest::digest(list(normalizePath(path, winslash = "/", mustWork = FALSE),
-                                      if (have) info$size, if (have) as.numeric(info$mtime))),
+    size <- if (have) file.size(path) else NA_real_
+    list(id = "custom", name = if (nzchar(filename)) filename else "Your own model",
+         hf_id = filename, hf_commit = "", file = filename,
+         size_mb = size / 1024^2,
+         sha256 = digest::digest(list(filename, size, if (have) .is_file_ends(path, size))),
          license = NA_character_, prefix = if (is.null(prefix) || is.na(prefix)) "" else prefix,
-         dim = NA_integer_, url = NA_character_, custom = TRUE, path = path)
+         dim = NA_integer_, custom = TRUE, path = path)
 }
 
-# .is_custom_path(): the file of the user's own model. The file chosen with jamovi's dialog
-# (option customFile, copied into the session) comes first; otherwise the full path typed in
-# customPath (a file read in place). "" when there is neither.
-# ES: El archivo del modelo propio. Primero el archivo elegido con el diálogo de jamovi
-# (opción customFile, copiado a la sesión); si no, la ruta completa escrita en customPath
-# (un archivo que se lee en su sitio). "" si no hay ninguno.
-.is_custom_path <- function(options) {
+# The first and the last megabyte of a file, as a hash (a cheap fingerprint of a large file).
+# ES: El primer y el último megabyte de un archivo, como hash (huella barata de un archivo grande).
+.is_file_ends <- function(path, size, n = 1048576) {
+    con <- file(path, "rb")
+    on.exit(close(con))
+    head <- readBin(con, "raw", n)
+    tail <- if (size > n) { seek(con, max(0, size - n)); readBin(con, "raw", n) } else raw(0)
+    digest::digest(list(head, tail), algo = "md5")
+}
+
+# .is_custom_file(): the model file chosen with jamovi's dialog (option customFile, copied into
+# the session), as list(path, filename), or NULL when there is none.
+# ES: El archivo de modelo elegido con el diálogo de jamovi (opción customFile, copiado a la
+# sesión), como list(path, filename), o NULL si no hay ninguno.
+.is_custom_file <- function(options) {
     f <- tryCatch(options$customFile, error = function(e) NULL)
     if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
-        return(as.character(f$path))
-    p <- tryCatch(options$customPath, error = function(e) "")
-    if (is.null(p)) "" else trimws(as.character(p))
+        return(list(path = as.character(f$path),
+                    filename = if (is.null(f$filename)) "" else as.character(f$filename)))
+    NULL
 }
 
-# .is_custom_source(): "file" when the model comes from customFile, "path" when it comes
-# from customPath, "" otherwise.
-# ES: "file" si el modelo viene de customFile, "path" si viene de customPath, "" si no.
-.is_custom_source <- function(options) {
-    f <- tryCatch(options$customFile, error = function(e) NULL)
-    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
-        return("file")
-    if (nzchar(.is_custom_path(options))) "path" else ""
-}
-
-.is_model <- function(id, path = "", prefix = "") {
+.is_model <- function(id, file = NULL, prefix = "") {
     if (identical(id, "custom"))
-        return(.is_custom_model(path, prefix))
+        return(.is_custom_model(file, prefix))
     models <- .is_models_table()
     row <- models[models$id == id, , drop = FALSE]
     if (nrow(row) != 1)
@@ -463,81 +397,102 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_lock_stale()
+# .is_migrate_options()
 #
-# Input: lock (path of the .lock file), part (path of the .part file),
-#   last_change (time at which the waiting run last saw the .part change),
-#   quiet (seconds without any sign of progress).
-# Output: TRUE when the lock was left by a download that is no longer running.
+# An analysis saved with an earlier version can hold a model that is no longer
+# in the list (minilm, labse, bgem3 until 1.0.4). jamovi hands the saved value
+# to R as it is, and jmvcore rejects a List value that is not among its options
+# before the analysis starts ("Argument 'compareModel' must be one of ..."). So
+# before that check, a value that is not in the list is replaced by its default:
+# the included model as the main model, and no second model. Returns the
+# replaced values, by option name, so that a notice can say so.
 #
-# The lock is removed by on.exit(), which does not run when jamovi is closed or
-# the engine is stopped during a download, so a lock can be left behind. It is
-# stale when the process whose PID it holds is no longer alive (checked only
-# outside Windows: there tools::pskill() terminates the process instead of
-# testing it), when that PID is this very process (runs of one engine do not
-# overlap), or when neither the lock nor the .part file has changed for `quiet`
-# seconds (a live download keeps writing to the .part file).
-#
-# ES: El bloqueo lo elimina on.exit(), que no se ejecuta si se cierra jamovi o
-# se detiene el motor durante una descarga, así que puede quedar un bloqueo. Es
-# obsoleto si el proceso cuyo PID contiene ya no está vivo (solo se comprueba
-# fuera de Windows: allí tools::pskill() termina el proceso en lugar de
-# comprobarlo), si ese PID es este mismo proceso (las ejecuciones de un motor no
-# se solapan) o si ni el bloqueo ni el .part han cambiado en `quiet` segundos
-# (una descarga viva sigue escribiendo en el .part).
+# ES: Un análisis guardado con una versión anterior puede tener un modelo que ya
+# no está en la lista (minilm, labse, bgem3 hasta la 1.0.4). jamovi pasa a R el
+# valor guardado tal cual, y jmvcore rechaza un valor de List que no está entre sus
+# opciones antes de que empiece el análisis. Por eso, antes de esa comprobación,
+# un valor que no está en la lista se reemplaza por su valor por defecto.
 # -----------------------------------------------------------------------------
-.is_lock_stale <- function(lock, part, last_change = Sys.time(), quiet = 180) {
-    if (!file.exists(lock))
-        return(FALSE)
-    info <- tryCatch(readLines(lock, warn = FALSE), error = function(e) character())
-    pid <- suppressWarnings(as.integer(info[1]))
-    if (!is.na(pid)) {
-        if (pid == Sys.getpid())
-            return(TRUE)
-        if (.Platform$OS.type != "windows") {
-            alive <- tryCatch(isTRUE(tools::pskill(pid, 0L)), error = function(e) TRUE)
-            if (!alive)
-                return(TRUE)
-        }
+.is_migrate_options <- function(options) {
+    replaced <- list()
+    for (name in c("model", "compareModel")) {
+        option <- tryCatch(options$option(name), error = function(e) NULL)
+        if (is.null(option))
+            next
+        allowed <- tryCatch(option$.__enclos_env__$private$.options, error = function(e) NULL)
+        value <- option$value
+        if (is.null(allowed) || length(value) != 1 || is.na(value) || value %in% allowed)
+            next
+        fallback <- if (identical(name, "model")) "e5small" else "none"
+        option$value <- fallback
+        env <- tryCatch(options$.__enclos_env__$private$.env, error = function(e) NULL)
+        if (is.environment(env))
+            env[[name]] <- fallback
+        replaced[[name]] <- as.character(value)
     }
-    times <- c(last_change, file.mtime(lock))
-    if (file.exists(part))
-        times <- c(times, file.mtime(part))
-    last <- max(times, na.rm = TRUE)
-    as.numeric(difftime(Sys.time(), last, units = "secs")) > quiet
+    replaced
+}
+
+# -----------------------------------------------------------------------------
+# .is_bundled_dir() / .is_model_folder()
+#
+# The included model is part of the module: its GGUF file is stored in
+# inst/models in pieces of about 42 MB (GitHub does not accept files of more
+# than 100 MB, and jamovi builds the module from the repository). Before the
+# first use the pieces are joined into one file in the user's cache folder, or
+# in the temporary folder of R when the cache folder cannot be written, because
+# the library that runs the model reads one file. Nothing is downloaded.
+#
+# ES: El modelo incluido forma parte del módulo: su archivo GGUF se guarda en
+# inst/models en piezas de unos 42 MB (GitHub no acepta archivos de más de 100 MB
+# y jamovi compila el módulo desde el repositorio). Antes del primer uso las
+# piezas se unen en un solo archivo en la carpeta de caché del usuario, o en la
+# carpeta temporal de R si la de caché no se puede escribir, porque la biblioteca
+# que ejecuta el modelo lee un solo archivo. No se descarga nada.
+# -----------------------------------------------------------------------------
+.is_bundled_dir <- function() {
+    path <- system.file("models", package = "ItemSemanticLab")
+    if (!nzchar(path))
+        path <- file.path("inst", "models")
+    path
+}
+
+.is_model_folder <- function(folder = .is_cache_dir()) {
+    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+    if (dir.exists(folder) && file.access(folder, 2) == 0)
+        return(folder)
+    tmp <- file.path(tempdir(), "ItemSemanticLab")
+    dir.create(tmp, recursive = TRUE, showWarnings = FALSE)
+    normalizePath(tmp, winslash = "/", mustWork = FALSE)
 }
 
 # -----------------------------------------------------------------------------
 # .is_ensure_model()
 #
-# Input: model (an entry of the catalog), folder (cache folder),
-#   allow_download, redownload, checkpoint (a function called between slow
-#   steps), note (a function that records a line of technical information),
-#   tr (translator).
-# Output: list(code, path). `code` is one of "cached", "missing",
-#   "not_hosted", "downloaded", "bad_hash", "download_error", "delete_error",
-#   "rename_error", "needs_allow".
+# Input: model (an entry of the catalog), folder (where the joined file is
+#   kept), checkpoint (a function called between slow steps), note (a function
+#   that records a line of technical information), tr (translator).
+# Output: list(code, path). `code` is one of "cached", "assembled",
+#   "not_included", "bad_hash", "write_error", or for a model file of the user
+#   "custom", "custom_empty", "custom_missing", "custom_ext".
 #
-# The model file name only ever holds a verified model: the file is downloaded
-# to <name>.part, its SHA-256 is compared with the catalog and only then it is
-# renamed. A <name>.lock file allows one download at a time: a run started
-# while another downloads waits instead of deleting the other's .part. A
-# forced re-download happens once per ticking of its box (the mark is reset
-# when the box is cleared).
+# The model file name only ever holds a verified model: the pieces are joined
+# into a temporary file of this process, its SHA-256 is compared with the
+# catalog and only then it is renamed. A file that is already there is checked
+# once per engine.
 #
-# ES: El archivo con el nombre final solo contiene un modelo verificado: se
-# descarga a <nombre>.part, se compara su SHA-256 con el catálogo y solo
-# entonces se renombra. Un archivo .lock permite una sola descarga a la vez:
-# una ejecución nueva espera en lugar de borrar el .part ajeno. La descarga
-# forzada ocurre una vez por marcado de su casilla.
+# ES: El archivo con el nombre final solo contiene un modelo verificado: las
+# piezas se unen en un archivo temporal de este proceso, se compara su SHA-256
+# con el catálogo y solo entonces se renombra. Un archivo que ya existe se
+# comprueba una vez por motor.
 # -----------------------------------------------------------------------------
-.is_ensure_model <- function(model, folder, allow_download, redownload,
+.is_ensure_model <- function(model, folder,
                              checkpoint = function() NULL,
                              note = function(...) NULL,
                              . = identity) {
 
-    # A model file of the user: nothing is downloaded and nothing is deleted.
-    # ES: Un archivo de modelo del usuario: no se descarga ni se borra nada.
+    # A model file of the user: nothing is joined and nothing is deleted.
+    # ES: Un archivo de modelo del usuario: no se une ni se borra nada.
     if (isTRUE(model$custom)) {
         code <- if (!nzchar(model$path)) "custom_empty"
                 else if (dir.exists(model$path) || !file.exists(model$path)) "custom_missing"
@@ -548,93 +503,51 @@
 
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     path <- file.path(folder, model$file)
-    part <- paste0(path, ".part")
-    lock <- paste0(path, ".lock")
-
-    if (file.exists(part))
-        note(sprintf(.("A .part file from an earlier incomplete download was found (%s)."),
-                     .is_fmt_size(file.size(part))))
-
-    # Forced re-download: once per ticking of the box.
-    if (!isTRUE(redownload)) {
-        .is_state$forced[[model$id]] <- FALSE
-    } else if (!isTRUE(.is_state$forced[[model$id]]) && file.exists(path)) {
-        if (!isTRUE(allow_download))
-            return(list(code = "needs_allow", path = path))
-        note(.("Forced download: the cached model will be replaced."))
+    if (file.exists(path)) {
+        if (isTRUE(.is_state$verified[[path]]))
+            return(list(code = "cached", path = path))
+        checkpoint()
+        if (identical(tolower(.is_sha256(path)), tolower(model$sha256))) {
+            .is_state$verified[[path]] <- TRUE
+            return(list(code = "cached", path = path))
+        }
+        note(.("The model file in the folder did not match its SHA-256 and was joined again."))
         .is_free_context()
         unlink(path)
-        if (file.exists(path))
-            return(list(code = "delete_error", path = path))
-        .is_state$forced[[model$id]] <- TRUE
     }
 
-    # Another run is downloading this model: wait for it.
-    if (!file.exists(path) && file.exists(lock)) {
-        note(.("Another run is downloading this model; waiting for it to finish."))
-        last_size <- NA_real_
-        last_change <- Sys.time()
-        while (file.exists(lock)) {
-            size <- if (file.exists(part)) file.size(part) else NA_real_
-            if (!identical(size, last_size)) {
-                last_size <- size
-                last_change <- Sys.time()
-            }
-            if (.is_lock_stale(lock, part, last_change))
-                break
-            checkpoint()
-            Sys.sleep(1)
-        }
-        # A lock left by a run that ended abnormally (jamovi closed or the engine
-        # stopped during the download) is removed so that this run can go on.
-        # ES: Un bloqueo dejado por una ejecución que terminó de forma anormal
-        # (jamovi cerrado o el motor detenido durante la descarga) se elimina para
-        # que esta ejecución pueda seguir.
-        if (file.exists(lock)) {
-            note(.("A download of this model that did not finish left a lock; it was removed."))
-            unlink(lock)
-        }
-    }
-
-    if (file.exists(path))
-        return(list(code = "cached", path = path))
-
-    if (!isTRUE(allow_download))
-        return(list(code = "missing", path = path))
-    if (is.na(model$url))
-        return(list(code = "not_hosted", path = path))
+    parts <- list.files(.is_bundled_dir(), pattern = paste0("^", gsub(".", "\\.", model$file, fixed = TRUE),
+                                                            "\\.part[0-9]+$"), full.names = TRUE)
+    parts <- parts[order(as.integer(sub(".*\\.part", "", parts)))]
+    if (length(parts) == 0)
+        return(list(code = "not_included", path = path))
 
     checkpoint()
-    if (file.exists(part))
-        unlink(part)
-    writeLines(c(as.character(Sys.getpid()), format(Sys.time())), lock)
-    on.exit(unlink(lock), add = TRUE)
-    old <- options(timeout = 3600)
-    on.exit(options(old), add = TRUE)
-
     started <- proc.time()[["elapsed"]]
+    tmp <- paste0(path, ".", Sys.getpid(), ".tmp")
+    on.exit(unlink(tmp), add = TRUE)
     ok <- tryCatch({
-        utils::download.file(model$url, part, mode = "wb", quiet = TRUE)
+        out <- file(tmp, "wb")
+        for (piece in parts)
+            writeBin(readBin(piece, "raw", file.size(piece)), out)
+        close(out)
         TRUE
     }, error = function(e) {
-        note(paste(.("Download error:"), conditionMessage(e)))
+        note(paste(.("The pieces of the model could not be joined:"), conditionMessage(e)))
         FALSE
     })
     if (!ok)
-        return(list(code = "download_error", path = path))
-    note(sprintf(.("Download: %.1f s"), proc.time()[["elapsed"]] - started))
-
+        return(list(code = "write_error", path = path))
     checkpoint()
-    hash <- .is_sha256(part)
-    note(paste(.("SHA-256 obtained:"), hash))
-    if (!identical(tolower(hash), tolower(model$sha256))) {
-        unlink(part)
+    hash <- .is_sha256(tmp)
+    if (!identical(tolower(hash), tolower(model$sha256)))
         return(list(code = "bad_hash", path = path))
-    }
-    if (!file.rename(part, path))
-        return(list(code = "rename_error", path = path))
-    note(.("SHA-256 verified and file renamed."))
-    list(code = "downloaded", path = path)
+    if (!file.rename(tmp, path) && !file.exists(path))
+        return(list(code = "write_error", path = path))
+    .is_state$verified[[path]] <- TRUE
+    note(sprintf(.("Model joined from its %d pieces and verified (SHA-256) in %.1f s."),
+                 length(parts), proc.time()[["elapsed"]] - started))
+    list(code = "assembled", path = path)
 }
 
 # -----------------------------------------------------------------------------

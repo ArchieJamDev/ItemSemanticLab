@@ -47,7 +47,8 @@
 # .is_repro_code()
 #
 # Input: labels, texts, factor (factor of each item, NA = none), prefix, models
-#   (list of list(path, prefix) for the main and, if any, the second model),
+#   (list of list(path, prefix, custom) for the main and, if any, the second model;
+#   the path of a model file of the user is "path/to/<its name>"),
 #   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
 #   showResiduals, showDif, groupVar).
 # Output: the lines of R code that repeat the calculations of the run.
@@ -70,6 +71,8 @@
         "    E <- E / sqrt(rowSums(E^2))",
         "    E %*% t(E)",
         "}",
+        if (any(vapply(models, function(m) isTRUE(m$custom), logical(1))))
+            "# Replace path/to/ with the folder that holds your model file.",
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")
@@ -142,19 +145,18 @@
     code
 }
 
-# The Html block (versions, date, seeds) that goes above the code.
-# ES: El bloque Html (versiones, fecha, semillas) que va sobre el código.
-.is_repro_block <- function(lang, seeds = character(0)) {
+# The record (versions, date, seeds) that goes above the code, as markdown for
+# jamovi's Text result: one paragraph per line.
+# ES: El registro (versiones, fecha, semillas) que va sobre el código, como markdown
+# para el resultado Text de jamovi: un párrafo por línea.
+.is_repro_text <- function(lang, seeds = character(0)) {
     . <- lang$tr
     version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
     info <- c(sprintf(.("ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s."),
                       version("ItemSemanticLab"), version("edgemodelr"), version("lavaan"),
                       R.version.string, format(Sys.Date())),
-              seeds,
-              .("Equivalent R code (the calculations of this run with direct calls to edgemodelr and lavaan, with its current options):"))
-    p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-    .is_html_block(.("Reproducibility"),
-                   paste0("<p style=\"", p_style, "\">", .is_html_escape(info), "</p>"), raw = TRUE)
+              seeds)
+    paste(.is_md_escape(info), collapse = "\n\n")
 }
 # -----------------------------------------------------------------------------
 # .is_method_text()
@@ -199,11 +201,9 @@
     paste(parts, collapse = " ")
 }
 
-# The Html block with the Method paragraph.
-# ES: El bloque Html con el párrafo de Método.
-.is_method_block <- function(lang, text) {
+# The Method paragraph under a bold heading, as markdown.
+# ES: El párrafo de Método bajo un encabezado en negrita, como markdown.
+.is_method_md <- function(lang, text) {
     . <- lang$tr
-    .is_html_block(.("Method paragraph"),
-                   paste0("<p style=\"margin: 0.15em 0 0.65em 0; line-height: 1.40;\">", .is_html_escape(text), "</p>"),
-                   raw = TRUE)
+    paste0(.is_md_strong(.("Method paragraph")), "\n\n", .is_md_escape(text))
 }

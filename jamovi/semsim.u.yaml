@@ -76,17 +76,15 @@ children:
             ghostText: drag a variable here
   - type: Label
     label: 'Item Texts (one per line, as name: text)'
+    stretchFactor: 1
     children:
       - type: CustomControl
         name: itemsEditor
         stretchFactor: 1
         events:
           creating: ./items-editor::creating
-  - type: LayoutBox
-    margin: large
-    children:
-      - type: ActionButton
-        name: run
+      - type: CheckBox
+        name: showLink
   - type: CollapseBox
     label: Semantic Model
     collapsed: false
@@ -106,25 +104,17 @@ children:
             name: customFile
             enable: (model:custom || compareModel:custom)
           - type: TextBox
-            name: customPath
-            format: string
-            width: largest
-            enable: (model:custom || compareModel:custom)
-      - type: LayoutBox
-        margin: large
-        children:
-          - type: TextBox
-            name: customPrefix
-            format: string
-            enable: (model:custom || compareModel:custom)
-          - type: TextBox
             name: prefix
             format: string
-          - type: CheckBox
-            name: allowDownload
-          - type: CheckBox
-            name: redownload
-            enable: (allowDownload)
+  # The button runs the model, so it comes after everything the calculation uses: the
+  # factors, the item texts and the model settings.
+  # ES: El botón ejecuta el modelo, así que va después de todo lo que usa el cálculo: los
+  # factores, los textos de los ítems y los ajustes del modelo.
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ActionButton
+        name: run
   - type: CollapseBox
     label: Pairs and Cutoff
     collapsed: false
@@ -139,8 +129,6 @@ children:
           - type: TextBox
             name: maxMatrix
             format: number
-          - type: CheckBox
-            name: showLink
           - type: ComboBox
             name: cutoffType
           - type: TextBox
@@ -230,8 +218,6 @@ children:
               - type: TextBox
                 name: labelSize
                 format: number
-              - type: ComboBox
-                name: labelColor
       - type: LayoutBox
         margin: large
         children:
@@ -241,8 +227,6 @@ children:
               - type: TextBox
                 name: edgeSize
                 format: number
-              - type: ComboBox
-                name: edgeColor
               - type: TextBox
                 name: edgeMin
                 format: number
@@ -259,6 +243,18 @@ children:
               - type: TextBox
                 name: edgeLabelDigits
                 format: number
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Highlight
+            children:
+              - type: CheckBox
+                name: highlight
+                children:
+                  - type: ColorPicker
+                    name: highlightColor
+                    enable: (highlight)
       - type: LayoutBox
         margin: large
         children:
@@ -293,9 +289,3 @@ children:
             enable: (showNetwork)
           - type: CheckBox
             name: showRepro
-          - type: CheckBox
-            name: showKeySummary
-          - type: CheckBox
-            name: showChoicesGuide
-          - type: CheckBox
-            name: showGuides

@@ -124,7 +124,13 @@ test_that("the plot options are read with a value for every empty option", {
     expect_equal(po2$title, "T")
     expect_false(po2$trend)
     expect_null(ItemSemanticLab:::.is_vlabel(FALSE, label = "x"))
-    expect_equal(ItemSemanticLab:::.is_edge_colour("dark", "red"), "grey20")
+    # The highlight colour: NULL when off; the chosen colour when on; the default blue
+    # when the value is not a colour.
+    expect_null(po$hl)
+    expect_null(ItemSemanticLab:::.is_highlight(list(highlight = FALSE, highlightColor = "#ff0000")))
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE, highlightColor = "#ff0000")), "#ff0000")
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE, highlightColor = "not a colour")), "#3e6da9")
+    expect_equal(ItemSemanticLab:::.is_highlight(list(highlight = TRUE)), "#3e6da9")
 })
 
 test_that("nodes that overlap are pushed apart and the rest stay where they are", {
@@ -152,20 +158,6 @@ test_that("only the strongest lines are kept when there is a cap", {
     expect_equal(ItemSemanticLab:::.is_plot_opts(list(maxLines = 0))$maxlines, 0L)
 })
 
-test_that("every model has advantages and points to take into account, and its card is complete", {
-    lang <- function(x) x
-    for (id in ItemSemanticLab:::.is_models_table()$id) {
-        expect_gte(length(ItemSemanticLab:::.is_model_pros(id, lang)), 2)
-        expect_gte(length(ItemSemanticLab:::.is_model_cons(id, lang)), 2)
-    }
-    html <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("labse"), lang, "Second model")
-    expect_match(html, "Second model: LaBSE", fixed = TRUE)
-    expect_match(html, "Advantages", fixed = TRUE)
-    expect_match(html, "Take into account", fixed = TRUE)
-    plain <- ItemSemanticLab:::.is_model_info_html(ItemSemanticLab:::.is_model("e5small"), lang)
-    expect_false(grepl("Main model", plain, fixed = TRUE))
-})
-
 test_that("a theme that sets the axis elements one by one cannot bring the axes back", {
     skip_if_not_installed("ggplot2")
     jam <- ggplot2::theme_classic() +
@@ -176,4 +168,11 @@ test_that("a theme that sets the axis elements one by one cannot bring the axes 
     for (el in c("axis.text.x.bottom", "axis.text.y.left", "axis.ticks.x.bottom", "axis.ticks.y.left",
                  "axis.line.x.bottom", "axis.title.y.left"))
         expect_true(inherits(ggplot2::calc_element(el, th), "element_blank"), info = el)
+})
+
+test_that("a plot caption joins its sentence and the highlight sentence, and skips what is empty", {
+    cap <- ItemSemanticLab:::.is_caption("One sentence.", NULL, "", "Another one.")
+    expect_equal(cap[[1]]$caption, "One sentence. Another one.")
+    cap1 <- ItemSemanticLab:::.is_caption("Only this.", if (FALSE) "never")
+    expect_equal(cap1[[1]]$caption, "Only this.")
 })

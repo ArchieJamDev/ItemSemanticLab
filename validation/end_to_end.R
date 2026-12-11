@@ -13,26 +13,24 @@
 # End-to-end check on every operating system.
 # ES: Comprobación de extremo a extremo en cada sistema operativo.
 #
-# Downloads the two smallest models of the catalog to a temporary cache folder
-# through the module's own download code (SHA-256 verified), then runs the whole
-# analysis on the synthetic CPC-12R responses with every option switched on:
-# embeddings with two models, comparison between them, the factor model and the
-# differential item functioning (lavaan and MASS), and every graphic, rendered to a
-# file. It proves that the installed module works on this system with its real
+# Runs the whole analysis on the synthetic CPC-12R responses with every option
+# switched on, with the model included in the module (unpacked from its pieces
+# and verified by the module's own code) and, as the second model, a model file of
+# the user given as jamovi gives a File option: multilingual-MiniLM-L12, which this
+# script downloads for the test only (the module itself never downloads anything).
+# Also the comparison between the models, the factor model and the differential
+# item functioning (lavaan and MASS), and every graphic, rendered to a file. It
+# proves that the installed module works on this system with its real
 # dependencies. Exits with status 1 when anything fails.
 #
-# Set ISL_E2E_SEED to a folder that already holds the two model files to skip the
+# Set ISL_E2E_SEED to a folder that already holds the MiniLM file to skip its
 # download (local runs).
 #
-# ES: Descarga los dos modelos más pequeños del catálogo a una caché temporal con el
-# propio código de descarga del módulo (SHA-256 verificado) y ejecuta el análisis
-# completo sobre las respuestas sintéticas de la CPC-12R con todas las opciones
-# activadas: incrustaciones con dos modelos, comparación entre ellos, modelo
-# factorial y funcionamiento diferencial de los ítems (lavaan y MASS), y todos los
-# gráficos, dibujados en un archivo. Prueba que el módulo instalado funciona en este
-# sistema con sus dependencias reales. Termina con estado 1 si algo falla.
-# ISL_E2E_SEED apunta a una carpeta que ya tiene los dos archivos de modelo, para
-# omitir la descarga (ejecuciones locales).
+# ES: Ejecuta el análisis completo sobre las respuestas sintéticas de la CPC-12R con
+# todas las opciones activadas, con el modelo incluido en el módulo y, como segundo
+# modelo, un archivo de modelo del usuario dado como jamovi da una opción File:
+# MiniLM-L12, que este script descarga solo para la prueba (el módulo nunca descarga
+# nada). Termina con estado 1 si algo falla.
 # -----------------------------------------------------------------------------
 
 library(ItemSemanticLab)
@@ -47,12 +45,32 @@ check <- function(label, ok) {
 cache <- tempfile("isl-e2e-")
 dir.create(cache)
 Sys.setenv(R_USER_CACHE_DIR = cache)
-folder <- ns$.is_cache_dir()
-dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+folder <- ns$.is_model_folder()
+
+# The second model, as a file of the user (pinned file, checked against its SHA-256).
+# ES: El segundo modelo, como archivo del usuario (archivo fijado, comprobado con su SHA-256).
+minilm <- list(file = "paraphrase-multilingual-MiniLM-L12-v2-Q8_0.gguf",
+               sha256 = "21b4f925a0feddfab2245df81b801df6082efde572c084c30f6d5d8cdccda61f",
+               url = "https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/download/v1.0.0/paraphrase-multilingual-MiniLM-L12-v2-Q8_0.gguf")
+minilm_path <- file.path(cache, minilm$file)
 seed <- Sys.getenv("ISL_E2E_SEED")
-if (nzchar(seed))
-    for (id in c("e5small", "minilm"))
-        file.copy(file.path(seed, ns$.is_model(id)$file), folder)
+if (nzchar(seed)) {
+    file.copy(file.path(seed, minilm$file), minilm_path)
+} else {
+    options(timeout = 3600)
+    utils::download.file(minilm$url, minilm_path, mode = "wb", quiet = TRUE)
+}
+stopifnot(identical(ns$.is_sha256(minilm_path), minilm$sha256))
+second_file <- list(path = minilm_path, filename = minilm$file)
+
+# A jmvcore without OptionFile (before 28.4, as on CRAN) gets the value of the File option set by hand.
+# ES: Un jmvcore sin OptionFile (anterior a 28.4, como en CRAN) recibe a mano el valor de la opción File.
+has_file_option <- exists("OptionFile", envir = asNamespace("jmvcore"), inherits = FALSE)
+with_file <- function(options, file) {
+    if (!has_file_option)
+        options$.__enclos_env__$private$..customFile <- list(value = file)
+    options
+}
 
 responses <- read.csv("data-raw/test-data/cpc12r_SYNTHETIC_responses.csv")
 responses$sex <- factor(responses$sex)
@@ -64,13 +82,16 @@ factors <- list(
     list(label = "Optimism", vars = c("Op1", "Op2", "Op3")))
 
 run_analysis <- function(second) {
-    options <- ns$semsimOptions$new(
-        factors = factors, itemsText = texts, model = "e5small", compareModel = "minilm",
-        allowDownload = TRUE, run = TRUE, groupVar = "sex",
+    args <- list(
+        factors = factors, itemsText = texts, model = "e5small", compareModel = "custom",
+        run = TRUE, groupVar = "sex",
         cutoffType = "cosine", cutoffValue = 0.88,
         showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
         showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both", showSfa = TRUE,
-        secondOrder = second, showGuides = TRUE, showChoicesGuide = TRUE, residualCut = 0.05)
+        secondOrder = second, residualCut = 0.05)
+    if (has_file_option)
+        args$customFile <- second_file
+    options <- with_file(do.call(ns$semsimOptions$new, args), second_file)
     analysis <- ns$semsimClass$new(options = options, data = responses)
     analysis$run()
     analysis
@@ -79,7 +100,8 @@ run_analysis <- function(second) {
 an <- run_analysis(FALSE)
 res <- an$results
 check("the model status has one row for each model", nrow(as.data.frame(res$status)) == 2)
-check("both models are in the cache", all(grepl("In cache", as.data.frame(res$status)$state)))
+check("both models are ready", all(grepl("^Ready|^Your file", as.data.frame(res$status)$state)))
+check("the second model is named by its filename", as.data.frame(res$status)$model[2] == minilm$file)
 check("the similarity matrix has 12 rows", nrow(as.data.frame(res$sim)) == 12)
 check("the pairs table has rows", nrow(as.data.frame(res$pairs)) > 0)
 check("the comparison between models was computed", !is.na(as.data.frame(res$modelCompare)$rho))
@@ -87,19 +109,16 @@ check("the factor model was fitted", !is.na(as.data.frame(res$residualFit)$cfi))
 check("the link with the residuals was computed", !is.na(as.data.frame(res$residualLink)$rho))
 check("the semantic factor analysis was computed", as.data.frame(res$sfaFit)$nfactors == 4 && nrow(as.data.frame(res$sfaLoadings)) == 12 && nrow(as.data.frame(res$sfaCongruence)) == 4)
 check("the reproducibility code is valid R", {
-    # The code is html (so that the PDF export keeps its lines): back to text, as a copy would give it.
-    # ES: El código es html (para que la exportación a PDF conserve sus líneas): de vuelta a texto.
+    # A Preformatted result: the code as it is, line by line.
+    # ES: Un resultado Preformatted: el código tal cual, línea por línea.
     code <- res$reproducibilityCode$content
-    code <- gsub("\u00a0", " ", gsub("</li>\n<li>", "\n", code, fixed = TRUE), fixed = TRUE)
-    code <- gsub("<[^>]+>", "", code)
-    code <- gsub("&lt;", "<", gsub("&gt;", ">", gsub("&amp;", "&", gsub("&quot;", "\"", code, fixed = TRUE), fixed = TRUE), fixed = TRUE), fixed = TRUE)
     nchar(code) > 200 && length(strsplit(code, "\n", fixed = TRUE)[[1]]) > 5 &&
         !inherits(try(parse(text = code), silent = TRUE), "try-error")
 })
 check("the differential item functioning has 12 rows", nrow(as.data.frame(res$dif)) == 12 &&
           !anyNA(as.data.frame(res$dif)$chi2))
 check("one network for each factor", length(res$semNetworkFactors$items) == 4)
-check("the key findings were written", nchar(res$keySummary$content) > 200)
+check("the item summary has 12 rows", nrow(as.data.frame(res$summary)) == 12)
 
 private <- an$.__enclos_env__$private
 draw <- function(label, fun, image) {
@@ -140,16 +159,28 @@ check("results come back from memory without pressing the button",
 # A model file of the user: the same file as the catalog model must give the same matrix.
 # ES: Un archivo de modelo del usuario: el mismo archivo que un modelo del catálogo debe dar la misma matriz.
 own_path <- file.path(folder, ns$.is_model("e5small")$file)
-own <- ns$semsimClass$new(options = ns$semsimOptions$new(
-    factors = factors, itemsText = texts, model = "custom", customPath = own_path,
-    customPrefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE), data = responses)
+# The file is given as jamovi gives a File option: its copy in the session and the name the user
+# chose. A jmvcore without OptionFile (before 28.4, as on CRAN) gets the value set by hand.
+# ES: El archivo se da como jamovi da una opción File: su copia en la sesión y el nombre que eligió
+# el usuario. Un jmvcore sin OptionFile (anterior a 28.4, como en CRAN) recibe el valor a mano.
+own_file <- list(path = own_path, filename = "my-e5-copy.gguf")
+own_args <- list(factors = factors, itemsText = texts, model = "custom",
+                 prefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE)
+if (has_file_option)
+    own_args$customFile <- own_file
+own_options <- with_file(do.call(ns$semsimOptions$new, own_args), own_file)
+own <- ns$semsimClass$new(options = own_options, data = responses)
 own$run()
 S_own <- as.matrix(as.data.frame(own$results$sim)[, -1])
 S_cat <- as.matrix(as.data.frame(an$results$sim)[, -1])
 check("a model file of the user gives the same matrix as the catalog model",
       isTRUE(all.equal(unname(S_own), unname(S_cat), tolerance = 1e-6)))
-check("the technical information holds the SHA-256 of the file",
-      grepl(substr(ns$.is_sha256(own_path), 1, 16), paste(as.character(own$results$info$content), collapse = " "), fixed = TRUE))
+check("the own model is named by its filename, not by the session path",
+      as.data.frame(own$results$status)$model == "my-e5-copy.gguf" &&
+          grepl("path/to/my-e5-copy.gguf", own$results$reproducibilityCode$content, fixed = TRUE) &&
+          grepl("384 dimensions", own$results$reproducibility$content, fixed = TRUE))
+check("the reproducibility record holds the SHA-256 of the file",
+      grepl(substr(ns$.is_sha256(own_path), 1, 16), own$results$reproducibility$content, fixed = TRUE))
 
 if (length(failures) > 0) {
     cat("\nFailed checks:\n"); cat(paste0(" - ", failures), sep = "\n")

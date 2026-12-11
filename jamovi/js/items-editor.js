@@ -44,9 +44,9 @@ const ace = require('brace');
 require('brace/mode/text');
 
 // The example shows the forms of name that are accepted (colon, period, parenthesis); the words
-// that explain them are in the instructions of the analysis, which are translated.
+// that explain them are in the module's help (docs/ayuda), not in the editor.
 // ES: El ejemplo muestra las formas de nombre que se aceptan (dos puntos, punto, paréntesis); las
-// palabras que las explican están en las instrucciones del análisis, que sí se traducen.
+// palabras que las explican están en la ayuda del módulo (docs/ayuda), no en el editor.
 const PLACEHOLDER =
     'Ho1: If I should find myself in a jam, I could think of many ways to get out of it.\n' +
     'Ho2. Right now, I see myself as being pretty successful.\n' +
@@ -135,8 +135,20 @@ const events = {
 
     creating: safely('creating', function(ui) {
 
+        // jamovi lays the panel out on a CSS grid whose columns are as wide as their content
+        // ("max-content") unless the control stretches. The editor's own elements are absolutely
+        // positioned, so they have no width of their own and the column shrank to almost nothing
+        // (jamovi 28.11). The Label around the editor stretches (stretchFactor: 1 in semsim.u.yaml),
+        // and the box has a minimum width so that it never collapses whatever the layout does.
+        // ES: jamovi distribuye el panel en una cuadrícula CSS cuyas columnas miden lo que su
+        // contenido ("max-content") salvo que el control se estire. Los elementos del editor tienen
+        // posición absoluta, así que no tienen ancho propio y la columna quedaba casi sin ancho
+        // (jamovi 28.11). La etiqueta que rodea al editor se estira (stretchFactor: 1 en
+        // semsim.u.yaml) y la caja tiene un ancho mínimo para que nunca se colapse.
         let $contents = ui.itemsEditor.el;
         $contents.style.width = '100%';
+        $contents.style.minWidth = '280px';
+        $contents.style.boxSizing = 'border-box';
         $contents.style.display = 'flex';
         $contents.style.flexDirection = 'column';
         // The editor's styles are set on its own elements, so nothing outside it is affected.
@@ -145,7 +157,8 @@ const events = {
         box.className = 'isl-editor-box';
         Object.assign(box.style, {
             marginBottom: '6px', flexGrow: '1', display: 'flex', flexDirection: 'column',
-            position: 'relative', width: '100%', height: '300px' });
+            position: 'relative', width: '100%', minWidth: '280px', height: '300px',
+            overflow: 'hidden', boxSizing: 'border-box' });
         let editor = document.createElement('div');
         editor.className = 'isl-editor';
         Object.assign(editor.style, {

@@ -27,20 +27,30 @@
 # ES: Análisis de Similitud semántica.
 #
 # Computes the cosine similarity between the items of a scale with one local
-# sentence-embedding model. The model is checked (and downloaded if allowed)
-# on every run, but the embeddings are only computed when the user presses
-# "Activate calculations" (an `Action` option, which fires one calculation).
+# sentence-embedding model, included in the module or chosen by the user. The
+# model is checked on every run (nothing is downloaded), but the embeddings are
+# only computed when the user presses "Activate calculations" (an `Action`
+# option, which fires one calculation).
 #
 # ES: Calcula la similitud coseno entre los ítems de una escala con un modelo
-# local de incrustación de oraciones. El modelo se revisa (y se descarga si se
-# permite) en cada ejecución, pero las incrustaciones solo se calculan cuando
-# el usuario pulsa «Activar cálculos» (una opción `Action`, que dispara un solo
+# local de incrustación de oraciones, incluido en el módulo o elegido por el
+# usuario. El modelo se revisa en cada ejecución (no se descarga nada), pero las
+# incrustaciones solo se calculan cuando el usuario pulsa «Activar cálculos» (una opción `Action`, que dispara un solo
 # cálculo).
 # -----------------------------------------------------------------------------
 semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     "semsimClass",
     inherit = semsimBase,
     public = list(
+        # A model saved with an earlier version that is no longer in the list is replaced
+        # before jmvcore checks the options (see .is_migrate_options()).
+        # ES: Un modelo guardado con una versión anterior que ya no está en la lista se
+        # reemplaza antes de que jmvcore compruebe las opciones.
+        init = function(noThrow = FALSE) {
+            private$.migrated <- .is_migrate_options(self$options)
+            super$init(noThrow)
+        },
+
         # With no variable required (the texts-only mode) jmvcore fails to read a
         # data set without columns, so an empty data frame is returned instead.
         # ES: Sin ninguna variable requerida (modo solo textos) jmvcore falla al leer
@@ -52,29 +62,31 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         }
     ),
     private = list(
-        .log = character(),
+        .noteN = 0L,
+        # The dimension of the embeddings behind each matrix, by the key of the matrix; it is
+        # saved next to the matrices in the state of the heat map.
+        # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
+        # guarda junto a las matrices en el estado del mapa de calor.
+        .dims = list(),
+        # Model values of a saved analysis replaced by .is_migrate_options().
+        # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
+        .migrated = list(),
 
-        # Record a line of technical information.
-        # ES: Registrar una línea de información técnica.
-        .note = function(...) {
-            private$.log <- c(private$.log, paste0(...))
-            # One line per entry with explicit <br>: the PDF export of the results
-            # ignores the CSS that keeps line breaks.
-            # ES: Una línea por entrada con <br> explícito: la exportación a PDF de los
-            # resultados ignora el CSS que conserva los saltos de línea.
-            # A real list: the PDF export ignores both <br> and CSS line breaks, but it
-            # keeps the items of a list on separate lines.
-            # ES: Una lista real: la exportación a PDF ignora <br> y los saltos por CSS,
-            # pero mantiene en líneas separadas los elementos de una lista.
-            self$results$info$setContent(paste0(
-                "<ul style=\"font-family: monospace; font-size: 85%; margin: 0; padding-left: 1.2em;\">",
-                paste0("<li>", .is_html_escape(private$.log), "</li>", collapse = ""), "</ul>"))
+        # A message of the run that the user should see (joining the model, a comparison
+        # model equal to the main one, repeated identifiers): a note of the status table.
+        # Versions and times are not shown: the versions are in the reproducibility record.
+        # ES: Un mensaje de la ejecución que el usuario debe ver: una nota de la tabla de
+        # estado. Las versiones y los tiempos no se muestran: las versiones están en el
+        # registro de reproducibilidad.
+        .note = function(text) {
+            private$.noteN <- private$.noteN + 1L
+            self$results$status$setNote(paste0("run", private$.noteN), text, init = FALSE)
         },
 
-        # The table with the four models and what each is useful for; it marks the main
+        # The table of the models included in the module (one row each); it marks the main
         # model and the second one.
-        # ES: La tabla con los cuatro modelos y para qué sirve cada uno; marca el modelo
-        # principal y el segundo.
+        # ES: La tabla de los modelos incluidos en el módulo (una fila cada uno); marca el
+        # modelo principal y el segundo.
         .fillModelsInfo = function(model, .) {
             tbl <- self$results$modelsInfo
             models <- .is_models_table()
@@ -90,7 +102,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
                     license = models$license[i]))
             }
-            tbl$setNote("multi", .("All the models of the list are multilingual: they place texts written in different languages in one space, so items in two languages can be compared with each other. Choose by the languages of your items, by how long they are and by the time you can wait; a larger model usually separates meanings better but is slower. Texts longer than the length recommended by the model card may be represented less well."), init = FALSE)
+            tbl$setNote("multi", .("Included for its small size among multilingual models; a larger model can be used as your own model file."), init = FALSE)
         },
 
         .setStatus = function(model, text, path, folder, key = 1) {
@@ -99,173 +111,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 model  = model$name,
                 size   = .is_fmt_size(size),
                 state  = text,
-                folder = folder))
-        },
-
-        # The teaching blocks that do not depend on the results: the guides before each
-        # table and "About your choices". They are shown only if the user ticks them.
-        # ES: Los bloques didácticos que no dependen de los resultados: las guías
-        # antes de cada tabla y «Acerca de tus elecciones». Se muestran solo si el
-        # usuario los marca.
-        .setGuides = function(lang) {
-            res <- self$results
-            for (pair in list(c("guideIntro", "intro"), c("guideLink", "link"),
-                              c("guideMatrix", "matrix"), c("guideSummary", "summary"),
-                              c("guidePairs", "pairs"), c("guideWithin", "within"),
-                              c("guideGroups", "groups"), c("guideHeat", "heat"),
-                              c("guideDendro", "dendro"), c("guideCompare", "compare"), c("guideSfa", "sfa"),
-                              c("guideResiduals", "residuals"), c("guideDif", "dif"),
-                              c("guideNetwork", "network"),
-                              c("guideFitted", "fitted"), c("guideScatter", "scatter"),
-                              c("guideModelScatter", "modelscatter")))
-                res[[pair[1]]]$setContent(.is_guide_block(lang, pair[2]))
-            res$choicesGuide$setContent(.is_choices_block(lang, private$.choices(lang)))
-        },
-
-        # The key findings and the applied interpretation (four questions: what
-        # happened, why, what it means, what to do now), written from the results.
-        # ES: Los hallazgos clave y la interpretación aplicada (cuatro preguntas: qué
-        # ocurrió, por qué, qué significa, qué hacer ahora), escritos desde los
-        # resultados.
-        .teach = function(lang, model, S, labels, factor, texts, cutoff, wb, cmp = NULL, model2 = NULL, psy = NULL, sfa = NULL) {
-            txt <- function(section, k) .is_text(lang, section, k)
-            . <- lang$tr
-            opt <- self$options
-            n <- length(labels)
-            idx <- which(lower.tri(S), arr.ind = TRUE)
-            sims <- S[idx]
-            hi <- which.max(sims); lo <- which.min(sims)
-            pair_of <- function(k) c(labels[idx[k, 2]], labels[idx[k, 1]])
-            sm <- .is_item_summary(S, labels, factor, texts)
-            atypical <- sm$item[sm$atypical]
-            groups <- .is_redundant_groups(S, labels, cutoff)
-            group_text <- function(g) vapply(g, function(x) paste(x$items, collapse = " + "), "")
-            within_yes <- !is.null(wb) && wb$difference > 0 && wb$p < 0.05
-
-            findings <- c(
-                sprintf(txt("key", "f_overview"), n, model$name, mean(sims), min(sims), max(sims)),
-                sprintf(txt("key", "f_top"), pair_of(hi)[1], pair_of(hi)[2], sims[hi]))
-            if (!is.null(wb))
-                findings <- c(findings, sprintf(txt("key", if (within_yes) "f_within_yes" else "f_within_no"),
-                                                wb$within, wb$between, .is_fmt_p(wb$p)))
-            if (length(atypical) > 0)
-                findings <- c(findings, sprintf(txt("key", "f_atypical"), paste(atypical, collapse = ", ")))
-            # The cutoff, always stated with how many pairs it keeps: a cutoff that keeps
-            # (almost) every pair or none does not tell the pairs apart.
-            # ES: El umbral, siempre dicho con cuántos pares conserva: un umbral que conserva
-            # (casi) todos los pares o ninguno no distingue los pares.
-            n_pairs <- length(sims)
-            n_pass <- if (!is.na(cutoff)) sum(sims >= cutoff) else NA_integer_
-            findings <- c(findings, if (is.na(cutoff)) txt("key", "f_cutoff_none")
-                          else if (identical(opt$cutoffType, "top"))
-                              sprintf(txt("key", "f_cutoff_top"), format(opt$cutoffValue), sprintf("%.3f", cutoff), n_pass, n_pairs)
-                          else sprintf(txt("key", "f_cutoff_cos"), sprintf("%.2f", cutoff), n_pass, n_pairs,
-                                       sprintf("%.0f %%", 100 * n_pass / n_pairs)))
-            if (!is.na(cutoff)) {
-                findings <- c(findings, if (length(groups) > 0)
-                    sprintf(txt("key", "f_groups"), length(groups), paste(group_text(groups), collapse = "; "))
-                    else txt("key", "f_nogroups"))
-                complete <- Filter(function(g) isTRUE(g$complete), groups)
-                # With a cutoff that keeps almost every pair the groups say nothing about redundancy.
-                # ES: Con un umbral que conserva casi todos los pares los grupos no dicen nada de redundancia.
-                if (length(complete) > 0 && n_pass < 0.9 * n_pairs)
-                    findings <- c(findings, sprintf(txt("key", "f_groups_complete"), paste(group_text(complete), collapse = "; ")))
-            }
-            if (!is.null(cmp) && !is.na(cmp$rho))
-                findings <- c(findings, sprintf(
-                    txt("key", if (cmp$rho >= 0.8) "f_compare_high" else "f_compare_low"),
-                    model$name, model2$name, cmp$rho, cmp$top_shared, cmp$top_k))
-            if (!is.null(sfa) && !is.null(sfa$loadings) && is.finite(sfa$agree))
-                findings <- c(findings, sprintf(txt("key", "f_sfa"), sfa$nfactors, sprintf("%.0f %%", 100 * sfa$agree)))
-            if (!is.null(psy$link)) {
-                findings <- c(findings, sprintf(
-                    txt("key", if (psy$link$rho > 0 && psy$link$p < 0.05) "f_resid_pos" else "f_resid_no"),
-                    psy$link$rho, .is_fmt_p(psy$link$p)))
-                findings <- c(findings, if (length(psy$candidates) > 0)
-                    sprintf(txt("key", "f_candidates"), psy$cut, length(psy$candidates),
-                            paste(psy$candidates, collapse = "; "))
-                    else sprintf(txt("key", "f_nocandidates"), psy$cut))
-            }
-            if (!is.null(psy$dif))
-                findings <- c(findings, if (length(psy$dif) > 0)
-                    sprintf(txt("key", "f_dif"), paste(psy$dif, collapse = ", "))
-                    else txt("key", "f_nodif"))
-            fit_weak <- !is.null(psy$fit) && (isTRUE(psy$fit[["cfi"]] < 0.90) || isTRUE(psy$fit[["rmsea"]] > 0.08))
-            cutoff_all <- !is.na(cutoff) && n_pass >= 0.9 * n_pairs
-            cutoff_none <- !is.na(cutoff) && n_pass == 0
-            models_disagree <- !is.null(cmp) && !is.na(cmp$rho) && cmp$rho < 0.8
-            uncertain <- c(if (is.null(cmp)) txt("key", "u_model"),
-                           if (cutoff_all) sprintf(txt("key", "u_cutoff_all"), n_pass, n_pairs),
-                           if (cutoff_none) txt("key", "u_cutoff_none"),
-                           if (models_disagree) sprintf(txt("key", "u_models"), cmp$rho),
-                           if (identical(model$id, "custom") || identical(model2$id, "custom")) txt("key", "u_custom"),
-                           if (length(psy$warnings) > 0) txt("key", "u_warnings"),
-                           if (fit_weak) sprintf(txt("key", "u_fit"), psy$fit[["cfi"]], psy$fit[["rmsea"]]),
-                           if (isTRUE(psy$failed)) txt("key", "u_resid_failed"),
-                           if (n < 10) txt("key", "u_small"),
-                           if (is.null(wb)) txt("key", "u_notest"))
-            self$results$keySummary$setContent(.is_key_block(
-                lang, list(findings = findings, uncertain = uncertain,
-                           warnings = c(txt("key", "w_reversed"), .is_check_texts(texts, labels, .)))))
-
-            parts <- c(
-                sprintf(txt("interp", "what"), n, model$name, mean(sims),
-                        pair_of(hi)[1], pair_of(hi)[2], sims[hi],
-                        pair_of(lo)[1], pair_of(lo)[2], sims[lo]),
-                txt("interp", "why"))
-            if (!is.null(wb))
-                parts <- c(parts, sprintf(txt("interp", if (within_yes) "why_within_yes" else "why_within_no"),
-                                          wb$within, wb$between, .is_fmt_p(wb$p)))
-            parts <- c(parts, txt("interp", "means"))
-            if (length(atypical) > 0)
-                parts <- c(parts, sprintf(txt("interp", "means_atypical"), paste(atypical, collapse = ", ")))
-            if (length(groups) > 0)
-                parts <- c(parts, sprintf(txt("interp", "means_groups"), paste(group_text(groups), collapse = "; ")))
-            if (!is.null(psy$link) || !is.null(psy$dif))
-                parts <- c(parts, txt("interp", "psy"))
-            parts <- c(parts, txt("interp", "next_"))
-            self$results$interpretation$setContent(.is_interpretation_block(lang, parts))
-        },
-
-        # One paragraph (c(heading, body)) for each decision currently selected.
-        # ES: Un párrafo (c(encabezado, cuerpo)) por cada decisión seleccionada.
-        .choices = function(lang) {
-            txt <- function(k) .is_text(lang, "choices", k)
-            . <- lang$tr
-            opt <- self$options
-            model <- .is_model(opt$model, .is_custom_path(opt), opt$customPrefix)
-            out <- list(
-                c(sprintf(txt("h_model"), model$name), txt("model_body")),
-                c(sprintf(txt("h_prefix"),
-                          if (nzchar(opt$prefix)) paste0("'", opt$prefix, "'")
-                          else if (nzchar(model$prefix)) paste0("'", model$prefix, "'") else .("none")),
-                  txt(if (nzchar(opt$prefix)) "prefix_custom" else "prefix_model")))
-            cut_name <- c(none = .("none set"), cosine = .("cosine value"), top = .("top percent of the pairs"))
-            kind <- if (is.na(.is_cutoff_value(matrix(c(1, 0, 0, 1), 2), opt$cutoffType, opt$cutoffValue))) "none"
-                    else if (identical(opt$cutoffType, "top")) "top" else "cosine"
-            out[[length(out) + 1]] <- c(sprintf(txt("h_cutoff"), cut_name[[kind]]),
-                                        txt(paste0("cutoff_", kind)))
-            vars <- .is_factor_variables(opt$factors)
-            lines <- .is_lines(opt$itemsText)
-            named <- if (length(vars) > 0 && length(lines) > 0)
-                sum(vapply(lines, function(l) any(startsWith(l, vars)), logical(1))) else 0
-            mode <- if (length(vars) == 0) "texts"
-                    else if (named == length(lines)) "name"
-                    else if (named == 0) "position" else "mixed"
-            mode_name <- c(name = .("by name"), position = .("by position"),
-                           mixed = .("by name and by position"), texts = .("no variables (texts only)"))
-            out[[length(out) + 1]] <- c(sprintf(txt("h_link"), mode_name[[mode]]),
-                                        txt(paste0("link_", mode)))
-            n_factors <- sum(vapply(opt$factors, function(f) length(f$vars) > 0, logical(1)))
-            if (n_factors >= 2)
-                out[[length(out) + 1]] <- c(sprintf(txt("h_factors"), sprintf("%d", n_factors)),
-                                            sprintf(txt("factors_many"), n_factors))
-            else if (length(vars) > 0)
-                out[[length(out) + 1]] <- c(sprintf(txt("h_factors"), .("one")), txt("factors_one"))
-            if (n_factors >= 2)
-                out[[length(out) + 1]] <- c(sprintf(txt("h_seed"), sprintf("%d", as.integer(opt$seed))),
-                                            txt("seed_body"))
-            out
+                folder = if (isTRUE(model$custom)) "" else folder))
         },
 
         # Fill the link table, or explain what is wrong with the link.
@@ -290,6 +136,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$addRow(rowKey = i, values = list(
                     variable = items$variable[i], factor = factor[i],
                     how = unname(how[items$how[i]]), text = items$text[i]))
+            tbl$setNote("check", .("Check that each text is next to its variable: a wrong link changes every other result."), init = FALSE)
         },
 
         # The structure of the results that only depends on the options: the link table,
@@ -369,8 +216,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             lang <- .is_lang(self$options)
             . <- lang$tr
-            private$.log <- character()
-            t0 <- proc.time()[["elapsed"]]
+            private$.noteN <- 0L
+            private$.dims <- list()
 
             # Every run rebuilds its tables from scratch: rows that jamovi restored from
             # an earlier run (options that do not clear a table) must not be added twice.
@@ -385,13 +232,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
-            model <- .is_model(self$options$model, .is_custom_path(self$options), self$options$customPrefix)
+            if (length(private$.migrated) > 0)
+                .is_insert_notices(self$results, self$options,
+                                   sprintf(.("This analysis was saved with a model that is no longer included in the module (%s); choose the model again, or give that model as your own model file."),
+                                           paste(unique(unlist(private$.migrated)), collapse = ", ")),
+                                   tag = "islMigrated")
+            model <- .is_model(self$options$model, .is_custom_file(self$options), self$options$prefix)
             private$.describeModels(model, lang)
 
-            folder <- .is_cache_dir()
-            private$.note(.("R:"), " ", R.version.string)
-            private$.note("edgemodelr: ", as.character(utils::packageVersion("edgemodelr")))
-            private$.note(.("Cache folder:"), " ", folder)
+            folder <- .is_model_folder()
 
             # 0. Link between the variables of the "Items" box and the texts of the
             #    editor. It is shown even before the model is ready.
@@ -402,8 +251,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
             private$.fillLink(linked, problem, .)
 
-            # 1. Check the models (and download them if allowed).
-            # ES: Comprobar los modelos (y descargarlos si se permite).
+            # 1. Check the models (the included one is unpacked before its first use).
+            # ES: Comprobar los modelos (el incluido se desempaqueta antes de su primer uso).
             checked <- private$.checkModels(model, folder, .)
             if (!checked$ok)
                 return()
@@ -414,7 +263,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!isTRUE(self$options$run) && !private$.readyWithoutButton(model, linked, problem, .))
                 return()
 
-            self$results$instructions$setVisible(FALSE)
             for (nm in c("summary", "compareItems"))
                 self$results[[nm]]$deleteRows()
 
@@ -466,52 +314,37 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
             private$.setPlotStates(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .)
-            private$.teach(lang, model, S, labels, factor, texts, cutoff, wb, cmp, model2, psy, sfa)
+            # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
+            # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
+            checks <- .is_check_texts(texts, labels, .)
+            for (k in seq_along(checks))
+                self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
             if (isTRUE(self$options$showRepro))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
 
-            private$.note(sprintf(.("Total time: %.2f s"), proc.time()[["elapsed"]] - t0))
         },
 
-        # The instructions, the card of each model, the table of the models of the list and
-        # the guides: everything that only depends on the options.
-        # ES: Las instrucciones, la ficha de cada modelo, la tabla de los modelos de la lista
-        # y las guías: todo lo que solo depende de las opciones.
+        # The table of the included model (it only depends on the options).
+        # ES: La tabla del modelo incluido (solo depende de las opciones).
         .describeModels = function(model, lang) {
-            . <- lang$tr
-            # The instructions are shown while the analysis has no results yet; they are
-            # hidden once the calculation goes ahead (in .run(), after the button).
-            # ES: Las instrucciones se muestran mientras el análisis no tiene resultados;
-            # se ocultan cuando el cálculo sigue adelante (en .run(), tras el botón).
-            self$results$instructions$setContent(.is_instructions_html(.))
-            self$results$instructions$setVisible(TRUE)
-            # One card for the main model and, when two models are compared, one for the second.
-            # ES: Una ficha para el modelo principal y, si se comparan dos modelos, otra para el segundo.
-            cm_info <- self$options$compareModel
-            two <- !identical(cm_info, "none") && !identical(cm_info, model$id)
-            self$results$modelInfo$setContent(paste0(
-                .is_model_info_html(model, ., if (two) .("Main model")),
-                if (two) .is_model_info_html(.is_model(cm_info, .is_custom_path(self$options), self$options$customPrefix), ., .("Second model"))))
-            private$.fillModelsInfo(model, .)
-            private$.setGuides(lang)
+            private$.fillModelsInfo(model, lang$tr)
         },
 
-        # Check the main model and the second one, when there is one (and download them if
-        # allowed); each has its row in the status table. `ok` is FALSE when a model is not
-        # ready, and then the run stops there.
-        # ES: Comprobar el modelo principal y el segundo, si lo hay (y descargarlos si se
-        # permite); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
+        # Check the main model and the second one, when there is one (the included model is
+        # unpacked before its first use); each has its row in the status table. `ok` is FALSE
+        # when a model is not ready, and then the run stops there.
+        # ES: Comprobar el modelo principal y el segundo, si lo hay (el incluido se desempaqueta
+        # antes de su primer uso); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
         # no está listo, y entonces la ejecución se detiene ahí.
         .checkModels = function(model, folder, .) {
             ensured <- .is_ensure_model(
                 model, folder,
-                allow_download = self$options$allowDownload,
-                redownload     = self$options$redownload,
                 checkpoint     = function() private$.checkpoint(),
                 note           = function(text) private$.note(text),
                 . = .)
             private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
+            self$results$status$setNote("local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
 
             model2 <- NULL; ensured2 <- NULL
             cm <- self$options$compareModel
@@ -519,11 +352,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (identical(cm, model$id)) {
                     private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
                 } else {
-                    model2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    model2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
                     ensured2 <- .is_ensure_model(
                         model2, folder,
-                        allow_download = self$options$allowDownload,
-                        redownload     = FALSE,
                         checkpoint     = function() private$.checkpoint(),
                         note           = function(text) private$.note(text),
                         . = .)
@@ -535,16 +366,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
                 .is_insert_notices(self$results, self$options,
                                    c(.is_custom_notices(model, ., model2),
-                                     .is_custom_source_notice(.is_custom_source(self$options), model, ., model2)),
+                                     .is_custom_file_notice(model, ., model2)),
                                    tag = "islModel")
-            ready <- c("cached", "downloaded", "custom")
+            ready <- c("cached", "assembled", "custom")
             ok <- ensured$code %in% ready && (is.null(ensured2) || ensured2$code %in% ready)
             list(ok = ok, ensured = ensured, model2 = model2, ensured2 = ensured2)
         },
 
         # Without the button, the results are still shown when every embedding they need is
         # already in memory (the texts and the models did not change): then only options that
-        # do not call a model changed (cutoff, guides, psychometric link...) and recalculating
+        # do not call a model changed (cutoff, psychometric link...) and recalculating
         # is instantaneous. Otherwise a notice asks for the button and the run stops.
         # ES: Sin el botón, los resultados se muestran igual si todas las incrustaciones
         # necesarias ya están en memoria (no cambiaron los textos ni los modelos): entonces
@@ -565,13 +396,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 keys <- list(.is_sim_key(t0_texts, model, p0))
                 cm <- self$options$compareModel
                 if (!identical(cm, "none") && !identical(cm, model$id)) {
-                    m2 <- .is_model(cm, .is_custom_path(self$options), self$options$customPrefix)
+                    m2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
                     keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
                 }
                 ready <- all(vapply(keys, function(k) !is.null(saved[[k]]), logical(1)))
             }
             if (!ready) {
-                private$.note(.("The model is ready. Press \"Activate calculations\" to calculate."))
                 # The state of the results, as a jamovi notice (it follows the theme).
                 # ES: El estado de los resultados, como aviso de jamovi (sigue el tema).
                 if (!nzchar(problem) && nrow(linked$items) >= 2)
@@ -595,8 +425,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 names(vals) <- paste0("c", shown)
                 sim$setRow(rowKey = i, values = vals)
             }
+            sim$setNote("how", .("Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero."), init = FALSE)
             if (length(shown) < length(labels))
-                sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items so that it fits on a page. The heat map, the pairs, the network and the other results use all the items; to see more of this table, raise \"Items shown in the matrix table\"."), length(shown), length(labels)), init = FALSE)
+                sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items; the other results use all the items."), length(shown), length(labels)), init = FALSE)
         },
 
         # The states that the graphics draw from (small pieces only, so that exports work).
@@ -607,7 +438,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             mats <- stats::setNames(list(S), .is_sim_key(texts, model, prefix))
             if (!is.null(S2))
                 mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2
-            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats))
+            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats,
+                                               dims = private$.dims[intersect(names(mats), names(private$.dims))]))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
             self$results$semNetwork$setState(list(
@@ -652,11 +484,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             key <- .is_sim_key(texts, model, prefix)
             cached <- private$.savedMatrices()[[key]]
             if (!is.null(cached)) {
-                private$.note(sprintf(.("Embeddings reused from this session (%s)."), model$name))
+                dim <- private$.savedDims()[[key]]
+                if (!is.null(dim))
+                    private$.dims[[key]] <- dim
                 return(cached)
             }
             emb <- if (isTRUE(model$custom)) {
-                private$.note(.("Own model: the file was not verified by the module."))
                 e <- tryCatch(.is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint()),
                               error = function(e) {
                                   .is_keep_restart(e)
@@ -664,13 +497,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               })
                 if (!all(is.finite(e$E)) || ncol(e$E) < 2 || all(apply(e$E, 2, stats::sd) < 1e-12))
                     jmvcore::reject(.("The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings."), code = "custom_model")
-                .is_state$custom_dim <- ncol(e$E)
                 e
             } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
-            private$.note(sprintf(.("Model loading: %.2f s (%s)"), emb$seconds_load,
-                                  if (emb$loaded) .("new load") else .("context reused")))
-            private$.note(sprintf(.("Embeddings: %d items x %d dimensions in %.2f s"),
-                                  nrow(emb$E), ncol(emb$E), emb$seconds_embed))
+            private$.dims[[key]] <- ncol(emb$E)
             .is_cosine(emb$E)
         },
 
@@ -685,6 +514,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.list(saved)) saved else list()
         },
 
+        # The dimensions saved next to the matrices (by the same key).
+        # ES: Las dimensiones guardadas junto a las matrices (con la misma clave).
+        .savedDims = function() {
+            saved <- tryCatch(self$results$heatmap$state$dims, error = function(e) NULL)
+            if (is.list(saved)) saved else list()
+        },
+
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL) {
@@ -692,29 +528,37 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             opt <- self$options
             # A model file of the user: its SHA-256 goes in the record (computed once per file).
             # ES: Un archivo de modelo del usuario: su SHA-256 va en el registro (se calcula una vez).
+            own <- character(0)
             for (m in list(model, model2))
                 if (!is.null(m) && isTRUE(m$custom) && file.exists(m$path)) {
                     if (is.null(.is_state$sha[[m$sha256]]))
                         .is_state$sha[[m$sha256]] <- .is_sha256(m$path)
-                    private$.note(sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$path,
+                    own <- c(own, sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$file,
                                           .is_fmt_size(file.size(m$path)), .is_state$sha[[m$sha256]]))
                 }
-            models <- list(list(path = ensured$path, prefix = prefix))
+            # A model file of the user is written as "path/to/<its name>": the copy that jamovi
+            # keeps in the session is not a file the user can find, and it is gone afterwards.
+            # ES: Un archivo de modelo del usuario se escribe como "path/to/<su nombre>": la copia
+            # que jamovi guarda en la sesión no es un archivo que el usuario pueda encontrar.
+            code_path <- function(m, e) if (isTRUE(m$custom)) paste0("path/to/", m$file) else e$path
+            models <- list(list(path = code_path(model, ensured), prefix = prefix, custom = isTRUE(model$custom)))
             if (!is.null(model2) && !is.null(ensured2))
-                models[[2]] <- list(path = ensured2$path, prefix = model2$prefix)
+                models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
+                                    custom = isTRUE(model2$custom))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
-            seeds <- sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed))
+            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own)
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
-                n = length(labels), model = model$name, dim = if (is.na(model$dim)) (if (is.null(.is_state$custom_dim)) NA_integer_ else .is_state$custom_dim) else model$dim, edgemodelr = version("edgemodelr"),
+                n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
+                      else { d <- private$.dims[[.is_sim_key(texts, model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
                 seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
                 dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
-            self$results$reproducibility$setContent(paste0(.is_repro_block(lang, seeds), .is_method_block(lang, method)))
-            self$results$reproducibilityCode$setContent(.is_code_html(code))
+            self$results$reproducibility$setContent(paste(.is_repro_text(lang, seeds), .is_method_md(lang, method), sep = "\n\n"))
+            self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
         },
 
         # Agreement between the two models: a short table and one row per item.
@@ -824,12 +668,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     tbl$addRow(rowKey = 1, values = list(
                         n = fit$n, factors = fit$factors, cfi = fit$fit[["cfi"]], tli = fit$fit[["tli"]],
                         rmsea = fit$fit[["rmsea"]], srmr = fit$fit[["srmr"]]))
+                    tbl$setNote("ref", .("As a reference, CFI and TLI of .95 or more, RMSEA of .06 or less and SRMR of .08 or less indicate a good fit (Hu & Bentler, 1999)."), init = FALSE)
                     # A long fit (many items) is said and explained: it is kept, so changing
                     # the options of the graphics does not repeat it.
                     # ES: Un ajuste largo (muchos ítems) se dice y se explica: se conserva, así
                     # que cambiar las opciones de los gráficos no lo repite.
                     if (!is.null(fit$seconds) && fit$seconds > 60)
-                        tbl$setNote("slow", sprintf(.("Fitting this factor model took %.0f minutes. With many items lavaan can take that long; the fit is kept while the data, the factors and the scale of the items do not change, so changing the options of the graphics does not fit it again."), fit$seconds / 60), init = FALSE)
+                        tbl$setNote("slow", sprintf(.("Fitting this factor model took %.0f minutes; the fit is kept while the data, the factors and the scale of the items do not change."), fit$seconds / 60), init = FALSE)
                     ltbl$addRow(rowKey = 1, values = list(
                         rho = if (!is.null(mt)) mt$rho else NA_real_, p = if (!is.null(mt)) mt$p else NA_real_,
                         pairs = sum(!is.na(res)), flagged = sum(.is_residual_rule(res, cut)),
@@ -837,6 +682,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     ltbl$setNote("cand", sprintf(.("Candidates: similarity at or above %.3f (%s) and residual correlation at or above %s."),
                                                 sim_thr, if (!is.na(cutoff)) .("your cutoff") else .("the top quarter of the pairs"),
                                                 format(cut)), init = FALSE)
+                    if (!is.null(mt) && !is.na(mt$p) && mt$p < 0.05 && mt$rho > 0)
+                        ltbl$setNote("read", .("Pairs worded more alike have higher residual correlations: part of the local dependence may come from the wording."), init = FALSE)
                     ord <- order(abs(res), decreasing = TRUE, na.last = NA)
                     ptbl <- self$results$residualPairs
                     yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
@@ -844,6 +691,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         ptbl$addRow(rowKey = j, values = list(
                             pair = pair_label(ord[j]), similarity = sims[ord[j]], residual = res[ord[j]],
                             candidate = unname(yes_no[as.character(ord[j] %in% cand)])))
+                    ptbl$setNote("how", sprintf(.("A residual correlation of %s or more suggests local dependence; when the pair is also worded alike, the wording is a likely cause."), format(cut)), init = FALSE)
+                    # At most five pairs are named, the most similar first.
+                    # ES: Se nombran como máximo cinco pares, primero los más parecidos.
+                    if (length(cand) > 0) {
+                        named <- cand[order(sims[cand], decreasing = TRUE)]
+                        listed <- paste(vapply(utils::head(named, 5), pair_label, ""), collapse = ", ")
+                        ptbl$setNote("cand", if (length(named) > 5)
+                            sprintf(.("%d pairs meet both conditions; the five most alike: %s."), length(named), listed)
+                            else sprintf(.("Pairs that meet both conditions: %s."), listed), init = FALSE)
+                    }
                     out$link <- mt
                     out$cut <- cut
                     # The diagram needs room for one box for each item: its width grows with them.
@@ -894,6 +751,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                             size = if (is.na(d$size[i])) .("not computable") else d$size[i]))
                     tbl$setNote("size", .("Size of the effect (change in Nagelkerke R-squared): A negligible, B moderate, C large."), init = FALSE)
                     out$dif <- d$item[which(d$size %in% c("B", "C") & d$p_holm < 0.05)]
+                    if (length(out$dif) > 0)
+                        tbl$setNote("read", sprintf(.("Items with moderate or large DIF by %s: %s. Compare how their wording may read in each group."),
+                                                    gv, paste(out$dif, collapse = ", ")), init = FALSE)
                     out$warnings <- c(out$warnings, attr(d, "warnings"))
                 }
             }
@@ -914,8 +774,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     atypical = if (nrow(sm) >= 10) unname(yes_no[as.character(sm$atypical[i])]) else "-"))
             if (nrow(sm) < 10)
                 tbl$setNote("atypical", .("With fewer than 10 items the atypical flag is not applied: the z of the mean is unstable. It is a description, not a test."))
-            else
+            else {
                 tbl$setNote("atypical", .("Atypical: the mean similarity with the rest of the scale is more than two standard deviations below the average of the items. It is a description, not a test."))
+                # Result: the least typical item, only when one is flagged.
+                # ES: Resultado: el ítem menos típico, solo si alguno está marcado.
+                if (any(sm$atypical, na.rm = TRUE)) {
+                    k <- which.min(sm$z)
+                    tbl$setNote("least", sprintf(.("%s is the item least like the rest (z = %.2f): check whether it measures the same as the others."),
+                                                 sm$item[k], sm$z[k]), init = FALSE)
+                }
+            }
         },
 
         # The most similar pairs, or the pairs at or above the user's cutoff.
@@ -937,6 +805,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$setNote("cutoff", sprintf(.("%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed."),
                                               above, cutoff, self$options$topN))
             }
+            # Result: the most similar pair, when its items come from different factors.
+            # ES: Resultado: el par más parecido, cuando sus ítems son de factores distintos.
+            if (nrow(pairs) > 0 && identical(pairs$relation[1], "between"))
+                tbl$setNote("top", sprintf(.("The most similar pair, %s (%.3f), joins items of different factors: it can weaken discriminant validity."),
+                                           paste(pairs$item1[1], pairs$item2[1], sep = " \u2013 "), pairs$similarity[1]), init = FALSE)
             tbl$setNote("shared", .("Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase."))
         },
 
@@ -956,6 +829,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 within = wb$within, between = wb$between, difference = wb$difference,
                 p = wb$p, nWithin = wb$n_within, nBetween = wb$n_between))
             tbl$setNote("test", .("The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid."))
+            # Result in one sentence.
+            # ES: El resultado en una frase.
+            if (!is.na(wb$p))
+                tbl$setNote("read", if (wb$p < 0.05 && wb$difference > 0)
+                    .("The wording is more alike within the factors than between them, as expected when the factors are well defined.")
+                    else .("The wording is not clearly more alike within the factors than between them: the texts alone do not reflect the factor structure."),
+                    init = FALSE)
             invisible(wb)
         },
 
@@ -985,7 +865,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             fit$addRow(rowKey = 1, values = list(
                 nfactors = sfa$nfactors, ufactors = n_user, kmo = sfa$kmo, rmsr = sfa$rmsr,
                 varexp = sfa$varexp, agree = sfa$agree))
-            fit$setNote("how", .("Exploratory factor analysis of the cosine matrix (minimum residual, oblimin). RMSR is the root mean square of the residuals between the matrix and the model. The result depends on the embedding model and does not replace an analysis with responses."), init = FALSE)
+            fit$setNote("how", .("Exploratory factor analysis of the cosine matrix (minimum residual, oblimin); RMSR is the root mean square of its residuals."), init = FALSE)
             if (is.na(sfa$agree) && n_user >= 2)
                 fit$setNote("match", .("There are fewer semantic factors than factors you defined, so the factors cannot be matched one to one."), init = FALSE)
             if (isTRUE(sfa$centered))
@@ -1004,7 +884,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             show <- seq_len(min(10, length(sfa$eigen)))
             for (i in show)
                 ev$addRow(rowKey = i, values = list(k = i, eigen = sfa$eigen[i], share = sfa$eigen[i] / sum(sfa$eigen)))
-            ev$setNote("how", .("Only for orientation: no rule for the number of factors is applied automatically, because the rules designed for responses are not reliable with matrices of embeddings. A first eigenvalue much larger than the rest is typical of embeddings, since all the texts share much of their meaning."), init = FALSE)
+            ev$setNote("how", .("For orientation only: no rule for the number of factors is applied."), init = FALSE)
+            # Result: a first component that holds most of the total is what all the texts share.
+            # ES: Resultado: un primer componente con la mayor parte del total es lo que comparten todos los textos.
+            first <- sfa$eigen[1] / sum(sfa$eigen)
+            if (!isTRUE(sfa$centered) && is.finite(first) && first > 0.5)
+                ev$setNote("first", sprintf(.("The first component holds %.0f%% of the total: it is what all the texts share, and it does not separate your factors. The option to remove what all the texts share takes it out."), 100 * first), init = FALSE)
 
             lo <- self$results$sfaLoadings
             have <- vapply(lo$columns, function(col) col$name, character(1))
@@ -1037,7 +922,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         factor = rownames(sfa$congruence)[i],
                         matched = if (is.na(sfa$match[i])) "-" else colnames(sfa$loadings)[sfa$match[i]]), vals))
                 }
-                cg$setNote("how", .("Tucker's congruence between the loadings of each semantic factor and the items of each of your factors: near 1 means the same pattern. Each of your factors is matched with the semantic factor it resembles most, without using one semantic factor twice."), init = FALSE)
+                cg$setNote("how", .("Tucker's congruence between each of your factors and the semantic factor it resembles most; near 1 means the same pattern."), init = FALSE)
             } else {
                 cg$addRow(rowKey = 1, values = list(factor = "-"))
                 cg$setNote("na", .("The congruence needs two or more factors defined in the Factors box."), init = FALSE)
@@ -1068,7 +953,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$addRow(rowKey = 1, values = list(
                     members = .("No items are linked at this cutoff.")))
             else
-                tbl$setNote("how", .("Items that resemble the same other items end up in one group: each group is a set of items linked by pairs at or above the cutoff, not necessarily interchangeable ones. Only a group whose pairs all reach the cutoff (share 1) is a candidate for redundancy."))
+                tbl$setNote("how", .("Each group is a set of items linked by pairs at or above the cutoff; only a group whose pairs all reach it (share 1) is a candidate for redundancy."))
         },
 
         # Heat map of the similarity matrix; reads only the saved state.
@@ -1077,6 +962,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             state <- image$state
             if (is.null(state))
                 return(FALSE)
+            . <- .is_lang(self$options)$tr
             ord <- if (is.null(state$order)) seq_along(state$labels) else state$order
             state$S <- state$S[ord, ord, drop = FALSE]
             state$labels <- state$labels[ord]
@@ -1098,7 +984,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::labs(x = NULL, y = NULL) +
                 ggtheme +
                 ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
-                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
+                .is_caption(.("Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor."))
             print(plot)
             TRUE
         },
@@ -1122,7 +1009,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             lay$arcs <- .is_strongest(lay$arcs, "res", po_cap$maxlines)
             pal <- .is_global_palette(1, theme, type = "color")
             po <- .is_plot_opts(self$options)
-            hi <- .is_edge_colour(po$ecol, pal)
+            hi <- if (is.null(po$hl)) pal[1] else po$hl
             lab <- function(v) formatC(v, format = "f", digits = po$digits)
             w <- function(v) 0.4 + (po$esize - 0.4) * pmin(abs(v), 1)
             arrow_end <- grid::arrow(length = grid::unit(0.09, "inches"))
@@ -1146,12 +1033,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
             g <- g + ggplot2::geom_rect(data = lay$items, ggplot2::aes(xmin = x - 0.4, xmax = x + 0.4, ymin = -0.35, ymax = 0.35),
                                         fill = "white", colour = "grey20") +
-                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = po$lsize, colour = po$lcol)
+                ggplot2::geom_text(data = lay$items, ggplot2::aes(x = x, y = 0, label = item), size = po$lsize)
             for (k in seq_len(nrow(lay$factors))) {
                 e <- .is_ellipse(lay$factors$x[k], lay$factors$y[k], lay$factors$rx[k], lay$factors$ry[k])
                 g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20")
             }
-            g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = po$lsize * 1.06, colour = po$lcol)
+            g <- g + ggplot2::geom_text(data = lay$factors, ggplot2::aes(x = x, y = y, label = group), size = po$lsize * 1.06)
             if (nrow(lay$loadings) > 0) {
                 l <- lay$loadings
                 l$lw <- w(l$label)
@@ -1187,7 +1074,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 te$lw <- w(te$label)
                 g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20") +
                     ggplot2::geom_text(data = data.frame(x = lay$top$node$x, y = lay$top$node$y, label = .("Second order")),
-                                       ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06, colour = po$lcol) +
+                                       ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06) +
                     ggplot2::geom_segment(data = te, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
                                           arrow = arrow_end, colour = "grey30") +
                     .is_vlabel(po$elabels, 
@@ -1246,7 +1133,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_trend(po$trend) +
                 ggplot2::geom_point(ggplot2::aes(colour = type), size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[named, , drop = FALSE], ggplot2::aes(label = pair),
-                                   size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
+                                   size = po$lsize * 0.9, nudge_y = diff(range(df$res)) * 0.04, check_overlap = TRUE) +
                 ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = .("Similarity of the wording (cosine)"), y = .("Residual correlation"),
                               subtitle = sub, title = if (nzchar(po$title)) po$title,
@@ -1256,6 +1143,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_legend_theme(po)
             if (!use_types)
                 g <- g + ggplot2::guides(colour = "none")
+            # Highlight: the candidate pairs (also named on the plot) take the colour, drawn
+            # larger and over the rest.
+            # ES: Resalte: los pares candidatos (también nombrados en el gráfico) toman el
+            # color, más grandes y encima del resto.
+            cand <- which(keep) %in% state$cand
+            hl_cand <- !is.null(po$hl) && any(cand)
+            if (hl_cand)
+                g <- g + ggplot2::geom_point(data = df[cand, , drop = FALSE], shape = 21, fill = po$hl,
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+            g <- g + .is_caption(.("Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag."),
+                                 if (hl_cand) .("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
             print(g)
             TRUE
         },
@@ -1278,11 +1176,19 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_trend(po$trend) +
                 ggplot2::geom_point(colour = pal[1], size = po$psize, alpha = 0.85) +
                 ggplot2::geom_text(data = df[state$worst, , drop = FALSE], ggplot2::aes(label = pair),
-                                   size = po$lsize * 0.9, colour = po$lcol, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
+                                   size = po$lsize * 0.9, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
                 ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
                 ggplot2::labs(x = sprintf(.("Cosine with %s"), state$name1), y = sprintf(.("Cosine with %s"), state$name2),
                               subtitle = sub, title = if (nzchar(po$title)) po$title) +
                 ggtheme
+            # Highlight: the pairs where the two models disagree most (also named) take the colour.
+            # ES: Resalte: los pares en que los dos modelos discrepan más (también nombrados).
+            hl_worst <- !is.null(po$hl) && length(state$worst) > 0
+            if (hl_worst)
+                g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
+                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
+            g <- g + .is_caption(.("Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most."),
+                                 if (hl_worst) .("Highlighted: the pairs where the two models disagree most, named on the plot."))
             print(g)
             TRUE
         },
@@ -1305,16 +1211,28 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             groups <- unique(lay$nodes$group)
             cols <- stats::setNames(ggplot2::alpha(.is_global_palette(length(groups), theme), po$alpha), groups)
             pal <- .is_global_palette(1, theme, type = "color")
-            hi <- .is_edge_colour(po$ecol, pal)
+            # Lines follow the theme. With the highlight on, the lines between items of
+            # different factors take the colour and are dashed (never colour alone).
+            # ES: Las líneas siguen el tema. Con el resalte, las líneas entre ítems de
+            # factores distintos toman el color y van discontinuas.
+            fac <- lay$nodes$group
+            fi <- fac[lay$edges$i]; fj <- fac[lay$edges$j]
+            lay$edges$across <- !is.na(fi) & !is.na(fj) & fi != "" & fj != "" & fi != fj
+            mark <- !is.null(po$hl) && any(lay$edges$across)
             lims <- if (nrow(lay$edges) > 0) range(lay$edges$sim) else c(0, 1)
             if (diff(lims) < 1e-9) lims <- lims + c(-0.01, 0.01)
             shape <- c(circle = 21, square = 22, diamond = 23, triangle = 24)[[po$shape]]
             g <- ggplot2::ggplot()
             if (nrow(lay$edges) > 0) {
                 g <- g + ggplot2::geom_segment(
-                    data = lay$edges,
+                    data = lay$edges[!(mark & lay$edges$across), , drop = FALSE],
                     ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = sim, alpha = sim),
-                    colour = hi, lineend = "round")
+                    colour = pal[1], lineend = "round")
+                if (mark)
+                    g <- g + ggplot2::geom_segment(
+                        data = lay$edges[lay$edges$across, , drop = FALSE],
+                        ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = sim, alpha = sim),
+                        colour = po$hl, linetype = "22", lineend = "round", show.legend = FALSE)
                 g <- g + .is_vtext(po$nlabels,
                     data = data.frame(x = (lay$edges$x + lay$edges$xend) / 2, y = (lay$edges$y + lay$edges$yend) / 2,
                                       label = formatC(lay$edges$sim, format = "f", digits = po$digits)),
@@ -1324,7 +1242,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     data = lay$nodes, ggplot2::aes(x = x, y = y, size = strength, fill = group),
                     shape = shape, colour = "grey20", stroke = 0.6) +
                 ggplot2::geom_text(data = lay$nodes, ggplot2::aes(x = x, y = y, label = item),
-                                   size = po$lsize * 0.94, colour = po$lcol) +
+                                   size = po$lsize * 0.94) +
                 ggplot2::scale_linewidth(range = c(0.3, po$esize), limits = lims,
                                          name = if (nzchar(po$ltitle)) po$ltitle else .("Cosine")) +
                 ggplot2::scale_alpha(range = c(0.35, 0.95), limits = lims, guide = "none") +
@@ -1334,7 +1252,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 .is_no_axes() +
@@ -1362,7 +1280,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                             expand = c(0.04, 0.04)) +
                 ggplot2::labs(x = NULL, y = .("Distance (1 - cosine)")) +
                 ggtheme +
-                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
+                .is_caption(.("Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them."))
             print(plot)
             TRUE
         })

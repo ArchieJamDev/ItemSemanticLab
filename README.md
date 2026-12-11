@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.4-E6AC40" alt="Version 1.0.4">
+  <img src="https://img.shields.io/badge/version-1.0.5-E6AC40" alt="Version 1.0.5">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,10 +15,10 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.4.** Semantic similarity of the items of a scale with local embedding
-> models, comparison between two models (or your own model file), an optional semantic
-> factor analysis, and the link with the answers (residual correlations of a factor
-> model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
+> **Version 1.0.5.** Semantic similarity of the items of a scale with an embedding model
+> included in the module (nothing is downloaded), comparison with your own model file, an
+> optional semantic factor analysis, and the link with the answers (residual correlations of
+> a factor model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
@@ -61,46 +61,42 @@ secondary use of the same similarity.
 - **Between language versions (secondary):** the same similarity between two versions of
   the same items.
 
-Every result comes with a plain-language interpretation, a guide to read it, key findings,
-references and a reproducibility record with the equivalent R code, in the language of
-jamovi's interface (English and Spanish).
+Every result comes with its references and an optional reproducibility record with the
+equivalent R code, in the language of jamovi's interface (English and Spanish). The guides to
+read each result, kept out of the results since 1.0.5, are in
+[`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
+[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
 
 ## Install
 
 Download `ItemSemanticLab_<version>_windows.jmo` from the
 [releases](https://github.com/ArchieJamDev/ItemSemanticLab/releases) and open it from jamovi
-(Modules > jamovi library > Install from file). It needs the desktop version of jamovi 28.4 or
-later. The first time you choose a model of the list, tick "Allow downloading the model": the
-models are hosted at
-[ItemSemanticLab-models](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0)
-(a permanent release) and are checked with their SHA-256. Each model also has its origin in
-`inst/models.csv` (Hugging Face id and commit): if that release were ever unavailable, the same
-GGUF file can be converted from that commit and given to the module as your own model file. There is no `.jmo` for macOS or Linux yet: on those
+(Modules > jamovi library > Install from file). It needs jamovi 28.14 or later. There is no `.jmo` for macOS or Linux yet: on those
 systems the module installs as an R package and passes its tests, but its installation inside
 jamovi has not been tested.
 
 ## Local models
 
 Embeddings are computed with [edgemodelr](https://cran.r-project.org/package=edgemodelr)
-and GGUF models that are **downloaded once to your computer** (126 MB to 605 MB,
-depending on the model). Download time depends on the model size and your
-connection; calculation time depends on the model and your computer. No text
-leaves your computer and there is no API key. The module needs the desktop
-version of jamovi: it **cannot be used in the cloud**.
+on your computer. **Nothing is downloaded:** the module includes the GGUF model
+multilingual-e5-small (126 MB, MIT licence; stored in `inst/models` in three pieces that the
+module joins and checks with their SHA-256 before the first use; see
+[`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
+API key. Calculation time depends on the model and your computer. It was chosen mainly for its
+size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
+Spanish).
 
 | Model | Size | Licence |
 |---|---|---|
-| multilingual-e5-small | 126 MB | MIT |
-| paraphrase-multilingual-MiniLM-L12-v2 | 126 MB | Apache-2.0 |
-| LaBSE | 489 MB | Apache-2.0 |
-| bge-m3 | 605 MB | MIT |
+| multilingual-e5-small (included) | 126 MB | MIT |
 
-You can also use a model file of your own: choose "Your own model (.gguf file)" and either pick
-the file with jamovi's file dialog (it is copied into the analysis and saved inside the `.omv`,
-which grows by the size of the model, so the analysis travels with its model), or write the full
-path of the file (it is read in place and the `.omv` stays small, but the path only works on that
-computer). If both are given, the chosen file is used. The module does not verify the model and
-shows warnings. The file dialog needs jamovi 28.4 or newer.
+You can also use a model file of your own: choose "Your own model (.gguf file)" and pick the
+file with jamovi's file dialog. It is copied into the analysis and saved inside the `.omv`,
+which grows by the size of the model, so the analysis travels with its model. The module does
+not verify the model and shows warnings. The models that earlier versions offered
+(paraphrase-multilingual-MiniLM-L12-v2, LaBSE and bge-m3) can be used this way: their GGUF
+files are in the release
+[ItemSemanticLab-models v1.0.0](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0).
 
 ## Example datasets
 
@@ -160,8 +156,7 @@ Ho3) I can think of many ways to reach my current goals.
    `C1`-`C5`, `E1`-`E5`, `N1`-`N5` and `O1`-`O5`.
 3. In the editor of the item texts, write one line for each item as `A1: text`, or open
    *BFI items (25 items)* and copy its `text` column (25 texts, in the order of the variables).
-4. Tick *Allow downloading the model* (the first time), wait for the status to say *In cache*, and
-   press *Activate calculations*.
+4. Wait for the status to say *Ready* and press *Activate calculations*.
 5. To see the residual correlations, tick *Residual correlations of the factor model* in *Psychometric Link*; to see
    the DIF, also put `gender` in the *Grouping Variable* box and tick *Differential item functioning by group*.
 
@@ -170,7 +165,7 @@ Ho3) I can think of many ways to reach my current goals.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md)
   and [`CODE_STYLE.md`](CODE_STYLE.md) follow the other Lab modules.
 - `data-raw/make_test_data.R` generates the synthetic responses used by the tests and by
-  `validation/end_to_end.R`; the origin of every model (Hugging Face id and commit) is in
+  `validation/end_to_end.R`; the origin of the included model (Hugging Face id and commit) is in
   `inst/models.csv`. The GitHub Actions workflow in `.github/workflows/` runs the checks.
 - The packaging test of edgemodelr inside a jamovi module is kept on the
   `packaging-test` branch (tag `packaging-test-v1`); its findings are in
@@ -187,7 +182,7 @@ Ho3) I can think of many ways to reach my current goals.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
-of scale items* (Version 1.0.4) [Computer software]. Zenodo.
+of scale items* (Version 1.0.5) [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.24652634
 
 The DOI above is the one of all the versions, which always points to the latest one. Version
