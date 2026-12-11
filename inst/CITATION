@@ -17,7 +17,7 @@ bibentry(
     doi = doi,
     url = "https://github.com/ArchieJamDev/ItemSemanticLab",
     textVersion = paste0(
-        "Chacón Chacón, A. D. L. (2026). ItemSemanticLab: A jamovi Module for the ",
+        "Chacón Chacón, A. (2026). ItemSemanticLab: A jamovi Module for the ",
         "Semantic Similarity of Scale Items (Version ", version,
         ") [Computer software]. Zenodo. https://doi.org/", doi
     )
