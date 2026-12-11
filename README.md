@@ -202,8 +202,8 @@ Ho3) I can think of many ways to reach my current goals.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
-Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
-of scale items* (Version 1.0.5) [Computer software]. Zenodo.
+Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
+of Scale Items* (Version 1.0.5) [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.25081987
 
 The reference above uses the DOI of version 1.0.5. The DOI of the badge,
@@ -240,8 +240,8 @@ Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está e
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.
 
-**Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the
-semantic similarity of scale items* (Versión 1.0.5) [Software]. Zenodo.
+**Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
+Semantic Similarity of Scale Items* (Versión 1.0.5) [Software]. Zenodo.
 https://doi.org/10.5281/zenodo.25081987. El DOI de todas las versiones es
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
 
