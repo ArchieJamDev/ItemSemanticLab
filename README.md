@@ -183,10 +183,12 @@ Ho3) I can think of many ways to reach my current goals.
 
 De León Chacón, A. (2026). *ItemSemanticLab: A jamovi module for the semantic similarity
 of scale items* (Version 1.0.5) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634
+https://doi.org/10.5281/zenodo.25081987
 
-The DOI above is the one of all the versions, which always points to the latest one. Version
-1.0.3 has its own DOI, [10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
+The reference above uses the DOI of version 1.0.5. The DOI of the badge,
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
+versions, which always points to the latest one. Version 1.0.3 has its own DOI,
+[10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
 give the same reference.
