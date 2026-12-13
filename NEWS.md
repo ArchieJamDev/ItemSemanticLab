@@ -4,7 +4,8 @@
 
 * **Key findings, Applied interpretation and Method paragraph are back in the results**, short
   and written only from the results of the run (they name items, values and tests). Each has
-  its own check box under Report content and is on by default, as in MokkenLab and PLSsemLab.
+  its own check box under Report content. As in MokkenLab and PLSsemLab, the key findings are on
+  by default; the applied interpretation and the Method paragraph are off.
   jamovi's documentation of the Text result recommends it for interpretive statements; what it
   rules out is fixed text that does not change with the data.
 * The sentences that never change with the data (what the model measures, what a high

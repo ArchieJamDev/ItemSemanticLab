@@ -56,8 +56,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showNetwork = FALSE,
             networkScope = "general",
             showKeySummary = TRUE,
-            showInterpretation = TRUE,
-            showMethod = TRUE,
+            showInterpretation = FALSE,
+            showMethod = FALSE,
             showRepro = TRUE,
             run = FALSE, ...) {
 
@@ -369,11 +369,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showInterpretation <- jmvcore::OptionBool$new(
                 "showInterpretation",
                 showInterpretation,
-                default=TRUE)
+                default=FALSE)
             private$..showMethod <- jmvcore::OptionBool$new(
                 "showMethod",
                 showMethod,
-                default=TRUE)
+                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -1665,8 +1665,8 @@ semsim <- function(
     showNetwork = FALSE,
     networkScope = "general",
     showKeySummary = TRUE,
-    showInterpretation = TRUE,
-    showMethod = TRUE,
+    showInterpretation = FALSE,
+    showMethod = FALSE,
     showRepro = TRUE,
     run = FALSE) {
 

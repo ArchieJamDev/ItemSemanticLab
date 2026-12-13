@@ -423,12 +423,14 @@ options:
 
     # Report content. The interpretation that depends on the data (key findings,
     # applied interpretation, Method paragraph) is in the report, short, and each
-    # block can be turned off, as in MokkenLab and PLSsemLab. The text that does not
+    # block can be turned off. As in MokkenLab and PLSsemLab, the key findings are
+    # on by default; the applied interpretation and the Method paragraph are off. The text that does not
     # change with the data ("How to read", foundations) is in jamovi's help panel
     # (jamovi/docs/semsim.md), not in the results.
     # ES: Contenido del informe. La interpretación que depende de los datos (hallazgos
     # clave, interpretación aplicada, párrafo de Método) está en el informe, breve, y
-    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. El texto que no
+    # cada bloque se puede apagar. Como en MokkenLab y PLSsemLab, los hallazgos
+    # clave vienen activados; la interpretación aplicada y el párrafo de Método, apagados. El texto que no
     # cambia con los datos («Cómo leer», fundamentos) está en el panel de ayuda de
     # jamovi (jamovi/docs/semsim.md), no en los resultados.
     - name: showKeySummary
@@ -439,12 +441,12 @@ options:
     - name: showInterpretation
       title: Applied interpretation
       type: Bool
-      default: true
+      default: false
 
     - name: showMethod
       title: Method paragraph
       type: Bool
-      default: true
+      default: false
 
     - name: showModelScatter
       title: Plot of one model against the other
