@@ -87,7 +87,10 @@ test_that("each table gets a short note, and the notes about the result appear o
     S[4, 5] <- S[5, 4] <- 0.95
     diag(S) <- 1
     options <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1)
-    an <- ns$semsimClass$new(options = options, data = data.frame())
+    # The fixed reading notes are shown only when ticked (off by default).
+    options_on <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1,
+                                       showReadingNotes = TRUE)
+    an <- ns$semsimClass$new(options = options_on, data = data.frame())
     an$init()
     p <- an$.__enclos_env__$private
     tr <- function(x) x
@@ -108,6 +111,13 @@ test_that("each table gets a short note, and the notes about the result appear o
     expect_false("least" %in% names(notes(an2$results$summary)))
     an2$.__enclos_env__$private$.fillPairs(S2, labels, factor, texts, 0.7, tr)
     expect_false("top" %in% names(notes(an2$results$pairs)))
+    # By default the fixed notes are not there; the notes written from the results are.
+    an2$.__enclos_env__$private$.fillSim(S2, labels, tr)
+    expect_false("how" %in% names(notes(an2$results$sim)))
+    expect_false("shared" %in% names(notes(an2$results$pairs)))
+    an2$.__enclos_env__$private$.fillWithinBetween(S2, factor, tr)
+    expect_false("test" %in% names(notes(an2$results$withinBetween)))
+    expect_true("read" %in% names(notes(an2$results$withinBetween)))
     # Every note is at most two sentences.
     all_notes <- c(notes(an$results$sim), notes(an$results$summary), notes(an$results$pairs), notes(an$results$withinBetween))
     expect_true(all(lengths(gregexpr("[.!?](\\s|$)", all_notes)) <= 3))

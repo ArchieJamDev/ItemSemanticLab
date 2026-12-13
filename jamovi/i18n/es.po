@@ -1983,3 +1983,7 @@ msgid ""
 msgstr ""
 "Con menos de 10 ítems no se aplica la marca de atípico, y la z de las "
 "medias es inestable."
+
+#: semsim/options/showReadingNotes.title
+msgid "Reading notes under the tables"
+msgstr "Notas de lectura bajo las tablas"

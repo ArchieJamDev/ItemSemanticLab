@@ -58,6 +58,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showMethod = TRUE,
+            showReadingNotes = FALSE,
             showRepro = TRUE,
             run = FALSE, ...) {
 
@@ -374,6 +375,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showMethod",
                 showMethod,
                 default=TRUE)
+            private$..showReadingNotes <- jmvcore::OptionBool$new(
+                "showReadingNotes",
+                showReadingNotes,
+                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -433,6 +438,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
+            self$.addOption(private$..showReadingNotes)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..run)
         }),
@@ -488,6 +494,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
+        showReadingNotes = function() private$..showReadingNotes$value,
         showRepro = function() private$..showRepro$value,
         run = function() private$..run$value),
     private = list(
@@ -542,6 +549,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showMethod = NA,
+        ..showReadingNotes = NA,
         ..showRepro = NA,
         ..run = NA)
 )
@@ -1570,6 +1578,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showMethod .
+#' @param showReadingNotes .
 #' @param showRepro .
 #' @param run .
 #' @return A results object containing:
@@ -1667,6 +1676,7 @@ semsim <- function(
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showMethod = TRUE,
+    showReadingNotes = FALSE,
     showRepro = TRUE,
     run = FALSE) {
 
@@ -1733,6 +1743,7 @@ semsim <- function(
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showMethod = showMethod,
+        showReadingNotes = showReadingNotes,
         showRepro = showRepro,
         run = run)
 

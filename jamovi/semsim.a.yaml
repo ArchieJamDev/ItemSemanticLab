@@ -446,6 +446,15 @@ options:
       type: Bool
       default: true
 
+    # Fixed notes on how to read each table (the same with any data): off by default;
+    # the full explanation is in the help panel.
+    # ES: Notas fijas sobre cómo leer cada tabla (iguales con cualquier dato): apagadas por
+    # defecto; la explicación completa está en el panel de ayuda.
+    - name: showReadingNotes
+      title: Reading notes under the tables
+      type: Bool
+      default: false
+
     - name: showModelScatter
       title: Plot of one model against the other
       type: Bool

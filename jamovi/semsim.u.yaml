@@ -294,4 +294,6 @@ children:
           - type: CheckBox
             name: showMethod
           - type: CheckBox
+            name: showReadingNotes
+          - type: CheckBox
             name: showRepro

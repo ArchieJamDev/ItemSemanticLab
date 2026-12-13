@@ -12,6 +12,11 @@
   results: they are in jamovi's help panel (jamovi 29), `jamovi/docs/semsim.md`, with the
   "How to read" of every table and plot.
 * The Method paragraph is its own result, separate from the Reproducibility record.
+* **Reading notes under the tables** (new, off by default): the table footnotes that are the
+  same with any data (how a column is computed, the fit reference, what a loading is) are shown
+  only when ticked. Footnotes written from the results, warnings and keys of codes (DIF sizes)
+  are always shown. Rule: fixed text is off by default or in the help panel; text written from
+  the results is on.
 
 # ItemSemanticLab 1.0.5 (released 2026-12-11, DOI 10.5281/zenodo.25081987)
 
