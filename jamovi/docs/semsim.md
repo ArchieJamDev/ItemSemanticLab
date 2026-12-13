@@ -133,8 +133,12 @@ colour is never the only cue.
 
 ### Report Content
 
-Which optional tables and plots are shown, including the **Reproducibility
-record**: versions, seed, a Method paragraph and the equivalent R code.
+Which optional tables and plots are shown, and three short texts written from
+your results: **Key findings**, **Applied interpretation** and the **Method
+paragraph** (all on by default; untick any of them to leave it out). The
+**Reproducibility record** gives the versions, the seed and the equivalent R
+code. The general explanation of every table and plot is this help page, not
+the results.
 
 ## Results
 
@@ -280,10 +284,25 @@ wrong.
   inside the clump of another factor is worded like that factor. The axes have
   no meaning, and a cluster is a cluster of wording, not of answers.
 
+### Key Findings and Applied Interpretation
+
+Written from the results of each run, so they change with your data: the
+findings (overview, most similar pair, within and between factors, atypical
+items, what the cutoff keeps, groups, agreement between models, residual
+correlations, differential item functioning) and the points of uncertainty
+that this run raises, such as a cutoff that keeps almost every pair or a factor
+model that fits poorly. The applied interpretation reads the same results in a
+few sentences that name your items. They describe; they never decide to remove
+an item.
+
+### Method Paragraph
+
+A paragraph for the Method section of a report, written from what the run did
+(model, prefix, cutoff, tests, seed).
+
 ### Reproducibility
 
-The versions, the seed, a Method paragraph for a report and the equivalent R
-code. A model file of your own is written as `path/to/<its name>`, to be filled
+The versions, the seed and the equivalent R code. A model file of your own is written as `path/to/<its name>`, to be filled
 in.
 
 ## Example

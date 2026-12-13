@@ -2,6 +2,8 @@
 
 Until version 1.0.4 these texts were part of the results of the Semantic Similarity analysis. jamovi asked to take help, guides and interpretation out of the results (review of 1.0.4, December 2026), so they are kept here, word for word, for jamovi's help panel and for the manual. Text between %s, %d or %.2f marks is a template that the module filled with the results.
 
+> In the development version after 1.0.5 the key findings and the applied interpretation are back in the report in a short form, with only the sentences that depend on the data (`R/interpretation.R`); the generic text stays in the help panel.
+>
 > The help for jamovi's help panel is now `jamovi/docs/semsim.md` (with `jamovi/docs/index.md`), in the format of jamovi's own analyses. This file keeps the texts as they were in the results until 1.0.4.
 
 ## Before you start

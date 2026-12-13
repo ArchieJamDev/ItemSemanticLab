@@ -1,3 +1,18 @@
+# ItemSemanticLab (development version)
+
+## Interpretation in the report, teaching text in the help panel
+
+* **Key findings, Applied interpretation and Method paragraph are back in the results**, short
+  and written only from the results of the run (they name items, values and tests). Each has
+  its own check box under Report content and is on by default, as in MokkenLab and PLSsemLab.
+  jamovi's documentation of the Text result recommends it for interpretive statements; what it
+  rules out is fixed text that does not change with the data.
+* The sentences that never change with the data (what the model measures, what a high
+  similarity means in general, reversed items, what to do next) are not repeated in the
+  results: they are in jamovi's help panel (jamovi 29), `jamovi/docs/semsim.md`, with the
+  "How to read" of every table and plot.
+* The Method paragraph is its own result, separate from the Reproducibility record.
+
 # ItemSemanticLab 1.0.5 (released 2026-12-11, DOI 10.5281/zenodo.25081987)
 
 Changes asked for by the review of the jamovi Library (review of 1.0.4, December 2026).

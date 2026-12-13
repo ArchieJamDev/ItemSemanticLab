@@ -320,8 +320,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (k in seq_along(checks))
                 self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
-            if (isTRUE(self$options$showRepro))
+            if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
+            if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
+                private$.interpret(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa)
 
         },
 
@@ -557,8 +559,31 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
                 dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
-            self$results$reproducibility$setContent(paste(.is_repro_text(lang, seeds), .is_method_md(lang, method), sep = "\n\n"))
+            self$results$reproducibility$setContent(.is_repro_text(lang, seeds))
+            self$results$method$setContent(.is_md_escape(method))
             self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
+        },
+
+        # The interpretation that depends on the data (R/interpretation.R): the key findings
+        # and the applied interpretation, each with its own check box in Report content.
+        # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
+        # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
+        .interpret = function(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa) {
+            idx <- which(lower.tri(S), arr.ind = TRUE)
+            sims <- S[idx]
+            sm <- .is_item_summary(S, labels, factor, texts)
+            r <- list(n = length(labels), model = model, model2 = model2, sims = sims,
+                      pair = function(k) c(labels[idx[k, 2]], labels[idx[k, 1]]),
+                      hi = which.max(sims), lo = which.min(sims),
+                      atypical = sm$item[sm$atypical],
+                      groups = if (!is.na(cutoff)) .is_redundant_groups(S, labels, cutoff) else list(),
+                      cutoff = cutoff, cutoff_type = self$options$cutoffType,
+                      cutoff_value = self$options$cutoffValue,
+                      wb = wb, cmp = cmp, sfa = sfa, psy = psy)
+            if (isTRUE(self$options$showKeySummary))
+                self$results$keySummary$setContent(.is_key_findings(lang, r))
+            if (isTRUE(self$options$showInterpretation))
+                self$results$interpretation$setContent(.is_applied_interpretation(lang, r))
         },
 
         # Agreement between the two models: a short table and one row per item.

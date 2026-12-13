@@ -421,12 +421,31 @@ options:
       type: String
       default: ''
 
-    # Report content. The key findings are on by default; the teaching blocks
-    # are off, to keep the output short, and the user ticks them to read the
-    # methodology.
-    # ES: Contenido del informe. Los hallazgos clave están activados por defecto;
-    # los bloques didácticos, no, para que la salida sea breve; el usuario los
-    # marca para leer la metodología.
+    # Report content. The interpretation that depends on the data (key findings,
+    # applied interpretation, Method paragraph) is in the report, short, and each
+    # block can be turned off, as in MokkenLab and PLSsemLab. The text that does not
+    # change with the data ("How to read", foundations) is in jamovi's help panel
+    # (jamovi/docs/semsim.md), not in the results.
+    # ES: Contenido del informe. La interpretación que depende de los datos (hallazgos
+    # clave, interpretación aplicada, párrafo de Método) está en el informe, breve, y
+    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. El texto que no
+    # cambia con los datos («Cómo leer», fundamentos) está en el panel de ayuda de
+    # jamovi (jamovi/docs/semsim.md), no en los resultados.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showInterpretation
+      title: Applied interpretation
+      type: Bool
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
+      type: Bool
+      default: true
+
     - name: showModelScatter
       title: Plot of one model against the other
       type: Bool

@@ -288,4 +288,10 @@ children:
             name: networkScope
             enable: (showNetwork)
           - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showInterpretation
+          - type: CheckBox
+            name: showMethod
+          - type: CheckBox
             name: showRepro
