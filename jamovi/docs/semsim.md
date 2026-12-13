@@ -135,8 +135,7 @@ colour is never the only cue.
 
 Which optional tables and plots are shown, and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
-paragraph**. The key findings are on by default; tick the other two to add
-them, or untick any of them to leave it out. The
+paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed and the equivalent R
 code. The general explanation of every table and plot is this help page, not
 the results.

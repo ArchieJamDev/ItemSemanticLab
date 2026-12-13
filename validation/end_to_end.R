@@ -88,7 +88,6 @@ run_analysis <- function(second) {
         cutoffType = "cosine", cutoffValue = 0.88,
         showResiduals = TRUE, showDif = TRUE, showFittedDiagram = TRUE, showSimResidual = TRUE,
         showModelScatter = TRUE, showNetwork = TRUE, networkScope = "both", showSfa = TRUE,
-        showInterpretation = TRUE, showMethod = TRUE,
         secondOrder = second, residualCut = 0.05)
     if (has_file_option)
         args$customFile <- second_file
@@ -170,7 +169,7 @@ own_path <- file.path(folder, ns$.is_model("e5small")$file)
 # el usuario. Un jmvcore sin OptionFile (anterior a 28.4, como en CRAN) recibe el valor a mano.
 own_file <- list(path = own_path, filename = "my-e5-copy.gguf")
 own_args <- list(factors = factors, itemsText = texts, model = "custom",
-                 prefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE, showMethod = TRUE)
+                 prefix = ns$.is_model("e5small")$prefix, run = TRUE, showRepro = TRUE)
 if (has_file_option)
     own_args$customFile <- own_file
 own_options <- with_file(do.call(ns$semsimOptions$new, own_args), own_file)
