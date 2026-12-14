@@ -1,4 +1,4 @@
-# ItemSemanticLab (development version)
+# ItemSemanticLab 1.3.0 (not released yet)
 
 ## Membership judgement by natural language inference
 

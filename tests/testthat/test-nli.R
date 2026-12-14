@@ -251,3 +251,12 @@ test_that("the analysis judges the pairs after the button and reads a negation a
     expect_false(any(grepl("marked items", notes, fixed = TRUE)))
     expect_true(any(grepl("pairs judged", notes, fixed = TRUE)))
 })
+
+test_that("the record of times includes the membership judgement", {
+    txt <- ItemSemanticLab:::.is_timing_text(identity, list(), 12.3,
+                                             nli = list(name = "m", n = 150, seconds = 11.4, reused = FALSE))
+    expect_match(txt[1], "150 judgements of item and hypothesis in 11.4 s", fixed = TRUE)
+    txt <- ItemSemanticLab:::.is_timing_text(identity, list(), NA_real_,
+                                             nli = list(name = "m", n = 150, seconds = 11.4, reused = TRUE))
+    expect_match(txt, "were reused", fixed = TRUE)
+})

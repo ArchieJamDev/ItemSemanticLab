@@ -2279,3 +2279,11 @@ msgstr "cada faceta de la definición (la faceta con mayor implicación represen
 #: R/reproducibility.R
 msgid "each facet of the definition, the %d closest to the item in the embeddings (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)"
 msgstr "cada faceta de la definición, las %d más cercanas al ítem en las incrustaciones (la faceta con mayor implicación representa a la definición, y se marca la contradicción con cualquier faceta)"
+
+#: R/reproducibility.R
+msgid "%s: the %d judgements of the membership judgement were reused from the saved results; the model did not run again."
+msgstr "%s: los %d juicios del juicio de pertenencia se reutilizaron de los resultados guardados; el modelo no volvió a ejecutarse."
+
+#: R/reproducibility.R
+msgid "%s: %d judgements of item and hypothesis in %.1f s, with the model loaded for them."
+msgstr "%s: %d juicios de ítem e hipótesis en %.1f s, con el modelo cargado para ellos."
