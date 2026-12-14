@@ -251,6 +251,134 @@ items:
           title: Pairs between factors
           type: integer
 
+    # Construct anchors (R/anchors.R): the definitions that were linked to the factors,
+    # and how every item compares with them. Shown only when there are definitions.
+    # ES: Anclas de constructo: las definiciones vinculadas a los factores y cómo se
+    # compara cada ítem con ellas. Solo se muestran si hay definiciones.
+    - name: anchors
+      title: Construct definitions (anchors)
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - colquitt_2019
+      clearWith:
+        - factors
+        - definitionsText
+      columns:
+        - name: factor
+          title: Factor
+          type: text
+        - name: items
+          title: Items
+          type: integer
+        - name: words
+          title: Words
+          type: integer
+        - name: how
+          title: Linked
+          type: text
+        - name: text
+          title: Definition
+          type: text
+
+    - name: defSim
+      title: Similarity of each item with the definitions
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - colquitt_2019
+      clearWith:
+        - model
+        - prefix
+        - customFile
+        - factors
+        - itemsText
+        - definitionsText
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: own
+          title: Own definition
+          type: number
+        - name: other
+          title: Closest other definition
+          type: text
+        - name: otherSim
+          title: Cosine
+          type: number
+        - name: margin
+          title: Margin
+          type: number
+
+    - name: confusion
+      title: Semantic confusion matrix
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - anderson_1991
+      clearWith:
+        - model
+        - prefix
+        - customFile
+        - factors
+        - itemsText
+        - definitionsText
+      columns:
+        - name: factor
+          title: Assigned factor
+          type: text
+        - name: n
+          title: Items
+          type: integer
+        - name: agree
+          title: Closest to its own
+          type: number
+          format: pc
+
+    - name: misassigned
+      title: Candidates for misassignment
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - anderson_1991
+      clearWith:
+        - model
+        - prefix
+        - customFile
+        - factors
+        - itemsText
+        - definitionsText
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: own
+          title: Own definition
+          type: number
+        - name: other
+          title: Closer to
+          type: text
+        - name: otherSim
+          title: Cosine
+          type: number
+        - name: margin
+          title: Margin
+          type: number
+        - name: text
+          title: Text
+          type: text
+
     - name: modelCompare
       title: Agreement between the two models
       type: Table
@@ -756,6 +884,8 @@ items:
         - prefix
         - customFile
         - itemsText
+        - definitionsText
+        - showAnchors
         - factors
         - cutoffType
         - cutoffValue
@@ -790,6 +920,8 @@ items:
         - prefix
         - customFile
         - itemsText
+        - definitionsText
+        - showAnchors
         - factors
         - cutoffType
         - cutoffValue

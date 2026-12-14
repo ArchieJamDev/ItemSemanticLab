@@ -179,6 +179,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       else rep(NA_character_, length(labels))
 
             private$.prepareSim(labels)
+            defs <- .is_link_definitions(self$options$definitionsText, .is_factor_labels(self$options$factors))$defs
+            private$.prepareAnchors(defs, labels, factor, .)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -222,6 +224,151 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 else
                     sim$setRow(rowKey = i, values = list(item = labels[i]))
             }
+        },
+
+        # The construct anchors (R/anchors.R): the tables are shown only when there are
+        # definitions; their rows (the items, the factors) and the columns of the
+        # definitions come from the options, so they are laid out before the button.
+        # ES: Las anclas de constructo: las tablas solo se muestran si hay definiciones; sus
+        # filas (ítems, factores) y las columnas de las definiciones salen de las opciones,
+        # así que se disponen antes del botón.
+        .prepareAnchors = function(defs, labels, factor, .) {
+            k <- nrow(defs)
+            o <- self$options
+            self$results$anchors$setVisible(k > 0)
+            self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
+            self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
+            self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
+            if (k == 0)
+                return(invisible(NULL))
+            at <- self$results$anchors
+            at$deleteRows()
+            for (j in seq_len(k))
+                at$addRow(rowKey = j, values = list(
+                    factor = defs$factor[j], items = sum(factor == defs$factor[j], na.rm = TRUE),
+                    words = length(strsplit(trimws(defs$text[j]), "[[:space:]]+")[[1]]),
+                    how = if (identical(defs$how[j], "name")) .("By name") else .("By position"),
+                    text = defs$text[j]))
+            ds <- self$results$defSim
+            have <- vapply(ds$columns, function(col) col$name, character(1))
+            for (j in seq_len(k)) {
+                nm <- paste0("d", j)
+                if (!nm %in% have)
+                    ds$addColumn(name = nm, title = defs$factor[j], type = "number",
+                                 superTitle = .("Cosine with the definition of"), index = 2 + j)
+                else
+                    ds$getColumn(nm)$setTitle(defs$factor[j])
+            }
+            ds$deleteRows()
+            for (i in seq_along(labels))
+                ds$addRow(rowKey = i, values = list(
+                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
+            if (k >= 2) {
+                cf <- self$results$confusion
+                have <- vapply(cf$columns, function(col) col$name, character(1))
+                for (j in seq_len(k)) {
+                    nm <- paste0("n", j)
+                    if (!nm %in% have)
+                        cf$addColumn(name = nm, title = defs$factor[j], type = "integer",
+                                     superTitle = .("Closest definition"), index = 1 + j)
+                    else
+                        cf$getColumn(nm)$setTitle(defs$factor[j])
+                }
+                cf$deleteRows()
+                for (j in seq_len(k))
+                    cf$addRow(rowKey = j, values = list(factor = defs$factor[j]))
+            }
+            invisible(NULL)
+        },
+
+        # The definitions of this run: linked to the factors, checked (problems, factors
+        # without items, language) and reported as notices. Returns the linked
+        # definitions (none when there is a problem, so that the items are analysed anyway).
+        # ES: Las definiciones de esta ejecución: vinculadas a los factores, revisadas
+        # (problemas, factores sin ítems, idioma) e informadas como avisos. Devuelve las
+        # definiciones vinculadas (ninguna si hay un problema, para que los ítems se
+        # analicen igual).
+        .definitions = function(texts, .) {
+            x <- self$options$definitionsText
+            empty <- data.frame(factor = character(), text = character(), how = character(),
+                                stringsAsFactors = FALSE)
+            if (length(.is_lines(x)) == 0)
+                return(empty)
+            labels_f <- .is_factor_labels(self$options$factors)
+            if (length(labels_f) == 0) {
+                .is_insert_notices(self$results, self$options,
+                                   .("The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions."),
+                                   tag = "islDefs")
+                return(empty)
+            }
+            linked <- .is_link_definitions(x, labels_f)
+            if (length(linked$problems) > 0) {
+                .is_insert_notices(self$results, self$options,
+                                   paste(.is_definitions_message(linked$problems, .),
+                                         .("The items are analysed without the definitions until this is fixed.")),
+                                   tag = "islDefs")
+                return(empty)
+            }
+            defs <- linked$defs
+            missing <- setdiff(labels_f, defs$factor)
+            notes <- character()
+            if (length(missing) > 0)
+                notes <- c(notes, sprintf(.("These factors have no definition, so their items have no own definition to compare with: %s."),
+                                          paste(missing, collapse = ", ")))
+            lang_items <- .is_guess_lang(texts)
+            lang_defs <- .is_guess_lang(defs$text)
+            if (!is.na(lang_items) && !is.na(lang_defs) && lang_items != lang_defs)
+                notes <- c(notes, sprintf(.("The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language."),
+                                          .is_lang_name(lang_defs, .), .is_lang_name(lang_items, .)))
+            if (length(notes) > 0)
+                .is_insert_notices(self$results, self$options, notes, tag = "islDefsCheck")
+            defs
+        },
+
+        # The item-definition similarity, the semantic confusion matrix and the candidates
+        # for misassignment. Returns the result of .is_anchor_fit() for the interpretation.
+        # ES: La similitud ítem-definición, la matriz de confusión semántica y los
+        # candidatos a mala asignación.
+        .fillAnchors = function(D, defs, labels, factor, texts, .) {
+            k <- nrow(defs)
+            private$.prepareAnchors(defs, labels, factor, .)
+            fit <- .is_anchor_fit(D, factor, defs$factor)
+            tb <- fit$table
+            ds <- self$results$defSim
+            for (i in seq_along(labels)) {
+                vals <- c(as.list(stats::setNames(D[i, ], paste0("d", seq_len(k)))),
+                          list(own = tb$own[i],
+                               other = if (k >= 2 && !is.na(tb$other[i])) tb$other[i] else "",
+                               otherSim = if (k >= 2) tb$other_sim[i] else NA_real_,
+                               margin = tb$margin[i]))
+                ds$setRow(rowKey = i, values = vals)
+            }
+            private$.readNote(ds, "how", .("Cosine between the embedding of each item and the embedding of each definition. Margin: the cosine with the own definition minus the cosine with the closest other definition; below zero, the item is closer to another construct."), init = FALSE)
+            if (k < 2)
+                return(fit)
+            cf <- self$results$confusion
+            conf <- fit$confusion
+            for (j in seq_len(k)) {
+                f <- defs$factor[j]
+                n_f <- sum(conf[f, ])
+                vals <- c(as.list(stats::setNames(as.integer(conf[f, ]), paste0("n", seq_len(k)))),
+                          list(n = as.integer(n_f), agree = if (n_f > 0) conf[f, f] / n_f else NA_real_))
+                cf$setRow(rowKey = j, values = vals)
+            }
+            if (is.finite(fit$agree))
+                cf$setNote("total", sprintf(.("%d of %d items (%s) are closest to the definition of their own factor."),
+                                            as.integer(round(fit$agree * sum(conf))), as.integer(sum(conf)),
+                                            sprintf("%.0f %%", 100 * fit$agree)), init = FALSE)
+            private$.readNote(cf, "how", .("Rows: the factor each item was written for. Columns: the definition whose embedding is closest to the item. The diagonal counts the items closest to their own definition."), init = FALSE)
+            mt <- self$results$misassigned
+            mt$deleteRows()
+            for (i in fit$candidates)
+                mt$addRow(rowKey = i, values = list(
+                    item = labels[i], factor = factor[i], own = tb$own[i], other = tb$other[i],
+                    otherSim = tb$other_sim[i], margin = tb$margin[i], text = texts[i]))
+            if (length(fit$candidates) == 0)
+                mt$setNote("none", .("No item is closer to the definition of another factor than to the definition of its own."), init = FALSE)
+            fit
         },
 
         .run = function() {
@@ -292,13 +439,28 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (anyDuplicated(items$variable) > 0)
                 private$.note(.("Repeated identifiers were made unique."))
 
+            # 3b. Construct definitions (anchors): embedded with the items in the same call
+            #     of the model, but kept apart: S is the matrix of the items only, and D the
+            #     cosines of the items with the definitions.
+            # ES: Definiciones de constructo (anclas): se incrustan con los ítems en la misma
+            #     llamada al modelo, pero se mantienen aparte: S es la matriz de los ítems
+            #     solamente, y D los cosenos de los ítems con las definiciones.
+            defs <- private$.definitions(texts, .)
+            all_texts <- c(texts, defs$text)
+            n_items <- length(texts)
+            only_items <- seq_len(n_items)
+            only_defs <- n_items + seq_len(nrow(defs))
+
             # 4. Embeddings (kept in memory per texts, model and prefix).
-            S <- private$.similarity(model, ensured$path, texts, prefix, .)
+            S_all <- private$.similarity(model, ensured$path, all_texts, prefix, .)
+            S <- S_all[only_items, only_items, drop = FALSE]
+            D <- if (nrow(defs) > 0) S_all[only_items, only_defs, drop = FALSE]
 
             # 4b. Optional second model: the same texts, compared with the first.
             # ES: Segundo modelo opcional: los mismos textos, comparados con el primero.
-            S2 <- if (!is.null(model2))
-                private$.similarity(model2, ensured2$path, texts, model2$prefix, .)
+            S2_all <- if (!is.null(model2))
+                private$.similarity(model2, ensured2$path, all_texts, model2$prefix, .)
+            S2 <- if (!is.null(S2_all)) S2_all[only_items, only_items, drop = FALSE]
 
             # 5. Tables and plot.
             private$.fillSim(S, labels, .)
@@ -322,10 +484,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillGroups(S, labels, cutoff, .)
             sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, .)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
+            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, .)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
-            private$.setPlotStates(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .)
+            private$.setPlotStates(S, S2, labels, factor, cutoff, hc, all_texts, prefix, model, model2, cmp, .,
+                                   S_all = S_all, S2_all = S2_all, D = D, defs = defs$factor)
             # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
             # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
             checks <- .is_check_texts(texts, labels, .)
@@ -335,7 +499,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
-                private$.interpret(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa)
+                private$.interpret(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa, anchors)
 
         },
 
@@ -405,7 +569,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             saved <- private$.savedMatrices()
             ready <- !nzchar(problem) && nrow(linked$items) >= 2
             if (ready) {
-                t0_texts <- linked$items$text
+                t0_texts <- c(linked$items$text,
+                              .is_link_definitions(self$options$definitionsText,
+                                                   .is_factor_labels(self$options$factors))$defs$text)
                 p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
                 keys <- list(.is_sim_key(t0_texts, model, p0))
                 cm <- self$options$compareModel
@@ -446,18 +612,25 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # The states that the graphics draw from (small pieces only, so that exports work).
         # ES: Los estados de los que dibujan los gráficos (solo piezas pequeñas).
-        .setPlotStates = function(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .) {
+        .setPlotStates = function(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .,
+                                  S_all = S, S2_all = S2, D = NULL, defs = character()) {
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
-            mats <- stats::setNames(list(S), .is_sim_key(texts, model, prefix))
-            if (!is.null(S2))
-                mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2
+            # The cache keeps the whole matrix of the texts that were embedded (items and
+            # definitions), under the key of those texts.
+            # ES: La caché guarda la matriz completa de los textos incrustados (ítems y
+            # definiciones), con la clave de esos textos.
+            mats <- stats::setNames(list(S_all), .is_sim_key(texts, model, prefix))
+            if (!is.null(S2_all))
+                mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2_all
             self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats,
                                                dims = private$.dims[intersect(names(mats), names(private$.dims))]))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
+            anchors <- isTRUE(self$options$showAnchors) && !is.null(D) && length(defs) > 0
             self$results$semNetwork$setState(list(
-                S = S, labels = labels, factor = factor, cutoff = cutoff))
+                S = S, labels = labels, factor = factor, cutoff = cutoff,
+                D = if (anchors) D, defs = if (anchors) defs))
 
             # One network for each factor (needs two or more factors, and three items
             # in a factor for a network of its own).
@@ -474,8 +647,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     arr$addItem(key = f)
                     item <- arr$get(key = f)
                     item$setTitle(sprintf(.("Network of the factor %s"), f))
+                    own <- if (anchors) match(f, defs) else NA
                     item$setState(list(S = S[idx, idx, drop = FALSE], labels = labels[idx],
-                                       factor = factor[idx], cutoff = cutoff, only = f))
+                                       factor = factor[idx], cutoff = cutoff, only = f,
+                                       D = if (!is.na(own)) D[idx, own, drop = FALSE],
+                                       defs = if (!is.na(own)) f))
                 }
 
             if (!is.null(cmp)) {
@@ -580,7 +756,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
-        .interpret = function(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa) {
+        .interpret = function(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa, anchors = NULL) {
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
             sm <- .is_item_summary(S, labels, factor, texts)
@@ -591,7 +767,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       groups = if (!is.na(cutoff)) .is_redundant_groups(S, labels, cutoff) else list(),
                       cutoff = cutoff, cutoff_type = self$options$cutoffType,
                       cutoff_value = self$options$cutoffValue,
-                      wb = wb, cmp = cmp, sfa = sfa, psy = psy)
+                      wb = wb, cmp = cmp, sfa = sfa, psy = psy,
+                      anchors = if (!is.null(anchors)) list(
+                          agree = anchors$agree,
+                          candidates = vapply(anchors$candidates, function(i)
+                              sprintf("%s (%s)", labels[i], anchors$table$other[i]), character(1))))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))
@@ -1275,11 +1455,35 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                       label = formatC(lay$edges$sim, format = "f", digits = po$digits)),
                     ggplot2::aes(x = x, y = y, label = label), size = po$elsize)
             }
+            # Construct anchors: each definition is a labelled box placed where it lands
+            # among the items (R/anchors.R), with dotted lines to the items of its factor.
+            # They are drawn under the items and never move them.
+            # ES: Anclas de constructo: cada definición es un recuadro con su nombre, ubicado
+            # donde cae entre los ítems, con líneas punteadas a los ítems de su factor. Se
+            # dibujan debajo de los ítems y nunca los mueven.
+            anchors <- .is_anchor_positions(lay$nodes, state$D, state$defs)
+            if (!is.null(anchors)) {
+                ties <- do.call(rbind, lapply(seq_len(nrow(anchors)), function(j) {
+                    own <- which(lay$nodes$group == anchors$factor[j])
+                    if (length(own) == 0) return(NULL)
+                    data.frame(x = anchors$x[j], y = anchors$y[j],
+                               xend = lay$nodes$x[own], yend = lay$nodes$y[own])
+                }))
+                if (!is.null(ties))
+                    g <- g + ggplot2::geom_segment(
+                        data = ties, ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+                        colour = pal[1], linetype = "13", linewidth = 0.35, alpha = 0.55)
+            }
             g <- g + ggplot2::geom_point(
                     data = lay$nodes, ggplot2::aes(x = x, y = y, size = strength, fill = group),
                     shape = shape, colour = "grey20", stroke = 0.6) +
                 ggplot2::geom_text(data = lay$nodes, ggplot2::aes(x = x, y = y, label = item),
                                    size = po$lsize * 0.94) +
+                (if (!is.null(anchors))
+                    ggplot2::geom_label(data = anchors, ggplot2::aes(x = x, y = y, label = factor),
+                                        fill = ifelse(anchors$factor %in% names(cols), cols[anchors$factor], "white"),
+                                        fontface = "bold", size = po$lsize * 1.05,
+                                        label.padding = ggplot2::unit(0.3, "lines"))) +
                 ggplot2::scale_linewidth(range = c(0.3, po$esize), limits = lims,
                                          name = if (nzchar(po$ltitle)) po$ltitle else .("Cosine")) +
                 ggplot2::scale_alpha(range = c(0.35, 0.95), limits = lims, guide = "none") +
@@ -1289,7 +1493,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 .is_no_axes() +

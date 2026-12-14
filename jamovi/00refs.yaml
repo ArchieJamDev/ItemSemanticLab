@@ -122,6 +122,28 @@ refs:
         pages: '737-747'
         url: https://doi.org/10.1509/jmr.11.0368
 
+    anderson_1991:
+        type: 'article'
+        author: 'Anderson, J. C., & Gerbing, D. W.'
+        year: 1991
+        title: 'Predicting the performance of measures in a confirmatory factor analysis with a pretest assessment of their substantive validities'
+        publisher: 'Journal of Applied Psychology'
+        volume: '76'
+        issue: '5'
+        pages: '732-740'
+        url: https://doi.org/10.1037/0021-9010.76.5.732
+
+    colquitt_2019:
+        type: 'article'
+        author: 'Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T.'
+        year: 2019
+        title: 'Content validation guidelines: Evaluation criteria for definitional correspondence and definitional distinctiveness'
+        publisher: 'Journal of Applied Psychology'
+        volume: '104'
+        issue: '10'
+        pages: '1243-1265'
+        url: https://doi.org/10.1037/apl0000406
+
     clark_1995:
         type: 'article'
         author: 'Clark, L. A., & Watson, D.'
