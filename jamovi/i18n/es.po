@@ -1987,3 +1987,159 @@ msgstr ""
 #: semsim/options/showReadingNotes.title
 msgid "Reading notes under the tables"
 msgstr "Notas de lectura bajo las tablas"
+
+#: R/semsim.b.R
+msgid "%d of %d items (%s) are closest to the definition of their own factor."
+msgstr "%d de %d ítems (%s) están más cerca de la definición de su propio factor."
+
+#: R/interpretation.R
+msgid "%s of the items are closest to the definition of their own factor."
+msgstr "El %s de los ítems está más cerca de la definición de su propio factor."
+
+#: semsim/results/confusion.columns.title
+msgid "Assigned factor"
+msgstr "Factor asignado"
+
+#: R/semsim.b.R
+msgid "Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items."
+msgstr "Recuadros: las definiciones de constructo (anclas), ubicadas entre los tres ítems más cercanos a ellas, con líneas punteadas hacia los ítems de su factor; no son ítems."
+
+#: semsim/results/misassigned.title
+msgid "Candidates for misassignment"
+msgstr "Candidatos a mala asignación"
+
+#: semsim/results/misassigned.columns.title
+msgid "Closer to"
+msgstr "Más cerca de"
+
+#: R/semsim.b.R
+msgid "Closest definition"
+msgstr "Definición más cercana"
+
+#: semsim/results/defSim.columns.title
+msgid "Closest other definition"
+msgstr "Otra definición más cercana"
+
+#: semsim/results/confusion.columns.title
+msgid "Closest to its own"
+msgstr "Más cerca de la propia"
+
+#: semsim/options/definitionsText.title
+msgid "Construct definitions"
+msgstr "Definiciones de constructo"
+
+#: semsim/results/anchors.title
+msgid "Construct definitions (anchors)"
+msgstr "Definiciones de constructo (anclas)"
+
+#: semsim/ui[2].label
+msgid "Construct Definitions (optional, one per line, as factor name: definition)"
+msgstr "Definiciones de constructo (opcional, una por línea, como nombre del factor: definición)"
+
+#: R/semsim.b.R
+msgid "Cosine between the embedding of each item and the embedding of each definition. Margin: the cosine with the own definition minus the cosine with the closest other definition; below zero, the item is closer to another construct."
+msgstr "Coseno entre la incrustación de cada ítem y la de cada definición. Margen: el coseno con la definición propia menos el coseno con la otra definición más cercana; por debajo de cero, el ítem está más cerca de otro constructo."
+
+#: R/semsim.b.R
+msgid "Cosine with the definition of"
+msgstr "Coseno con la definición de"
+
+#: semsim/results/anchors.columns.title
+msgid "Definition"
+msgstr "Definición"
+
+#: R/anchors.R
+msgid "English"
+msgstr "inglés"
+
+#: R/anchors.R
+msgid "French"
+msgstr "francés"
+
+#: R/anchors.R
+msgid "German"
+msgstr "alemán"
+
+#: R/anchors.R
+msgid "Italian"
+msgstr "italiano"
+
+#: semsim/options/showDefSim.title
+msgid "Item-definition similarity"
+msgstr "Similitud ítem-definición"
+
+#: R/interpretation.R
+msgid "Items closer to the definition of another factor than to their own, candidates for misassignment (%d): %s."
+msgstr "Ítems más cerca de la definición de otro factor que de la propia, candidatos a mala asignación (%d): %s."
+
+#: semsim/results/defSim.columns.title
+#: semsim/results/misassigned.columns.title
+msgid "Margin"
+msgstr "Margen"
+
+#: R/interpretation.R
+#: R/semsim.b.R
+msgid "No item is closer to the definition of another factor than to the definition of its own."
+msgstr "Ningún ítem está más cerca de la definición de otro factor que de la de su propio factor."
+
+#: semsim/results/defSim.columns.title
+#: semsim/results/misassigned.columns.title
+msgid "Own definition"
+msgstr "Definición propia"
+
+#: R/anchors.R
+msgid "Portuguese"
+msgstr "portugués"
+
+#: R/semsim.b.R
+msgid "Rows: the factor each item was written for. Columns: the definition whose embedding is closest to the item. The diagonal counts the items closest to their own definition."
+msgstr "Filas: el factor para el que se escribió cada ítem. Columnas: la definición cuya incrustación está más cerca del ítem. La diagonal cuenta los ítems más cercanos a su propia definición."
+
+#: semsim/options/showConfusion.title
+#: semsim/results/confusion.title
+msgid "Semantic confusion matrix"
+msgstr "Matriz de confusión semántica"
+
+#: semsim/options/showAnchors.title
+msgid "Show the definitions as anchors"
+msgstr "Mostrar las definiciones como anclas"
+
+#: semsim/results/defSim.title
+msgid "Similarity of each item with the definitions"
+msgstr "Similitud de cada ítem con las definiciones"
+
+#: R/anchors.R
+msgid "Spanish"
+msgstr "español"
+
+#: R/semsim.b.R
+msgid "The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions."
+msgstr "Las definiciones de constructo se vinculan a las cajas de factores: coloca los ítems en los factores para compararlos con las definiciones."
+
+#: R/semsim.b.R
+msgid "The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language."
+msgstr "Las definiciones parecen estar escritas en otro idioma que los ítems (%s frente a %s). Escríbelas en el idioma de los ítems: un modelo multilingüe también acerca los textos que comparten idioma."
+
+#: R/semsim.b.R
+msgid "The items are analysed without the definitions until this is fixed."
+msgstr "Los ítems se analizan sin las definiciones hasta que esto se corrija."
+
+#: R/anchors.R
+msgid "There are %d definitions without a name and no factor left for them."
+msgstr "Hay %d definiciones sin nombre y no queda ningún factor para ellas."
+
+#: R/anchors.R
+msgid "These factors have a name in the definitions but no text: %s."
+msgstr "Estos factores tienen nombre en las definiciones pero no tienen texto: %s."
+
+#: R/anchors.R
+msgid "These factors have more than one definition: %s."
+msgstr "Estos factores tienen más de una definición: %s."
+
+#: R/semsim.b.R
+msgid "These factors have no definition, so their items have no own definition to compare with: %s."
+msgstr "Estos factores no tienen definición, así que sus ítems no tienen una definición propia con la que compararse: %s."
+
+#: R/anchors.R
+msgid "These names in the definitions are not the names of the factors: %s. Write each definition as \"factor name: definition\", with the name of its factor box."
+msgstr "Estos nombres de las definiciones no son nombres de factores: %s. Escribe cada definición como \"nombre del factor: definición\", con el nombre de su caja de factor."

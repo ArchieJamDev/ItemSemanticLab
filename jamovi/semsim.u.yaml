@@ -85,6 +85,19 @@ children:
           creating: ./items-editor::creating
       - type: CheckBox
         name: showLink
+  # The definitions of the factors (construct anchors), apart from the items: they are
+  # compared with the items but never enter the analysis as items.
+  # ES: Las definiciones de los factores (anclas de constructo), aparte de los ítems: se
+  # comparan con los ítems pero nunca entran al análisis como ítems.
+  - type: Label
+    label: 'Construct Definitions (optional, one per line, as factor name: definition)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: definitionsEditor
+        stretchFactor: 1
+        events:
+          creating: ./items-editor::creatingDefinitions
   - type: CollapseBox
     label: Semantic Model
     collapsed: false
@@ -215,6 +228,8 @@ children:
                 format: number
               - type: CheckBox
                 name: showTrend
+              - type: CheckBox
+                name: showAnchors
               - type: TextBox
                 name: labelSize
                 format: number
@@ -287,6 +302,10 @@ children:
           - type: ComboBox
             name: networkScope
             enable: (showNetwork)
+          - type: CheckBox
+            name: showDefSim
+          - type: CheckBox
+            name: showConfusion
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox

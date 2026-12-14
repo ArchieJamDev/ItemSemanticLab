@@ -25,7 +25,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.0.5'
+version: '1.1.0'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and
@@ -127,6 +127,34 @@ options:
       title: Item texts
       type: String
       default: ""
+
+    # Construct anchors: the definition of every factor, one per line as
+    # "factor name: definition" (a line without a name is linked by position to the
+    # factors that have no definition yet). The definitions are compared with the
+    # items but never enter the analysis as items. Written in the second editor of
+    # jamovi/js/items-editor.js.
+    # ES: Anclas de constructo: la definición de cada factor, una por línea como
+    # «nombre del factor: definición». Se comparan con los ítems pero nunca entran al
+    # análisis como ítems.
+    - name: definitionsText
+      hidden: true
+      title: Construct definitions
+      type: String
+      default: ""
+
+    # Results of the definitions: the similarity of every item with every definition,
+    # and the semantic confusion matrix with the candidates for misassignment.
+    # ES: Resultados de las definiciones: la similitud de cada ítem con cada definición,
+    # y la matriz de confusión semántica con los candidatos a mala asignación.
+    - name: showDefSim
+      title: Item-definition similarity
+      type: Bool
+      default: true
+
+    - name: showConfusion
+      title: Semantic confusion matrix
+      type: Bool
+      default: true
 
     # Shows the table that says which text went with which variable. It is shown
     # anyway when the link has a problem.
@@ -372,6 +400,15 @@ options:
       min: 0
       max: 500
       default: 30
+
+    # The definitions drawn on the networks as anchors (they never change where the
+    # items are).
+    # ES: Las definiciones dibujadas en las redes como anclas (nunca cambian dónde
+    # están los ítems).
+    - name: showAnchors
+      title: Show the definitions as anchors
+      type: Bool
+      default: true
 
     - name: showEdgeLabels
       title: Values on the lines of the model diagram

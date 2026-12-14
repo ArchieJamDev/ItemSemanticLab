@@ -50,12 +50,13 @@
 #   (list of list(path, prefix, custom) for the main and, if any, the second model;
 #   the path of a model file of the user is "path/to/<its name>"),
 #   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
-#   showResiduals, showDif, groupVar).
+#   showResiduals, showDif, groupVar); defs (optional) the construct definitions,
+#   a data frame (factor, text).
 # Output: the lines of R code that repeat the calculations of the run.
 #
 # ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
 # -----------------------------------------------------------------------------
-.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt) {
+.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL) {
     code <- c(
         "library(edgemodelr)",
         "",
@@ -63,9 +64,9 @@
         paste0("texts <- ", .is_r_chr(texts, labels)),
         "",
         "# Cosine similarity of the texts with a model (the rows are unit vectors).",
-        "similarity <- function(model_file, prefix) {",
+        "similarity <- function(model_file, prefix, x = texts) {",
         "    ctx <- edge_load_model(model_file, embeddings = TRUE)",
-        "    E <- do.call(rbind, lapply(texts, function(x)",
+        "    E <- do.call(rbind, lapply(x, function(x)",
         "        as.numeric(edge_embeddings(ctx, paste0(prefix, x), normalize = TRUE))))",
         "    edge_free_model(ctx)",
         "    E <- E / sqrt(rowSums(E^2))",
@@ -76,6 +77,29 @@
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")
+    if (!is.null(defs) && nrow(defs) > 0) {
+        group <- ifelse(is.na(factor), "", factor)
+        code <- c(code, "",
+                  "# Construct definitions (anchors): compared with the items, never items themselves.",
+                  paste0("definitions <- ", .is_r_chr(defs$text, defs$factor)),
+                  paste0("all <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
+                         encodeString(models[[1]]$prefix, quote = "\""), ", c(texts, definitions))"),
+                  "n <- length(texts)",
+                  "D <- all[seq_len(n), n + seq_along(definitions), drop = FALSE]",
+                  "dimnames(D) <- list(names(texts), names(definitions))",
+                  paste0("own_factor <- ", .is_r_chr(group, labels)),
+                  "own <- D[cbind(seq_len(n), match(own_factor, colnames(D)))]",
+                  "nearest <- colnames(D)[max.col(D, ties.method = \"first\")]")
+        if (nrow(defs) >= 2)
+            code <- c(code,
+                      "# Closest other definition, margin and semantic confusion matrix",
+                      "other <- sapply(seq_len(n), function(i) max(D[i, colnames(D) != own_factor[i]]))",
+                      "margin <- own - other",
+                      "has <- !is.na(own)",
+                      "table(assigned = factor(own_factor[has], colnames(D)), nearest = factor(nearest[has], colnames(D)))",
+                      "# Candidates for misassignment: closer to another definition than to their own",
+                      "sort(margin[has & margin < 0])")
+    }
     if (length(models) > 1)
         code <- c(code,
                   paste0("S2 <- similarity(", encodeString(models[[2]]$path, quote = "\""), ", ",

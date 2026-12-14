@@ -13,6 +13,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             factors = list(
                 list(label="Factor 1", vars=list())),
             itemsText = "",
+            definitionsText = "",
+            showDefSim = TRUE,
+            showConfusion = TRUE,
             showLink = TRUE,
             topN = 10,
             showSfa = FALSE,
@@ -44,6 +47,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             highlightColor = "#3e6da9",
             edgeMin = 0,
             maxLines = 30,
+            showAnchors = TRUE,
             showEdgeLabels = TRUE,
             showNetworkLabels = FALSE,
             edgeLabelSize = 2.8,
@@ -51,14 +55,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showLegend = TRUE,
             legendPosition = "right",
             legendTitle = "",
-            showModelScatter = FALSE,
-            showModelsInfo = TRUE,
-            showNetwork = FALSE,
-            networkScope = "general",
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showMethod = TRUE,
             showReadingNotes = FALSE,
+            showModelScatter = FALSE,
+            showModelsInfo = TRUE,
+            showNetwork = FALSE,
+            networkScope = "general",
             showRepro = TRUE,
             run = FALSE, ...) {
 
@@ -129,6 +133,19 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 itemsText,
                 hidden=TRUE,
                 default="")
+            private$..definitionsText <- jmvcore::OptionString$new(
+                "definitionsText",
+                definitionsText,
+                hidden=TRUE,
+                default="")
+            private$..showDefSim <- jmvcore::OptionBool$new(
+                "showDefSim",
+                showDefSim,
+                default=TRUE)
+            private$..showConfusion <- jmvcore::OptionBool$new(
+                "showConfusion",
+                showConfusion,
+                default=TRUE)
             private$..showLink <- jmvcore::OptionBool$new(
                 "showLink",
                 showLink,
@@ -306,6 +323,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=500,
                 default=30)
+            private$..showAnchors <- jmvcore::OptionBool$new(
+                "showAnchors",
+                showAnchors,
+                default=TRUE)
             private$..showEdgeLabels <- jmvcore::OptionBool$new(
                 "showEdgeLabels",
                 showEdgeLabels,
@@ -343,6 +364,22 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "legendTitle",
                 legendTitle,
                 default="")
+            private$..showKeySummary <- jmvcore::OptionBool$new(
+                "showKeySummary",
+                showKeySummary,
+                default=TRUE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
+                default=TRUE)
+            private$..showReadingNotes <- jmvcore::OptionBool$new(
+                "showReadingNotes",
+                showReadingNotes,
+                default=FALSE)
             private$..showModelScatter <- jmvcore::OptionBool$new(
                 "showModelScatter",
                 showModelScatter,
@@ -363,22 +400,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "byFactor",
                     "both"),
                 default="general")
-            private$..showKeySummary <- jmvcore::OptionBool$new(
-                "showKeySummary",
-                showKeySummary,
-                default=TRUE)
-            private$..showInterpretation <- jmvcore::OptionBool$new(
-                "showInterpretation",
-                showInterpretation,
-                default=TRUE)
-            private$..showMethod <- jmvcore::OptionBool$new(
-                "showMethod",
-                showMethod,
-                default=TRUE)
-            private$..showReadingNotes <- jmvcore::OptionBool$new(
-                "showReadingNotes",
-                showReadingNotes,
-                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -393,6 +414,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..prefix)
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
+            self$.addOption(private$..definitionsText)
+            self$.addOption(private$..showDefSim)
+            self$.addOption(private$..showConfusion)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
             self$.addOption(private$..showSfa)
@@ -424,6 +448,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..highlightColor)
             self$.addOption(private$..edgeMin)
             self$.addOption(private$..maxLines)
+            self$.addOption(private$..showAnchors)
             self$.addOption(private$..showEdgeLabels)
             self$.addOption(private$..showNetworkLabels)
             self$.addOption(private$..edgeLabelSize)
@@ -431,14 +456,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showLegend)
             self$.addOption(private$..legendPosition)
             self$.addOption(private$..legendTitle)
-            self$.addOption(private$..showModelScatter)
-            self$.addOption(private$..showModelsInfo)
-            self$.addOption(private$..showNetwork)
-            self$.addOption(private$..networkScope)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
             self$.addOption(private$..showReadingNotes)
+            self$.addOption(private$..showModelScatter)
+            self$.addOption(private$..showModelsInfo)
+            self$.addOption(private$..showNetwork)
+            self$.addOption(private$..networkScope)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..run)
         }),
@@ -449,6 +474,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         prefix = function() private$..prefix$value,
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
+        definitionsText = function() private$..definitionsText$value,
+        showDefSim = function() private$..showDefSim$value,
+        showConfusion = function() private$..showConfusion$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
         showSfa = function() private$..showSfa$value,
@@ -480,6 +508,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         highlightColor = function() private$..highlightColor$value,
         edgeMin = function() private$..edgeMin$value,
         maxLines = function() private$..maxLines$value,
+        showAnchors = function() private$..showAnchors$value,
         showEdgeLabels = function() private$..showEdgeLabels$value,
         showNetworkLabels = function() private$..showNetworkLabels$value,
         edgeLabelSize = function() private$..edgeLabelSize$value,
@@ -487,14 +516,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showLegend = function() private$..showLegend$value,
         legendPosition = function() private$..legendPosition$value,
         legendTitle = function() private$..legendTitle$value,
-        showModelScatter = function() private$..showModelScatter$value,
-        showModelsInfo = function() private$..showModelsInfo$value,
-        showNetwork = function() private$..showNetwork$value,
-        networkScope = function() private$..networkScope$value,
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
         showReadingNotes = function() private$..showReadingNotes$value,
+        showModelScatter = function() private$..showModelScatter$value,
+        showModelsInfo = function() private$..showModelsInfo$value,
+        showNetwork = function() private$..showNetwork$value,
+        networkScope = function() private$..networkScope$value,
         showRepro = function() private$..showRepro$value,
         run = function() private$..run$value),
     private = list(
@@ -504,6 +533,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..prefix = NA,
         ..factors = NA,
         ..itemsText = NA,
+        ..definitionsText = NA,
+        ..showDefSim = NA,
+        ..showConfusion = NA,
         ..showLink = NA,
         ..topN = NA,
         ..showSfa = NA,
@@ -535,6 +567,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..highlightColor = NA,
         ..edgeMin = NA,
         ..maxLines = NA,
+        ..showAnchors = NA,
         ..showEdgeLabels = NA,
         ..showNetworkLabels = NA,
         ..edgeLabelSize = NA,
@@ -542,14 +575,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showLegend = NA,
         ..legendPosition = NA,
         ..legendTitle = NA,
-        ..showModelScatter = NA,
-        ..showModelsInfo = NA,
-        ..showNetwork = NA,
-        ..networkScope = NA,
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showMethod = NA,
         ..showReadingNotes = NA,
+        ..showModelScatter = NA,
+        ..showModelsInfo = NA,
+        ..showNetwork = NA,
+        ..networkScope = NA,
         ..showRepro = NA,
         ..run = NA)
 )
@@ -566,6 +599,10 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         summary = function() private$.items[["summary"]],
         pairs = function() private$.items[["pairs"]],
         withinBetween = function() private$.items[["withinBetween"]],
+        anchors = function() private$.items[["anchors"]],
+        defSim = function() private$.items[["defSim"]],
+        confusion = function() private$.items[["confusion"]],
+        misassigned = function() private$.items[["misassigned"]],
         modelCompare = function() private$.items[["modelCompare"]],
         compareItems = function() private$.items[["compareItems"]],
         residualFit = function() private$.items[["residualFit"]],
@@ -854,6 +891,151 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="nBetween", 
                         `title`="Pairs between factors", 
                         `type`="integer"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="anchors",
+                title="Construct definitions (anchors)",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "colquitt_2019"),
+                clearWith=list(
+                    "factors",
+                    "definitionsText"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="items", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="words", 
+                        `title`="Words", 
+                        `type`="integer"),
+                    list(
+                        `name`="how", 
+                        `title`="Linked", 
+                        `type`="text"),
+                    list(
+                        `name`="text", 
+                        `title`="Definition", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="defSim",
+                title="Similarity of each item with the definitions",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "colquitt_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "customFile",
+                    "factors",
+                    "itemsText",
+                    "definitionsText"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="own", 
+                        `title`="Own definition", 
+                        `type`="number"),
+                    list(
+                        `name`="other", 
+                        `title`="Closest other definition", 
+                        `type`="text"),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="margin", 
+                        `title`="Margin", 
+                        `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="confusion",
+                title="Semantic confusion matrix",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "anderson_1991"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "customFile",
+                    "factors",
+                    "itemsText",
+                    "definitionsText"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Assigned factor", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="agree", 
+                        `title`="Closest to its own", 
+                        `type`="number", 
+                        `format`="pc"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="misassigned",
+                title="Candidates for misassignment",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "anderson_1991"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "customFile",
+                    "factors",
+                    "itemsText",
+                    "definitionsText"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="own", 
+                        `title`="Own definition", 
+                        `type`="number"),
+                    list(
+                        `name`="other", 
+                        `title`="Closer to", 
+                        `type`="text"),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="margin", 
+                        `title`="Margin", 
+                        `type`="number"),
+                    list(
+                        `name`="text", 
+                        `title`="Text", 
+                        `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelCompare",
@@ -1414,6 +1596,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "customFile",
                     "itemsText",
+                    "definitionsText",
+                    "showAnchors",
                     "factors",
                     "cutoffType",
                     "cutoffValue",
@@ -1448,6 +1632,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "customFile",
                     "itemsText",
+                    "definitionsText",
+                    "showAnchors",
                     "factors",
                     "cutoffType",
                     "cutoffValue",
@@ -1533,6 +1719,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param prefix .
 #' @param factors .
 #' @param itemsText .
+#' @param definitionsText .
+#' @param showDefSim .
+#' @param showConfusion .
 #' @param showLink .
 #' @param topN .
 #' @param showSfa .
@@ -1564,6 +1753,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param highlightColor .
 #' @param edgeMin .
 #' @param maxLines .
+#' @param showAnchors .
 #' @param showEdgeLabels .
 #' @param showNetworkLabels .
 #' @param edgeLabelSize .
@@ -1571,14 +1761,14 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showLegend .
 #' @param legendPosition .
 #' @param legendTitle .
-#' @param showModelScatter .
-#' @param showModelsInfo .
-#' @param showNetwork .
-#' @param networkScope .
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showMethod .
 #' @param showReadingNotes .
+#' @param showModelScatter .
+#' @param showModelsInfo .
+#' @param showNetwork .
+#' @param networkScope .
 #' @param showRepro .
 #' @param run .
 #' @return A results object containing:
@@ -1591,6 +1781,10 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$withinBetween} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$anchors} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$defSim} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$confusion} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
@@ -1631,6 +1825,9 @@ semsim <- function(
     factors = list(
                 list(label="Factor 1", vars=list())),
     itemsText = "",
+    definitionsText = "",
+    showDefSim = TRUE,
+    showConfusion = TRUE,
     showLink = TRUE,
     topN = 10,
     showSfa = FALSE,
@@ -1662,6 +1859,7 @@ semsim <- function(
     highlightColor = "#3e6da9",
     edgeMin = 0,
     maxLines = 30,
+    showAnchors = TRUE,
     showEdgeLabels = TRUE,
     showNetworkLabels = FALSE,
     edgeLabelSize = 2.8,
@@ -1669,14 +1867,14 @@ semsim <- function(
     showLegend = TRUE,
     legendPosition = "right",
     legendTitle = "",
-    showModelScatter = FALSE,
-    showModelsInfo = TRUE,
-    showNetwork = FALSE,
-    networkScope = "general",
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showMethod = TRUE,
     showReadingNotes = FALSE,
+    showModelScatter = FALSE,
+    showModelsInfo = TRUE,
+    showNetwork = FALSE,
+    networkScope = "general",
     showRepro = TRUE,
     run = FALSE) {
 
@@ -1698,6 +1896,9 @@ semsim <- function(
         prefix = prefix,
         factors = factors,
         itemsText = itemsText,
+        definitionsText = definitionsText,
+        showDefSim = showDefSim,
+        showConfusion = showConfusion,
         showLink = showLink,
         topN = topN,
         showSfa = showSfa,
@@ -1729,6 +1930,7 @@ semsim <- function(
         highlightColor = highlightColor,
         edgeMin = edgeMin,
         maxLines = maxLines,
+        showAnchors = showAnchors,
         showEdgeLabels = showEdgeLabels,
         showNetworkLabels = showNetworkLabels,
         edgeLabelSize = edgeLabelSize,
@@ -1736,14 +1938,14 @@ semsim <- function(
         showLegend = showLegend,
         legendPosition = legendPosition,
         legendTitle = legendTitle,
-        showModelScatter = showModelScatter,
-        showModelsInfo = showModelsInfo,
-        showNetwork = showNetwork,
-        networkScope = networkScope,
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showMethod = showMethod,
         showReadingNotes = showReadingNotes,
+        showModelScatter = showModelScatter,
+        showModelsInfo = showModelsInfo,
+        showNetwork = showNetwork,
+        networkScope = networkScope,
         showRepro = showRepro,
         run = run)
 

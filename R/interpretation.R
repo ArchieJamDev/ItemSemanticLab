@@ -103,6 +103,14 @@
             findings <- c(findings, sprintf(.("Candidates for redundancy (every pair of the group reaches the cutoff): %s."),
                                             paste(group_text(complete), collapse = "; ")))
     }
+    an <- r$anchors
+    if (!is.null(an) && is.finite(an$agree))
+        findings <- c(findings,
+            sprintf(.("%s of the items are closest to the definition of their own factor."), sprintf("%.0f %%", 100 * an$agree)),
+            if (length(an$candidates) > 0)
+                sprintf(.("Items closer to the definition of another factor than to their own, candidates for misassignment (%d): %s."),
+                        length(an$candidates), paste(an$candidates, collapse = ", "))
+            else .("No item is closer to the definition of another factor than to the definition of its own."))
     if (!is.null(cmp) && !is.na(cmp$rho))
         findings <- c(findings, sprintf(
             if (cmp$rho >= 0.8) .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.")
