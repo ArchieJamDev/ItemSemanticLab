@@ -12,14 +12,14 @@ authors:
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/ItemSemanticLab"
 license: "GPL-3.0-or-later"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-14"
-# The DOI of this version (1.1.0); the DOI of all the versions is listed below.
-doi: "10.5281/zenodo.25187489"
+# The DOI of this version (1.2.0); the DOI of all the versions is listed below.
+doi: "10.5281/zenodo.25200919"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25187489"
-    description: "Version 1.1.0."
+    value: "10.5281/zenodo.25200919"
+    description: "Version 1.2.0."
   - type: doi
     value: "10.5281/zenodo.24652634"
     description: "All versions: the DOI that always points to the latest one."

@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.2.0 (not released yet)
+# ItemSemanticLab 1.2.0 (released 2026-12-14, DOI 10.5281/zenodo.25200919)
 
 ## Coverage, discrimination and checks of the construct definitions
 
