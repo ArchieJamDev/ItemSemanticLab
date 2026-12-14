@@ -251,13 +251,14 @@ Ho3) I can think of many ways to reach my current goals.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
-of Scale Items* (Version 1.1.0) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.25187489
+of Scale Items* (Version 1.2.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25200919
 
-The reference above uses the DOI of version 1.1.0. The DOI of the badge,
+The reference above uses the DOI of version 1.2.0. The DOI of the badge,
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
-example 1.0.5 [10.5281/zenodo.25081987](https://doi.org/10.5281/zenodo.25081987) and 1.0.3
+example 1.1.0 [10.5281/zenodo.25187489](https://doi.org/10.5281/zenodo.25187489),
+1.0.5 [10.5281/zenodo.25081987](https://doi.org/10.5281/zenodo.25081987) and 1.0.3
 [10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379); see [`NEWS.md`](NEWS.md).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
@@ -301,8 +302,8 @@ Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está e
 y se abre con **Módulos (+) > Sideload**.
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
-Semantic Similarity of Scale Items* (Versión 1.1.0) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.25187489. El DOI de todas las versiones es
+Semantic Similarity of Scale Items* (Versión 1.2.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25200919. El DOI de todas las versiones es
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
 
 Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).
