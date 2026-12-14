@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.1.0 (not released yet)
+# ItemSemanticLab 1.1.0 (released 2026-12-14, DOI 10.5281/zenodo.25187489)
 
 ## Construct anchors and item-definition similarity
 
