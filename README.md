@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.5-E6AC40" alt="Version 1.0.5">
+  <img src="https://img.shields.io/badge/version-1.1.0-E6AC40" alt="Version 1.1.0">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,10 +15,12 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.0.5.** Semantic similarity of the items of a scale with an embedding model
+> **Version 1.1.0.** Semantic similarity of the items of a scale with an embedding model
 > included in the module (nothing is downloaded), comparison with your own model file, an
 > optional semantic factor analysis, and the link with the answers (residual correlations of
-> a factor model and DIF). See [`NEWS.md`](NEWS.md) for the changes and
+> a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
+> the similarity of each item with the definitions, a semantic confusion matrix and the
+> candidates for misassignment. See [`NEWS.md`](NEWS.md) for the changes and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
@@ -75,7 +77,8 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
-| 1.0.5 (current) | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
+| 1.1.0 (current) | 28.14 or later | Build from source |
+| 1.0.5 | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
 
 - **From the jamovi Library (recommended).** Version 1.0.5 has been submitted to the jamovi
@@ -87,11 +90,11 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
   `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
   [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
-- **jamovi 2.7.x.** Version 1.0.5 does not install there. Use 1.0.3: download its `.jmo` and
+- **jamovi 2.7.x.** Versions 1.0.5 and 1.1.0 do not install there. Use 1.0.3: download its `.jmo` and
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4 and 1.0.5 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4, 1.0.5 and 1.1.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -203,13 +206,14 @@ Ho3) I can think of many ways to reach my current goals.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
-of Scale Items* (Version 1.0.5) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.25081987
+of Scale Items* (Version 1.1.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25187489
 
-The reference above uses the DOI of version 1.0.5. The DOI of the badge,
+The reference above uses the DOI of version 1.1.0. The DOI of the badge,
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
-versions, which always points to the latest one. Version 1.0.3 has its own DOI,
-[10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379).
+versions, which always points to the latest one. Earlier versions have their own DOI, for
+example 1.0.5 [10.5281/zenodo.25081987](https://doi.org/10.5281/zenodo.25081987) and 1.0.3
+[10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379); see [`NEWS.md`](NEWS.md).
 Cite also the embedding models and the methods that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("ItemSemanticLab")`
 give the same reference.
@@ -232,17 +236,20 @@ el modelo multilingual-e5-small (126 MB) y funciona sin conexión; ningún texto
 de su equipo. También admite comparar con un archivo de modelo propio (`.gguf`),
 elegido con la opción de archivo de jamovi, y ofrece un análisis factorial semántico
 opcional. Los textos de ayuda que antes aparecían en los resultados están en
-[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
+[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
+constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
+matriz de confusión semántica y los candidatos a mala asignación.
 
-**Instalación.** La versión 1.0.5 necesita **jamovi 28.14 o posterior** y se instalará
-desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue enviada).
+**Instalación.** Las versiones 1.0.5 y 1.1.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
+se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
+enviada); la 1.1.0, por ahora, se compila desde el código fuente.
 Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
-Semantic Similarity of Scale Items* (Versión 1.0.5) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.25081987. El DOI de todas las versiones es
+Semantic Similarity of Scale Items* (Versión 1.1.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25187489. El DOI de todas las versiones es
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
 
 Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).
