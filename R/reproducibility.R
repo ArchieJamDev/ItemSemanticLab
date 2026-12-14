@@ -55,7 +55,7 @@
 #
 # ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
 # -----------------------------------------------------------------------------
-.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL) {
+.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL, nli = NULL) {
     code <- c(
         "library(edgemodelr)",
         "",
@@ -122,6 +122,66 @@
                       "dimnames(DD) <- list(names(definitions), names(definitions))",
                       "round(DD, 3)",
                       paste0("which(upper.tri(DD) & DD >= ", format(cut), ", arr.ind = TRUE)"))
+        }
+        if (!is.null(nli) && nrow(defs) >= 1) {
+            others <- as.integer(opt$nliOthers)
+            code <- c(code, "",
+                      "# Membership judgement by NLI: the encoder of the NLI model runs in",
+                      "# edgemodelr (CLS vector of \"premise</s></s>hypothesis\") and its classification",
+                      "# head, saved as an .rds file, is applied in R.",
+                      paste0("hypotheses <- ", .is_r_chr(nli$hyps, defs$factor)),
+                      paste0("head <- readRDS(", encodeString(nli$head, quote = "\""), ")"),
+                      paste0("nli_ctx <- edge_load_model(", encodeString(nli$path, quote = "\""),
+                             ", n_ctx = 2048L, embeddings = TRUE)"),
+                      "nli <- function(premise, hypothesis) {",
+                      "    H <- edge_embeddings(nli_ctx, paste0(premise, \"</s></s>\", hypothesis), normalize = FALSE)",
+                      "    Z <- tanh(H %*% t(head$dense_W) + rep(head$dense_b, each = nrow(H)))",
+                      "    L <- Z %*% t(head$out_W) + rep(head$out_b, each = nrow(H))",
+                      "    P <- exp(L - apply(L, 1, max)); P <- P / rowSums(P)",
+                      "    colnames(P) <- head$labels",
+                      "    P",
+                      "}",
+                      "# Each item with its own definition and the closest other ones in the embeddings",
+                      paste0("others <- ", if (others <= 0) "ncol(D)" else others),
+                      "pairs <- do.call(rbind, lapply(seq_len(n), function(i) {",
+                      "    j_own <- match(own_factor[i], colnames(D))",
+                      "    rest <- setdiff(seq_len(ncol(D)), j_own)",
+                      "    near <- rest[order(D[i, rest], decreasing = TRUE)][seq_len(min(length(rest), if (is.na(j_own)) others + 1 else others))]",
+                      "    data.frame(item = i, def = sort(c(if (!is.na(j_own)) j_own, near)))",
+                      "}))")
+            if (identical(opt$nliHypothesis, "facet") && !is.null(nli$units)) {
+                # Each definition read facet by facet: the facets closest to the item in
+                # the embeddings, and the facet with the highest entailment stands for it.
+                # ES: Cada definición leída por facetas: las más cercanas al ítem en las
+                # incrustaciones, y la faceta con mayor implicación la representa.
+                per_def <- as.integer(opt$nliFacets)
+                u <- nli$units
+                code <- c(code,
+                          "# Each definition read facet by facet; the facet that the item implies most counts",
+                          paste0("facets <- ", .is_r_chr(u$text, defs$factor[u$def])),
+                          paste0("facet_no <- c(", paste(u$facet, collapse = ", "), ")"),
+                          paste0("fs <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
+                                 encodeString(models[[1]]$prefix, quote = "\""), ", c(texts, facets))"),
+                          "Fc <- fs[n + seq_along(facets), seq_len(n), drop = FALSE]",
+                          paste0("per_def <- ", if (is.na(per_def) || per_def <= 0) "Inf" else per_def),
+                          "units <- do.call(rbind, lapply(seq_len(nrow(pairs)), function(r) {",
+                          "    u <- which(names(facets) == colnames(D)[pairs$def[r]])",
+                          "    u <- u[order(Fc[u, pairs$item[r]], decreasing = TRUE)][seq_len(min(length(u), per_def))]",
+                          "    data.frame(pair = r, unit = u)",
+                          "}))",
+                          "Pu <- nli(texts[pairs$item[units$pair]], facets[units$unit])",
+                          "edge_free_model(nli_ctx)",
+                          "best <- sapply(split(seq_len(nrow(units)), units$pair), function(k) k[which.max(Pu[k, \"entailment\"])])",
+                          "judged <- data.frame(item = names(texts)[pairs$item], definition = colnames(D)[pairs$def],",
+                          "                     facet = facet_no[units$unit[best]], round(Pu[best, , drop = FALSE], 3),",
+                          "                     max_contradiction = round(tapply(Pu[, \"contradiction\"], units$pair, max), 3))",
+                          "judged")
+            } else
+                code <- c(code,
+                          "P <- nli(texts[pairs$item], hypotheses[pairs$def])",
+                          "edge_free_model(nli_ctx)",
+                          "judged <- data.frame(item = names(texts)[pairs$item], definition = colnames(D)[pairs$def], round(P, 3))",
+                          "judged")
         }
     }
     code <- c(code, "",
@@ -208,14 +268,15 @@
 # now or was already loaded in this session), or that the saved similarities were reused;
 # then the time of the calculations up to the record.
 # Input: . - translator; timing - list by model name (reused, n, dim, loaded, load,
-#   embed); total - seconds since the run started.
+#   embed); total - seconds since the run started; nli - list(name, n, seconds, reused)
+#   of the membership judgement, or NULL.
 # Output: character vector, one sentence per line of the record.
 # ES: Los tiempos de esta ejecución, escritos con lo que hizo: para cada modelo, cuántos
 # textos procesó, con cuántas dimensiones y en cuánto tiempo (y si el modelo se cargó
 # ahora o ya estaba cargado en esta sesión), o que reutilizó las similitudes guardadas;
 # después, el tiempo de los cálculos hasta el registro.
 # -----------------------------------------------------------------------------
-.is_timing_text <- function(., timing, total) {
+.is_timing_text <- function(., timing, total, nli = NULL) {
     out <- character(0)
     for (name in names(timing)) {
         t <- timing[[name]]
@@ -228,6 +289,11 @@
             sprintf(.("%s: %d texts x %d dimensions in %.1f s; the model was already loaded in this session."),
                     name, as.integer(t$n), as.integer(t$dim), t$embed))
     }
+    if (!is.null(nli))
+        out <- c(out, if (isTRUE(nli$reused))
+            sprintf(.("%s: the %d judgements of the membership judgement were reused from the saved results; the model did not run again."), nli$name, as.integer(nli$n))
+        else
+            sprintf(.("%s: %d judgements of item and hypothesis in %.1f s, with the model loaded for them."), nli$name, as.integer(nli$n), nli$seconds))
     if (is.finite(total))
         out <- c(out, sprintf(.("Time of the calculations: %.1f s."), total))
     out
@@ -270,5 +336,20 @@
     if (!is.null(i$dif_group))
         parts <- c(parts, sprintf(.("Differential item functioning by %s was assessed with ordinal logistic regression on the rest score, with Holm-adjusted p values and the change in Nagelkerke R-squared as the effect size."),
                                   i$dif_group))
+    if (!is.null(i$nli)) {
+        hyp <- switch(i$nli$mode,
+                      label = .("the sentence \"This item measures [factor].\""),
+                      template = .("a template written by the user"),
+                      facet = if (is.null(i$nli$facets) || is.na(i$nli$facets) || i$nli$facets <= 0)
+                          .("each facet of the definition (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)")
+                      else sprintf(.("each facet of the definition, the %d closest to the item in the embeddings (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)"),
+                                   as.integer(i$nli$facets)),
+                      .("the definition of the factor"))
+        parts <- c(parts, sprintf(.("As a membership judgement, each item was read as the premise of a natural language inference model (%s, run locally) with %s as the hypothesis, which gives the probabilities of entailment, neutral and contradiction; %d pairs were judged, each item with its own definition and %s, and a contradiction of %.2f or more was flagged. This judgement describes the text and is not evidence of validity on its own."),
+                                  i$nli$model, hyp, as.integer(i$nli$pairs),
+                                  if (i$nli$others <= 0) .("every other definition")
+                                  else sprintf(.("the %d closest other definitions in the embeddings"), i$nli$others),
+                                  i$nli$cut))
+    }
     paste(parts, collapse = " ")
 }

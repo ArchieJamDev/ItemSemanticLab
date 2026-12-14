@@ -453,6 +453,76 @@ items:
           title: Status
           type: text
 
+    # Membership judgement by NLI (R/nli.R): the progress while the pairs are judged,
+    # then one row per item. Shown only when the option is on and there are definitions.
+    # ES: Juicio de pertenencia por NLI: el progreso mientras se juzgan los pares, y
+    # luego una fila por ítem. Solo con la opción activada y con definiciones.
+    - name: nliProgress
+      title: Membership judgement (NLI)
+      type: Html
+      visible: false
+
+    - name: nliTable
+      title: Membership judgement (NLI)
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - bowman_2015
+        - williams_2018
+        - conneau_2018
+        - wang_2021
+        - laurer_2024
+        - yin_2019
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - definitionsText
+        - nli
+        - nliModel
+        - nliHypothesis
+        - nliTemplate
+        - nliOthers
+        - nliFacets
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: ent
+          title: Entailment
+          type: number
+          superTitle: Own definition
+        - name: neu
+          title: Neutral
+          type: number
+          superTitle: Own definition
+        - name: con
+          title: Contradiction
+          type: number
+          superTitle: Own definition
+        - name: facet
+          title: Facet
+          type: integer
+          superTitle: Own definition
+          visible: (nliHypothesis:facet)
+        - name: other
+          title: Most probable other
+          type: text
+        - name: otherEnt
+          title: Entailment
+          type: number
+        - name: margin
+          title: Margin
+          type: number
+        - name: flag
+          title: Check
+          type: text
+
     - name: residualFit
       title: Fit of the factor model
       type: Table

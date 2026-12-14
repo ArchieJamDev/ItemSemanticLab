@@ -99,6 +99,28 @@ secondary use of the same similarity.
   definitions must be in the language of the items.
 - The reproducibility code adds the facets, the coverage and the cosines between definitions.
 
+### Membership judgement by NLI (next version)
+
+- An optional second reading of the construct definitions, off by default: a natural language
+  inference model, included in the module and run locally like the embedding model
+  (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI, MIT licence), reads each
+  item with a hypothesis built from a definition and gives the probabilities that the item
+  implies it, contradicts it or neither.
+- One row per item: the probabilities with its own definition, the most probable other
+  definition and the margin, with marks for a contradiction (reversed wording or
+  misassignment), another definition that is more probable, and words shared with the
+  hypothesis (the model can take them for implication).
+- By default each facet of a definition (its sentences, or its parts separated by
+  semicolons) is a hypothesis of its own, and the facet that the item implies most stands
+  for the definition: an item usually speaks of one facet, and a long definition that joins
+  several ideas lowers every entailment.
+- Each item is judged against its own definition and the closest other ones in the
+  embeddings; the pairs go through the model in batches, with a progress bar, after the
+  button, and the result is saved with the file.
+- It is evidence about the text, not about validity. Short notes under the table warn when the
+  run gives a reason (marked items, shared words, another language, low entailments), and the
+  help panel lists the fixed cautions.
+
 ### Report and help
 
 The report shows the text written from the results of the run, each part with its own check
@@ -290,6 +312,11 @@ definiciones, con aviso desde 0,90, ajustable) y **comprobaciones de cada defini
 generales en el panel de ayuda (la cercanía semántica no sustituye el juicio experto ni
 la evidencia de las respuestas; las definiciones muy cortas o muy largas distorsionan la
 comparación; el idioma de las definiciones debe coincidir con el de los ítems).
+La siguiente versión añade un **juicio de pertenencia por inferencia en lenguaje natural
+(NLI)**, apagado por defecto: un segundo modelo incluido (MiniLMv2 multilingüe de 12 capas,
+licencia MIT) lee cada ítem junto a una hipótesis hecha con una definición y da la
+probabilidad de que la implique, la contradiga o ninguna de las dos. Es evidencia sobre el
+texto, no sobre la validez.
 
 **Instalación.** Las versiones 1.0.5, 1.1.0 y 1.2.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
 se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue

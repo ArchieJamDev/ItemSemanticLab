@@ -312,4 +312,60 @@ refs:
         title: 'Pseudo factor analysis of language embedding similarity matrices: New ways to model latent constructs'
         publisher: 'PsyArXiv [Preprint]'
         url: https://doi.org/10.31234/osf.io/vf3se
+
+    bowman_2015:
+        type: 'chapter'
+        author: 'Bowman, S. R., Angeli, G., Potts, C., & Manning, C. D.'
+        year: 2015
+        title: 'A large annotated corpus for learning natural language inference'
+        publisher: 'Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing'
+        pages: '632-642'
+        url: https://doi.org/10.18653/v1/D15-1075
+
+    williams_2018:
+        type: 'chapter'
+        author: 'Williams, A., Nangia, N., & Bowman, S. R.'
+        year: 2018
+        title: 'A broad-coverage challenge corpus for sentence understanding through inference'
+        publisher: 'Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)'
+        pages: '1112-1122'
+        url: https://doi.org/10.18653/v1/N18-1101
+
+    conneau_2018:
+        type: 'chapter'
+        author: 'Conneau, A., Rinott, R., Lample, G., Williams, A., Bowman, S., Schwenk, H., & Stoyanov, V.'
+        year: 2018
+        title: 'XNLI: Evaluating cross-lingual sentence representations'
+        publisher: 'Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing'
+        pages: '2475-2485'
+        url: https://doi.org/10.18653/v1/D18-1269
+
+    wang_2021:
+        type: 'chapter'
+        author: 'Wang, W., Bao, H., Huang, S., Dong, L., & Wei, F.'
+        year: 2021
+        title: 'MiniLMv2: Multi-head self-attention relation distillation for compressing pretrained transformers'
+        publisher: 'Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021'
+        pages: '2140-2151'
+        url: https://doi.org/10.18653/v1/2021.findings-acl.188
+
+    laurer_2024:
+        type: 'article'
+        author: 'Laurer, M., van Atteveldt, W., Casas, A., & Welbers, K.'
+        year: 2024
+        title: 'Less annotating, more classifying: Addressing the data scarcity issue of supervised machine learning with deep transfer learning and BERT-NLI'
+        publisher: 'Political Analysis'
+        volume: '32'
+        issue: '1'
+        pages: '84-100'
+        url: https://doi.org/10.1017/pan.2023.20
+
+    yin_2019:
+        type: 'chapter'
+        author: 'Yin, W., Hay, J., & Roth, D.'
+        year: 2019
+        title: 'Benchmarking zero-shot text classification: Datasets, evaluation and entailment approach'
+        publisher: 'Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)'
+        pages: '3914-3923'
+        url: https://doi.org/10.18653/v1/D19-1404
 ...

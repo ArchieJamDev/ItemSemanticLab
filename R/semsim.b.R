@@ -196,6 +196,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.prepareSim(labels)
             defs <- .is_link_definitions(self$options$definitionsText, .is_factor_labels(self$options$factors))$defs
             private$.prepareAnchors(defs, labels, factor, ., texts = items$text)
+            private$.prepareNli(defs, labels, factor)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -494,6 +495,156 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             pairs
         },
 
+        # The table of the membership judgement (R/nli.R): one row per item, laid out from
+        # the options so that the items are shown before the button. Shown only when the
+        # option is on and there are definitions.
+        # ES: La tabla del juicio de pertenencia: una fila por ítem, dispuesta desde las
+        # opciones para que los ítems se vean antes del botón. Solo con la opción activada
+        # y con definiciones.
+        .prepareNli = function(defs, labels, factor) {
+            show <- isTRUE(self$options$nli) && nrow(defs) > 0
+            tbl <- self$results$nliTable
+            tbl$setVisible(show)
+            if (!show)
+                return(invisible(NULL))
+            tbl$deleteRows()
+            for (i in seq_along(labels))
+                tbl$addRow(rowKey = i, values = list(
+                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
+            invisible(NULL)
+        },
+
+        # The membership judgement by NLI (R/nli.R). The pairs (each item with its own
+        # definition and the closest other ones in the embeddings) are judged only when the
+        # button is pressed, unless the same pairs were judged before: the result is kept
+        # in the state of the table (numbers only, never the texts). While the pairs are
+        # judged a progress bar is shown and jamovi's checkpoint runs between calls of the
+        # model. Returns the result of .is_nli_fit() with the agreement with the embeddings,
+        # or NULL.
+        # ES: El juicio de pertenencia por NLI. Los pares se juzgan solo al pulsar el botón,
+        # salvo que ya se hayan juzgado: el resultado se guarda en el estado de la tabla
+        # (solo números, nunca los textos). Mientras se juzgan se muestra una barra de
+        # progreso y el checkpoint de jamovi corre entre llamadas al modelo.
+        .fillNli = function(D, defs, labels, factor, texts, nli_model, ensured, ., Fc = NULL) {
+            o <- self$options
+            tbl <- self$results$nliTable
+            private$.prepareNli(defs, labels, factor)
+            if (!isTRUE(o$nli) || nrow(defs) == 0)
+                return(NULL)
+            not_ready <- function(msg) {
+                for (i in seq_along(labels))
+                    tbl$setRow(rowKey = i, values = list(flag = .("Not computable")))
+                tbl$setNote("ready", msg, init = FALSE)
+                NULL
+            }
+            head <- if (!is.null(ensured) && ensured$code %in% c("ready", "verified")) .is_nli_head(nli_model)
+            if (is.null(head))
+                return(not_ready(.("The NLI model is not ready (see the status table), so the membership judgement was not computed.")))
+
+            lang_items <- .is_guess_lang(texts)
+            hyps <- .is_nli_hypotheses(defs, o$nliHypothesis, o$nliTemplate, lang_items)
+            units <- .is_nli_units(defs, o$nliHypothesis, o$nliTemplate, lang_items)
+            facet_mode <- identical(o$nliHypothesis, "facet")
+            pairs <- .is_nli_pairs(D, factor, defs$factor, o$nliOthers)
+            pairs <- pairs[pairs$def %in% units$def, , drop = FALSE]
+            ex <- .is_nli_expand(pairs, units, Fc, if (facet_mode) o$nliFacets else 0L)
+            premises <- texts[pairs$item[ex$pair]]
+            hyp_pairs <- units$text[ex$unit]
+            key <- .is_nli_key(premises, hyp_pairs, nli_model)
+            kept <- tryCatch(tbl$state, error = function(e) NULL)
+            P <- if (is.list(kept) && identical(kept$key, key)) kept$P
+            seconds <- if (is.list(kept) && identical(kept$key, key)) kept$seconds
+            reused <- !is.null(P)
+            if (is.null(P)) {
+                if (!isTRUE(o$run))
+                    return(not_ready(sprintf(.("Press \"Activate calculations\" to judge the %d pairs of items and definitions."), nrow(ex))))
+                bar <- self$results$nliProgress
+                bar$setVisible(TRUE)
+                run <- tryCatch(
+                    .is_nli_run(ensured$path, head, premises, hyp_pairs,
+                                checkpoint = function() private$.checkpoint(flush = FALSE),
+                                progress = function(done, total) {
+                                    bar$setContent(.is_nli_progress_html(done, total, .))
+                                    private$.checkpoint(flush = TRUE)
+                                }),
+                    error = function(e) {
+                        .is_keep_restart(e)
+                        e
+                    })
+                bar$setVisible(FALSE)
+                if (inherits(run, "error"))
+                    return(not_ready(sprintf(.("The NLI model failed: %s"), conditionMessage(run))))
+                P <- run$P
+                seconds <- run$seconds
+                tbl$setState(list(key = key, P = P, seconds = seconds))
+            }
+
+            col <- .is_nli_collapse(pairs, units, ex, P)
+            fit <- .is_nli_fit(col$pairs, col$P, factor, defs$factor, texts, hyps, o$nliContradiction)
+            fit$n_judged <- nrow(ex)
+            tb <- fit$table
+            for (i in seq_along(labels)) {
+                flags <- c(if (isTRUE(tb$contradicts[i]))
+                               if (facet_mode && !is.na(tb$con_facet[i]) && sum(units$def == match(factor[i], defs$factor)) > 1) sprintf(.("Contradicts facet %d of its own definition"), tb$con_facet[i])
+                               else .("Contradicts its own definition"),
+                           if (isTRUE(tb$margin[i] < 0)) .("Another definition is more probable"),
+                           if (i %in% fit$overlap) sprintf(.("Shares words with the hypothesis (%s)"), tb$shared[i]),
+                           if (is.na(tb$ent[i])) .("No own definition"))
+                tbl$setRow(rowKey = i, values = list(
+                    ent = tb$ent[i], neu = tb$neu[i], con = tb$con[i], facet = tb$facet[i],
+                    other = if (is.na(tb$other[i])) "" else tb$other[i],
+                    otherEnt = tb$other_ent[i], margin = tb$margin[i],
+                    flag = paste(flags, collapse = "; ")))
+            }
+            others <- as.integer(o$nliOthers)
+            tbl$setNote("pairs", if (others <= 0 || others >= nrow(defs) - 1)
+                sprintf(.("%d pairs judged: each item with every definition."), fit$n_judged)
+            else
+                sprintf(.("%d pairs judged: each item with the definition of its own factor and the %d closest other definitions in the embeddings."),
+                        fit$n_judged, others),
+                init = FALSE)
+            per_def <- as.integer(o$nliFacets)
+            tbl$setNote("facets", if (facet_mode)
+                (if (is.na(per_def) || per_def <= 0)
+                    .("Each definition was read facet by facet, every facet: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet.")
+                else
+                    sprintf(.("Each definition was read facet by facet, the %d facets closest to the item in the embeddings: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet."), per_def)),
+                init = FALSE)
+
+            # Cautions that depend on this run, short and switchable (the fixed ones are in
+            # the help panel): flagged items, shared words, the language of the hypotheses
+            # and low entailments, which point to the wording of the hypotheses.
+            # ES: Advertencias que dependen de esta ejecución, breves y desactivables (las
+            # fijas están en el panel de ayuda): ítems marcados, palabras compartidas, idioma
+            # de las hipótesis e implicaciones bajas, que señalan la redacción de las hipótesis.
+            show <- isTRUE(o$nliCautions)
+            flagged <- which(tb$contradicts %in% TRUE | tb$margin < 0 | seq_along(labels) %in% fit$overlap)
+            tbl$setNote("review", if (show && length(flagged) > 0)
+                sprintf(.("Read the %d marked items before deciding anything about them: this is evidence about their content, not a certification of their validity."),
+                        length(flagged)), init = FALSE)
+            tbl$setNote("overlap", if (show && length(fit$overlap) > 0)
+                sprintf(.("Items that share several words with their hypothesis (%s): small NLI models can take shared vocabulary for entailment."),
+                        paste(labels[fit$overlap], collapse = ", ")), init = FALSE)
+            lang_hyps <- .is_guess_lang(hyps)
+            tbl$setNote("lang", if (show && identical(o$nliHypothesis, "label") && !is.na(lang_items) && !lang_items %in% c("en", "es"))
+                .("The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use your own template in the language of the items.")
+            else if (show && !is.na(lang_hyps) && !is.na(lang_items) && lang_hyps != lang_items)
+                sprintf(.("The hypotheses seem to be written in %s and the items in %s: the judgement needs both in the same language."),
+                        .is_lang_name(lang_hyps, .), .is_lang_name(lang_items, .)), init = FALSE)
+            med <- stats::median(tb$ent, na.rm = TRUE)
+            tbl$setNote("wording", if (show && is.finite(med) && med < 0.5)
+                sprintf(.("Most items get a low entailment with their own definition (median %.2f): the result depends on how the hypotheses are worded, so compare it with shorter, concrete hypotheses before drawing conclusions."),
+                        med), init = FALSE)
+            private$.readNote(tbl, "how", .("Probabilities that the item implies, does not decide or contradicts the hypothesis of its own definition. Margin: own entailment minus the entailment of the most probable other definition."), init = FALSE)
+            fit$agree_emb <- .is_nli_agree_embeddings(col$pairs, col$P, D, factor, defs$factor)
+            fit$hyps <- hyps
+            fit$units <- units
+            fit$seconds <- seconds
+            fit$reused <- reused
+            fit$lang <- lang_items
+            fit
+        },
+
         .run = function() {
 
             lang <- .is_lang(self$options)
@@ -609,6 +760,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, .)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
             anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD)
+            nli <- private$.fillNli(D, defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
@@ -620,9 +772,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
-                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs)
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs,
+                                   nli = nli, nli_model = checked$nli_model, nli_path = checked$ensured_nli$path)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
-                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors)
+                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli)
 
         },
 
@@ -646,7 +799,23 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 . = .)
             private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, dirname(ensured$path), 1)
             private$.readNote(self$results$status, "local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
-            list(ok = ensured$code %in% c("ready", "verified"), ensured = ensured)
+            # The NLI model (membership judgement), only when its option is on and there
+            # are definitions; a model that is not ready does not stop the other results.
+            # ES: El modelo NLI, solo con su opción activada y con definiciones; si no está
+            # listo, no detiene los demás resultados.
+            nli_model <- NULL; ensured_nli <- NULL
+            if (isTRUE(self$options$nli) && length(.is_lines(self$options$definitionsText)) > 0) {
+                nli_model <- .is_nli_model(self$options$nliModel)
+                ensured_nli <- .is_ensure_model(
+                    nli_model,
+                    checkpoint     = function() private$.checkpoint(),
+                    note           = function(text) private$.note(text),
+                    . = .)
+                private$.setStatus(nli_model, .is_status_text(ensured_nli$code, .), ensured_nli$path,
+                                   dirname(ensured_nli$path), 2)
+            }
+            list(ok = ensured$code %in% c("ready", "verified"), ensured = ensured,
+                 nli_model = nli_model, ensured_nli = ensured_nli)
         },
 
         # Without the button, the results are still shown when every embedding they need is
@@ -788,13 +957,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
-        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL) {
+        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL,
+                              nli = NULL, nli_model = NULL, nli_path = NULL) {
             . <- lang$tr
             opt <- self$options
             models <- list(list(path = ensured$path, prefix = prefix))
-            code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs)
+            code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs,
+                                   nli = if (!is.null(nli)) list(path = nli_path, head = file.path(.is_bundled_dir(), nli_model$head), hyps = nli$hyps, units = nli$units))
             seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
-                       .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0))
+                       .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0,
+                                       nli = if (!is.null(nli) && isTRUE(is.finite(nli$seconds)))
+                                           list(name = nli_model$name, n = nli$n_judged, seconds = nli$seconds, reused = nli$reused)))
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
@@ -804,7 +977,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
-                dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar))
+                dif_group = if (!is.null(psy$dif) && !is.null(opt$groupVar) && nzchar(opt$groupVar)) opt$groupVar,
+                nli = if (!is.null(nli)) list(model = nli_model$name, pairs = nli$n_judged, mode = opt$nliHypothesis, facets = as.integer(opt$nliFacets),
+                                              others = as.integer(opt$nliOthers), cut = opt$nliContradiction)))
             self$results$reproducibility$setContent(.is_repro_text(lang, seeds))
             self$results$method$setContent(.is_md_escape(method))
             self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
@@ -814,7 +989,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
-        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL) {
+        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL) {
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
             sm <- .is_item_summary(S, labels, factor, texts)
@@ -831,7 +1006,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           candidates = vapply(anchors$candidates, function(i)
                               sprintf("%s (%s)", labels[i], anchors$table$other[i]), character(1)),
                           coverage = anchors$coverage, pairs = anchors$pairs,
-                          cut = self$options$defPairCut, checks = anchors$checks))
+                          cut = self$options$defPairCut, checks = anchors$checks),
+                      nli = if (!is.null(nli)) list(
+                          agree = nli$agree, n_agree = nli$n_agree, agree_emb = nli$agree_emb,
+                          contradict = labels[nli$contradict], other_first = vapply(nli$other_first, function(i)
+                              sprintf("%s (%s)", labels[i], nli$table$other[i]), character(1)),
+                          overlap = labels[nli$overlap], cut = self$options$nliContradiction))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))

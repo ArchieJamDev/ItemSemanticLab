@@ -130,6 +130,25 @@
                     an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
             else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
     }
+    # The membership judgement by NLI, only when it was computed.
+    # ES: El juicio de pertenencia por NLI, solo si se calculó.
+    nli <- r$nli
+    if (!is.null(nli)) {
+        if (is.finite(nli$agree))
+            findings <- c(findings, sprintf(.("Membership judgement (NLI): for %s of %d items the most probable definition is their own."),
+                                            sprintf("%.0f %%", 100 * nli$agree), as.integer(nli$n_agree)))
+        findings <- c(findings,
+            if (length(nli$contradict) > 0)
+                sprintf(.("Items that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."),
+                        nli$cut, length(nli$contradict), paste(nli$contradict, collapse = ", "))
+            else sprintf(.("No item contradicts its own definition with a probability of %.2f or more."), nli$cut),
+            if (length(nli$other_first) > 0)
+                sprintf(.("Items for which NLI finds another definition more probable than their own (%d): %s."),
+                        length(nli$other_first), paste(nli$other_first, collapse = ", ")),
+            if (is.finite(nli$agree_emb))
+                sprintf(.("NLI and the embeddings choose the same closest definition for %s of the items."),
+                        sprintf("%.0f %%", 100 * nli$agree_emb)))
+    }
     if (!is.null(sfa) && !is.null(sfa$loadings) && is.finite(sfa$agree))
         findings <- c(findings, sprintf(.("A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model."),
                                         as.integer(sfa$nfactors), sprintf("%.0f %%", 100 * sfa$agree)))
@@ -162,6 +181,9 @@
             sprintf(.("The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model."),
                     psy$fit[["cfi"]], psy$fit[["rmsea"]]),
         if (isTRUE(psy$failed)) .("The residual correlations could not be computed (see their table)."),
+        if (!is.null(r$nli) && length(r$nli$overlap) > 0)
+            sprintf(.("Items with a high entailment that share several words with their hypothesis (%s): the NLI model can take shared words for implication, so read these items before trusting their judgement."),
+                    paste(r$nli$overlap, collapse = ", ")),
         if (r$n < 10) .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."),
         if (!is.null(an$checks) && any(an$checks$short | an$checks$long))
             sprintf(.("Some definitions are very short or very long (%s): their cosines with the items and with each other are distorted by the length, not only by the meaning."),
@@ -210,5 +232,8 @@
     if (!is.na(r$cutoff) && length(r$groups) > 0)
         parts <- c(parts, sprintf(.("The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items."),
                                   paste(group_text(r$groups), collapse = "; ")))
+    if (!is.null(r$nli) && length(r$nli$contradict) > 0)
+        parts <- c(parts, sprintf(.("The NLI model reads %s as contradicting their own definition. A reversed item is expected to do so; for an item that was not written reversed, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."),
+                                  paste(r$nli$contradict, collapse = ", ")))
     paste(.is_md_escape(parts), collapse = "\n\n")
 }

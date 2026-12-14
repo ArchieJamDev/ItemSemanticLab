@@ -17,6 +17,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showCoverage = TRUE,
             showDefPairs = TRUE,
             defPairCut = 0.9,
+            nli = FALSE,
+            nliModel = "mminilm12",
+            nliHypothesis = "facet",
+            nliTemplate = "",
+            nliOthers = 2,
+            nliFacets = 2,
+            nliContradiction = 0.5,
+            nliCautions = TRUE,
             showLink = TRUE,
             topN = 10,
             showSfa = FALSE,
@@ -136,6 +144,51 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.9)
+            private$..nli <- jmvcore::OptionBool$new(
+                "nli",
+                nli,
+                default=FALSE)
+            private$..nliModel <- jmvcore::OptionList$new(
+                "nliModel",
+                nliModel,
+                options=list(
+                    "mminilm12"),
+                default="mminilm12")
+            private$..nliHypothesis <- jmvcore::OptionList$new(
+                "nliHypothesis",
+                nliHypothesis,
+                options=list(
+                    "facet",
+                    "definition",
+                    "label",
+                    "template"),
+                default="facet")
+            private$..nliTemplate <- jmvcore::OptionString$new(
+                "nliTemplate",
+                nliTemplate,
+                default="")
+            private$..nliOthers <- jmvcore::OptionInteger$new(
+                "nliOthers",
+                nliOthers,
+                min=0,
+                max=50,
+                default=2)
+            private$..nliFacets <- jmvcore::OptionInteger$new(
+                "nliFacets",
+                nliFacets,
+                min=0,
+                max=20,
+                default=2)
+            private$..nliContradiction <- jmvcore::OptionNumber$new(
+                "nliContradiction",
+                nliContradiction,
+                min=0,
+                max=1,
+                default=0.5)
+            private$..nliCautions <- jmvcore::OptionBool$new(
+                "nliCautions",
+                nliCautions,
+                default=TRUE)
             private$..showLink <- jmvcore::OptionBool$new(
                 "showLink",
                 showLink,
@@ -373,7 +426,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showModelsInfo <- jmvcore::OptionBool$new(
                 "showModelsInfo",
                 showModelsInfo,
-                default=TRUE)
+                default=FALSE)
             private$..showNetwork <- jmvcore::OptionBool$new(
                 "showNetwork",
                 showNetwork,
@@ -404,6 +457,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showCoverage)
             self$.addOption(private$..showDefPairs)
             self$.addOption(private$..defPairCut)
+            self$.addOption(private$..nli)
+            self$.addOption(private$..nliModel)
+            self$.addOption(private$..nliHypothesis)
+            self$.addOption(private$..nliTemplate)
+            self$.addOption(private$..nliOthers)
+            self$.addOption(private$..nliFacets)
+            self$.addOption(private$..nliContradiction)
+            self$.addOption(private$..nliCautions)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
             self$.addOption(private$..showSfa)
@@ -464,6 +525,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showCoverage = function() private$..showCoverage$value,
         showDefPairs = function() private$..showDefPairs$value,
         defPairCut = function() private$..defPairCut$value,
+        nli = function() private$..nli$value,
+        nliModel = function() private$..nliModel$value,
+        nliHypothesis = function() private$..nliHypothesis$value,
+        nliTemplate = function() private$..nliTemplate$value,
+        nliOthers = function() private$..nliOthers$value,
+        nliFacets = function() private$..nliFacets$value,
+        nliContradiction = function() private$..nliContradiction$value,
+        nliCautions = function() private$..nliCautions$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
         showSfa = function() private$..showSfa$value,
@@ -523,6 +592,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showCoverage = NA,
         ..showDefPairs = NA,
         ..defPairCut = NA,
+        ..nli = NA,
+        ..nliModel = NA,
+        ..nliHypothesis = NA,
+        ..nliTemplate = NA,
+        ..nliOthers = NA,
+        ..nliFacets = NA,
+        ..nliContradiction = NA,
+        ..nliCautions = NA,
         ..showLink = NA,
         ..topN = NA,
         ..showSfa = NA,
@@ -591,6 +668,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         misassigned = function() private$.items[["misassigned"]],
         coverage = function() private$.items[["coverage"]],
         defPairs = function() private$.items[["defPairs"]],
+        nliProgress = function() private$.items[["nliProgress"]],
+        nliTable = function() private$.items[["nliTable"]],
         residualFit = function() private$.items[["residualFit"]],
         residualLink = function() private$.items[["residualLink"]],
         residualPairs = function() private$.items[["residualPairs"]],
@@ -1097,6 +1176,82 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="status", 
                         `title`="Status", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="nliProgress",
+                title="Membership judgement (NLI)",
+                visible=FALSE))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="nliTable",
+                title="Membership judgement (NLI)",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "bowman_2015",
+                    "williams_2018",
+                    "conneau_2018",
+                    "wang_2021",
+                    "laurer_2024",
+                    "yin_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "nli",
+                    "nliModel",
+                    "nliHypothesis",
+                    "nliTemplate",
+                    "nliOthers",
+                    "nliFacets"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="ent", 
+                        `title`="Entailment", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="neu", 
+                        `title`="Neutral", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="con", 
+                        `title`="Contradiction", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="facet", 
+                        `title`="Facet", 
+                        `type`="integer", 
+                        `superTitle`="Own definition", 
+                        `visible`="(nliHypothesis:facet)"),
+                    list(
+                        `name`="other", 
+                        `title`="Most probable other", 
+                        `type`="text"),
+                    list(
+                        `name`="otherEnt", 
+                        `title`="Entailment", 
+                        `type`="number"),
+                    list(
+                        `name`="margin", 
+                        `title`="Margin", 
+                        `type`="number"),
+                    list(
+                        `name`="flag", 
+                        `title`="Check", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -1677,6 +1832,14 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showCoverage .
 #' @param showDefPairs .
 #' @param defPairCut .
+#' @param nli .
+#' @param nliModel .
+#' @param nliHypothesis .
+#' @param nliTemplate .
+#' @param nliOthers .
+#' @param nliFacets .
+#' @param nliContradiction .
+#' @param nliCautions .
 #' @param showLink .
 #' @param topN .
 #' @param showSfa .
@@ -1741,6 +1904,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$nliProgress} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$nliTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
@@ -1782,6 +1947,14 @@ semsim <- function(
     showCoverage = TRUE,
     showDefPairs = TRUE,
     defPairCut = 0.9,
+    nli = FALSE,
+    nliModel = "mminilm12",
+    nliHypothesis = "facet",
+    nliTemplate = "",
+    nliOthers = 2,
+    nliFacets = 2,
+    nliContradiction = 0.5,
+    nliCautions = TRUE,
     showLink = TRUE,
     topN = 10,
     showSfa = FALSE,
@@ -1853,6 +2026,14 @@ semsim <- function(
         showCoverage = showCoverage,
         showDefPairs = showDefPairs,
         defPairCut = defPairCut,
+        nli = nli,
+        nliModel = nliModel,
+        nliHypothesis = nliHypothesis,
+        nliTemplate = nliTemplate,
+        nliOthers = nliOthers,
+        nliFacets = nliFacets,
+        nliContradiction = nliContradiction,
+        nliCautions = nliCautions,
         showLink = showLink,
         topN = topN,
         showSfa = showSfa,

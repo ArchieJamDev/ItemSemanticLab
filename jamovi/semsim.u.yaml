@@ -98,6 +98,46 @@ children:
         stretchFactor: 1
         events:
           creating: ./items-editor::creatingDefinitions
+  # Membership judgement by NLI (optional, off by default): it reads the items with
+  # the definitions above, so it comes right under them.
+  # ES: Juicio de pertenencia por NLI (opcional, apagado por defecto): lee los ítems
+  # con las definiciones de arriba, así que va justo debajo de ellas.
+  - type: CollapseBox
+    label: Membership Judgement (NLI)
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: nli
+          - type: ComboBox
+            name: nliModel
+            enable: (nli)
+          - type: ComboBox
+            name: nliHypothesis
+            enable: (nli)
+          - type: TextBox
+            name: nliTemplate
+            format: string
+            stretchFactor: 1
+            enable: (nli && nliHypothesis:template)
+          - type: TextBox
+            name: nliOthers
+            format: number
+            enable: (nli)
+          - type: TextBox
+            name: nliFacets
+            format: number
+            enable: (nli && nliHypothesis:facet)
+          - type: TextBox
+            name: nliContradiction
+            format: number
+            enable: (nli)
+          - type: CheckBox
+            name: nliCautions
+            enable: (nli)
   - type: CollapseBox
     label: Semantic Model
     collapsed: false

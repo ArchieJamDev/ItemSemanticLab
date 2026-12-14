@@ -76,6 +76,42 @@ detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025).
   guesses the language from common words and warns when it differs; it says
   nothing when it cannot tell.
 
+### Cautions With the Membership Judgement (NLI)
+
+- **It judges textual membership, not validity.** The model says whether the
+  text of an item implies the text of a hypothesis. That is evidence about
+  content, not a certification: whether an item measures its construct is
+  decided by people who know the construct and by how people answer.
+- **Small models confuse shared vocabulary with entailment.** An item that
+  repeats the words of its hypothesis with another meaning can still get a high
+  entailment. The table marks items with a high entailment that share several
+  words with their hypothesis.
+- **The result depends on the wording of the hypothesis.** A long, abstract or
+  badly worded definition lowers every entailment; in the test of the module
+  with the BFI-25, the sentence "This item measures {factor}." did no better
+  than chance (docs/MODEL.md). Short, concrete hypotheses work best, and a
+  result that changes with the wording of the hypothesis is not firm.
+- **The hypotheses must be in the language of the items.** The model is
+  multilingual, but it reads a premise and a hypothesis in different languages
+  less well. The module warns when it can tell that they differ.
+- **Polarity is not guaranteed.** The model detects many negations and reversed
+  items as contradictions, but not all of them.
+- **A facet is not the whole construct.** With facets, an item counts as
+  belonging when it implies one facet of the definition. That is what an item
+  usually does, but it says nothing about whether the items together cover
+  every facet: the coverage table answers that. Facets that are very general
+  ("a tendency to...") can be implied by items of other factors too.
+- **Neutral is common and not a failure.** An item is often an example of a
+  behaviour, and the model only says "entailment" when the item makes the
+  hypothesis true. Compare the probabilities between definitions rather than
+  reading them as absolute values.
+- **Review the marked items before deciding.** A mark is a reason to read the
+  item again with the definitions in view, not to move or remove it.
+
+The short notes under the table (**Cautions under the table**, on by default)
+only appear when this run gives a reason: marked items, shared words, a
+language that differs, or low entailments overall.
+
 ## Options
 
 ### Factors and Items
@@ -116,6 +152,68 @@ stop that ends a sentence and at every semicolon (`Agency: the drive to start
 toward goals; persistence when obstacles appear; ...`). Nothing else is cut, so
 you decide the facets: write them as sentences, or separate them with
 semicolons. A definition with neither is a single facet.
+### Membership Judgement (NLI)
+
+Optional and off by default; it needs construct definitions. A second model,
+included in the module and run on this computer like the first, reads each item
+as the **premise** and a sentence built from a definition as the **hypothesis**,
+and gives three probabilities that add up to 1: the item **implies** the
+hypothesis (entailment), **contradicts** it, or neither (neutral). This is
+natural language inference (NLI), the task of the SNLI, MultiNLI and XNLI
+corpora (Bowman et al., 2015; Williams et al., 2018; Conneau et al., 2018).
+Where the embeddings say how close two texts are, NLI says whether one follows
+from the other, so it can tell an item from its negation, which the embeddings
+place very close.
+
+**NLI model**: multilingual MiniLMv2 (12 layers) fine-tuned on MultiNLI and XNLI
+(Laurer et al., 2024; Wang et al., 2021), MIT licence, about 100 languages; its
+authors report an accuracy of 0.82 on English and 0.78 on Spanish XNLI. It is
+one GGUF file of 96 MB inside the module, with its layers in 8-bit precision
+(Q8_0) and its token table in 5-bit precision (Q5_0), checked against its
+SHA-256 before the first use in each session; nothing is downloaded.
+
+**Hypothesis**: what each item is read against. **Each facet of the
+definition** (default) reads every facet of the definition on its own (the same
+facets as the coverage: the sentences of the definition, or its parts separated
+by semicolons; see *Facets* above), and the facet that the item implies most
+stands for the definition. An item usually speaks of one facet, while a long
+definition that joins several ideas lowers every entailment: in the test of the
+module with the BFI-25 and definitions of four facets, the own factor came first
+for 17 of the 25 items with facets and for 9 with the whole definition
+(docs/MODEL.md). A definition of one sentence is a single facet, so it is read
+whole either way. **The whole definition** uses the definition as written.
+**"This item measures {factor}."** writes that sentence, in Spanish when the
+items are in Spanish, as in zero-shot classification (Yin et al., 2019). **Own
+template** uses your sentence, where `{factor}` is replaced by the name of the
+factor and `{definition}` by its definition: for example, `This person
+{definition}`.
+
+**Facets per definition**: with facets, each definition is judged with the
+facets closest to the item in the embeddings (2 by default; 0 judges every
+facet). Every definition gets the same number, so the own definition has no
+more chances than the others, and the number of pairs stays at most items ×
+definitions judged × facets. A contradiction with any facet judged is flagged,
+even when the item implies another facet.
+
+**Other definitions per item**: each item is judged against the definition of
+its own factor and the closest other definitions in the embeddings (2 by
+default; 0 judges every definition). With many factors this keeps the
+calculation short, since every pair goes through the model.
+
+**High contradiction from**: the probability of contradiction with the own
+definition from which an item is flagged (0.50 by default).
+
+The pairs are judged when you press **Activate calculations**, with a progress
+bar; the result is saved with the file. On a computer with four processor
+threads it takes about one second for every 13 pairs of item and facet, and
+about one second for every 5 pairs with whole definitions, which are longer:
+the 25 items of the BFI-25 with 2 facets of 3 definitions each (150 pairs) took
+about 11 seconds.
+
+**Cautions under the table**: short notes that depend on this run (marked
+items, shared words, the language of the hypotheses, low entailments); on by
+default. The fixed cautions are in *Cautions With the Membership Judgement
+(NLI)* above.
 
 ### Semantic Model
 
@@ -324,6 +422,28 @@ neuroticism and negative affectivity, or emotional exhaustion and fatigue:
 Definitions written with the same template and the same words come closer
 too. With another model, compare the pairs with each other and adjust the
 value.
+### Membership Judgement (NLI)
+
+One row per item: the probabilities of **entailment**, **neutral** and
+**contradiction** with the hypothesis of its own definition; the **most probable
+other** definition (the highest entailment among the other definitions judged)
+and its entailment; and the **margin**, own entailment minus that one. A margin
+below zero means that the model reads the item as implying another construct
+more than its own. **Check** names what to look at: a contradiction with the own
+definition (expected for a reversed item; otherwise wording that says the
+opposite of the construct, or an item in the wrong factor), another definition
+that is more probable, or words shared with the hypothesis. The key findings
+give the share of items whose most probable definition is their own and how
+often NLI and the embeddings choose the same closest definition. When the two
+readings agree, the evidence about an item is stronger; when they disagree,
+read the item.
+
+With **Each facet of the definition**, the probabilities of each definition are
+those of the facet that the item implies most, and **Facet** gives its number
+inside the own definition (the facets are numbered in the order they are
+written, as in the coverage). A contradiction is checked against every facet
+judged: **Check** then names the facet that the item contradicts, which may be
+another than the one it implies.
 
 ### Groups of Items Connected at the Cutoff
 
@@ -439,10 +559,15 @@ then the pairs across factors and the candidates for local dependence.
   substantive validities. *Journal of Applied Psychology, 76*(5), 732–740.
 - Arnulf, J. K., Larsen, K. R., Martinsen, Ø. L., & Bong, C. H. (2014).
   Predicting survey responses. *PLoS ONE, 9*(9), e106361.
+- Bowman, S. R., Angeli, G., Potts, C., & Manning, C. D. (2015). A large
+  annotated corpus for learning natural language inference. *EMNLP*, 632–642.
 - Chen, W.-H., & Thissen, D. (1997). Local dependence indexes for item pairs.
   *Journal of Educational and Behavioral Statistics, 22*(3), 265–289.
 - Clark, L. A., & Watson, D. (1995). Constructing validity. *Psychological
   Assessment, 7*(3), 309–319.
+- Conneau, A., Rinott, R., Lample, G., Williams, A., Bowman, S., Schwenk, H.,
+  & Stoyanov, V. (2018). XNLI: Evaluating cross-lingual sentence
+  representations. *EMNLP*, 2475–2485.
 - Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content
   validation guidelines. *Journal of Applied Psychology, 104*(10), 1243–1265.
 - Ethayarajh, K. (2019). How contextual are contextualized word
@@ -467,6 +592,8 @@ then the pairs across factors and the candidates for local dependence.
 - Kaufman, L., & Rousseeuw, P. J. (1990). *Finding groups in data*. Wiley.
 - Kline, R. B. (2016). *Principles and practice of structural equation
   modeling* (4th ed.). Guilford.
+- Laurer, M., van Atteveldt, W., Casas, A., & Welbers, K. (2024). Less
+  annotating, more classifying. *Political Analysis, 32*(1), 84–100.
 - Li, C.-H. (2016). Confirmatory factor analysis with ordinal data. *Behavior
   Research Methods, 48*(3), 936–949.
 - Lorenzo-Seva, U., & ten Berge, J. M. F. (2006). Tucker's congruence
@@ -484,12 +611,20 @@ then the pairs across factors and the candidates for local dependence.
   Measurement, 27*(4), 361–370.
 - Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., & Wei, F. (2024).
   Multilingual E5 text embeddings. arXiv:2402.05672.
+- Wang, W., Bao, H., Huang, S., Dong, L., & Wei, F. (2021). MiniLMv2:
+  Multi-head self-attention relation distillation for compressing pretrained
+  transformers. *Findings of ACL-IJCNLP 2021*, 2140–2151.
 - Weijters, B., & Baumgartner, H. (2012). Misresponse to reversed and negated
   items in surveys. *Journal of Marketing Research, 49*(5), 737–747.
+- Williams, A., Nangia, N., & Bowman, S. R. (2018). A broad-coverage challenge
+  corpus for sentence understanding through inference. *NAACL-HLT*, 1112–1122.
 - Wulff, D. U., & Mata, R. (2025). Semantic embeddings reveal and address
   taxonomic incommensurability in psychological measurement. *Nature Human
   Behaviour, 9*(5), 944–954.
 - Yen, W. M. (1993). Scaling performance assessments. *Journal of Educational
   Measurement, 30*(3), 187–213.
+- Yin, W., Hay, J., & Roth, D. (2019). Benchmarking zero-shot text
+  classification: Datasets, evaluation and entailment approach.
+  *EMNLP-IJCNLP*, 3914–3923.
 - Zumbo, B. D. (1999). *A handbook on the theory and methods of differential
   item functioning (DIF)*. Department of National Defense.
