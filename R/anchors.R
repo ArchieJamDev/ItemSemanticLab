@@ -1,0 +1,289 @@
+# -----------------------------------------------------------------------------
+# ItemSemanticLab
+# A jamovi module for the semantic similarity of scale items and its
+# psychometric link.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ItemSemanticLab.
+#
+# ItemSemanticLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ItemSemanticLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ItemSemanticLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Construct anchors: the definition of every factor, written apart from the items.
+# The definitions are embedded with the same model as the items, but they are never
+# items: they do not enter the matrix between items, the network, the clusters or any
+# other result of the items. They are compared with the items (item-definition
+# similarity) and drawn on the network as anchors.
+#
+# ES: Anclas de constructo: la definición de cada factor, escrita aparte de los ítems.
+# Las definiciones se incrustan con el mismo modelo que los ítems, pero nunca son
+# ítems: no entran en la matriz entre ítems, la red, los grupos ni ningún otro
+# resultado de los ítems. Se comparan con los ítems (similitud ítem-definición) y se
+# dibujan en la red como anclas.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# .is_link_definitions()
+#
+# Input: x - the text of the definitions editor; factors - the names of the factor
+#   boxes, in order.
+# Output: list(defs, problems). `defs` has one row per definition that was linked
+#   (factor, text, how = "name" or "position"), in the order of the boxes; the
+#   factors without a definition are not in it. `problems` is a list (unknown,
+#   repeated, extra, empty) that is empty when every line found its factor.
+#
+# Rules, the same as for the items: a line "factor name: definition" whose name is
+# the name of a factor box (spaces allowed, case ignored) is linked by name; a line
+# without a name is linked by position, the n-th such line to the n-th factor that
+# has no definition yet. Nothing is guessed: names that are not factors, factors
+# with two definitions, lines left over and names with no text are reported.
+#
+# ES: Las mismas reglas que para los ítems: una línea «nombre del factor:
+# definición» cuyo nombre es el de una caja de factor (se aceptan espacios, sin
+# distinguir mayúsculas) se vincula por nombre; una línea sin nombre se vincula por
+# posición, la n-ésima al n-ésimo factor que aún no tiene definición. No se adivina
+# nada: se informan nombres que no son factores, factores con dos definiciones,
+# líneas que sobran y nombres sin texto.
+# -----------------------------------------------------------------------------
+.is_link_definitions <- function(x, factors) {
+    factors <- unique(as.character(factors[nzchar(trimws(factors))]))
+    empty <- data.frame(factor = character(), text = character(), how = character(),
+                        stringsAsFactors = FALSE)
+    lines <- .is_lines(x)
+    if (length(lines) == 0 || length(factors) == 0)
+        return(list(defs = empty, problems = list()))
+
+    matched <- rep(NA_character_, length(lines))
+    body <- lines
+    blank <- character()
+    longest_first <- factors[order(nchar(factors), decreasing = TRUE)]
+    for (i in seq_along(lines)) {
+        low <- tolower(lines[i])
+        for (f in longest_first) {
+            if (startsWith(low, tolower(f))) {
+                rest <- substring(lines[i], nchar(f) + 1)
+                k <- .is_sep_length(rest)
+                if (k > 0) {
+                    matched[i] <- f
+                    body[i] <- substring(rest, k + 1)
+                    break
+                }
+                if (grepl("^[[:space:]]*[:.;)-]?[[:space:]]*$", rest))
+                    blank <- c(blank, f)
+            }
+        }
+    }
+
+    problems <- list()
+    other <- which(is.na(matched))
+    # A short label before a colon (at most five words) is taken as a name that is not
+    # a factor; a longer one is part of the definition.
+    # ES: Una etiqueta corta antes de dos puntos (cinco palabras como máximo) se toma
+    # como un nombre que no es un factor; una más larga es parte de la definición.
+    head <- sub("^([^:]{1,60}):[[:space:]]*\\S.*$", "\\1", lines[other])
+    looks_named <- head != lines[other] & lengths(strsplit(trimws(head), "[[:space:]]+")) <= 5
+    looks_named <- looks_named & !trimws(lines[other]) %in% blank
+    if (any(looks_named))
+        problems$unknown <- unique(trimws(head[looks_named]))
+    is_blank <- trimws(sub("[:.;)-]?[[:space:]]*$", "", lines[other])) %in% blank
+    if (any(is_blank))
+        problems$empty <- unique(trimws(sub("[:.;)-]?[[:space:]]*$", "", lines[other][is_blank])))
+    named_ok <- matched[!is.na(matched)]
+    if (anyDuplicated(named_ok) > 0)
+        problems$repeated <- unique(named_ok[duplicated(named_ok)])
+
+    positional <- other[!looks_named & !is_blank]
+    free <- factors[!factors %in% named_ok]
+    if (length(positional) > length(free))
+        problems$extra <- length(positional) - length(free)
+
+    if (length(problems) > 0)
+        return(list(defs = empty, problems = problems))
+
+    text <- rep(NA_character_, length(factors)); how <- rep(NA_character_, length(factors))
+    for (i in which(!is.na(matched))) {
+        k <- match(matched[i], factors)
+        text[k] <- body[i]; how[k] <- "name"
+    }
+    k_free <- match(free, factors)[seq_along(positional)]
+    text[k_free] <- lines[positional]; how[k_free] <- "position"
+    keep <- !is.na(text) & nzchar(trimws(text))
+    list(defs = data.frame(factor = factors[keep], text = text[keep], how = how[keep],
+                           stringsAsFactors = FALSE),
+         problems = list())
+}
+
+# The translated message that describes the problems of .is_link_definitions().
+# ES: El mensaje traducido que describe los problemas de .is_link_definitions().
+.is_definitions_message <- function(problems, .) {
+    msg <- character()
+    if (!is.null(problems$unknown))
+        msg <- c(msg, sprintf(.("These names in the definitions are not the names of the factors: %s. Write each definition as \"factor name: definition\", with the name of its factor box."),
+                              paste(problems$unknown, collapse = ", ")))
+    if (!is.null(problems$empty))
+        msg <- c(msg, sprintf(.("These factors have a name in the definitions but no text: %s."),
+                              paste(problems$empty, collapse = ", ")))
+    if (!is.null(problems$repeated))
+        msg <- c(msg, sprintf(.("These factors have more than one definition: %s."),
+                              paste(problems$repeated, collapse = ", ")))
+    if (!is.null(problems$extra))
+        msg <- c(msg, sprintf(.("There are %d definitions without a name and no factor left for them."),
+                              problems$extra))
+    paste(msg, collapse = " ")
+}
+
+# -----------------------------------------------------------------------------
+# .is_guess_lang()
+#
+# A rough guess of the language of some texts from their most common short words
+# (articles, prepositions, pronouns), for the check that the definitions are in the
+# language of the items. It needs no package and no connection. It returns NA when
+# the texts are too short or no language stands out, so that it never warns without
+# evidence.
+#
+# ES: Una estimación aproximada del idioma de unos textos a partir de sus palabras
+# cortas más comunes (artículos, preposiciones, pronombres), para comprobar que las
+# definiciones están en el idioma de los ítems. No necesita paquetes ni conexión.
+# Devuelve NA si los textos son demasiado cortos o ningún idioma destaca, para no
+# avisar nunca sin evidencia.
+# -----------------------------------------------------------------------------
+.is_lang_words <- list(
+    en = c("the", "and", "of", "to", "a", "in", "is", "i", "my", "it", "that", "for", "with", "on", "as", "are", "be", "or", "by", "an", "am", "me", "not", "this", "when", "feel", "can", "think", "their", "person", "ability", "ways", "goals", "many", "get", "out"),
+    es = c("el", "la", "de", "que", "y", "en", "los", "las", "un", "una", "por", "con", "para", "se", "me", "mi", "es", "lo", "del", "al", "no", "como", "su", "sus", "yo", "siento", "muy", "m\u00e1s", "cuando", "puedo", "tengo", "soy", "estoy", "muchas", "formas", "persona", "capacidad", "metas", "pensar"),
+    pt = c("o", "a", "de", "que", "e", "em", "os", "as", "um", "uma", "por", "com", "para", "se", "me", "meu", "minha", "do", "da", "dos", "das", "no", "na", "eu", "sinto", "n\u00e3o"),
+    de = c("der", "die", "das", "und", "ich", "zu", "in", "den", "mit", "nicht", "ist", "ein", "eine", "es", "sich", "auf", "f\u00fcr", "von", "mich", "mir", "mein", "meine", "wenn", "bin", "dem", "des"),
+    fr = c("le", "la", "les", "de", "des", "et", "je", "un", "une", "du", "en", "est", "que", "pour", "pas", "dans", "me", "ma", "mon", "au", "avec", "sur", "qui", "se", "suis", "ne"),
+    it = c("il", "la", "di", "che", "e", "un", "una", "per", "con", "non", "sono", "mi", "lo", "gli", "le", "del", "della", "nel", "nella", "io", "si", "ho", "al", "mio", "mia", "come")
+)
+
+.is_guess_lang <- function(texts) {
+    words <- tolower(unlist(strsplit(enc2utf8(paste(texts, collapse = " ")), "[^\\p{L}]+", perl = TRUE)))
+    words <- words[nzchar(words)]
+    if (length(words) < 8)
+        return(NA_character_)
+    # A word shared by several languages counts less (1 / number of languages), so the
+    # words that only one language uses decide.
+    # ES: Una palabra compartida por varios idiomas cuenta menos (1 / número de idiomas),
+    # así deciden las palabras que solo usa un idioma.
+    shared <- table(unlist(.is_lang_words))
+    score <- vapply(.is_lang_words, function(sw) {
+        hit <- words[words %in% sw]
+        sum(1 / as.numeric(shared[hit])) / length(words)
+    }, numeric(1))
+    best <- sort(score, decreasing = TRUE)
+    # Enough common words of the best language, and clearly more than of the second one.
+    # ES: Suficientes palabras comunes del mejor idioma, y claramente más que del segundo.
+    if (best[1] < 0.06 || best[1] < 1.4 * best[2])
+        return(NA_character_)
+    names(best)[1]
+}
+
+# -----------------------------------------------------------------------------
+# .is_anchor_fit()
+#
+# Input: D - item-by-definition cosine matrix (rows the items, columns the
+#   definitions); factor - the factor of every item (NA when it has none);
+#   defs - the factors whose definitions are the columns of D, in that order.
+# Output: list(table, confusion, candidates, agree):
+#   table      one row per item: own (cosine with the definition of its factor, NA
+#              when its factor has no definition), closest other definition and its
+#              cosine, margin (own minus closest other) and `nearest` (the definition
+#              with the largest cosine).
+#   confusion  counts of the items of each factor (rows) by nearest definition
+#              (columns), for the items whose factor has a definition.
+#   candidates the rows of `table` whose margin is below zero: items closer to the
+#              definition of another factor than to the one of their own.
+#   agree      the share of items whose nearest definition is their own.
+#
+# ES: Salida: una fila por ítem con su coseno con la definición de su factor, la
+# definición ajena más cercana y su coseno, el margen (propia menos ajena más
+# cercana) y la definición más cercana; la matriz de confusión semántica (factor
+# asignado por definición más cercana); los candidatos a mala asignación (margen
+# negativo: más cerca de otra definición que de la propia); y la proporción de
+# ítems cuya definición más cercana es la propia.
+# -----------------------------------------------------------------------------
+.is_anchor_fit <- function(D, factor, defs) {
+    n <- nrow(D); k <- ncol(D)
+    own <- rep(NA_real_, n); other <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
+    nearest <- defs[max.col(D, ties.method = "first")]
+    for (i in seq_len(n)) {
+        j <- match(factor[i], defs)
+        if (!is.na(j))
+            own[i] <- D[i, j]
+        rest <- if (is.na(j)) seq_len(k) else setdiff(seq_len(k), j)
+        if (length(rest) > 0) {
+            b <- rest[which.max(D[i, rest])]
+            other[i] <- defs[b]; other_sim[i] <- D[i, b]
+        }
+    }
+    table <- data.frame(own = own, other = other, other_sim = other_sim,
+                        margin = own - other_sim, nearest = nearest,
+                        stringsAsFactors = FALSE)
+    has <- !is.na(own)
+    confusion <- if (k >= 2 && any(has))
+        table(factor(factor[has], levels = defs), factor(nearest[has], levels = defs))
+    candidates <- which(has & !is.na(table$margin) & table$margin < 0)
+    candidates <- candidates[order(table$margin[candidates])]
+    list(table = table, confusion = confusion, candidates = candidates,
+         agree = if (k >= 2 && any(has)) mean(nearest[has] == factor[has]) else NA_real_)
+}
+
+# -----------------------------------------------------------------------------
+# .is_anchor_positions()
+#
+# Where the anchors go on the network: each definition is placed at the mean position
+# of the three items closest to it in meaning (whatever their factor), so the
+# anchor shows where the definition lands among the items. The layout of the items
+# is not changed by the anchors.
+#
+# ES: Dónde van las anclas en la red: cada definición se coloca en la posición media
+# de los tres ítems más cercanos a ella en significado (de cualquier factor), así el
+# ancla muestra dónde cae la definición entre los ítems. Las anclas no cambian la
+# disposición de los ítems.
+# -----------------------------------------------------------------------------
+.is_anchor_positions <- function(nodes, D, defs, top = 3) {
+    if (is.null(D) || length(defs) == 0 || nrow(D) != nrow(nodes))
+        return(NULL)
+    xy <- t(vapply(seq_along(defs), function(j) {
+        near <- order(D[, j], decreasing = TRUE)[seq_len(min(top, nrow(D)))]
+        c(mean(nodes$x[near]), mean(nodes$y[near]))
+    }, numeric(2)))
+    data.frame(factor = defs, x = xy[, 1], y = xy[, 2], stringsAsFactors = FALSE)
+}
+
+# The names of the factor boxes that hold items, in order and once each: the factors that
+# a definition can be linked to.
+# ES: Los nombres de las cajas de factores que tienen ítems, en orden y una vez cada uno:
+# los factores a los que se puede vincular una definición.
+.is_factor_labels <- function(factors) {
+    out <- character()
+    for (f in factors) {
+        vars <- as.character(f$vars)
+        lab <- trimws(as.character(f$label))
+        if (length(lab) == 1 && nzchar(lab) && length(vars[nzchar(vars)]) > 0)
+            out <- c(out, lab)
+    }
+    unique(out)
+}
+
+# The translated name of a language code of .is_guess_lang().
+# ES: El nombre traducido de un código de idioma de .is_guess_lang().
+.is_lang_name <- function(code, .) {
+    switch(code,
+           en = .("English"), es = .("Spanish"), pt = .("Portuguese"),
+           de = .("German"), fr = .("French"), it = .("Italian"), code)
+}
