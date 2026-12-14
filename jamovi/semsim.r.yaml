@@ -281,6 +281,9 @@ items:
         - name: text
           title: Definition
           type: text
+        - name: check
+          title: Check
+          type: text
 
     - name: defSim
       title: Similarity of each item with the definitions
@@ -377,6 +380,90 @@ items:
           type: number
         - name: text
           title: Text
+          type: text
+
+    # Coverage of the definitions: every facet of a definition (its sentences, or the
+    # parts separated by semicolons) with the closest item of its factor and the
+    # closest item of the other factors (R/anchors.R, .is_coverage()).
+    # ES: Cobertura de las definiciones: cada faceta de una definición (sus oraciones, o
+    # las partes separadas por punto y coma) con el ítem más cercano de su factor y el
+    # ítem más cercano de los demás factores.
+    - name: coverage
+      title: Coverage of the definitions
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - clark_1995
+        - colquitt_2019
+      clearWith:
+        - model
+        - prefix
+        - customFile
+        - factors
+        - itemsText
+        - definitionsText
+      columns:
+        - name: factor
+          title: Factor
+          type: text
+          combineBelow: true
+        - name: facet
+          title: Facet
+          type: text
+        - name: ownItem
+          title: Closest item
+          type: text
+          superTitle: Own factor
+        - name: ownSim
+          title: Cosine
+          type: number
+          superTitle: Own factor
+        - name: otherItem
+          title: Closest item
+          type: text
+          superTitle: Other factors
+        - name: otherSim
+          title: Cosine
+          type: number
+          superTitle: Other factors
+        - name: margin
+          title: Margin
+          type: number
+        - name: status
+          title: Status
+          type: text
+
+    # Discrimination between the definitions: the cosine of every pair of definitions,
+    # marked when it reaches the cut of "very close" (R/anchors.R, .is_def_pairs()).
+    # ES: Discriminación entre las definiciones: el coseno de cada par de definiciones,
+    # marcado cuando alcanza el corte de «muy cercanas».
+    - name: defPairs
+      title: Discrimination between the definitions
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - colquitt_2019
+      clearWith:
+        - model
+        - prefix
+        - customFile
+        - factors
+        - definitionsText
+        - defPairCut
+      columns:
+        - name: a
+          title: Definition
+          type: text
+        - name: b
+          title: Definition
+          type: text
+        - name: cosine
+          title: Cosine
+          type: number
+        - name: status
+          title: Status
           type: text
 
     - name: modelCompare

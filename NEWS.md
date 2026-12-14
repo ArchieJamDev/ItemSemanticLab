@@ -1,3 +1,34 @@
+# ItemSemanticLab (development version; proposed as 1.2.0)
+
+## Coverage, discrimination and checks of the construct definitions
+
+* **Coverage of the definitions** (new table, Report content, on by default): each definition
+  is cut into facets at the full stops that end a sentence and at the semicolons; nothing else
+  is cut, so the user decides the facets. For each facet: the closest item of its own factor,
+  the closest item of the other factors, their cosines and the margin. A facet is marked *No
+  close item of its factor* when the margin is below zero, the same rule as the candidates for
+  misassignment, seen from the definition. The items of the other factors are the reference
+  because a fixed cosine cannot say "close" for every model. Needs items in two or more factors.
+* **Discrimination between the definitions** (new table, on by default): the cosine of every
+  pair of definitions, closest first; a pair at or above **Very close from cosine** (0.90 by
+  default) is marked *Very close*. The default was calibrated with multilingual-e5-small:
+  definitions of constructs known to overlap scored 0.89 to 0.92, distinct ones 0.81 to 0.89.
+* **Checks of each definition** (new *Check* column and notes of the table of definitions):
+  very short (under 8 words), very long (over 80 words), very unequal lengths (the longest
+  three or more times the shortest) and the language of each definition when it differs from
+  the one of the items. They depend on the texts, so they are always shown.
+* **Key findings** list the facets without a close item and the very close pairs; the
+  **points of uncertainty** repeat the checks of length and language that apply.
+* **Help panel:** new *Cautions With the Construct Definitions* (semantic closeness does not
+  replace expert judgment or response evidence; very short or very long definitions distort
+  the comparison; the definitions must be in the language of the items), the facets, and the
+  two new tables. Their fixed reading notes follow *Reading notes under the tables* (off by
+  default).
+* The **reproducibility code** adds the facets, the coverage and the cosines between the
+  definitions with the pairs above the cut.
+* The facets are embedded with the items and the definitions in the same call; an analysis
+  without definitions keeps the same results and the same cache as before.
+
 # ItemSemanticLab 1.1.0 (released 2026-12-14, DOI 10.5281/zenodo.25187489)
 
 ## Construct anchors and item-definition similarity

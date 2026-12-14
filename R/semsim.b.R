@@ -180,7 +180,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             private$.prepareSim(labels)
             defs <- .is_link_definitions(self$options$definitionsText, .is_factor_labels(self$options$factors))$defs
-            private$.prepareAnchors(defs, labels, factor, .)
+            private$.prepareAnchors(defs, labels, factor, ., texts = items$text)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -232,23 +232,43 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Las anclas de constructo: las tablas solo se muestran si hay definiciones; sus
         # filas (ítems, factores) y las columnas de las definiciones salen de las opciones,
         # así que se disponen antes del botón.
-        .prepareAnchors = function(defs, labels, factor, .) {
+        .prepareAnchors = function(defs, labels, factor, ., texts = NULL) {
             k <- nrow(defs)
             o <- self$options
+            n_factors <- length(unique(stats::na.omit(factor)))
             self$results$anchors$setVisible(k > 0)
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
             self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
             self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
+            self$results$coverage$setVisible(k > 0 && n_factors >= 2 && isTRUE(o$showCoverage))
+            self$results$defPairs$setVisible(k >= 2 && isTRUE(o$showDefPairs))
             if (k == 0)
                 return(invisible(NULL))
+            checks <- .is_def_checks(defs, if (!is.null(texts)) .is_guess_lang(texts) else NA_character_)
             at <- self$results$anchors
             at$deleteRows()
             for (j in seq_len(k))
                 at$addRow(rowKey = j, values = list(
                     factor = defs$factor[j], items = sum(factor == defs$factor[j], na.rm = TRUE),
-                    words = length(strsplit(trimws(defs$text[j]), "[[:space:]]+")[[1]]),
+                    words = checks$words[j],
                     how = if (identical(defs$how[j], "name")) .("By name") else .("By position"),
-                    text = defs$text[j]))
+                    text = defs$text[j], check = .is_def_check_text(checks[j, ], .)))
+            # The facets of the definitions (coverage) and the pairs of definitions
+            # (discrimination) also come from the options.
+            # ES: Las facetas de las definiciones (cobertura) y los pares de definiciones
+            # (discriminación) también salen de las opciones.
+            facets <- .is_definition_facets(defs)
+            cv <- self$results$coverage
+            cv$deleteRows()
+            for (r in seq_len(nrow(facets)))
+                cv$addRow(rowKey = r, values = list(factor = facets$factor[r], facet = facets$text[r]))
+            if (k >= 2) {
+                dp <- self$results$defPairs
+                dp$deleteRows()
+                pairs <- utils::combn(k, 2)
+                for (r in seq_len(ncol(pairs)))
+                    dp$addRow(rowKey = r, values = list(a = defs$factor[pairs[1, r]], b = defs$factor[pairs[2, r]]))
+            }
             ds <- self$results$defSim
             have <- vapply(ds$columns, function(col) col$name, character(1))
             for (j in seq_len(k)) {
@@ -329,10 +349,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # for misassignment. Returns the result of .is_anchor_fit() for the interpretation.
         # ES: La similitud ítem-definición, la matriz de confusión semántica y los
         # candidatos a mala asignación.
-        .fillAnchors = function(D, defs, labels, factor, texts, .) {
+        .fillAnchors = function(D, defs, labels, factor, texts, ., Fc = NULL, DD = NULL) {
             k <- nrow(defs)
-            private$.prepareAnchors(defs, labels, factor, .)
+            private$.prepareAnchors(defs, labels, factor, ., texts = texts)
             fit <- .is_anchor_fit(D, factor, defs$factor)
+            fit$checks <- .is_def_checks(defs, .is_guess_lang(texts))
+            private$.noteDefChecks(fit$checks, .)
+            fit$coverage <- if (!is.null(Fc)) private$.fillCoverage(Fc, defs, labels, factor, .)
+            fit$pairs <- if (!is.null(DD) && k >= 2) private$.fillDefPairs(DD, defs, .)
             tb <- fit$table
             ds <- self$results$defSim
             for (i in seq_along(labels)) {
@@ -369,6 +393,83 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (length(fit$candidates) == 0)
                 mt$setNote("none", .("No item is closer to the definition of another factor than to the definition of its own."), init = FALSE)
             fit
+        },
+
+        # Notes under the definitions table on the length and the language of each
+        # definition (they depend on the texts, so they are always shown).
+        # ES: Notas bajo la tabla de definiciones sobre la longitud y el idioma de cada
+        # definición (dependen de los textos, así que se muestran siempre).
+        .noteDefChecks = function(checks, .) {
+            at <- self$results$anchors
+            if (any(checks$short))
+                at$setNote("short", sprintf(.("Very short definitions (fewer than %d words): %s. A label is not a definition: short texts look alike to the model, so their cosines with the items and with each other are inflated. Write what the construct is and what it includes."),
+                                            .is_def_short, paste(checks$factor[checks$short], collapse = ", ")), init = FALSE)
+            if (any(checks$long))
+                at$setNote("long", sprintf(.("Very long definitions (more than %d words): %s. The embedding of a long text averages many ideas, so every item seems somewhat close to it. Keep the facets that define the construct."),
+                                           .is_def_long, paste(checks$factor[checks$long], collapse = ", ")), init = FALSE)
+            if (isTRUE(attr(checks, "unequal")))
+                at$setNote("unequal", sprintf(.("The longest definition has %d words and the shortest %d: texts of very different length are not compared on equal terms, so write the definitions with a similar length."),
+                                              max(checks$words), min(checks$words)), init = FALSE)
+            if (any(!is.na(checks$lang)))
+                at$setNote("lang", sprintf(.("These definitions seem to be written in another language than the items: %s."),
+                                           paste(sprintf("%s (%s)", checks$factor[!is.na(checks$lang)],
+                                                         vapply(checks$lang[!is.na(checks$lang)], .is_lang_name, "", .)),
+                                                 collapse = ", ")), init = FALSE)
+            invisible(NULL)
+        },
+
+        # Coverage: every facet of each definition with its closest item of the own factor
+        # and of the other factors (R/anchors.R, .is_coverage()). It needs items of two or
+        # more factors, since the items of the other factors are the reference.
+        # ES: Cobertura: cada faceta de cada definición con su ítem más cercano del propio
+        # factor y de los demás factores. Necesita ítems de dos o más factores, porque los
+        # ítems de los demás factores son la referencia.
+        .fillCoverage = function(Fc, defs, labels, factor, .) {
+            if (length(unique(stats::na.omit(factor))) < 2)
+                return(NULL)
+            facets <- .is_definition_facets(defs)
+            cov <- .is_coverage(Fc, facets, factor, labels)
+            cv <- self$results$coverage
+            for (r in seq_len(nrow(cov)))
+                cv$setRow(rowKey = r, values = list(
+                    ownItem = if (is.na(cov$own_item[r])) "" else cov$own_item[r], ownSim = cov$own_sim[r],
+                    otherItem = if (is.na(cov$other_item[r])) "" else cov$other_item[r], otherSim = cov$other_sim[r],
+                    margin = cov$margin[r],
+                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor") else ""))
+            n_unc <- sum(cov$uncovered, na.rm = TRUE)
+            cv$setNote("total", if (n_unc > 0)
+                sprintf(.("%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation."),
+                        as.integer(n_unc), nrow(cov))
+                else .("Every facet has an item of its factor closer to it than any item of the other factors."), init = FALSE)
+            single <- setdiff(defs$factor, facets$factor[facets$facet > 1])
+            if (length(single) > 0)
+                cv$setNote("single", sprintf(.("These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons."),
+                                             paste(single, collapse = ", ")), init = FALSE)
+            private$.readNote(cv, "how", .("Facets: the sentences of each definition, or its parts separated by semicolons. Margin: the cosine with the closest item of the factor minus the cosine with the closest item of the other factors; below zero, no item of the factor speaks of the facet more than the rest of the scale does."), init = FALSE)
+            cov
+        },
+
+        # Discrimination: the cosine of every pair of definitions, marked when it reaches
+        # the cut (R/anchors.R, .is_def_pairs()), the closest pairs first.
+        # ES: Discriminación: el coseno de cada par de definiciones, marcado cuando alcanza
+        # el corte, los pares más cercanos primero.
+        .fillDefPairs = function(DD, defs, .) {
+            cut <- self$options$defPairCut
+            pairs <- .is_def_pairs(DD, defs$factor, cut)
+            dp <- self$results$defPairs
+            dp$deleteRows()
+            for (r in seq_len(nrow(pairs)))
+                dp$addRow(rowKey = r, values = list(
+                    a = pairs$a[r], b = pairs$b[r], cosine = pairs$cosine[r],
+                    status = if (isTRUE(pairs$close[r])) .("Very close") else ""))
+            close <- pairs[pairs$close, , drop = FALSE]
+            if (isTRUE(cut > 0))
+                dp$setNote("total", if (nrow(close) > 0)
+                    sprintf(.("Pairs of definitions with a cosine of %.2f or more: %s. These factors already overlap in their definitions, before any data: make explicit what sets each one apart, or consider whether they are one construct."),
+                            cut, paste(sprintf("%s - %s", close$a, close$b), collapse = "; "))
+                    else sprintf(.("No pair of definitions reaches a cosine of %.2f."), cut), init = FALSE)
+            private$.readNote(dp, "how", .("The cut is a cosine of the model: the default (0.90) was chosen with multilingual-e5-small, between definitions of constructs that overlap and of constructs that do not; with another model, compare the pairs with each other and adjust it."), init = FALSE)
+            pairs
         },
 
         .run = function() {
@@ -446,15 +547,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             #     llamada al modelo, pero se mantienen aparte: S es la matriz de los ítems
             #     solamente, y D los cosenos de los ítems con las definiciones.
             defs <- private$.definitions(texts, .)
-            all_texts <- c(texts, defs$text)
+            # The facets of the definitions (coverage) are embedded too, after them; a
+            # definition that is a single facet is not embedded twice.
+            # ES: Las facetas de las definiciones (cobertura) también se incrustan, después
+            # de ellas; una definición que es una sola faceta no se incrusta dos veces.
+            facets <- .is_definition_facets(defs)
+            extra <- setdiff(unique(facets$text), defs$text)
+            all_texts <- c(texts, defs$text, extra)
             n_items <- length(texts)
             only_items <- seq_len(n_items)
             only_defs <- n_items + seq_len(nrow(defs))
+            only_facets <- n_items + match(facets$text, c(defs$text, extra))
 
             # 4. Embeddings (kept in memory per texts, model and prefix).
             S_all <- private$.similarity(model, ensured$path, all_texts, prefix, .)
             S <- S_all[only_items, only_items, drop = FALSE]
             D <- if (nrow(defs) > 0) S_all[only_items, only_defs, drop = FALSE]
+            DD <- if (nrow(defs) > 0) S_all[only_defs, only_defs, drop = FALSE]
+            Fc <- if (nrow(facets) > 0) S_all[only_facets, only_items, drop = FALSE]
 
             # 4b. Optional second model: the same texts, compared with the first.
             # ES: Segundo modelo opcional: los mismos textos, comparados con el primero.
@@ -484,7 +594,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillGroups(S, labels, cutoff, .)
             sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, .)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
-            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, .)
+            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
@@ -771,7 +881,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       anchors = if (!is.null(anchors)) list(
                           agree = anchors$agree,
                           candidates = vapply(anchors$candidates, function(i)
-                              sprintf("%s (%s)", labels[i], anchors$table$other[i]), character(1))))
+                              sprintf("%s (%s)", labels[i], anchors$table$other[i]), character(1)),
+                          coverage = anchors$coverage, pairs = anchors$pairs,
+                          cut = self$options$defPairCut, checks = anchors$checks))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))

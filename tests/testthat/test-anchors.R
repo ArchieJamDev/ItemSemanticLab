@@ -168,3 +168,108 @@ test_that("the reproducibility code repeats the comparison with the definitions"
     expect_false(any(grepl("definitions", ItemSemanticLab:::.is_repro_code(
         c("x", "y"), c("one", "two"), c("A", "B"), list(list(path = "m.gguf", prefix = "")), NA_real_, 1L, list()))))
 })
+
+# -----------------------------------------------------------------------------
+# Coverage, discrimination and checks of the definitions (phases 3 and 4).
+# ES: Cobertura, discriminación y comprobaciones de las definiciones (fases 3 y 4).
+# -----------------------------------------------------------------------------
+
+test_that("a definition is cut into facets at sentences and semicolons, and nowhere else", {
+    split <- ItemSemanticLab:::.is_split_definition
+    expect_equal(split("The drive to start. It includes energy, will and effort; persistence; and focus."),
+                 c("The drive to start", "It includes energy, will and effort", "persistence", "focus"))
+    # Abbreviations followed by lower case and commas are not cut.
+    # ES: No se corta en abreviaturas seguidas de minúscula ni en comas.
+    expect_equal(split("Capacidad de planear, p. ej. fijar metas y seguirlas"),
+                 "Capacidad de planear, p. ej. fijar metas y seguirlas")
+    expect_equal(split("Optimismo. ¿Qué espera? Y lo bueno"), c("Optimismo", "¿Qué espera?", "lo bueno"))
+    expect_length(split(""), 0)
+    f <- ItemSemanticLab:::.is_definition_facets(data.frame(factor = c("A", "B"), text = c("one; two", "three")))
+    expect_equal(f$factor, c("A", "A", "B")); expect_equal(f$facet, c(1L, 2L, 1L))
+})
+
+test_that("a facet is uncovered when no item of its factor is closer than an item of another factor", {
+    facets <- data.frame(factor = c("A", "A", "B"), facet = c(1L, 2L, 1L), text = c("a1", "a2", "b1"))
+    Fc <- rbind(c(0.9, 0.8, 0.7, 0.6),   # covered by x1
+                c(0.7, 0.6, 0.8, 0.5),   # closer to y1, of B
+                c(0.5, 0.5, 0.6, 0.9))   # covered by y2
+    cv <- ItemSemanticLab:::.is_coverage(Fc, facets, c("A", "A", "B", "B"), c("x1", "x2", "y1", "y2"))
+    expect_equal(cv$own_item, c("x1", "x1", "y2"))
+    expect_equal(cv$other_item, c("y1", "y1", "x1"))
+    expect_equal(cv$margin, c(0.2, -0.1, 0.4))
+    expect_equal(cv$uncovered, c(FALSE, TRUE, FALSE))
+    # With a single factor there is no reference.
+    # ES: Con un solo factor no hay referencia.
+    one <- ItemSemanticLab:::.is_coverage(Fc[1:2, ], facets[1:2, ], c("A", "A", NA, NA), c("x1", "x2", "y1", "y2"))
+    expect_true(all(is.na(one$uncovered)))
+})
+
+test_that("pairs of definitions are listed closest first and marked from the cut", {
+    DD <- matrix(c(1, 0.92, 0.85, 0.92, 1, 0.88, 0.85, 0.88, 1), 3)
+    p <- ItemSemanticLab:::.is_def_pairs(DD, c("A", "B", "C"), 0.9)
+    expect_equal(paste(p$a, p$b), c("A B", "B C", "A C"))
+    expect_equal(p$close, c(TRUE, FALSE, FALSE))
+    expect_false(any(ItemSemanticLab:::.is_def_pairs(DD, c("A", "B", "C"), 0)$close))
+    expect_equal(nrow(ItemSemanticLab:::.is_def_pairs(matrix(1), "A")), 0)
+})
+
+test_that("the checks mark short, long, unequal and foreign definitions", {
+    long <- paste(rep("word", 90), collapse = " ")
+    es <- "La capacidad de la persona para encontrar muchas formas de alcanzar sus metas y de salir de un problema."
+    en <- "The capacity of a person to find many ways to reach the goals and to get out of a problem with energy."
+    ch <- ItemSemanticLab:::.is_def_checks(data.frame(factor = c("A", "B", "C", "D"), text = c("Hope.", long, es, en)), "en")
+    expect_equal(ch$short, c(TRUE, FALSE, FALSE, FALSE))
+    expect_equal(ch$long, c(FALSE, TRUE, FALSE, FALSE))
+    expect_equal(ch$lang, c(NA, NA, "es", NA))
+    expect_true(attr(ch, "unequal"))
+    tr <- function(x) x
+    expect_equal(ItemSemanticLab:::.is_def_check_text(ch[1, ], tr), "Very short")
+    expect_equal(ItemSemanticLab:::.is_def_check_text(ch[3, ], tr), "In Spanish?")
+    expect_equal(ItemSemanticLab:::.is_def_check_text(ch[4, ], tr), "")
+    # Without the language of the items no language is marked.
+    # ES: Sin el idioma de los ítems no se marca ningún idioma.
+    expect_true(all(is.na(ItemSemanticLab:::.is_def_checks(data.frame(factor = "C", text = es))$lang)))
+    expect_equal(ItemSemanticLab:::.is_shorten("short"), "short")
+    expect_equal(ItemSemanticLab:::.is_shorten("one two three four five six", 12), "one two…")
+})
+
+test_that("coverage and discrimination tables are filled, and the facets stay out of the items", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
+    defs <- "Agency: energy to pursue goals; meeting the goals that one sets.\nPathways: thinking of ways around a problem."
+    res <- ItemSemanticLab:::semsim(data = hope_data, factors = hope, itemsText = hope_items,
+                                    definitionsText = defs, model = "e5small", run = TRUE,
+                                    defPairCut = 0.01, showKeySummary = TRUE)
+    expect_equal(nrow(as.data.frame(res$sim)), 4)
+    cv <- as.data.frame(res$coverage)
+    expect_true(res$coverage$visible)
+    expect_equal(cv$facet, c("energy to pursue goals", "meeting the goals that one sets",
+                             "thinking of ways around a problem"))
+    expect_equal(cv$margin, cv$ownSim - cv$otherSim)
+    expect_true(all(cv$ownItem %in% c("a1", "a2", "p1", "p2")))
+    dp <- as.data.frame(res$defPairs)
+    expect_equal(nrow(dp), 1)
+    expect_equal(dp$status == "Very close" & !is.na(dp$status), dp$cosine >= 0.01)
+    expect_match(res$keySummary$content, "facet of the definitions|Facets of the definitions without")
+    expect_match(res$keySummary$content, "very short or very long (Pathways, 6)", fixed = TRUE)
+    an <- as.data.frame(res$anchors)
+    expect_true("check" %in% names(an))
+    # Coverage hidden by its option.
+    # ES: Cobertura oculta por su opción.
+    res2 <- ItemSemanticLab:::semsim(data = hope_data, factors = hope, itemsText = hope_items,
+                                     definitionsText = defs, model = "e5small", run = FALSE,
+                                     showCoverage = FALSE, showDefPairs = FALSE)
+    expect_false(res2$coverage$visible)
+    expect_false(res2$defPairs$visible)
+})
+
+test_that("the reproducibility code adds the coverage and the pairs of definitions", {
+    defs <- data.frame(factor = c("A", "B"), text = c("first; second", "third"))
+    code <- ItemSemanticLab:::.is_repro_code(c("x", "y"), c("one", "two"), c("A", "B"),
+                                             list(list(path = "m.gguf", prefix = "query: ")),
+                                             NA_real_, 1L, list(defPairCut = 0.85), defs)
+    expect_true(any(grepl("facets <- c(A = \"first\", A = \"second\", B = \"third\")", code, fixed = TRUE)))
+    expect_true(any(grepl("sort(coverage[coverage < 0])", code, fixed = TRUE)))
+    expect_true(any(grepl("DD >= 0.85", code, fixed = TRUE)))
+    expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
+})

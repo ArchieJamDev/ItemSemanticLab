@@ -287,3 +287,212 @@
            en = .("English"), es = .("Spanish"), pt = .("Portuguese"),
            de = .("German"), fr = .("French"), it = .("Italian"), code)
 }
+
+# -----------------------------------------------------------------------------
+# .is_split_definition()
+#
+# The facets of a definition, for the coverage: the definition is cut at every
+# semicolon, and at every full stop, question mark or exclamation mark that is
+# followed by a capital letter or a number (so "e.g. something" is not cut). The
+# pieces keep their words and lose the final full stop, semicolon, colon or comma. A definition with no such
+# mark is one facet. The user decides the facets by writing them as sentences or
+# separating them with semicolons; nothing else is guessed (commas and "and" are
+# not cut, since they also join the words of a single facet). A question or
+# exclamation mark stays with its facet.
+#
+# ES: Las facetas de una definición, para la cobertura: la definición se corta en cada
+# punto y coma, y en cada punto, signo de interrogación o de exclamación seguido de
+# mayúscula o número (así «p. ej. algo» no se corta). Los trozos conservan sus
+# palabras y pierden el punto, punto y coma, dos puntos o coma final. Una definición sin esas marcas es una
+# faceta. El usuario decide las facetas escribiéndolas como oraciones o separándolas
+# con punto y coma; no se adivina nada más (no se corta en comas ni en «y», que
+# también unen las palabras de una misma faceta). Un signo de interrogación o de
+# exclamación queda con su faceta.
+# -----------------------------------------------------------------------------
+.is_split_definition <- function(text) {
+    text <- trimws(enc2utf8(as.character(text)))
+    if (length(text) != 1 || is.na(text) || !nzchar(text))
+        return(character())
+    parts <- strsplit(text, "(?<=;)\\s*|(?<=[.!?])\\s+(?=[\\p{Lu}\\p{N}\"'¿¡(])", perl = TRUE)[[1]]
+    parts <- trimws(sub("[[:space:].;:,]+$", "", parts))
+    # A conjunction that opens the last part of a list ("...; and a sense of duty") is
+    # not part of the facet.
+    # ES: Una conjunción que abre la última parte de una lista («...; y el sentido del
+    # deber») no es parte de la faceta.
+    parts <- sub("^(and|or|y|e|o|u|und|oder|et|ou|ed)[[:space:]]+", "", parts, ignore.case = TRUE)
+    parts[nzchar(parts) & grepl("\\p{L}", parts, perl = TRUE)]
+}
+
+# The facets of all the definitions, one row each: factor, facet (its number inside
+# the definition) and text.
+# ES: Las facetas de todas las definiciones, una fila cada una: factor, número de la
+# faceta dentro de la definición y texto.
+.is_definition_facets <- function(defs) {
+    rows <- lapply(seq_len(nrow(defs)), function(j) {
+        p <- .is_split_definition(defs$text[j])
+        if (length(p) == 0)
+            return(NULL)
+        data.frame(factor = defs$factor[j], facet = seq_along(p), text = p,
+                   stringsAsFactors = FALSE)
+    })
+    out <- do.call(rbind, rows)
+    if (is.null(out))
+        out <- data.frame(factor = character(), facet = integer(), text = character(),
+                          stringsAsFactors = FALSE)
+    out
+}
+
+# -----------------------------------------------------------------------------
+# .is_coverage()
+#
+# Input: Fc - facet-by-item cosine matrix (rows the facets, columns the items);
+#   facets - the rows of .is_definition_facets(); factor - the factor of each item;
+#   labels - the names of the items.
+# Output: one row per facet with the closest item of its own factor and its cosine,
+#   the closest item of the other factors and its cosine, the margin (own minus
+#   other) and `uncovered`: TRUE when no item of the factor is closer to the facet
+#   than the closest item of another factor (margin below zero). It is NA when there
+#   are no items of other factors to compare with.
+#
+# Why this rule: the cosines of a model are not on a fixed scale (with
+# multilingual-e5-small almost every pair of texts is between 0.75 and 0.92), so
+# a fixed cosine cannot say "close". The items of the other factors are the
+# reference that the scale itself gives: a facet whose closest item belongs to
+# another factor has no item of its own that speaks of it more than the rest of the
+# scale does. It is the same rule as the candidates for misassignment, seen from
+# the side of the definition.
+#
+# ES: Salida: una fila por faceta con el ítem más cercano de su factor y su coseno, el
+# ítem más cercano de los demás factores y su coseno, el margen (propio menos ajeno) y
+# `uncovered`: TRUE cuando ningún ítem del factor está más cerca de la faceta que el
+# ítem más cercano de otro factor (margen menor que cero); NA si no hay ítems de otros
+# factores con qué comparar. Por qué esta regla: los cosenos de un modelo no tienen
+# una escala fija, así que un coseno fijo no puede decir «cerca». Los ítems de los
+# demás factores son la referencia que da la propia escala. Es la misma regla que la
+# de los candidatos a mala asignación, vista desde la definición.
+# -----------------------------------------------------------------------------
+.is_coverage <- function(Fc, facets, factor, labels) {
+    n <- nrow(facets)
+    own_item <- rep(NA_character_, n); own_sim <- rep(NA_real_, n)
+    other_item <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
+    for (j in seq_len(n)) {
+        own <- which(factor == facets$factor[j])
+        rest <- which(!is.na(factor) & factor != facets$factor[j])
+        if (length(own) > 0) {
+            b <- own[which.max(Fc[j, own])]
+            own_item[j] <- labels[b]; own_sim[j] <- Fc[j, b]
+        }
+        if (length(rest) > 0) {
+            b <- rest[which.max(Fc[j, rest])]
+            other_item[j] <- labels[b]; other_sim[j] <- Fc[j, b]
+        }
+    }
+    margin <- own_sim - other_sim
+    data.frame(factor = facets$factor, facet = facets$facet, text = facets$text,
+               own_item = own_item, own_sim = own_sim,
+               other_item = other_item, other_sim = other_sim,
+               margin = margin, uncovered = margin < 0,
+               stringsAsFactors = FALSE)
+}
+
+# -----------------------------------------------------------------------------
+# .is_def_pairs()
+#
+# Input: DD - definition-by-definition cosine matrix; defs - the factors, in the
+#   order of DD; cut - the cosine from which two definitions are called very close.
+# Output: one row per pair of definitions (a, b, cosine, close), the closest first.
+#
+# The cut is a cosine, so it belongs to a model. It was calibrated with
+# multilingual-e5-small on pairs of definitions written for this purpose: pairs of
+# definitions of constructs known to overlap (neuroticism and negative affectivity,
+# emotional exhaustion and fatigue, efficacy and self-efficacy) were between 0.89
+# and 0.92, pairs of distinct constructs between 0.81 and 0.89; the default (0.90)
+# sits between them, and the user can change it (and must, for another model). Two
+# definitions of distinct constructs written with the same template ("The tendency
+# to ... It includes ...") reached 0.90 too: a shared template and shared words also
+# bring definitions closer, which is worth knowing before collecting data.
+#
+# ES: Salida: una fila por par de definiciones (a, b, coseno, muy cercanas), las más
+# cercanas primero. El corte es un coseno, así que depende del modelo. Se calibró con
+# multilingual-e5-small en pares de definiciones escritas para ello: pares de
+# constructos que se sabe que se solapan quedaron entre 0,89 y 0,92, pares de
+# constructos distintos entre 0,81 y 0,89; el valor por defecto (0,90) queda entre
+# ellos, y el usuario puede cambiarlo (y debe hacerlo con otro modelo). Dos
+# definiciones de constructos distintos escritas con la misma plantilla también
+# llegaron a 0,90: una plantilla y palabras compartidas también acercan las
+# definiciones, algo que conviene saber antes de recoger datos.
+# -----------------------------------------------------------------------------
+.is_def_pairs <- function(DD, defs, cut = 0.90) {
+    k <- length(defs)
+    if (k < 2)
+        return(data.frame(a = character(), b = character(), cosine = numeric(),
+                          close = logical(), stringsAsFactors = FALSE))
+    ij <- which(upper.tri(DD), arr.ind = TRUE)
+    ij <- ij[order(ij[, 1], ij[, 2]), , drop = FALSE]
+    out <- data.frame(a = defs[ij[, 1]], b = defs[ij[, 2]], cosine = DD[ij],
+                      stringsAsFactors = FALSE)
+    out$close <- is.finite(cut) & cut > 0 & out$cosine >= cut
+    out[order(-out$cosine), , drop = FALSE]
+}
+
+# -----------------------------------------------------------------------------
+# .is_def_checks()
+#
+# The checks of each definition that depend on its text: very short (fewer than 8
+# words: a label, not a definition, and labels look alike to the model: with
+# multilingual-e5-small "Conscientiousness." and "Agreeableness." have a cosine of
+# 0.92, more than definitions of overlapping constructs), very long (more than 80
+# words: the embedding averages many ideas, so every item looks a little close to
+# it and the facets weigh less), unequal lengths (the longest at least three times
+# the shortest: a long text and a short one are not compared on equal terms) and
+# the language, when it can be guessed and differs from the one of the items.
+# Input: defs (factor, text); lang_items, the language of the items (NA if unknown).
+# Output: a data frame (factor, words, short, long, lang), and `unequal` as an
+#   attribute.
+#
+# ES: Las comprobaciones de cada definición que dependen de su texto: muy corta (menos
+# de 8 palabras: una etiqueta, no una definición, y las etiquetas se parecen entre sí
+# para el modelo), muy larga (más de 80 palabras: la incrustación promedia muchas
+# ideas, así que todos los ítems le parecen algo cercanos y las facetas pesan menos),
+# longitudes desiguales (la más larga al menos tres veces la más corta) y el idioma,
+# cuando se puede estimar y es distinto del de los ítems.
+# -----------------------------------------------------------------------------
+.is_def_short <- 8L
+.is_def_long <- 80L
+
+.is_def_checks <- function(defs, lang_items = NA_character_) {
+    words <- vapply(defs$text, function(x)
+        length(strsplit(trimws(x), "[[:space:]]+")[[1]]), integer(1), USE.NAMES = FALSE)
+    lang <- vapply(defs$text, .is_guess_lang, character(1), USE.NAMES = FALSE)
+    lang[is.na(lang_items) | lang == lang_items] <- NA_character_
+    out <- data.frame(factor = defs$factor, words = words,
+                      short = words < .is_def_short, long = words > .is_def_long,
+                      lang = lang, stringsAsFactors = FALSE)
+    attr(out, "unequal") <- length(words) >= 2 && min(words) > 0 && max(words) >= 3 * min(words)
+    out
+}
+
+# The text of the "Check" column of the definitions table, from one row of
+# .is_def_checks().
+# ES: El texto de la columna «Comprobación» de la tabla de definiciones.
+.is_def_check_text <- function(row, .) {
+    out <- c(if (isTRUE(row$short)) .("Very short"),
+             if (isTRUE(row$long)) .("Very long"),
+             if (!is.na(row$lang)) sprintf(.("In %s?"), .is_lang_name(row$lang, .)))
+    if (length(out) == 0) "" else paste(out, collapse = "; ")
+}
+
+# A text cut to at most `n` characters, at a space, with an ellipsis when it was cut.
+# ES: Un texto recortado a `n` caracteres como máximo, en un espacio, con puntos
+# suspensivos si se recortó.
+.is_shorten <- function(x, n = 60) {
+    vapply(x, function(t) {
+        if (nchar(t) <= n)
+            return(t)
+        cut <- substr(t, 1, n)
+        sp <- regexpr("[[:space:]][^[:space:]]*$", cut)
+        if (sp > n / 2)
+            cut <- substr(cut, 1, sp - 1)
+        paste0(cut, "…")
+    }, character(1), USE.NAMES = FALSE)
+}

@@ -111,6 +111,21 @@
                 sprintf(.("Items closer to the definition of another factor than to their own, candidates for misassignment (%d): %s."),
                         length(an$candidates), paste(an$candidates, collapse = ", "))
             else .("No item is closer to the definition of another factor than to the definition of its own."))
+    if (!is.null(an$coverage) && nrow(an$coverage) > 0) {
+        unc <- an$coverage[an$coverage$uncovered %in% TRUE, , drop = FALSE]
+        findings <- c(findings, if (nrow(unc) > 0)
+            sprintf(.("Facets of the definitions without a close item of their factor (%d of %d): %s."),
+                    nrow(unc), nrow(an$coverage),
+                    paste(sprintf("%s: \"%s\"", unc$factor, .is_shorten(unc$text, 60)), collapse = "; "))
+            else .("Every facet of the definitions has an item of its factor closer to it than any item of the other factors."))
+    }
+    if (!is.null(an$pairs) && nrow(an$pairs) > 0 && isTRUE(an$cut > 0)) {
+        close <- an$pairs[an$pairs$close, , drop = FALSE]
+        findings <- c(findings, if (nrow(close) > 0)
+            sprintf(.("Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."),
+                    an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
+            else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
+    }
     if (!is.null(cmp) && !is.na(cmp$rho))
         findings <- c(findings, sprintf(
             if (cmp$rho >= 0.8) .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.")
@@ -152,7 +167,17 @@
             sprintf(.("The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model."),
                     psy$fit[["cfi"]], psy$fit[["rmsea"]]),
         if (isTRUE(psy$failed)) .("The residual correlations could not be computed (see their table)."),
-        if (r$n < 10) .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."))
+        if (r$n < 10) .("With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable."),
+        if (!is.null(an$checks) && any(an$checks$short | an$checks$long))
+            sprintf(.("Some definitions are very short or very long (%s): their cosines with the items and with each other are distorted by the length, not only by the meaning."),
+                    paste(sprintf("%s, %d", an$checks$factor[an$checks$short | an$checks$long],
+                                  an$checks$words[an$checks$short | an$checks$long]), collapse = "; ")),
+        if (!is.null(an$checks) && isTRUE(attr(an$checks, "unequal")))
+            sprintf(.("The definitions differ much in length (from %d to %d words), so they are not compared with the items on equal terms."),
+                    min(an$checks$words), max(an$checks$words)),
+        if (!is.null(an$checks) && any(!is.na(an$checks$lang)))
+            sprintf(.("Some definitions seem to be written in another language than the items (%s): the model places texts closer when they share a language, so write them in the language of the items."),
+                    paste(an$checks$factor[!is.na(an$checks$lang)], collapse = ", ")))
 
     paste(.is_md_section(.("Findings"), findings, .("No findings to report.")),
           .is_md_section(.("Points of uncertainty"), uncertain, .("No points of uncertainty were detected.")),

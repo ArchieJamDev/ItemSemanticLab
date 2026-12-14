@@ -81,13 +81,23 @@ secondary use of the same similarity.
   to be in another language than the items.
 - The reproducibility code includes the definitions and these results.
 
-### In progress (next version)
+### Coverage, discrimination and checks of the definitions (next version, in development)
 
-- **Coverage:** facets of a definition that no item covers.
-- **Discrimination:** definitions that are too close to each other to be told apart.
-- **Integrated warnings:** the semantic evidence does not replace expert judgement or the
-  evidence from the answers; very short or very long definitions distort the similarity; the
+- **Coverage of the definitions:** each definition is cut into facets (its sentences, or the
+  parts you separate with semicolons). For each facet, the closest item of its own factor and
+  the closest item of the other factors; a facet is marked when no item of its factor is closer
+  to it than the rest of the scale (a facet of the construct without representation).
+- **Discrimination between the definitions:** the cosine of every pair of definitions; a pair at
+  or above an adjustable cut (0.90 by default, calibrated with multilingual-e5-small) is marked
+  as very close: those factors overlap in their definitions before any data are collected.
+- **Checks of each definition** in the table of definitions and its notes: very short (under 8
+  words), very long (over 80), very unequal lengths, and a definition that seems to be in
+  another language than the items. The key findings list the uncovered facets and the very
+  close pairs, and the points of uncertainty repeat the checks that apply.
+- **Cautions** in the help panel: semantic closeness does not replace expert judgement or the
+  evidence from the answers; very short or very long definitions distort the comparison; the
   definitions must be in the language of the items.
+- The reproducibility code adds the facets, the coverage and the cosines between definitions.
 
 ### Report and help
 
@@ -271,10 +281,15 @@ opcional. Los textos de ayuda que antes aparecían en los resultados están en
 [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
 constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
 matriz de confusión semántica y los candidatos a mala asignación, con avisos cuando las
-definiciones no coinciden con los factores o parecen estar en otro idioma. En preparación
-para la siguiente versión: la cobertura (facetas de una definición sin ítems), la
-discriminación (definiciones demasiado parecidas entre sí) y avisos integrados (la evidencia
-semántica no sustituye el juicio experto ni la evidencia de las respuestas).
+definiciones no coinciden con los factores o parecen estar en otro idioma. En desarrollo
+para la siguiente versión: la **cobertura** (cada definición se divide en facetas, sus
+oraciones o las partes separadas por punto y coma, y se marcan las facetas sin un ítem de su
+factor más cercano que el resto de la escala), la **discriminación** (coseno entre cada par de
+definiciones, con aviso desde 0,90, ajustable) y **comprobaciones de cada definición**
+(muy corta, muy larga, longitudes muy desiguales, otro idioma), con las advertencias
+generales en el panel de ayuda (la cercanía semántica no sustituye el juicio experto ni
+la evidencia de las respuestas; las definiciones muy cortas o muy largas distorsionan la
+comparación; el idioma de las definiciones debe coincidir con el de los ítems).
 
 **Instalación.** Las versiones 1.0.5 y 1.1.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
 se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue

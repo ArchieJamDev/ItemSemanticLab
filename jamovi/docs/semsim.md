@@ -49,6 +49,31 @@ detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025).
 - **The residual correlations need a model that fits.** They only mean
   something if the factor model fits reasonably (see the fit table).
 
+### Cautions With the Construct Definitions
+
+- **Semantic closeness does not replace expert judgment or response
+  evidence.** The comparison with the definitions (similarity, confusion
+  matrix, coverage, discrimination) says how the wording of the items and of
+  the definitions relates for one model. Whether an item belongs to a
+  construct, whether a facet is represented and whether two factors are
+  distinct is decided by people who know the construct (content validation;
+  Colquitt et al., 2019) and by how people answer (factor structure,
+  discriminant validity). A flag here is a reason to read the texts again, not
+  to move, remove or merge anything.
+- **Very short or very long definitions distort the comparison.** A label of
+  one or two words is not a definition: labels look alike to a model (with
+  multilingual-e5-small, *Conscientiousness.* and *Agreeableness.* have a
+  cosine of 0.92, more than definitions of constructs that overlap). A very
+  long definition averages many ideas, so every item seems somewhat close to
+  it. Definitions of very different length are not compared on equal terms.
+  The table of definitions marks those under 8 words or over 80, and a note
+  says when the longest has three or more times the words of the shortest.
+- **The definitions must be in the language of the items.** A multilingual
+  model also places two texts closer because they share a language, so a
+  definition in another language looks farther from every item. The module
+  guesses the language from common words and warns when it differs; it says
+  nothing when it cannot tell.
+
 ## Options
 
 ### Factors and Items
@@ -83,6 +108,12 @@ A name that is not a factor, a factor with two definitions, a name with no text
 or lines left over are reported in a notice, and the items are then analysed
 without the definitions. A notice also says which factors have no definition,
 and when the definitions seem to be written in another language than the items.
+
+**Facets.** For the coverage, each definition is cut into facets at every full
+stop that ends a sentence and at every semicolon (`Agency: the drive to start
+toward goals; persistence when obstacles appear; ...`). Nothing else is cut, so
+you decide the facets: write them as sentences, or separate them with
+semicolons. A definition with neither is a single facet.
 
 ### Semantic Model
 
@@ -154,7 +185,8 @@ factor; the anchors never change where the items are.
 ### Report Content
 
 Which optional tables and plots are shown (among them **Item-definition
-similarity** and **Semantic confusion matrix**, which appear only when there are
+similarity**, **Semantic confusion matrix**, **Coverage of the definitions** and
+**Discrimination between the definitions**, which appear only when there are
 construct definitions), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
 paragraph** (all on by default; untick any of them to leave it out). **Reading
@@ -227,7 +259,10 @@ be significant, so look at its size.
 
 The definitions that were linked to each factor, how they were linked, their
 number of words and the number of items of the factor. Shown only when there
-are definitions.
+are definitions. The **Check** column marks a definition that is very short
+(under 8 words), very long (over 80 words) or that seems to be written in
+another language than the items; its notes say which ones, and when the
+lengths are very unequal (see *Cautions With the Construct Definitions*).
 
 ### Similarity of Each Item With the Definitions
 
@@ -247,6 +282,36 @@ item-sort task (Anderson & Gerbing, 1991). The candidates for misassignment are
 the items with a negative margin, from the largest to the smallest. They need
 two or more definitions. A candidate is an item to read again with the
 definitions in view, not an item to move or remove.
+
+### Coverage of the Definitions
+
+Each facet of each definition (see *Facets* above) with the item of its own
+factor that is closest to it and the closest item of the other factors, with
+their cosines, and the **margin**: own minus other. A facet is marked **No
+close item of its factor** when the margin is below zero: no item written for
+the factor speaks of that facet more than the rest of the scale does, so the
+facet may have no item, or its items may say it in other words. The rule uses
+the items of the other factors as the reference because a fixed cosine cannot
+say "close" (every model has its own scale); it is the same rule as the
+candidates for misassignment, seen from the definition. It needs items in two
+or more factors. Broad facets (the first sentence that summarises the whole
+construct) are often marked, since no single item covers them: read them in
+that light. Underrepresenting a construct is a classic threat to validity
+(Clark & Watson, 1995).
+
+### Discrimination Between the Definitions
+
+The cosine of every pair of definitions, the closest pairs first. A pair at or
+above **Very close from cosine** (0.90 by default) is marked **Very close**:
+those factors already overlap in their definitions, before any data, and what
+sets each one apart should be made explicit (definitional distinctiveness;
+Colquitt et al., 2019). The default was chosen with multilingual-e5-small by
+comparing definitions of constructs known to overlap (for example
+neuroticism and negative affectivity, or emotional exhaustion and fatigue:
+0.89 to 0.92) with definitions of distinct constructs (0.81 to 0.89).
+Definitions written with the same template and the same words come closer
+too. With another model, compare the pairs with each other and adjust the
+value.
 
 ### Groups of Items Connected at the Cutoff
 

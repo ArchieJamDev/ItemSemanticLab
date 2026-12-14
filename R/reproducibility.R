@@ -99,6 +99,31 @@
                       "table(assigned = factor(own_factor[has], colnames(D)), nearest = factor(nearest[has], colnames(D)))",
                       "# Candidates for misassignment: closer to another definition than to their own",
                       "sort(margin[has & margin < 0])")
+        facets <- .is_definition_facets(defs)
+        if (nrow(facets) > 0 && length(unique(stats::na.omit(factor))) >= 2)
+            code <- c(code,
+                      "# Coverage: each facet of a definition (its sentences, or its parts separated by",
+                      "# semicolons) against the closest item of its factor and of the other factors",
+                      paste0("facets <- ", .is_r_chr(facets$text, facets$factor)),
+                      paste0("fs <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
+                             encodeString(models[[1]]$prefix, quote = "\""), ", c(texts, facets))"),
+                      "Fc <- fs[n + seq_along(facets), seq_len(n), drop = FALSE]",
+                      "coverage <- sapply(seq_along(facets), function(j) {",
+                      "    f <- names(facets)[j]",
+                      "    max(Fc[j, own_factor == f]) - max(Fc[j, own_factor != \"\" & own_factor != f])",
+                      "})",
+                      "names(coverage) <- facets",
+                      "# Below zero: no item of the factor is closer to the facet than the rest of the scale",
+                      "sort(coverage[coverage < 0])")
+        if (nrow(defs) >= 2) {
+            cut <- if (is.null(opt$defPairCut)) 0.9 else opt$defPairCut
+            code <- c(code,
+                      "# Discrimination: cosine between the definitions, and the pairs that are very close",
+                      "DD <- all[n + seq_along(definitions), n + seq_along(definitions)]",
+                      "dimnames(DD) <- list(names(definitions), names(definitions))",
+                      "round(DD, 3)",
+                      paste0("which(upper.tri(DD) & DD >= ", format(cut), ", arr.ind = TRUE)"))
+        }
     }
     if (length(models) > 1)
         code <- c(code,

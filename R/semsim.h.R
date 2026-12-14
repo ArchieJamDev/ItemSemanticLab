@@ -16,6 +16,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             definitionsText = "",
             showDefSim = TRUE,
             showConfusion = TRUE,
+            showCoverage = TRUE,
+            showDefPairs = TRUE,
+            defPairCut = 0.9,
             showLink = TRUE,
             topN = 10,
             showSfa = FALSE,
@@ -146,6 +149,20 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showConfusion",
                 showConfusion,
                 default=TRUE)
+            private$..showCoverage <- jmvcore::OptionBool$new(
+                "showCoverage",
+                showCoverage,
+                default=TRUE)
+            private$..showDefPairs <- jmvcore::OptionBool$new(
+                "showDefPairs",
+                showDefPairs,
+                default=TRUE)
+            private$..defPairCut <- jmvcore::OptionNumber$new(
+                "defPairCut",
+                defPairCut,
+                min=0,
+                max=1,
+                default=0.9)
             private$..showLink <- jmvcore::OptionBool$new(
                 "showLink",
                 showLink,
@@ -417,6 +434,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..definitionsText)
             self$.addOption(private$..showDefSim)
             self$.addOption(private$..showConfusion)
+            self$.addOption(private$..showCoverage)
+            self$.addOption(private$..showDefPairs)
+            self$.addOption(private$..defPairCut)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
             self$.addOption(private$..showSfa)
@@ -477,6 +497,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         definitionsText = function() private$..definitionsText$value,
         showDefSim = function() private$..showDefSim$value,
         showConfusion = function() private$..showConfusion$value,
+        showCoverage = function() private$..showCoverage$value,
+        showDefPairs = function() private$..showDefPairs$value,
+        defPairCut = function() private$..defPairCut$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
         showSfa = function() private$..showSfa$value,
@@ -536,6 +559,9 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..definitionsText = NA,
         ..showDefSim = NA,
         ..showConfusion = NA,
+        ..showCoverage = NA,
+        ..showDefPairs = NA,
+        ..defPairCut = NA,
         ..showLink = NA,
         ..topN = NA,
         ..showSfa = NA,
@@ -603,6 +629,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         defSim = function() private$.items[["defSim"]],
         confusion = function() private$.items[["confusion"]],
         misassigned = function() private$.items[["misassigned"]],
+        coverage = function() private$.items[["coverage"]],
+        defPairs = function() private$.items[["defPairs"]],
         modelCompare = function() private$.items[["modelCompare"]],
         compareItems = function() private$.items[["compareItems"]],
         residualFit = function() private$.items[["residualFit"]],
@@ -922,6 +950,10 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="text", 
                         `title`="Definition", 
+                        `type`="text"),
+                    list(
+                        `name`="check", 
+                        `title`="Check", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -1035,6 +1067,92 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="text", 
                         `title`="Text", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="coverage",
+                title="Coverage of the definitions",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "clark_1995",
+                    "colquitt_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "customFile",
+                    "factors",
+                    "itemsText",
+                    "definitionsText"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="facet", 
+                        `title`="Facet", 
+                        `type`="text"),
+                    list(
+                        `name`="ownItem", 
+                        `title`="Closest item", 
+                        `type`="text", 
+                        `superTitle`="Own factor"),
+                    list(
+                        `name`="ownSim", 
+                        `title`="Cosine", 
+                        `type`="number", 
+                        `superTitle`="Own factor"),
+                    list(
+                        `name`="otherItem", 
+                        `title`="Closest item", 
+                        `type`="text", 
+                        `superTitle`="Other factors"),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number", 
+                        `superTitle`="Other factors"),
+                    list(
+                        `name`="margin", 
+                        `title`="Margin", 
+                        `type`="number"),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="defPairs",
+                title="Discrimination between the definitions",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "colquitt_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "customFile",
+                    "factors",
+                    "definitionsText",
+                    "defPairCut"),
+                columns=list(
+                    list(
+                        `name`="a", 
+                        `title`="Definition", 
+                        `type`="text"),
+                    list(
+                        `name`="b", 
+                        `title`="Definition", 
+                        `type`="text"),
+                    list(
+                        `name`="cosine", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -1722,6 +1840,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param definitionsText .
 #' @param showDefSim .
 #' @param showConfusion .
+#' @param showCoverage .
+#' @param showDefPairs .
+#' @param defPairCut .
 #' @param showLink .
 #' @param topN .
 #' @param showSfa .
@@ -1785,6 +1906,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$defSim} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$confusion} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
@@ -1828,6 +1951,9 @@ semsim <- function(
     definitionsText = "",
     showDefSim = TRUE,
     showConfusion = TRUE,
+    showCoverage = TRUE,
+    showDefPairs = TRUE,
+    defPairCut = 0.9,
     showLink = TRUE,
     topN = 10,
     showSfa = FALSE,
@@ -1899,6 +2025,9 @@ semsim <- function(
         definitionsText = definitionsText,
         showDefSim = showDefSim,
         showConfusion = showConfusion,
+        showCoverage = showCoverage,
+        showDefPairs = showDefPairs,
+        defPairCut = defPairCut,
         showLink = showLink,
         topN = topN,
         showSfa = showSfa,

@@ -156,6 +156,29 @@ options:
       type: Bool
       default: true
 
+    # Coverage (facets of each definition without a close item of their factor) and
+    # discrimination (pairs of definitions that are very close to each other). The cut
+    # is a cosine of the model (R/anchors.R, .is_def_pairs(), says how it was chosen).
+    # ES: Cobertura (facetas de cada definición sin un ítem cercano de su factor) y
+    # discriminación (pares de definiciones muy cercanas entre sí). El corte es un coseno
+    # del modelo (R/anchors.R, .is_def_pairs(), explica cómo se eligió).
+    - name: showCoverage
+      title: Coverage of the definitions
+      type: Bool
+      default: true
+
+    - name: showDefPairs
+      title: Discrimination between the definitions
+      type: Bool
+      default: true
+
+    - name: defPairCut
+      title: Very close from cosine
+      type: Number
+      min: 0
+      max: 1
+      default: 0.9
+
     # Shows the table that says which text went with which variable. It is shown
     # anyway when the link has a problem.
     - name: showLink
