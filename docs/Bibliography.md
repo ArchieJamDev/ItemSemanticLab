@@ -46,6 +46,9 @@ still have to be checked in the books themselves.
 
 ## Semantics of items and psychometrics
 
+- Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of measures in a
+  confirmatory factor analysis with a pretest assessment of their substantive validities.
+  *Journal of Applied Psychology, 76*(5), 732-740. https://doi.org/10.1037/0021-9010.76.5.732
 - Arnulf, J. K., Larsen, K. R., Martinsen, Ø. L., & Bong, C. H. (2014). Predicting
   survey responses: How and why semantics shape survey statistics on
   organizational behaviour. *PLoS ONE, 9*(9), e106361.
@@ -56,6 +59,10 @@ still have to be checked in the books themselves.
 - Clark, L. A., & Watson, D. (1995). Constructing validity: Basic issues in
   objective scale development. *Psychological Assessment, 7*(3), 309-319.
   https://doi.org/10.1037/1040-3590.7.3.309
+- Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content validation
+  guidelines: Evaluation criteria for definitional correspondence and definitional
+  distinctiveness. *Journal of Applied Psychology, 104*(10), 1243-1265.
+  https://doi.org/10.1037/apl0000406
 - Ethayarajh, K. (2019). How contextual are contextualized word representations?
   Comparing the geometry of BERT, ELMo, and GPT-2 embeddings. *Proceedings of the
   2019 Conference on Empirical Methods in Natural Language Processing and the 9th

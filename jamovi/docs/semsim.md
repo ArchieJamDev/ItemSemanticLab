@@ -67,6 +67,23 @@ lines. A line without a name is linked by position, the first to the first
 variable of the factor boxes, and so on. With no variables, each line is an
 item and its name is only a label. **Link table** shows the result.
 
+### Construct Definitions
+
+Optional. One line per factor with the definition of the construct, apart from
+the items: start the line with the name of the factor box and a colon
+(`Agency: the perceived capacity to start and keep moving toward one's goals`);
+case does not matter and names with spaces are accepted. A line without a name
+is linked by position to the factors that have no definition yet. A factor may
+have no definition. The definitions are embedded with the same model as the
+items, but they are never items: they do not enter the matrix, the pairs, the
+groups, the networks or the factor analyses of the items. They are only
+compared with the items, and drawn on the networks as anchors.
+
+A name that is not a factor, a factor with two definitions, a name with no text
+or lines left over are reported in a notice, and the items are then analysed
+without the definitions. A notice also says which factors have no definition,
+and when the definitions seem to be written in another language than the items.
+
 ### Semantic Model
 
 **Model** is the model that turns the texts into embeddings.
@@ -129,11 +146,16 @@ Title, layout of the network, sizes of nodes, points, labels and lines, the
 values on the lines and the legend. **Highlight with a color** marks only what
 deserves attention (candidate pairs, pairs across factors, the pairs where two
 models disagree most); the caption of each plot says what it marks, and the
-colour is never the only cue.
+colour is never the only cue. **Show the definitions as anchors** (on by default
+when there are definitions) draws each definition as a labelled box at the mean
+position of the three items closest to it, with dotted lines to the items of its
+factor; the anchors never change where the items are.
 
 ### Report Content
 
-Which optional tables and plots are shown, and three short texts written from
+Which optional tables and plots are shown (among them **Item-definition
+similarity** and **Semantic confusion matrix**, which appear only when there are
+construct definitions), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
 paragraph** (all on by default; untick any of them to leave it out). **Reading
 notes under the tables** adds the fixed notes that explain how to read each
@@ -200,6 +222,31 @@ items of one factor should be somewhat closer in meaning. The factor labels are
 shuffled among the items many times (Good, 2005), because the pairs share items
 and an ordinary test would not be valid. With many items a tiny difference can
 be significant, so look at its size.
+
+### Construct Definitions (Anchors)
+
+The definitions that were linked to each factor, how they were linked, their
+number of words and the number of items of the factor. Shown only when there
+are definitions.
+
+### Similarity of Each Item With the Definitions
+
+The cosine of every item with every definition, the cosine with the definition
+of its own factor, the closest definition of another factor and the **margin**:
+own minus closest other. A margin below zero means that the wording of the item
+is closer to another construct than to the one it was written for. Compare the
+values with each other rather than with zero (Colquitt et al., 2019, call the
+two sides of this definitional correspondence and definitional distinctiveness).
+
+### Semantic Confusion Matrix and Candidates for Misassignment
+
+Rows are the factor each item was written for, columns the definition closest to
+the item; the diagonal counts the items closest to their own definition, and the
+last column gives that share per factor. It is the semantic analogue of an
+item-sort task (Anderson & Gerbing, 1991). The candidates for misassignment are
+the items with a negative margin, from the largest to the smallest. They need
+two or more definitions. A candidate is an item to read again with the
+definitions in view, not an item to move or remove.
 
 ### Groups of Items Connected at the Cutoff
 
@@ -320,12 +367,17 @@ then the pairs across factors and the candidates for local dependence.
 
 ## References
 
+- Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of
+  measures in a confirmatory factor analysis with a pretest assessment of their
+  substantive validities. *Journal of Applied Psychology, 76*(5), 732–740.
 - Arnulf, J. K., Larsen, K. R., Martinsen, Ø. L., & Bong, C. H. (2014).
   Predicting survey responses. *PLoS ONE, 9*(9), e106361.
 - Chen, W.-H., & Thissen, D. (1997). Local dependence indexes for item pairs.
   *Journal of Educational and Behavioral Statistics, 22*(3), 265–289.
 - Clark, L. A., & Watson, D. (1995). Constructing validity. *Psychological
   Assessment, 7*(3), 309–319.
+- Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content
+  validation guidelines. *Journal of Applied Psychology, 104*(10), 1243–1265.
 - Ethayarajh, K. (2019). How contextual are contextualized word
   representations? *EMNLP-IJCNLP*.
 - Gefen, D., & Larsen, K. R. (2017). Controlling for lexical closeness in

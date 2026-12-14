@@ -1,5 +1,26 @@
 # ItemSemanticLab (development version)
 
+## Construct anchors and item-definition similarity
+
+* **Construct definitions** (new editor under the item texts): one line per factor, as
+  `factor name: definition`, written apart from the items. They are embedded with the same model
+  in the same call, but they never enter the analysis as items: the similarity matrix, the pairs,
+  the groups, the networks and the factor analyses use the items only.
+* **Checks of the definitions:** names that are not factors, factors with two definitions, names
+  without text and lines left over are reported in a notice (the items are then analysed without
+  the definitions); a notice also names the factors without a definition and warns when the
+  definitions seem to be in another language than the items (a guess from common words, offline,
+  that stays silent without enough evidence).
+* **Anchors on the networks** (Plot options, on by default): each definition is a labelled box at
+  the mean position of its three closest items, with dotted lines to the items of its factor.
+* **Similarity of each item with the definitions:** the cosine with every definition, with the
+  own definition, with the closest other one, and the margin (own minus closest other).
+* **Semantic confusion matrix** (assigned factor by closest definition, with the share closest to
+  their own per factor) and **Candidates for misassignment** (items closer to another definition
+  than to their own, largest gap first). The key findings mention both when there are definitions.
+* The saved matrices of a file now include the definitions; an analysis without definitions keeps
+  the same results and the same cache as before.
+
 ## Interpretation in the report, teaching text in the help panel
 
 * **Key findings, Applied interpretation and Method paragraph are back in the results**, short

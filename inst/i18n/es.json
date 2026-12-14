@@ -1153,6 +1153,120 @@
             ],
             "Reading notes under the tables": [
                 "Notas de lectura bajo las tablas"
+            ],
+            "%d of %d items (%s) are closest to the definition of their own factor.": [
+                "%d de %d ítems (%s) están más cerca de la definición de su propio factor."
+            ],
+            "%s of the items are closest to the definition of their own factor.": [
+                "El %s de los ítems está más cerca de la definición de su propio factor."
+            ],
+            "Assigned factor": [
+                "Factor asignado"
+            ],
+            "Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.": [
+                "Recuadros: las definiciones de constructo (anclas), ubicadas entre los tres ítems más cercanos a ellas, con líneas punteadas hacia los ítems de su factor; no son ítems."
+            ],
+            "Candidates for misassignment": [
+                "Candidatos a mala asignación"
+            ],
+            "Closer to": [
+                "Más cerca de"
+            ],
+            "Closest definition": [
+                "Definición más cercana"
+            ],
+            "Closest other definition": [
+                "Otra definición más cercana"
+            ],
+            "Closest to its own": [
+                "Más cerca de la propia"
+            ],
+            "Construct definitions": [
+                "Definiciones de constructo"
+            ],
+            "Construct definitions (anchors)": [
+                "Definiciones de constructo (anclas)"
+            ],
+            "Construct Definitions (optional, one per line, as factor name: definition)": [
+                "Definiciones de constructo (opcional, una por línea, como nombre del factor: definición)"
+            ],
+            "Cosine between the embedding of each item and the embedding of each definition. Margin: the cosine with the own definition minus the cosine with the closest other definition; below zero, the item is closer to another construct.": [
+                "Coseno entre la incrustación de cada ítem y la de cada definición. Margen: el coseno con la definición propia menos el coseno con la otra definición más cercana; por debajo de cero, el ítem está más cerca de otro constructo."
+            ],
+            "Cosine with the definition of": [
+                "Coseno con la definición de"
+            ],
+            "Definition": [
+                "Definición"
+            ],
+            "English": [
+                "inglés"
+            ],
+            "French": [
+                "francés"
+            ],
+            "German": [
+                "alemán"
+            ],
+            "Italian": [
+                "italiano"
+            ],
+            "Item-definition similarity": [
+                "Similitud ítem-definición"
+            ],
+            "Items closer to the definition of another factor than to their own, candidates for misassignment (%d): %s.": [
+                "Ítems más cerca de la definición de otro factor que de la propia, candidatos a mala asignación (%d): %s."
+            ],
+            "Margin": [
+                "Margen"
+            ],
+            "No item is closer to the definition of another factor than to the definition of its own.": [
+                "Ningún ítem está más cerca de la definición de otro factor que de la de su propio factor."
+            ],
+            "Own definition": [
+                "Definición propia"
+            ],
+            "Portuguese": [
+                "portugués"
+            ],
+            "Rows: the factor each item was written for. Columns: the definition whose embedding is closest to the item. The diagonal counts the items closest to their own definition.": [
+                "Filas: el factor para el que se escribió cada ítem. Columnas: la definición cuya incrustación está más cerca del ítem. La diagonal cuenta los ítems más cercanos a su propia definición."
+            ],
+            "Semantic confusion matrix": [
+                "Matriz de confusión semántica"
+            ],
+            "Show the definitions as anchors": [
+                "Mostrar las definiciones como anclas"
+            ],
+            "Similarity of each item with the definitions": [
+                "Similitud de cada ítem con las definiciones"
+            ],
+            "Spanish": [
+                "español"
+            ],
+            "The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions.": [
+                "Las definiciones de constructo se vinculan a las cajas de factores: coloca los ítems en los factores para compararlos con las definiciones."
+            ],
+            "The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language.": [
+                "Las definiciones parecen estar escritas en otro idioma que los ítems (%s frente a %s). Escríbelas en el idioma de los ítems: un modelo multilingüe también acerca los textos que comparten idioma."
+            ],
+            "The items are analysed without the definitions until this is fixed.": [
+                "Los ítems se analizan sin las definiciones hasta que esto se corrija."
+            ],
+            "There are %d definitions without a name and no factor left for them.": [
+                "Hay %d definiciones sin nombre y no queda ningún factor para ellas."
+            ],
+            "These factors have a name in the definitions but no text: %s.": [
+                "Estos factores tienen nombre en las definiciones pero no tienen texto: %s."
+            ],
+            "These factors have more than one definition: %s.": [
+                "Estos factores tienen más de una definición: %s."
+            ],
+            "These factors have no definition, so their items have no own definition to compare with: %s.": [
+                "Estos factores no tienen definición, así que sus ítems no tienen una definición propia con la que compararse: %s."
+            ],
+            "These names in the definitions are not the names of the factors: %s. Write each definition as \"factor name: definition\", with the name of its factor box.": [
+                "Estos nombres de las definiciones no son nombres de factores: %s. Escribe cada definición como \"nombre del factor: definición\", con el nombre de su caja de factor."
             ]
         }
     }
