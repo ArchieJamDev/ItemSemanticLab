@@ -63,10 +63,42 @@ secondary use of the same similarity.
 - **Between language versions (secondary):** the same similarity between two versions of
   the same items.
 
-Every result comes with its references and an optional reproducibility record with the
-equivalent R code, in the language of jamovi's interface (English and Spanish). The guides to
-read each result, kept out of the results since 1.0.5, are in
-[`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
+### Construct definitions (new in 1.1.0)
+
+- **Construct definitions editor:** under the item texts, one line per factor, written as
+  `factor name: definition`, apart from the items. The definitions are embedded with the same
+  model, but they never enter the analysis as items: the similarity matrix, the pairs, the
+  groups, the networks and the factor analyses use the items only.
+- **Anchors on the networks** (Plot Options, on by default): each definition is a box labelled
+  with the factor name, placed near its most similar items, with dotted lines to the items of
+  its factor.
+- **Item-definition similarity:** for each item, the cosine with the definition of its own
+  factor and with the others, and the margin between its own definition and the closest other.
+- **Semantic confusion matrix** (assigned factor by closest definition) and **candidates for
+  misassignment** (items closer to another definition than to their own, largest gap first).
+- **Checks of the definitions:** a notice when a name matches no factor, a factor has two
+  definitions, a definition is empty, some factors have no definition, or the definitions seem
+  to be in another language than the items.
+- The reproducibility code includes the definitions and these results.
+
+### In progress (next version)
+
+- **Coverage:** facets of a definition that no item covers.
+- **Discrimination:** definitions that are too close to each other to be told apart.
+- **Integrated warnings:** the semantic evidence does not replace expert judgement or the
+  evidence from the answers; very short or very long definitions distort the similarity; the
+  definitions must be in the language of the items.
+
+### Report and help
+
+The report shows the text written from the results of the run, each part with its own check
+box under Report content: key findings, applied interpretation and a Method paragraph. Reading
+notes under the tables (the footnotes that are the same with any data) are off by default.
+The generic "How to read" of every table and plot is in jamovi's help panel (jamovi 29),
+[`jamovi/docs/semsim.md`](jamovi/docs/semsim.md). Every result comes with its references and an
+optional reproducibility record with the equivalent R code, in the language of jamovi's
+interface (English and Spanish). The help texts that were part of the results until 1.0.4 are
+kept in [`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
 [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
 
 ## Install
@@ -238,7 +270,11 @@ elegido con la opción de archivo de jamovi, y ofrece un análisis factorial sem
 opcional. Los textos de ayuda que antes aparecían en los resultados están en
 [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
 constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
-matriz de confusión semántica y los candidatos a mala asignación.
+matriz de confusión semántica y los candidatos a mala asignación, con avisos cuando las
+definiciones no coinciden con los factores o parecen estar en otro idioma. En preparación
+para la siguiente versión: la cobertura (facetas de una definición sin ítems), la
+discriminación (definiciones demasiado parecidas entre sí) y avisos integrados (la evidencia
+semántica no sustituye el juicio experto ni la evidencia de las respuestas).
 
 **Instalación.** Las versiones 1.0.5 y 1.1.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
 se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
