@@ -497,7 +497,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
-                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy)
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy, defs)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
                 private$.interpret(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa, anchors)
 
@@ -713,7 +713,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
-        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL) {
+        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL, defs = NULL) {
             . <- lang$tr
             opt <- self$options
             # A model file of the user: its SHA-256 goes in the record (computed once per file).
@@ -735,12 +735,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!is.null(model2) && !is.null(ensured2))
                 models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
                                     custom = isTRUE(model2$custom))
-            code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt)
+            code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs)
             seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own)
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
-                      else { d <- private$.dims[[.is_sim_key(texts, model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
+                      else { d <- private$.dims[[.is_sim_key(c(texts, defs$text), model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
                 seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))

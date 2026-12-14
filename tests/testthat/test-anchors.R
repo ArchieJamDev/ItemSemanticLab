@@ -156,3 +156,15 @@ test_that("with the button the items are compared with the definitions, which st
     expect_equal(dim(state$D), c(4L, 2L))
     expect_equal(state$defs, c("Agency", "Pathways"))
 })
+
+test_that("the reproducibility code repeats the comparison with the definitions", {
+    defs <- data.frame(factor = c("A", "B"), text = c("first", "second"))
+    code <- ItemSemanticLab:::.is_repro_code(c("x", "y"), c("one", "two"), c("A", "B"),
+                                             list(list(path = "m.gguf", prefix = "query: ")),
+                                             NA_real_, 1L, list(), defs)
+    expect_true(any(grepl("definitions <- c(A = \"first\", B = \"second\")", code, fixed = TRUE)))
+    expect_true(any(grepl("sort(margin[has & margin < 0])", code, fixed = TRUE)))
+    expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
+    expect_false(any(grepl("definitions", ItemSemanticLab:::.is_repro_code(
+        c("x", "y"), c("one", "two"), c("A", "B"), list(list(path = "m.gguf", prefix = "")), NA_real_, 1L, list()))))
+})
