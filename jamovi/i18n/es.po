@@ -2143,3 +2143,126 @@ msgstr "Estos factores no tienen definición, así que sus ítems no tienen una 
 #: R/anchors.R
 msgid "These names in the definitions are not the names of the factors: %s. Write each definition as \"factor name: definition\", with the name of its factor box."
 msgstr "Estos nombres de las definiciones no son nombres de factores: %s. Escribe cada definición como \"nombre del factor: definición\", con el nombre de su caja de factor."
+
+#: semsim/options/showCoverage.title
+#: semsim/results/coverage.title
+msgid "Coverage of the definitions"
+msgstr "Cobertura de las definiciones"
+
+#: semsim/options/showDefPairs.title
+#: semsim/results/defPairs.title
+msgid "Discrimination between the definitions"
+msgstr "Discriminación entre las definiciones"
+
+#: semsim/options/defPairCut.title
+msgid "Very close from cosine"
+msgstr "Muy cercanas desde el coseno"
+
+#: semsim/results/anchors.columns.title
+msgid "Check"
+msgstr "Comprobación"
+
+#: semsim/results/coverage.columns.title
+msgid "Facet"
+msgstr "Faceta"
+
+#: semsim/results/coverage.columns.title
+msgid "Closest item"
+msgstr "Ítem más cercano"
+
+#: semsim/results/coverage.columns.superTitle
+msgid "Own factor"
+msgstr "Factor propio"
+
+#: semsim/results/coverage.columns.superTitle
+msgid "Other factors"
+msgstr "Otros factores"
+
+#: R/semsim.b.R
+msgid "%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation."
+msgstr "%d de %d facetas no tienen ningún ítem de su factor más cerca que el ítem más cercano de otro factor: candidatas a facetas sin representación."
+
+#: R/interpretation.R
+msgid "Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."
+msgstr "Definiciones muy cercanas entre sí (coseno %.2f o más), factores que se solapan antes de recoger datos: %s."
+
+#: R/semsim.b.R
+msgid "Every facet has an item of its factor closer to it than any item of the other factors."
+msgstr "Cada faceta tiene un ítem de su factor más cerca que cualquier ítem de los demás factores."
+
+#: R/interpretation.R
+msgid "Every facet of the definitions has an item of its factor closer to it than any item of the other factors."
+msgstr "Cada faceta de las definiciones tiene un ítem de su factor más cerca que cualquier ítem de los demás factores."
+
+#: R/interpretation.R
+msgid "Facets of the definitions without a close item of their factor (%d of %d): %s."
+msgstr "Facetas de las definiciones sin un ítem cercano de su factor (%d de %d): %s."
+
+#: R/semsim.b.R
+msgid "Facets: the sentences of each definition, or its parts separated by semicolons. Margin: the cosine with the closest item of the factor minus the cosine with the closest item of the other factors; below zero, no item of the factor speaks of the facet more than the rest of the scale does."
+msgstr "Facetas: las oraciones de cada definición, o sus partes separadas por punto y coma. Margen: el coseno con el ítem más cercano del factor menos el coseno con el ítem más cercano de los demás factores; por debajo de cero, ningún ítem del factor habla de la faceta más que el resto de la escala."
+
+#: R/anchors.R
+msgid "In %s?"
+msgstr "¿En %s?"
+
+#: R/semsim.b.R
+msgid "No close item of its factor"
+msgstr "Sin ítem cercano de su factor"
+
+#: R/semsim.b.R
+#: R/interpretation.R
+msgid "No pair of definitions reaches a cosine of %.2f."
+msgstr "Ningún par de definiciones alcanza un coseno de %.2f."
+
+#: R/semsim.b.R
+msgid "Pairs of definitions with a cosine of %.2f or more: %s. These factors already overlap in their definitions, before any data: make explicit what sets each one apart, or consider whether they are one construct."
+msgstr "Pares de definiciones con un coseno de %.2f o más: %s. Estos factores ya se solapan en sus definiciones, antes de recoger datos: haga explícito qué distingue a cada uno, o considere si son un mismo constructo."
+
+#: R/interpretation.R
+msgid "Some definitions are very short or very long (%s): their cosines with the items and with each other are distorted by the length, not only by the meaning."
+msgstr "Algunas definiciones son muy cortas o muy largas (%s): sus cosenos con los ítems y entre sí están distorsionados por la longitud, no solo por el significado."
+
+#: R/interpretation.R
+msgid "Some definitions seem to be written in another language than the items (%s): the model places texts closer when they share a language, so write them in the language of the items."
+msgstr "Algunas definiciones parecen estar escritas en otro idioma que los ítems (%s): el modelo acerca los textos que comparten idioma, así que escríbalas en el idioma de los ítems."
+
+#: R/semsim.b.R
+msgid "The cut is a cosine of the model: the default (0.90) was chosen with multilingual-e5-small, between definitions of constructs that overlap and of constructs that do not; with another model, compare the pairs with each other and adjust it."
+msgstr "El corte es un coseno del modelo: el valor por defecto (0,90) se eligió con multilingual-e5-small, entre definiciones de constructos que se solapan y de constructos que no; con otro modelo, compare los pares entre sí y ajústelo."
+
+#: R/interpretation.R
+msgid "The definitions differ much in length (from %d to %d words), so they are not compared with the items on equal terms."
+msgstr "Las definiciones difieren mucho en longitud (de %d a %d palabras), así que no se comparan con los ítems en igualdad de condiciones."
+
+#: R/semsim.b.R
+msgid "The longest definition has %d words and the shortest %d: texts of very different length are not compared on equal terms, so write the definitions with a similar length."
+msgstr "La definición más larga tiene %d palabras y la más corta %d: textos de longitud muy distinta no se comparan en igualdad de condiciones, así que escriba las definiciones con una longitud similar."
+
+#: R/semsim.b.R
+msgid "These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons."
+msgstr "Estas definiciones son una sola faceta: %s. Para revisar cada parte, escriba las partes como oraciones o sepárelas con punto y coma."
+
+#: R/semsim.b.R
+msgid "These definitions seem to be written in another language than the items: %s."
+msgstr "Estas definiciones parecen estar escritas en otro idioma que los ítems: %s."
+
+#: R/semsim.b.R
+msgid "Very close"
+msgstr "Muy cercanas"
+
+#: R/semsim.b.R
+msgid "Very long definitions (more than %d words): %s. The embedding of a long text averages many ideas, so every item seems somewhat close to it. Keep the facets that define the construct."
+msgstr "Definiciones muy largas (más de %d palabras): %s. La incrustación de un texto largo promedia muchas ideas, así que todos los ítems le parecen algo cercanos. Conserve las facetas que definen el constructo."
+
+#: R/anchors.R
+msgid "Very long"
+msgstr "Muy larga"
+
+#: R/semsim.b.R
+msgid "Very short definitions (fewer than %d words): %s. A label is not a definition: short texts look alike to the model, so their cosines with the items and with each other are inflated. Write what the construct is and what it includes."
+msgstr "Definiciones muy cortas (menos de %d palabras): %s. Una etiqueta no es una definición: los textos cortos se parecen entre sí para el modelo, así que sus cosenos con los ítems y entre sí están inflados. Escriba qué es el constructo y qué incluye."
+
+#: R/anchors.R
+msgid "Very short"
+msgstr "Muy corta"

@@ -1267,6 +1267,96 @@
             ],
             "These names in the definitions are not the names of the factors: %s. Write each definition as \"factor name: definition\", with the name of its factor box.": [
                 "Estos nombres de las definiciones no son nombres de factores: %s. Escribe cada definición como \"nombre del factor: definición\", con el nombre de su caja de factor."
+            ],
+            "Coverage of the definitions": [
+                "Cobertura de las definiciones"
+            ],
+            "Discrimination between the definitions": [
+                "Discriminación entre las definiciones"
+            ],
+            "Very close from cosine": [
+                "Muy cercanas desde el coseno"
+            ],
+            "Check": [
+                "Comprobación"
+            ],
+            "Facet": [
+                "Faceta"
+            ],
+            "Closest item": [
+                "Ítem más cercano"
+            ],
+            "Own factor": [
+                "Factor propio"
+            ],
+            "Other factors": [
+                "Otros factores"
+            ],
+            "%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation.": [
+                "%d de %d facetas no tienen ningún ítem de su factor más cerca que el ítem más cercano de otro factor: candidatas a facetas sin representación."
+            ],
+            "Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s.": [
+                "Definiciones muy cercanas entre sí (coseno %.2f o más), factores que se solapan antes de recoger datos: %s."
+            ],
+            "Every facet has an item of its factor closer to it than any item of the other factors.": [
+                "Cada faceta tiene un ítem de su factor más cerca que cualquier ítem de los demás factores."
+            ],
+            "Every facet of the definitions has an item of its factor closer to it than any item of the other factors.": [
+                "Cada faceta de las definiciones tiene un ítem de su factor más cerca que cualquier ítem de los demás factores."
+            ],
+            "Facets of the definitions without a close item of their factor (%d of %d): %s.": [
+                "Facetas de las definiciones sin un ítem cercano de su factor (%d de %d): %s."
+            ],
+            "Facets: the sentences of each definition, or its parts separated by semicolons. Margin: the cosine with the closest item of the factor minus the cosine with the closest item of the other factors; below zero, no item of the factor speaks of the facet more than the rest of the scale does.": [
+                "Facetas: las oraciones de cada definición, o sus partes separadas por punto y coma. Margen: el coseno con el ítem más cercano del factor menos el coseno con el ítem más cercano de los demás factores; por debajo de cero, ningún ítem del factor habla de la faceta más que el resto de la escala."
+            ],
+            "In %s?": [
+                "¿En %s?"
+            ],
+            "No close item of its factor": [
+                "Sin ítem cercano de su factor"
+            ],
+            "No pair of definitions reaches a cosine of %.2f.": [
+                "Ningún par de definiciones alcanza un coseno de %.2f."
+            ],
+            "Pairs of definitions with a cosine of %.2f or more: %s. These factors already overlap in their definitions, before any data: make explicit what sets each one apart, or consider whether they are one construct.": [
+                "Pares de definiciones con un coseno de %.2f o más: %s. Estos factores ya se solapan en sus definiciones, antes de recoger datos: haga explícito qué distingue a cada uno, o considere si son un mismo constructo."
+            ],
+            "Some definitions are very short or very long (%s): their cosines with the items and with each other are distorted by the length, not only by the meaning.": [
+                "Algunas definiciones son muy cortas o muy largas (%s): sus cosenos con los ítems y entre sí están distorsionados por la longitud, no solo por el significado."
+            ],
+            "Some definitions seem to be written in another language than the items (%s): the model places texts closer when they share a language, so write them in the language of the items.": [
+                "Algunas definiciones parecen estar escritas en otro idioma que los ítems (%s): el modelo acerca los textos que comparten idioma, así que escríbalas en el idioma de los ítems."
+            ],
+            "The cut is a cosine of the model: the default (0.90) was chosen with multilingual-e5-small, between definitions of constructs that overlap and of constructs that do not; with another model, compare the pairs with each other and adjust it.": [
+                "El corte es un coseno del modelo: el valor por defecto (0,90) se eligió con multilingual-e5-small, entre definiciones de constructos que se solapan y de constructos que no; con otro modelo, compare los pares entre sí y ajústelo."
+            ],
+            "The definitions differ much in length (from %d to %d words), so they are not compared with the items on equal terms.": [
+                "Las definiciones difieren mucho en longitud (de %d a %d palabras), así que no se comparan con los ítems en igualdad de condiciones."
+            ],
+            "The longest definition has %d words and the shortest %d: texts of very different length are not compared on equal terms, so write the definitions with a similar length.": [
+                "La definición más larga tiene %d palabras y la más corta %d: textos de longitud muy distinta no se comparan en igualdad de condiciones, así que escriba las definiciones con una longitud similar."
+            ],
+            "These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons.": [
+                "Estas definiciones son una sola faceta: %s. Para revisar cada parte, escriba las partes como oraciones o sepárelas con punto y coma."
+            ],
+            "These definitions seem to be written in another language than the items: %s.": [
+                "Estas definiciones parecen estar escritas en otro idioma que los ítems: %s."
+            ],
+            "Very close": [
+                "Muy cercanas"
+            ],
+            "Very long definitions (more than %d words): %s. The embedding of a long text averages many ideas, so every item seems somewhat close to it. Keep the facets that define the construct.": [
+                "Definiciones muy largas (más de %d palabras): %s. La incrustación de un texto largo promedia muchas ideas, así que todos los ítems le parecen algo cercanos. Conserve las facetas que definen el constructo."
+            ],
+            "Very long": [
+                "Muy larga"
+            ],
+            "Very short definitions (fewer than %d words): %s. A label is not a definition: short texts look alike to the model, so their cosines with the items and with each other are inflated. Write what the construct is and what it includes.": [
+                "Definiciones muy cortas (menos de %d palabras): %s. Una etiqueta no es una definición: los textos cortos se parecen entre sí para el modelo, así que sus cosenos con los ítems y entre sí están inflados. Escriba qué es el constructo y qué incluye."
+            ],
+            "Very short": [
+                "Muy corta"
             ]
         }
     }

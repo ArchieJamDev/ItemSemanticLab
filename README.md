@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.1.0-E6AC40" alt="Version 1.1.0">
+  <img src="https://img.shields.io/badge/version-1.2.0-E6AC40" alt="Version 1.2.0">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,12 +15,14 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.1.0.** Semantic similarity of the items of a scale with an embedding model
+> **Version 1.2.0.** Semantic similarity of the items of a scale with an embedding model
 > included in the module (nothing is downloaded), comparison with your own model file, an
 > optional semantic factor analysis, and the link with the answers (residual correlations of
 > a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
 > the similarity of each item with the definitions, a semantic confusion matrix and the
-> candidates for misassignment. See [`NEWS.md`](NEWS.md) for the changes and
+> candidates for misassignment. New in 1.2.0: the coverage of each definition by the items
+> (facets without an item), the discrimination between definitions (pairs that are too close)
+> and checks of their length and language. See [`NEWS.md`](NEWS.md) for the changes and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
@@ -81,13 +83,23 @@ secondary use of the same similarity.
   to be in another language than the items.
 - The reproducibility code includes the definitions and these results.
 
-### In progress (next version)
+### Coverage, discrimination and checks of the definitions (new in 1.2.0)
 
-- **Coverage:** facets of a definition that no item covers.
-- **Discrimination:** definitions that are too close to each other to be told apart.
-- **Integrated warnings:** the semantic evidence does not replace expert judgement or the
-  evidence from the answers; very short or very long definitions distort the similarity; the
+- **Coverage of the definitions:** each definition is cut into facets (its sentences, or the
+  parts you separate with semicolons). For each facet, the closest item of its own factor and
+  the closest item of the other factors; a facet is marked when no item of its factor is closer
+  to it than the rest of the scale (a facet of the construct without representation).
+- **Discrimination between the definitions:** the cosine of every pair of definitions; a pair at
+  or above an adjustable cut (0.90 by default, calibrated with multilingual-e5-small) is marked
+  as very close: those factors overlap in their definitions before any data are collected.
+- **Checks of each definition** in the table of definitions and its notes: very short (under 8
+  words), very long (over 80), very unequal lengths, and a definition that seems to be in
+  another language than the items. The key findings list the uncovered facets and the very
+  close pairs, and the points of uncertainty repeat the checks that apply.
+- **Cautions** in the help panel: semantic closeness does not replace expert judgement or the
+  evidence from the answers; very short or very long definitions distort the comparison; the
   definitions must be in the language of the items.
+- The reproducibility code adds the facets, the coverage and the cosines between definitions.
 
 ### Report and help
 
@@ -109,7 +121,8 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
-| 1.1.0 (current) | 28.14 or later | Build from source |
+| 1.2.0 (current) | 28.14 or later | Build from source |
+| 1.1.0 | 28.14 or later | Build from source |
 | 1.0.5 | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
 
@@ -122,11 +135,11 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
   `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
   [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
-- **jamovi 2.7.x.** Versions 1.0.5 and 1.1.0 do not install there. Use 1.0.3: download its `.jmo` and
+- **jamovi 2.7.x.** Versions 1.0.5, 1.1.0 and 1.2.0 do not install there. Use 1.0.3: download its `.jmo` and
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4, 1.0.5 and 1.1.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4, 1.0.5, 1.1.0 and 1.2.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -271,14 +284,18 @@ opcional. Los textos de ayuda que antes aparecían en los resultados están en
 [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
 constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
 matriz de confusión semántica y los candidatos a mala asignación, con avisos cuando las
-definiciones no coinciden con los factores o parecen estar en otro idioma. En preparación
-para la siguiente versión: la cobertura (facetas de una definición sin ítems), la
-discriminación (definiciones demasiado parecidas entre sí) y avisos integrados (la evidencia
-semántica no sustituye el juicio experto ni la evidencia de las respuestas).
+definiciones no coinciden con los factores o parecen estar en otro idioma. La 1.2.0 añade la **cobertura** (cada definición se divide en facetas, sus
+oraciones o las partes separadas por punto y coma, y se marcan las facetas sin un ítem de su
+factor más cercano que el resto de la escala), la **discriminación** (coseno entre cada par de
+definiciones, con aviso desde 0,90, ajustable) y **comprobaciones de cada definición**
+(muy corta, muy larga, longitudes muy desiguales, otro idioma), con las advertencias
+generales en el panel de ayuda (la cercanía semántica no sustituye el juicio experto ni
+la evidencia de las respuestas; las definiciones muy cortas o muy largas distorsionan la
+comparación; el idioma de las definiciones debe coincidir con el de los ítems).
 
-**Instalación.** Las versiones 1.0.5 y 1.1.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
+**Instalación.** Las versiones 1.0.5, 1.1.0 y 1.2.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
 se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
-enviada); la 1.1.0, por ahora, se compila desde el código fuente.
+enviada); la 1.1.0 y la 1.2.0, por ahora, se compilan desde el código fuente.
 Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.
