@@ -110,6 +110,13 @@ items:
           title: Text
           type: text
 
+    # Key findings, written from the results of this run (R/interpretation.R).
+    # ES: Hallazgos clave, escritos con los resultados de esta ejecución.
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
     - name: sim
       title: Cosine similarity between items
       type: Table
@@ -818,6 +825,20 @@ items:
     # styles.
     # ES: Los tipos de resultado propios de jamovi: el registro y el párrafo de Método
     # son markdown en un resultado Text; el código, Preformatted.
+    # The reading of this analysis, short (R/interpretation.R).
+    # ES: La lectura de este análisis, breve.
+    - name: interpretation
+      title: Applied interpretation
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
     - name: reproducibility
       title: Reproducibility
       type: Text

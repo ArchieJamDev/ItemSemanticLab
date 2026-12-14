@@ -108,6 +108,10 @@ check("the comparison between models was computed", !is.na(as.data.frame(res$mod
 check("the factor model was fitted", !is.na(as.data.frame(res$residualFit)$cfi))
 check("the link with the residuals was computed", !is.na(as.data.frame(res$residualLink)$rho))
 check("the semantic factor analysis was computed", as.data.frame(res$sfaFit)$nfactors == 4 && nrow(as.data.frame(res$sfaLoadings)) == 12 && nrow(as.data.frame(res$sfaCongruence)) == 4)
+check("the key findings and the applied interpretation are written from the results",
+      grepl("**Findings**", res$keySummary$content, fixed = TRUE) &&
+          grepl("What happened.", res$interpretation$content, fixed = TRUE) &&
+          grepl("The semantic similarity of the", res$method$content, fixed = TRUE))
 check("the reproducibility code is valid R", {
     # A Preformatted result: the code as it is, line by line.
     # ES: Un resultado Preformatted: el código tal cual, línea por línea.
@@ -178,7 +182,7 @@ check("a model file of the user gives the same matrix as the catalog model",
 check("the own model is named by its filename, not by the session path",
       as.data.frame(own$results$status)$model == "my-e5-copy.gguf" &&
           grepl("path/to/my-e5-copy.gguf", own$results$reproducibilityCode$content, fixed = TRUE) &&
-          grepl("384 dimensions", own$results$reproducibility$content, fixed = TRUE))
+          grepl("384 dimensions", own$results$method$content, fixed = TRUE))
 check("the reproducibility record holds the SHA-256 of the file",
       grepl(substr(ns$.is_sha256(own_path), 1, 16), own$results$reproducibility$content, fixed = TRUE))
 

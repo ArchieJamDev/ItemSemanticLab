@@ -200,10 +200,3 @@
                                   i$dif_group))
     paste(parts, collapse = " ")
 }
-
-# The Method paragraph under a bold heading, as markdown.
-# ES: El párrafo de Método bajo un encabezado en negrita, como markdown.
-.is_method_md <- function(lang, text) {
-    . <- lang$tr
-    paste0(.is_md_strong(.("Method paragraph")), "\n\n", .is_md_escape(text))
-}

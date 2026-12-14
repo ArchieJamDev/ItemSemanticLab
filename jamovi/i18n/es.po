@@ -690,7 +690,8 @@ msgstr "Similitud media"
 msgid "Members"
 msgstr "Miembros"
 
-#: R/reproducibility.R
+#: semsim/options/showMethod.title
+#: semsim/results/method.title
 msgid "Method paragraph"
 msgstr "Párrafo de Método"
 
@@ -1692,3 +1693,297 @@ msgstr "Los puntos arriba a la derecha son pares con redacción parecida que ade
 #: R/semsim.b.R
 msgid "Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most."
 msgstr "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos; los pares nombrados son aquellos en que más discrepan."
+
+#: R/interpretation.R
+msgid ""
+"%d items were compared with the model %s: the mean similarity between items "
+"is %.2f, from %.2f to %.2f."
+msgstr ""
+"Se compararon %d ítems con el modelo %s: la similitud media entre ítems es "
+"%.2f, entre %.2f y %.2f."
+
+#: R/interpretation.R
+msgid ""
+"A semantic factor analysis with %d factors puts %s of the items on the "
+"semantic factor that matches their own factor. It describes what the "
+"wording alone reproduces and depends on the model."
+msgstr ""
+"Un análisis factorial semántico con %d factores coloca %s de los ítems en "
+"el factor semántico que corresponde a su propio factor. Describe lo que "
+"reproduce la redacción por sí sola y depende del modelo."
+
+#: semsim/options/showInterpretation.title
+#: semsim/results/interpretation.title
+msgid "Applied interpretation"
+msgstr "Interpretación aplicada"
+
+#: R/interpretation.R
+msgid "Atypical items (low similarity with the rest of the scale): %s."
+msgstr "Ítems atípicos (baja similitud con el resto de la escala): %s."
+
+#: R/interpretation.R
+msgid ""
+"Candidates for redundancy (every pair of the group reaches the cutoff): %s."
+msgstr ""
+"Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
+
+#: R/interpretation.R
+msgid "Findings"
+msgstr "Hallazgos"
+
+#: R/interpretation.R
+msgid "Groups of items connected at the cutoff you set (%d): %s."
+msgstr "Grupos de ítems conectados al umbral que fijaste (%d): %s."
+
+#: R/interpretation.R
+msgid ""
+"In your data, pairs of items with more similar wording tend to have higher "
+"residual correlations (Spearman %.2f, permutation p %s)."
+msgstr ""
+"En tus datos, los pares de ítems con redacción más similar tienden a tener "
+"correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
+
+#: R/interpretation.R
+msgid ""
+"Items of the same factor are not clearly closer in meaning than items of "
+"different factors (%.2f against %.2f; permutation p %s), so the wording "
+"alone does not separate the proposed factors with this model."
+msgstr ""
+"Los ítems del mismo factor no están claramente más cerca en significado que "
+"los de factores distintos (%.2f frente a %.2f; p de permutación %s), de "
+"modo que la redacción sola no separa los factores propuestos con este "
+"modelo."
+
+#: R/interpretation.R
+msgid ""
+"Items of the same factor are somewhat closer in meaning than items of "
+"different factors (%.2f against %.2f, permutation p %s)."
+msgstr ""
+"Los ítems del mismo factor están algo más cerca en significado que los de "
+"factores distintos (%.2f frente a %.2f, p de permutación %s)."
+
+#: R/interpretation.R
+msgid ""
+"Items of the same factor are somewhat closer in meaning than items of "
+"different factors (%.2f against %.2f; permutation p %s), so the wording of "
+"the items reflects, to some extent, the proposed factors."
+msgstr ""
+"Los ítems del mismo factor están algo más cerca en significado que los de "
+"factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que "
+"la redacción de los ítems refleja, hasta cierto punto, los factores "
+"propuestos."
+
+#: R/interpretation.R
+msgid ""
+"Items with a moderate or large DIF effect and a significant adjusted p: %s."
+msgstr ""
+"Ítems con un efecto DIF moderado o grande y una p ajustada significativa: "
+"%s."
+
+#: semsim/options/showKeySummary.title
+#: semsim/results/keySummary.title
+msgid "Key findings"
+msgstr "Hallazgos clave"
+
+#: R/interpretation.R
+msgid ""
+"No cutoff is set, so the pairs are only ranked by similarity: a ranking "
+"always has candidates, even in a good scale, and it is not evidence of "
+"redundancy."
+msgstr ""
+"No se fijó ningún umbral, así que los pares solo se ordenan por similitud: "
+"un orden siempre tiene candidatos, incluso en una buena escala, y no es "
+"evidencia de redundancia."
+
+#: R/interpretation.R
+msgid ""
+"No evidence that items of the same factor are closer in meaning than items "
+"of different factors (%.2f against %.2f, permutation p %s)."
+msgstr ""
+"No hay evidencia de que los ítems del mismo factor estén más cerca en "
+"significado que los de factores distintos (%.2f frente a %.2f, p de "
+"permutación %s)."
+
+#: R/interpretation.R
+msgid "No findings to report."
+msgstr "No hay hallazgos que informar."
+
+#: R/interpretation.R
+msgid ""
+"No item shows a moderate or large DIF effect with a significant adjusted p."
+msgstr ""
+"Ningún ítem muestra un efecto DIF moderado o grande con una p ajustada "
+"significativa."
+
+#: R/interpretation.R
+msgid "No items are linked at the cutoff you set."
+msgstr "Con el umbral que fijaste no hay ítems unidos."
+
+#: R/interpretation.R
+msgid ""
+"No pair is both similar in wording and has a residual correlation of at "
+"least %.2f."
+msgstr ""
+"Ningún par es a la vez similar en redacción y tiene una correlación "
+"residual de al menos %.2f."
+
+#: R/interpretation.R
+msgid "No pair reaches the cutoff: lower it to see the most similar pairs."
+msgstr "Ningún par alcanza el umbral: bájalo para ver los pares más similares."
+
+#: R/interpretation.R
+msgid "No points of uncertainty were detected."
+msgstr "No se detectaron puntos de incertidumbre."
+
+#: R/interpretation.R
+msgid ""
+"One of the models is a file that you provided: the module has not tested it "
+"or verified its origin, so check that it is a text-embedding model and "
+"compare the result with a model of the list."
+msgstr ""
+"Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha "
+"probado ni ha verificado su origen, así que comprueba que sea un modelo de "
+"incrustación de texto y compara el resultado con un modelo de la lista."
+
+#: R/interpretation.R
+msgid ""
+"Pairs that are both similar in wording and have a residual correlation of "
+"at least %.2f (%d): %s."
+msgstr ""
+"Pares que son a la vez similares en redacción y tienen una correlación "
+"residual de al menos %.2f (%d): %s."
+
+#: R/interpretation.R
+msgid "Points of uncertainty"
+msgstr "Puntos de incertidumbre"
+
+#: R/interpretation.R
+msgid "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s)."
+msgstr "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
+
+#: R/interpretation.R
+msgid ""
+"The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of "
+"the %d pairs reach it."
+msgstr ""
+"El umbral es el %s %% superior de los pares, que equivale a un coseno de "
+"%s: %d de los %d pares lo alcanzan."
+
+#: R/interpretation.R
+msgid ""
+"The cutoff keeps almost every pair (%d of %d), so it does not tell pairs "
+"apart: raise it."
+msgstr ""
+"El umbral conserva casi todos los pares (%d de %d), así que no distingue "
+"unos de otros: súbelo."
+
+#: R/interpretation.R
+msgid ""
+"The factor model produced warnings (see the notices at the top of the "
+"results): read the residual correlations with care."
+msgstr ""
+"El modelo factorial produjo advertencias (ver los avisos al inicio de los "
+"resultados): lee las correlaciones residuales con cuidado."
+
+#: R/interpretation.R
+msgid ""
+"The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the "
+"residual correlations can also reflect a misspecified model."
+msgstr ""
+"El ajuste del modelo factorial es limitado (CFI %.2f, RMSEA %.2f), así que "
+"las correlaciones residuales también pueden reflejar un modelo mal "
+"especificado."
+
+#: R/interpretation.R
+msgid ""
+"The groups of items connected at the cutoff (%s) are sets of items linked "
+"through pairs that reach it, not necessarily interchangeable items; a group "
+"in which every pair reaches the cutoff is a candidate for redundancy, which "
+"can inflate the internal consistency without adding information about the "
+"trait (Clark & Watson, 1995; see references). Decide with the content of "
+"the items."
+msgstr ""
+"Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos "
+"por pares que lo alcanzan, no necesariamente ítems intercambiables; un "
+"grupo en el que todos los pares alcanzan el umbral es un candidato a "
+"redundancia, lo que puede inflar la consistencia interna sin aportar "
+"información sobre el rasgo (Clark y Watson, 1995; ver referencias). Decide "
+"con el contenido de los ítems."
+
+#: R/interpretation.R
+msgid ""
+"The items flagged as atypical (%s) are less similar to the rest of the "
+"scale than the others; this can mean a different aspect of the construct, a "
+"different wording style or an item that is off topic, and it is a reason to "
+"read them, not to remove them."
+msgstr ""
+"Los ítems marcados como atípicos (%s) se parecen menos al resto de la "
+"escala que los demás; esto puede significar otro aspecto del constructo, "
+"otro estilo de redacción o un ítem fuera de tema, y es un motivo para "
+"leerlos, no para eliminarlos."
+
+#: R/interpretation.R
+msgid "The most similar pair is %s and %s (cosine %.2f)."
+msgstr "El par más similar es %s y %s (coseno %.2f)."
+
+#: R/interpretation.R
+msgid "The residual correlations could not be computed (see their table)."
+msgstr "No se pudieron calcular las correlaciones residuales (ver su tabla)."
+
+#: R/interpretation.R
+msgid ""
+"The two models (%s and %s) order the pairs differently (Spearman %.2f), and "
+"only %d of the %d most similar pairs are the same, so conclusions about "
+"specific pairs depend on the model."
+msgstr ""
+"Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman "
+"%.2f), y solo %d de los %d pares más similares son los mismos, de modo que "
+"las conclusiones sobre pares concretos dependen del modelo."
+
+#: R/interpretation.R
+msgid ""
+"The two models (%s and %s) order the pairs in nearly the same way (Spearman "
+"%.2f), and %d of the %d most similar pairs are the same."
+msgstr ""
+"Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y "
+"%d de los %d pares más similares son los mismos."
+
+#: R/interpretation.R
+msgid ""
+"The two models disagree about the order of the pairs (Spearman %.2f): the "
+"conclusions about specific pairs depend on the model."
+msgstr ""
+"Los dos modelos discrepan en el orden de los pares (Spearman %.2f): las "
+"conclusiones sobre pares concretos dependen del modelo."
+
+#: R/interpretation.R
+msgid ""
+"There is no evidence in your data that pairs with more similar wording have "
+"higher residual correlations (Spearman %.2f, permutation p %s)."
+msgstr ""
+"No hay evidencia en tus datos de que los pares con redacción más similar "
+"tengan correlaciones residuales más altas (Spearman %.2f, p de permutación "
+"%s)."
+
+#: R/interpretation.R
+msgid ""
+"What happened. %d items were compared with the model %s. The mean "
+"similarity between items is %.2f. The pair with the most similar wording is "
+"%s and %s (%.2f), and the pair with the least similar wording is %s and %s "
+"(%.2f)."
+msgstr ""
+"Qué ocurrió. Se compararon %d ítems con el modelo %s. La similitud media "
+"entre ítems es %.2f. El par con la redacción más similar es %s y %s (%.2f), "
+"y el par con la redacción menos similar es %s y %s (%.2f)."
+
+#: R/interpretation.R
+msgid ""
+"With fewer than 10 items the atypical flag is not applied, and the z of the "
+"means is unstable."
+msgstr ""
+"Con menos de 10 ítems no se aplica la marca de atípico, y la z de las "
+"medias es inestable."
+
+#: semsim/options/showReadingNotes.title
+msgid "Reading notes under the tables"
+msgstr "Notas de lectura bajo las tablas"

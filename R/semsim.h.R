@@ -55,6 +55,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showModelsInfo = TRUE,
             showNetwork = FALSE,
             networkScope = "general",
+            showKeySummary = TRUE,
+            showInterpretation = TRUE,
+            showMethod = TRUE,
+            showReadingNotes = FALSE,
             showRepro = TRUE,
             run = FALSE, ...) {
 
@@ -359,6 +363,22 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "byFactor",
                     "both"),
                 default="general")
+            private$..showKeySummary <- jmvcore::OptionBool$new(
+                "showKeySummary",
+                showKeySummary,
+                default=TRUE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
+                default=TRUE)
+            private$..showReadingNotes <- jmvcore::OptionBool$new(
+                "showReadingNotes",
+                showReadingNotes,
+                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -415,6 +435,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showModelsInfo)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
+            self$.addOption(private$..showKeySummary)
+            self$.addOption(private$..showInterpretation)
+            self$.addOption(private$..showMethod)
+            self$.addOption(private$..showReadingNotes)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..run)
         }),
@@ -467,6 +491,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showModelsInfo = function() private$..showModelsInfo$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
+        showKeySummary = function() private$..showKeySummary$value,
+        showInterpretation = function() private$..showInterpretation$value,
+        showMethod = function() private$..showMethod$value,
+        showReadingNotes = function() private$..showReadingNotes$value,
         showRepro = function() private$..showRepro$value,
         run = function() private$..run$value),
     private = list(
@@ -518,6 +546,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showModelsInfo = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
+        ..showKeySummary = NA,
+        ..showInterpretation = NA,
+        ..showMethod = NA,
+        ..showReadingNotes = NA,
         ..showRepro = NA,
         ..run = NA)
 )
@@ -529,6 +561,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         status = function() private$.items[["status"]],
         modelsInfo = function() private$.items[["modelsInfo"]],
         link = function() private$.items[["link"]],
+        keySummary = function() private$.items[["keySummary"]],
         sim = function() private$.items[["sim"]],
         summary = function() private$.items[["summary"]],
         pairs = function() private$.items[["pairs"]],
@@ -551,6 +584,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         dendrogram = function() private$.items[["dendrogram"]],
         semNetwork = function() private$.items[["semNetwork"]],
         semNetworkFactors = function() private$.items[["semNetworkFactors"]],
+        interpretation = function() private$.items[["interpretation"]],
+        method = function() private$.items[["method"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
@@ -658,6 +693,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="text", 
                         `title`="Text", 
                         `type`="text"))))
+            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+                options=options,
+                name="keySummary",
+                title="Key findings",
+                visible="(showKeySummary)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sim",
@@ -1437,6 +1477,16 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     width=560,
                     height=460,
                     renderFun=".semnetwork")))
+            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+                options=options,
+                name="interpretation",
+                title="Applied interpretation",
+                visible="(showInterpretation)"))
+            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+                options=options,
+                name="method",
+                title="Method paragraph",
+                visible="(showMethod)"))
             # Text results need jmvcore 28.12; an older jmvcore, as in a plain R session,
             # gets an Html result with the same content instead.
             # ES: Los resultados Text necesitan jmvcore 28.12; con uno anterior, como en una
@@ -1525,6 +1575,10 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showModelsInfo .
 #' @param showNetwork .
 #' @param networkScope .
+#' @param showKeySummary .
+#' @param showInterpretation .
+#' @param showMethod .
+#' @param showReadingNotes .
 #' @param showRepro .
 #' @param run .
 #' @return A results object containing:
@@ -1532,6 +1586,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$modelsInfo} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
@@ -1554,6 +1609,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
+#'   \code{results$interpretation} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$method} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -1616,6 +1673,10 @@ semsim <- function(
     showModelsInfo = TRUE,
     showNetwork = FALSE,
     networkScope = "general",
+    showKeySummary = TRUE,
+    showInterpretation = TRUE,
+    showMethod = TRUE,
+    showReadingNotes = FALSE,
     showRepro = TRUE,
     run = FALSE) {
 
@@ -1679,6 +1740,10 @@ semsim <- function(
         showModelsInfo = showModelsInfo,
         showNetwork = showNetwork,
         networkScope = networkScope,
+        showKeySummary = showKeySummary,
+        showInterpretation = showInterpretation,
+        showMethod = showMethod,
+        showReadingNotes = showReadingNotes,
         showRepro = showRepro,
         run = run)
 
