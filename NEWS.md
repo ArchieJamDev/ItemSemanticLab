@@ -41,6 +41,15 @@
   are always shown. Rule: fixed text is off by default or in the help panel; text written from
   the results is on.
 
+## Internal changes
+
+* **Ribbon icon drawn like MokkenLab's.** `jamovi/icons/itemsemanticlab.svg` was a copy of the
+  logo scaled down to 40 %, so its squares and lines fell between pixels, it used only part of
+  the 74 × 44 canvas and its dotted links almost disappeared. It is now drawn directly on the
+  ribbon grid, as in MokkenLab: squares of 9 px with a 3 px border on half-pixel coordinates,
+  from the top to the bottom of the canvas, with the same colours and motif (two similar items
+  in amber joined by a line, two items in blue linked by dotted lines). Nothing else changes.
+
 # ItemSemanticLab 1.0.5 (released 2026-12-11, DOI 10.5281/zenodo.25081987)
 
 Changes asked for by the review of the jamovi Library (review of 1.0.4, December 2026).
@@ -259,6 +268,7 @@ changes, so saved analyses are not affected.
   the items do not change. When a fit takes more than a minute, a note under the table says so; with 70
   items lavaan took more than ten minutes in our test.
 
+
 ## Internal changes
 
 * The README has a "Try it" guide that goes from the example data to the results, and
@@ -273,6 +283,7 @@ changes, so saved analyses are not affected.
 Housekeeping for the jamovi Library, after checking the repository against what jamovi's
 audits asked of MokkenLab and EGAnetLab. The results are the same as in 1.0.1 and no option
 changes, so saved analyses are not affected.
+
 
 ## Internal changes
 
@@ -373,6 +384,7 @@ needed. It needs the desktop version of jamovi 2.7 or later.
   to do now), native references under the tables (complete list in `docs/Bibliography.md`) and a
   reproducibility record with the equivalent R code.
 * Interface and results in English and Spanish.
+
 
 ## Internal changes
 

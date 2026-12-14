@@ -911,6 +911,12 @@ These rules come from the packaging test of edgemodelr inside a jamovi module
   (zero rows, one at most); build data-dependent rows and columns in `.run()`.
 - **`compilerMode: tame`** in every `.u.yaml` once the layout is hand-written:
   `aggressive` regenerates the file and discards CollapseBox sections.
+- **Ribbon icon in the .jmo.** The jamovi-compiler published on npm (0.3.5,
+  inside jmvtools) does not copy the `menuIcons` files, so a .jmo built with
+  it has no `icons/` folder and jamovi shows no icon for the menu group. Only
+  the compiler kept in jamovi's own repository copies them. After building,
+  check the .jmo and add `ItemSemanticLab/icons/itemsemanticlab.svg` from
+  `jamovi/icons/` if it is missing.
 - **Never claim a model is available without checking.** The model catalog
   (`models.csv`) records origin, commit, size, SHA-256, licence, prefix and
   dimension; the module reads descriptions from it.
@@ -940,6 +946,12 @@ módulo de jamovi (Windows 11, jamovi 2.7.41, R 4.5.0, edgemodelr 0.7.0; etiquet
   modelo u opciones borra los resultados y no recalcula.
 - **Las tablas se llenan en `.run()`**, porque `.init()` recibe datos sin filas.
 - **`compilerMode: tame`** en los `.u.yaml` escritos a mano.
+- **Icono de la cinta en el .jmo.** El jamovi-compiler publicado en npm (0.3.5,
+  dentro de jmvtools) no copia los archivos de `menuIcons`: el .jmo queda sin
+  carpeta `icons/` y jamovi no muestra el icono del grupo de menú. Solo el
+  compilador del repositorio de jamovi los copia. Después de compilar, revisa el
+  .jmo y añade `ItemSemanticLab/icons/itemsemanticlab.svg` desde `jamovi/icons/`
+  si falta.
 
 -------------------------------------------------------------------------------
 
