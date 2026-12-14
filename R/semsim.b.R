@@ -68,6 +68,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
         # guarda junto a las matrices en el estado del mapa de calor.
         .dims = list(),
+        # How long this run took to embed the texts with each model (or that it reused the
+        # saved similarities), and when the run started; they go in the reproducibility record.
+        # ES: Cuánto tardó esta ejecución en obtener las incrustaciones con cada modelo (o que
+        # reutilizó las similitudes guardadas), y cuándo empezó; van al registro de reproducibilidad.
+        .timing = list(),
+        .t0 = NA_real_,
         # Model values of a saved analysis replaced by .is_migrate_options().
         # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
         .migrated = list(),
@@ -93,6 +99,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # claves de códigos se muestran siempre.
         .readNote = function(tbl, key, text, init = TRUE) {
             tbl$setNote(key, if (isTRUE(self$options$showReadingNotes)) text else NULL, init = init)
+        },
+
+        # The same rule for the captions of the plots: a fixed sentence on how to read a plot
+        # goes only with "Reading notes under the tables"; the key of the marks (what a colour,
+        # a line or a size encodes) and the sentences written from the results always show.
+        # ES: La misma regla para los pies de los gráficos: una frase fija sobre cómo leer un
+        # gráfico va solo con «Notas de lectura bajo las tablas»; la clave de las marcas (qué
+        # codifica un color, una línea o un tamaño) y las frases escritas con los resultados se
+        # muestran siempre.
+        .readCaption = function(text) {
+            if (isTRUE(self$options$showReadingNotes)) text else NULL
         },
 
         # The table of the models included in the module (one row each); it marks the main
@@ -478,6 +495,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             . <- lang$tr
             private$.noteN <- 0L
             private$.dims <- list()
+            private$.timing <- list()
+            private$.t0 <- proc.time()[["elapsed"]]
 
             # Every run rebuilds its tables from scratch: rows that jamovi restored from
             # an earlier run (options that do not clear a table) must not be added twice.
@@ -787,6 +806,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 dim <- private$.savedDims()[[key]]
                 if (!is.null(dim))
                     private$.dims[[key]] <- dim
+                private$.timing[[model$name]] <- list(reused = TRUE, n = length(texts))
                 return(cached)
             }
             emb <- if (isTRUE(model$custom)) {
@@ -800,6 +820,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 e
             } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
             private$.dims[[key]] <- ncol(emb$E)
+            private$.timing[[model$name]] <- list(reused = FALSE, n = length(texts), dim = ncol(emb$E),
+                                                  loaded = emb$loaded, load = emb$seconds_load,
+                                                  embed = emb$seconds_embed)
             .is_cosine(emb$E)
         },
 
@@ -846,7 +869,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
                                     custom = isTRUE(model2$custom))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs)
-            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own)
+            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own,
+                       .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0))
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
@@ -1313,8 +1337,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::labs(x = NULL, y = NULL) +
                 ggtheme +
                 ggplot2::scale_fill_gradient(low = "white", high = pal[1], name = NULL) +
-                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
-                .is_caption(.("Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor."))
+                ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
             print(plot)
             TRUE
         },
@@ -1481,7 +1504,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (hl_cand)
                 g <- g + ggplot2::geom_point(data = df[cand, , drop = FALSE], shape = 21, fill = po$hl,
                                              colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
-            g <- g + .is_caption(.("Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag."),
+            g <- g + .is_caption(private$.readCaption(.("Points to the upper right are pairs worded alike that also show local dependence.")),
+                                 .("The dotted line is the residual correlation to flag."),
                                  if (hl_cand) .("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
             print(g)
             TRUE
@@ -1516,8 +1540,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (hl_worst)
                 g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
                                              colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
-            g <- g + .is_caption(.("Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most."),
-                                 if (hl_worst) .("Highlighted: the pairs where the two models disagree most, named on the plot."))
+            g <- g + .is_caption(private$.readCaption(.("Pairs along a rising line are ranked alike by both models.")),
+                                 if (hl_worst) .("Highlighted: the pairs where the two models disagree most, named on the plot.")
+                                 else .("The named pairs are those where the two models disagree most."))
             print(g)
             TRUE
         },
@@ -1605,7 +1630,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), private$.readCaption(.("Similarity of the wording, not of the answers.")), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 .is_no_axes() +
@@ -1634,7 +1659,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::labs(x = NULL, y = .("Distance (1 - cosine)")) +
                 ggtheme +
                 ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)) +
-                .is_caption(.("Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them."))
+                .is_caption(private$.readCaption(.("Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them.")))
             print(plot)
             TRUE
         })

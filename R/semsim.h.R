@@ -63,7 +63,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showMethod = TRUE,
             showReadingNotes = FALSE,
             showModelScatter = FALSE,
-            showModelsInfo = TRUE,
+            showModelsInfo = FALSE,
             showNetwork = FALSE,
             networkScope = "general",
             showRepro = TRUE,
@@ -1384,6 +1384,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".simresidual",
                 visible="(showSimResidual)",
                 clearWith=list(
+                    "showReadingNotes",
                     "model",
                     "prefix",
                     "customFile",
@@ -1474,6 +1475,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".modelscatter",
                 visible="(showModelScatter && (compareModel:e5small || compareModel:custom))",
                 clearWith=list(
+                    "showReadingNotes",
                     "model",
                     "compareModel",
                     "prefix",
@@ -1696,6 +1698,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs=list(
                     "murtagh_2012"),
                 clearWith=list(
+                    "showReadingNotes",
                     "model",
                     "prefix",
                     "customFile",
@@ -1710,6 +1713,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".semnetwork",
                 visible="(showNetwork && (networkScope:general || networkScope:both))",
                 clearWith=list(
+                    "showReadingNotes",
                     "model",
                     "prefix",
                     "customFile",
@@ -1746,6 +1750,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 items=0,
                 visible="(showNetwork && (networkScope:byFactor || networkScope:both))",
                 clearWith=list(
+                    "showReadingNotes",
                     "model",
                     "prefix",
                     "customFile",
@@ -1998,7 +2003,7 @@ semsim <- function(
     showMethod = TRUE,
     showReadingNotes = FALSE,
     showModelScatter = FALSE,
-    showModelsInfo = TRUE,
+    showModelsInfo = FALSE,
     showNetwork = FALSE,
     networkScope = "general",
     showRepro = TRUE,

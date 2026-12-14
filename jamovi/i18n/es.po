@@ -807,17 +807,6 @@ msgstr "Tamaño de los nodos (red)"
 msgid "Nodes, Points and Labels"
 msgstr "Nodos, Puntos y Etiquetas"
 
-#: R/semsim.b.R
-msgid ""
-"Nodes: items, placed by closeness in meaning; size = mean cosine with all "
-"the other items. Lines: pairs at or above the cutoff, thicker = closer in "
-"meaning. Similarity of the wording, not of the answers."
-msgstr ""
-"Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno "
-"medio con todos los demás ítems. Líneas: pares iguales o superiores al "
-"umbral, más gruesas = más cerca en significado. Similitud de la redacción, "
-"no de las respuestas."
-
 #: semsim/options/compareModel/none.title
 msgid "None"
 msgstr "Ninguno"
@@ -1040,6 +1029,22 @@ msgstr "Factor de segundo orden en ese diagrama"
 #: semsim/options/seed.title
 msgid "Seed"
 msgstr "Semilla"
+
+#: R/reproducibility.R
+msgid "%s: the similarities of the %d texts were reused from the saved results; the model did not run again."
+msgstr "%s: las similitudes de los %d textos se reutilizaron de los resultados guardados; el modelo no volvió a ejecutarse."
+
+#: R/reproducibility.R
+msgid "%s: %d texts x %d dimensions in %.1f s; loading the model took %.1f s."
+msgstr "%s: %d textos x %d dimensiones en %.1f s; cargar el modelo tomó %.1f s."
+
+#: R/reproducibility.R
+msgid "%s: %d texts x %d dimensions in %.1f s; the model was already loaded in this session."
+msgstr "%s: %d textos x %d dimensiones en %.1f s; el modelo ya estaba cargado en esta sesión."
+
+#: R/reproducibility.R
+msgid "Time of the calculations: %.1f s."
+msgstr "Tiempo de los cálculos: %.1f s."
 
 #: R/semsim.b.R
 msgid "Seed of the permutation tests: %d."
@@ -1679,20 +1684,32 @@ msgid "The first component holds %.0f%% of the total: it is what all the texts s
 msgstr "El primer componente reúne el %.0f%% del total: es lo que comparten todos los textos y no separa tus factores. La opción para quitar lo que comparten todos los textos lo elimina."
 
 #: R/semsim.b.R
-msgid "Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor."
-msgstr "Las celdas más oscuras son pares con una redacción más parecida; las celdas oscuras fuera de los bloques de un factor son ítems que se parecen a los de otro factor."
+msgid "Points to the upper right are pairs worded alike that also show local dependence."
+msgstr "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local."
+
+#: R/semsim.b.R
+msgid "The dotted line is the residual correlation to flag."
+msgstr "La línea punteada es la correlación residual que se marca."
+
+#: R/semsim.b.R
+msgid "Pairs along a rising line are ranked alike by both models."
+msgstr "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos."
+
+#: R/semsim.b.R
+msgid "The named pairs are those where the two models disagree most."
+msgstr "Los pares nombrados son aquellos en que los dos modelos más discrepan."
+
+#: R/semsim.b.R
+msgid "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."
+msgstr "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado."
+
+#: R/semsim.b.R
+msgid "Similarity of the wording, not of the answers."
+msgstr "Similitud de la redacción, no de las respuestas."
 
 #: R/semsim.b.R
 msgid "Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them."
 msgstr "Los ítems que se unen más abajo tienen una redacción más parecida; una rama que mezcla factores señala solapamiento entre ellos."
-
-#: R/semsim.b.R
-msgid "Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag."
-msgstr "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local; la línea punteada es la correlación residual que se marca."
-
-#: R/semsim.b.R
-msgid "Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most."
-msgstr "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos; los pares nombrados son aquellos en que más discrepan."
 
 #: R/interpretation.R
 msgid ""
