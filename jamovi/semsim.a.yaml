@@ -520,10 +520,12 @@ options:
       type: Bool
       default: false
 
+    # The table of the included model is the same with any data: off by default.
+    # ES: La tabla del modelo incluido es igual con cualquier dato: apagada por defecto.
     - name: showModelsInfo
       title: Information about the included model
       type: Bool
-      default: true
+      default: false
 
     - name: showNetwork
       title: Network of the items

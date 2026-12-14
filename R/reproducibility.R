@@ -208,6 +208,39 @@
     paste(.is_md_escape(info), collapse = "\n\n")
 }
 # -----------------------------------------------------------------------------
+# .is_timing_text()
+#
+# The times of this run, written from what it did: for each model, how many texts it
+# embedded, with how many dimensions and in how long (and whether the model was loaded
+# now or was already loaded in this session), or that the saved similarities were reused;
+# then the time of the calculations up to the record.
+# Input: . - translator; timing - list by model name (reused, n, dim, loaded, load,
+#   embed); total - seconds since the run started.
+# Output: character vector, one sentence per line of the record.
+# ES: Los tiempos de esta ejecución, escritos con lo que hizo: para cada modelo, cuántos
+# textos procesó, con cuántas dimensiones y en cuánto tiempo (y si el modelo se cargó
+# ahora o ya estaba cargado en esta sesión), o que reutilizó las similitudes guardadas;
+# después, el tiempo de los cálculos hasta el registro.
+# -----------------------------------------------------------------------------
+.is_timing_text <- function(., timing, total) {
+    out <- character(0)
+    for (name in names(timing)) {
+        t <- timing[[name]]
+        out <- c(out, if (isTRUE(t$reused))
+            sprintf(.("%s: the similarities of the %d texts were reused from the saved results; the model did not run again."), name, as.integer(t$n))
+        else if (isTRUE(t$loaded))
+            sprintf(.("%s: %d texts x %d dimensions in %.1f s; loading the model took %.1f s."),
+                    name, as.integer(t$n), as.integer(t$dim), t$embed, t$load)
+        else
+            sprintf(.("%s: %d texts x %d dimensions in %.1f s; the model was already loaded in this session."),
+                    name, as.integer(t$n), as.integer(t$dim), t$embed))
+    }
+    if (is.finite(total))
+        out <- c(out, sprintf(.("Time of the calculations: %.1f s."), total))
+    out
+}
+
+# -----------------------------------------------------------------------------
 # .is_method_text()
 #
 # A paragraph for the Method section of a report, written from what the run did.

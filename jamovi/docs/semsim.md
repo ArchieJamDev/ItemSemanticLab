@@ -41,7 +41,9 @@ detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025).
   Embedding spaces are not centred, so unrelated texts do not get a cosine near
   0 (Ethayarajh, 2019), and multilingual-e5-small concentrates its cosines
   between about 0.7 and 1.0. Compare items with each other within one model,
-  never absolute values across models.
+  never absolute values across models. The numbers of a run belong to its
+  model: repeat the analysis with a second model before drawing conclusions
+  about specific items, and trust what holds with both.
 - **Similarity is not agreement.** An item and its negation are very close in
   meaning, even though people answer them in opposite ways (Weijters &
   Baumgartner, 2012). Take care with reversed items when the similarity is
@@ -191,19 +193,22 @@ construct definitions), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
 paragraph** (all on by default; untick any of them to leave it out). **Reading
 notes under the tables** adds the fixed notes that explain how to read each
-table (off by default: they are the same with any data, and this page explains
-every table); notes written from your results, warnings and keys of codes are
-always shown. The
-**Reproducibility record** gives the versions, the seed and the equivalent R
-code. The general explanation of every table and plot is this help page, not
+table, and the fixed sentence of each plot caption on how to read the plot (off
+by default: they are the same with any data, and this page explains every table
+and plot); notes written from your results, warnings and keys of codes (what a
+colour, a line or a size marks) are always shown. **Information about the
+included model** (off by default) adds the table with the facts of the included
+model, which are the same with any data. The
+**Reproducibility record** gives the versions, the seed, the times of the run
+and the equivalent R code. The general explanation of every table and plot is this help page, not
 the results.
 
 ## Results
 
 ### Model Status and Included Model
 
-Whether the model is ready and where it is kept, and the facts of the included
-model.
+Whether the model is ready and where it is kept, and, if you tick
+**Information about the included model**, the facts of the included model.
 
 ### Link Between the Variables and the Texts
 
@@ -418,7 +423,9 @@ A paragraph for the Method section of a report, written from what the run did
 
 ### Reproducibility
 
-The versions, the seed and the equivalent R code. A model file of your own is written as `path/to/<its name>`, to be filled
+The versions, the seed, the times of the run (for each model, how many texts it
+embedded, with how many dimensions and in how long, or that the saved
+similarities were reused) and the equivalent R code. A model file of your own is written as `path/to/<its name>`, to be filled
 in.
 
 ## Example

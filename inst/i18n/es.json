@@ -503,9 +503,6 @@
             "Nodes, Points and Labels": [
                 "Nodos, Puntos y Etiquetas"
             ],
-            "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning. Similarity of the wording, not of the answers.": [
-                "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado. Similitud de la redacción, no de las respuestas."
-            ],
             "None": [
                 "Ninguno"
             ],
@@ -661,6 +658,18 @@
             ],
             "Seed": [
                 "Semilla"
+            ],
+            "%s: the similarities of the %d texts were reused from the saved results; the model did not run again.": [
+                "%s: las similitudes de los %d textos se reutilizaron de los resultados guardados; el modelo no volvió a ejecutarse."
+            ],
+            "%s: %d texts x %d dimensions in %.1f s; loading the model took %.1f s.": [
+                "%s: %d textos x %d dimensiones en %.1f s; cargar el modelo tomó %.1f s."
+            ],
+            "%s: %d texts x %d dimensions in %.1f s; the model was already loaded in this session.": [
+                "%s: %d textos x %d dimensiones en %.1f s; el modelo ya estaba cargado en esta sesión."
+            ],
+            "Time of the calculations: %.1f s.": [
+                "Tiempo de los cálculos: %.1f s."
             ],
             "Seed of the permutation tests: %d.": [
                 "Semilla de las pruebas de permutación: %d."
@@ -1022,17 +1031,26 @@
             "The first component holds %.0f%% of the total: it is what all the texts share, and it does not separate your factors. The option to remove what all the texts share takes it out.": [
                 "El primer componente reúne el %.0f%% del total: es lo que comparten todos los textos y no separa tus factores. La opción para quitar lo que comparten todos los textos lo elimina."
             ],
-            "Darker cells are pairs worded more alike; dark cells outside the blocks of a factor are items that resemble those of another factor.": [
-                "Las celdas más oscuras son pares con una redacción más parecida; las celdas oscuras fuera de los bloques de un factor son ítems que se parecen a los de otro factor."
+            "Points to the upper right are pairs worded alike that also show local dependence.": [
+                "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local."
+            ],
+            "The dotted line is the residual correlation to flag.": [
+                "La línea punteada es la correlación residual que se marca."
+            ],
+            "Pairs along a rising line are ranked alike by both models.": [
+                "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos."
+            ],
+            "The named pairs are those where the two models disagree most.": [
+                "Los pares nombrados son aquellos en que los dos modelos más discrepan."
+            ],
+            "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning.": [
+                "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado."
+            ],
+            "Similarity of the wording, not of the answers.": [
+                "Similitud de la redacción, no de las respuestas."
             ],
             "Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them.": [
                 "Los ítems que se unen más abajo tienen una redacción más parecida; una rama que mezcla factores señala solapamiento entre ellos."
-            ],
-            "Points to the upper right are pairs worded alike that also show local dependence; the dotted line is the residual correlation to flag.": [
-                "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local; la línea punteada es la correlación residual que se marca."
-            ],
-            "Pairs along a rising line are ranked alike by both models; the named pairs are those where they disagree most.": [
-                "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos; los pares nombrados son aquellos en que más discrepan."
             ],
             "%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f.": [
                 "Se compararon %d ítems con el modelo %s: la similitud media entre ítems es %.2f, entre %.2f y %.2f."
