@@ -1,4 +1,4 @@
-# ItemSemanticLab (development version; proposed as 1.2.0)
+# ItemSemanticLab 1.2.0 (not released yet)
 
 ## Coverage, discrimination and checks of the construct definitions
 
