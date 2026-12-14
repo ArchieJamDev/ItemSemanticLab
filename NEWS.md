@@ -1,4 +1,4 @@
-# ItemSemanticLab (development version)
+# ItemSemanticLab 1.1.0 (not released yet)
 
 ## Construct anchors and item-definition similarity
 
@@ -18,6 +18,8 @@
 * **Semantic confusion matrix** (assigned factor by closest definition, with the share closest to
   their own per factor) and **Candidates for misassignment** (items closer to another definition
   than to their own, largest gap first). The key findings mention both when there are definitions.
+* The **reproducibility code** includes the definitions: their cosines with the items, the margin,
+  the semantic confusion matrix and the candidates for misassignment.
 * The saved matrices of a file now include the definitions; an analysis without definitions keeps
   the same results and the same cache as before.
 
