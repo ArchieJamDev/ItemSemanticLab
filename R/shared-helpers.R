@@ -270,59 +270,7 @@
                     colClasses = c(prefix = "character"))
 }
 
-# A model file that the user provides, chosen with jamovi's File option. jamovi gives two
-# values: $path, where its copy of the file lives inside the session, and $filename, the name
-# the user chose. Everything the user reads (the name of the model, the record) uses the
-# filename; only the loading of the model uses the path. The identity of the file for the
-# saved matrices is its name, its size and a hash of its first and last megabyte, so that a
-# reopened .omv whose copy is restored at another location still finds its matrices (the
-# SHA-256 of the whole file, slow for a file of several GB, is only computed for the record).
-# ES: Un archivo de modelo que aporta el usuario, elegido con la opción File de jamovi. jamovi
-# da dos valores: $path, donde vive su copia dentro de la sesión, y $filename, el nombre que
-# eligió el usuario. Todo lo que lee el usuario usa el nombre; solo la carga del modelo usa la
-# ruta. La identidad del archivo para las matrices guardadas es su nombre, su tamaño y un hash
-# de su primer y último megabyte, así un .omv reabierto cuya copia se restaura en otro sitio
-# sigue encontrando sus matrices (el SHA-256 de todo el archivo, lento para varios GB, solo se
-# calcula para el registro).
-.is_custom_model <- function(file = NULL, prefix = "") {
-    path <- if (is.null(file$path)) "" else as.character(file$path)
-    filename <- if (is.null(file$filename) || !nzchar(file$filename)) basename(path)
-                else basename(as.character(file$filename))
-    have <- nzchar(path) && file.exists(path) && !dir.exists(path)
-    size <- if (have) file.size(path) else NA_real_
-    list(id = "custom", name = if (nzchar(filename)) filename else "Your own model",
-         hf_id = filename, hf_commit = "", file = filename,
-         size_mb = size / 1024^2,
-         sha256 = digest::digest(list(filename, size, if (have) .is_file_ends(path, size))),
-         license = NA_character_, prefix = if (is.null(prefix) || is.na(prefix)) "" else prefix,
-         dim = NA_integer_, custom = TRUE, path = path)
-}
-
-# The first and the last megabyte of a file, as a hash (a cheap fingerprint of a large file).
-# ES: El primer y el último megabyte de un archivo, como hash (huella barata de un archivo grande).
-.is_file_ends <- function(path, size, n = 1048576) {
-    con <- file(path, "rb")
-    on.exit(close(con))
-    head <- readBin(con, "raw", n)
-    tail <- if (size > n) { seek(con, max(0, size - n)); readBin(con, "raw", n) } else raw(0)
-    digest::digest(list(head, tail), algo = "md5")
-}
-
-# .is_custom_file(): the model file chosen with jamovi's dialog (option customFile, copied into
-# the session), as list(path, filename), or NULL when there is none.
-# ES: El archivo de modelo elegido con el diálogo de jamovi (opción customFile, copiado a la
-# sesión), como list(path, filename), o NULL si no hay ninguno.
-.is_custom_file <- function(options) {
-    f <- tryCatch(options$customFile, error = function(e) NULL)
-    if (is.list(f) && length(f) > 0 && !is.null(f$path) && nzchar(f$path))
-        return(list(path = as.character(f$path),
-                    filename = if (is.null(f$filename)) "" else as.character(f$filename)))
-    NULL
-}
-
-.is_model <- function(id, file = NULL, prefix = "") {
-    if (identical(id, "custom"))
-        return(.is_custom_model(file, prefix))
+.is_model <- function(id) {
     models <- .is_models_table()
     row <- models[models$id == id, , drop = FALSE]
     if (nrow(row) != 1)
@@ -400,22 +348,26 @@
 # .is_migrate_options()
 #
 # An analysis saved with an earlier version can hold a model that is no longer
-# in the list (minilm, labse, bgem3 until 1.0.4). jamovi hands the saved value
-# to R as it is, and jmvcore rejects a List value that is not among its options
-# before the analysis starts ("Argument 'compareModel' must be one of ..."). So
-# before that check, a value that is not in the list is replaced by its default:
-# the included model as the main model, and no second model. Returns the
-# replaced values, by option name, so that a notice can say so.
+# in the list (minilm, labse, bgem3 until 1.0.4; "custom", the model file of the
+# user, until 1.2.0). jamovi hands the saved value to R as it is, and jmvcore
+# rejects a List value that is not among its options before the analysis starts
+# ("Argument 'model' must be one of ..."). So before that check, a value that is
+# not in the list is replaced by the included model. The second model (option
+# compareModel) was removed with the model file of the user: jmvcore keeps the
+# saved value of an option that no longer exists apart, unused. Returns the replaced values,
+# by option name, so that a notice can say so.
 #
 # ES: Un análisis guardado con una versión anterior puede tener un modelo que ya
-# no está en la lista (minilm, labse, bgem3 hasta la 1.0.4). jamovi pasa a R el
-# valor guardado tal cual, y jmvcore rechaza un valor de List que no está entre sus
-# opciones antes de que empiece el análisis. Por eso, antes de esa comprobación,
-# un valor que no está en la lista se reemplaza por su valor por defecto.
+# no está en la lista (minilm, labse, bgem3 hasta la 1.0.4; "custom", el archivo de
+# modelo del usuario, hasta la 1.2.0). jamovi pasa a R el valor guardado tal cual,
+# y jmvcore rechaza un valor de List que no está entre sus opciones antes de que
+# empiece el análisis. Por eso, antes de esa comprobación, un valor que no está en
+# la lista se reemplaza por el modelo incluido. El segundo modelo (compareModel) se
+# quitó junto con el archivo de modelo del usuario.
 # -----------------------------------------------------------------------------
 .is_migrate_options <- function(options) {
     replaced <- list()
-    for (name in c("model", "compareModel")) {
+    for (name in "model") {
         option <- tryCatch(options$option(name), error = function(e) NULL)
         if (is.null(option))
             next
@@ -423,7 +375,7 @@
         value <- option$value
         if (is.null(allowed) || length(value) != 1 || is.na(value) || value %in% allowed)
             next
-        fallback <- if (identical(name, "model")) "e5small" else "none"
+        fallback <- "e5small"
         option$value <- fallback
         env <- tryCatch(options$.__enclos_env__$private$.env, error = function(e) NULL)
         if (is.environment(env))
@@ -473,8 +425,7 @@
 #   kept), checkpoint (a function called between slow steps), note (a function
 #   that records a line of technical information), tr (translator).
 # Output: list(code, path). `code` is one of "cached", "assembled",
-#   "not_included", "bad_hash", "write_error", or for a model file of the user
-#   "custom", "custom_empty", "custom_missing", "custom_ext".
+#   "not_included", "bad_hash", "write_error".
 #
 # The model file name only ever holds a verified model: the pieces are joined
 # into a temporary file of this process, its SHA-256 is compared with the
@@ -490,16 +441,6 @@
                              checkpoint = function() NULL,
                              note = function(...) NULL,
                              . = identity) {
-
-    # A model file of the user: nothing is joined and nothing is deleted.
-    # ES: Un archivo de modelo del usuario: no se une ni se borra nada.
-    if (isTRUE(model$custom)) {
-        code <- if (!nzchar(model$path)) "custom_empty"
-                else if (dir.exists(model$path) || !file.exists(model$path)) "custom_missing"
-                else if (!grepl("\\.gguf$", model$path, ignore.case = TRUE)) "custom_ext"
-                else "custom"
-        return(list(code = code, path = model$path))
-    }
 
     dir.create(folder, recursive = TRUE, showWarnings = FALSE)
     path <- file.path(folder, model$file)

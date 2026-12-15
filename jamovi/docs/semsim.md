@@ -40,10 +40,10 @@ detect overlap between scales (Guenole et al., 2024; Wulff & Mata, 2025).
 - **The similarity depends on the model.** Every model has its own scale.
   Embedding spaces are not centred, so unrelated texts do not get a cosine near
   0 (Ethayarajh, 2019), and multilingual-e5-small concentrates its cosines
-  between about 0.7 and 1.0. Compare items with each other within one model,
-  never absolute values across models. The numbers of a run belong to its
-  model: repeat the analysis with a second model before drawing conclusions
-  about specific items, and trust what holds with both.
+  between about 0.7 and 1.0. Compare items with each other, never with
+  absolute values reported with other models. The numbers of a run belong to
+  its model: before drawing conclusions about specific items, check them
+  against the answers of your data and the judgement of experts.
 - **Similarity is not agreement.** An item and its negation are very close in
   meaning, even though people answer them in opposite ways (Weijters &
   Baumgartner, 2012). Take care with reversed items when the similarity is
@@ -125,13 +125,9 @@ part of the module. It was trained with the prefix "query: " before every text,
 which the module adds; its authors say quality drops without it, and that
 low-resource languages may perform worse (Wang et al., 2024).
 
-**Your model file (.gguf)** uses a model of your own, chosen with jamovi's file
-dialog. The module did not choose it and cannot verify its origin, licence or
-quality: use a GGUF model made to produce text embeddings. A large model needs
-much memory and time, because the module computes with the processor.
-
-**Compare with a second model** repeats the similarity with another model.
-Conclusions that hold with both are safer.
+It is the only model: the module does not accept a model file of your own, so
+that every analysis is computed with a model whose origin, licence and quality
+were checked.
 
 **Text prefix** replaces the model's own prefix. Leave it empty unless you know
 that another prefix suits your texts.
@@ -177,8 +173,7 @@ item, which takes out the general factor that items about one topic share.
 
 Title, layout of the network, sizes of nodes, points, labels and lines, the
 values on the lines and the legend. **Highlight with a color** marks only what
-deserves attention (candidate pairs, pairs across factors, the pairs where two
-models disagree most); the caption of each plot says what it marks, and the
+deserves attention (candidate pairs, pairs across factors); the caption of each plot says what it marks, and the
 colour is never the only cue. **Show the definitions as anchors** (on by default
 when there are definitions) draws each definition as a labelled box at the mean
 position of the three items closest to it, with dotted lines to the items of its
@@ -359,14 +354,6 @@ negligible (A, below .035), moderate (B, .035 to .07) or large (C, above .07)
 1979). DIF does not mean that the item is biased in itself: look for the cause
 in the content, the translation or the sample.
 
-### Agreement Between the Two Models
-
-The Spearman correlation between the similarities of all pairs in the two
-models, how many of the most similar pairs they share, and the agreement item
-by item. A high correlation (for example above .80) means that the conclusions
-are likely to hold with either model. Agreement is not proof that the
-similarity is right, since models trained on similar data can share biases.
-
 ### Semantic Factor Analysis
 
 An exploratory factor analysis of the cosine matrix (minimum residual, oblimin;
@@ -390,9 +377,6 @@ wrong.
   drives the residuals, points rise to the right; the pairs in the upper right
   are the candidates, named on the plot. A few pairs far from the trend can
   matter more than the correlation.
-- **One model against the other**: one point per pair. Points along a rising
-  line mean both models rank the pairs alike; the named pairs are those that
-  move most. A different scale is not a disagreement.
 - **Heat map**: the matrix as colours, ordered like the dendrogram, so blocks
   of similar items appear along the diagonal. The colour scale is relative to
   this matrix.
@@ -409,7 +393,7 @@ wrong.
 
 Written from the results of each run, so they change with your data: the
 findings (overview, most similar pair, within and between factors, atypical
-items, what the cutoff keeps, groups, agreement between models, residual
+items, what the cutoff keeps, groups, residual
 correlations, differential item functioning) and the points of uncertainty
 that this run raises, such as a cutoff that keeps almost every pair or a factor
 model that fits poorly. The applied interpretation reads the same results in a
@@ -423,10 +407,9 @@ A paragraph for the Method section of a report, written from what the run did
 
 ### Reproducibility
 
-The versions, the seed, the times of the run (for each model, how many texts it
+The versions, the seed, the times of the run (how many texts the model
 embedded, with how many dimensions and in how long, or that the saved
-similarities were reused) and the equivalent R code. A model file of your own is written as `path/to/<its name>`, to be filled
-in.
+similarities were reused) and the equivalent R code.
 
 ## Example
 

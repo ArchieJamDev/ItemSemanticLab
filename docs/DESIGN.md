@@ -24,9 +24,9 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
   choices, an applied interpretation and native references.
 - **Description, not diagnosis.** The cosine measures the wording of the items, never the
   answers of the respondents. The module never recommends deleting an item.
-- **Say what is uncertain.** The key findings list the points of uncertainty (one model
-  only, disagreement between models, a cutoff that does not tell the pairs apart,
-  warnings of the factor model, checks of the item texts, a model file of the user).
+- **Say what is uncertain.** The key findings list the points of uncertainty (a cutoff
+  that does not tell the pairs apart, warnings of the factor model, checks of the item
+  texts).
 - **One language mechanism.** jamovi's own (`.()` and `jamovi/i18n/es.po`); the yaml is
   in English only.
 - **Reproducible.** A record with versions, seed and the equivalent R code, and a Method
@@ -34,9 +34,8 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
 
 ## Panel of options
 
-- **Semantic Model:** the included model (multilingual-e5-small) or a model file of the
-  user, an optional second model to compare with, the user's file (jamovi's File option) and
-  one text prefix. "Activate calculations" comes after this box.
+- **Semantic Model:** the included model (multilingual-e5-small), the only one, and one
+  text prefix. "Activate calculations" comes after this box.
 - **Data:** the factor boxes ("Factors and Items") with the response variables, the editor
   of the item texts (`name: text`, one per line), a grouping variable for DIF, the number
   of pairs to list, the cutoff, and the *Activate calculations* button.
@@ -67,13 +66,11 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
   heat map and all the other results use every item.
 
 ### Models
-- Four multilingual GGUF models (Q8_0), hosted in the repository
-  `ItemSemanticLab-models` and checked with their SHA-256 (catalog in `inst/models.csv`).
-- A model file of the user can be used as the main or the second model. The module does
-  not verify it, warns about it with jamovi notices, and records its path, size and
-  SHA-256.
-- Two models are compared by the Spearman correlation of the order of the pairs, because
-  the values of the cosine are not comparable between models.
+- One multilingual GGUF model (multilingual-e5-small, Q8_0), included in `inst/models` in
+  pieces and checked with its SHA-256 (catalog in `inst/models.csv`).
+- Only the included model: a model file of the user and the second model to compare with
+  were removed after 1.2.0 at the request of the jamovi Library (a file chosen by the user
+  is saved in the `.omv` and loaded in native code).
 - The calculation starts with the button; the results are shown again without it while
   the embeddings they need are in memory, so only the options that call a model need it.
 

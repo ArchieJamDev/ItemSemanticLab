@@ -7,8 +7,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             model = "e5small",
-            customFile = NULL,
-            compareModel = "none",
             prefix = "",
             factors = list(
                 list(label="Factor 1", vars=list())),
@@ -62,7 +60,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showInterpretation = TRUE,
             showMethod = TRUE,
             showReadingNotes = FALSE,
-            showModelScatter = FALSE,
             showModelsInfo = FALSE,
             showNetwork = FALSE,
             networkScope = "general",
@@ -79,32 +76,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "model",
                 model,
                 options=list(
-                    "e5small",
-                    "custom"),
+                    "e5small"),
                 default="e5small")
-            # File options need jmvcore 28.4 (jamovi 28.4, the minApp of the module); an
-            # older jmvcore, as in a plain R session, gets an empty text option instead.
-            # ES: Las opciones File necesitan jmvcore 28.4; con uno anterior, como en una
-            # sesión de R sin jamovi, se usa una opción de texto vacía.
-            private$..customFile <- if (exists("OptionFile", envir=asNamespace("jmvcore"), inherits=FALSE))
-                jmvcore::OptionFile$new(
-                    "customFile",
-                    customFile,
-                    extensions=list(
-                        "gguf"))
-            else
-                jmvcore::OptionString$new(
-                    "customFile",
-                    "",
-                    default="")
-            private$..compareModel <- jmvcore::OptionList$new(
-                "compareModel",
-                compareModel,
-                options=list(
-                    "none",
-                    "e5small",
-                    "custom"),
-                default="none")
             private$..prefix <- jmvcore::OptionString$new(
                 "prefix",
                 prefix,
@@ -397,10 +370,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showReadingNotes",
                 showReadingNotes,
                 default=FALSE)
-            private$..showModelScatter <- jmvcore::OptionBool$new(
-                "showModelScatter",
-                showModelScatter,
-                default=FALSE)
             private$..showModelsInfo <- jmvcore::OptionBool$new(
                 "showModelsInfo",
                 showModelsInfo,
@@ -426,8 +395,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 run)
 
             self$.addOption(private$..model)
-            self$.addOption(private$..customFile)
-            self$.addOption(private$..compareModel)
             self$.addOption(private$..prefix)
             self$.addOption(private$..factors)
             self$.addOption(private$..itemsText)
@@ -480,7 +447,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
             self$.addOption(private$..showReadingNotes)
-            self$.addOption(private$..showModelScatter)
             self$.addOption(private$..showModelsInfo)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
@@ -489,8 +455,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         model = function() private$..model$value,
-        customFile = function() private$..customFile$value,
-        compareModel = function() private$..compareModel$value,
         prefix = function() private$..prefix$value,
         factors = function() private$..factors$value,
         itemsText = function() private$..itemsText$value,
@@ -543,7 +507,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
         showReadingNotes = function() private$..showReadingNotes$value,
-        showModelScatter = function() private$..showModelScatter$value,
         showModelsInfo = function() private$..showModelsInfo$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
@@ -551,8 +514,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         run = function() private$..run$value),
     private = list(
         ..model = NA,
-        ..customFile = NA,
-        ..compareModel = NA,
         ..prefix = NA,
         ..factors = NA,
         ..itemsText = NA,
@@ -605,7 +566,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showInterpretation = NA,
         ..showMethod = NA,
         ..showReadingNotes = NA,
-        ..showModelScatter = NA,
         ..showModelsInfo = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
@@ -631,15 +591,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         misassigned = function() private$.items[["misassigned"]],
         coverage = function() private$.items[["coverage"]],
         defPairs = function() private$.items[["defPairs"]],
-        modelCompare = function() private$.items[["modelCompare"]],
-        compareItems = function() private$.items[["compareItems"]],
         residualFit = function() private$.items[["residualFit"]],
         residualLink = function() private$.items[["residualLink"]],
         residualPairs = function() private$.items[["residualPairs"]],
         cfaDiagram = function() private$.items[["cfaDiagram"]],
         simResidualPlot = function() private$.items[["simResidualPlot"]],
         dif = function() private$.items[["dif"]],
-        modelScatter = function() private$.items[["modelScatter"]],
         groups = function() private$.items[["groups"]],
         sfaFit = function() private$.items[["sfaFit"]],
         sfaEigen = function() private$.items[["sfaEigen"]],
@@ -670,9 +627,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "edgemodelr_pkg"),
                 clearWith=list(
                     "model",
-                    "customFile",
-                    "prefix",
-                    "compareModel"),
+                    "prefix"),
                 columns=list(
                     list(
                         `name`="model", 
@@ -700,9 +655,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wang_2024"),
                 clearWith=list(
                     "model",
-                    "customFile",
-                    "prefix",
-                    "compareModel"),
+                    "prefix"),
                 columns=list(
                     list(
                         `name`="model", 
@@ -776,7 +729,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "maxMatrix"),
                 columns=list(
@@ -794,7 +746,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText"),
                 columns=list(
@@ -843,7 +794,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "topN",
@@ -889,7 +839,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "seed"),
@@ -966,7 +915,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "definitionsText"),
@@ -1006,7 +954,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "definitionsText"),
@@ -1035,7 +982,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "definitionsText"),
@@ -1080,7 +1026,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "definitionsText"),
@@ -1133,7 +1078,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "definitionsText",
                     "defPairCut"),
@@ -1156,69 +1100,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
-                name="modelCompare",
-                title="Agreement between the two models",
-                rows=0,
-                visible="(compareModel:e5small || compareModel:custom)",
-                refs=list(
-                    "reimers_2019",
-                    "ethayarajh_2019"),
-                clearWith=list(
-                    "model",
-                    "compareModel",
-                    "prefix",
-                    "customFile",
-                    "factors",
-                    "itemsText"),
-                columns=list(
-                    list(
-                        `name`="rho", 
-                        `title`="Spearman correlation of the pairs", 
-                        `type`="number"),
-                    list(
-                        `name`="pairs", 
-                        `title`="Pairs", 
-                        `type`="integer"),
-                    list(
-                        `name`="topK", 
-                        `title`="Most similar pairs considered", 
-                        `type`="integer"),
-                    list(
-                        `name`="shared", 
-                        `title`="Of them, in both models", 
-                        `type`="integer"))))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="compareItems",
-                title="Agreement between the two models, item by item",
-                rows=0,
-                visible="(compareModel:e5small || compareModel:custom)",
-                clearWith=list(
-                    "model",
-                    "compareModel",
-                    "prefix",
-                    "customFile",
-                    "factors",
-                    "itemsText"),
-                columns=list(
-                    list(
-                        `name`="item", 
-                        `title`="Item", 
-                        `type`="text"),
-                    list(
-                        `name`="rho", 
-                        `title`="Agreement (Spearman)", 
-                        `type`="number"),
-                    list(
-                        `name`="partner1", 
-                        `title`="Most similar item, first model", 
-                        `type`="text"),
-                    list(
-                        `name`="partner2", 
-                        `title`="Most similar item, second model", 
-                        `type`="text"))))
-            self$add(jmvcore::Table$new(
-                options=options,
                 name="residualFit",
                 title="Fit of the factor model",
                 rows=0,
@@ -1230,7 +1111,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "itemScale"),
@@ -1270,7 +1150,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "itemScale",
@@ -1313,7 +1192,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "itemScale",
@@ -1349,7 +1227,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "factors",
                     "itemScale",
@@ -1387,7 +1264,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "showReadingNotes",
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "factors",
                     "itemScale",
@@ -1427,7 +1303,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "groupVar"),
@@ -1466,41 +1341,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="size", 
                         `title`="Size of the effect", 
                         `type`="text"))))
-            self$add(jmvcore::Image$new(
-                options=options,
-                name="modelScatter",
-                title="One model against the other",
-                width=560,
-                height=460,
-                renderFun=".modelscatter",
-                visible="(showModelScatter && (compareModel:e5small || compareModel:custom))",
-                clearWith=list(
-                    "showReadingNotes",
-                    "model",
-                    "compareModel",
-                    "prefix",
-                    "customFile",
-                    "itemsText",
-                    "plotTitle",
-                    "networkLayout",
-                    "nodeSize",
-                    "nodeShape",
-                    "nodeAlpha",
-                    "labelSize",
-                    "edgeSize",
-                    "highlight",
-                    "highlightColor",
-                    "edgeMin",
-                    "maxLines",
-                    "showEdgeLabels",
-                    "showNetworkLabels",
-                    "edgeLabelSize",
-                    "edgeLabelDigits",
-                    "showLegend",
-                    "legendPosition",
-                    "legendTitle",
-                    "pointSize",
-                    "showTrend")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
@@ -1513,7 +1353,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "cutoffType",
@@ -1559,7 +1398,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1598,7 +1436,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1625,7 +1462,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1662,7 +1498,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "factors",
                     "itemsText",
                     "sfaFactors",
@@ -1686,7 +1521,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText")))
             self$add(jmvcore::Image$new(
                 options=options,
@@ -1701,7 +1535,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "showReadingNotes",
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "factors")))
             self$add(jmvcore::Image$new(
@@ -1716,7 +1549,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "showReadingNotes",
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "definitionsText",
                     "showAnchors",
@@ -1753,7 +1585,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "showReadingNotes",
                     "model",
                     "prefix",
-                    "customFile",
                     "itemsText",
                     "definitionsText",
                     "showAnchors",
@@ -1837,8 +1668,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param model .
-#' @param customFile .
-#' @param compareModel .
 #' @param prefix .
 #' @param factors .
 #' @param itemsText .
@@ -1891,7 +1720,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showInterpretation .
 #' @param showMethod .
 #' @param showReadingNotes .
-#' @param showModelScatter .
 #' @param showModelsInfo .
 #' @param showNetwork .
 #' @param networkScope .
@@ -1913,15 +1741,12 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$modelCompare} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$compareItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$cfaDiagram} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$simResidualPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$dif} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$modelScatter} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaEigen} \tab \tab \tab \tab \tab a table \cr
@@ -1947,8 +1772,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 semsim <- function(
     data,
     model = "e5small",
-    customFile = NULL,
-    compareModel = "none",
     prefix = "",
     factors = list(
                 list(label="Factor 1", vars=list())),
@@ -2002,7 +1825,6 @@ semsim <- function(
     showInterpretation = TRUE,
     showMethod = TRUE,
     showReadingNotes = FALSE,
-    showModelScatter = FALSE,
     showModelsInfo = FALSE,
     showNetwork = FALSE,
     networkScope = "general",
@@ -2022,8 +1844,6 @@ semsim <- function(
 
     options <- semsimOptions$new(
         model = model,
-        customFile = customFile,
-        compareModel = compareModel,
         prefix = prefix,
         factors = factors,
         itemsText = itemsText,
@@ -2076,7 +1896,6 @@ semsim <- function(
         showInterpretation = showInterpretation,
         showMethod = showMethod,
         showReadingNotes = showReadingNotes,
-        showModelScatter = showModelScatter,
         showModelsInfo = showModelsInfo,
         showNetwork = showNetwork,
         networkScope = networkScope,

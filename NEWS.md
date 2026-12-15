@@ -1,3 +1,27 @@
+# ItemSemanticLab (development version)
+
+## Only the included model
+
+* **"Your own model (.gguf file)" is removed.** The jamovi Library asked for it: a model file
+  chosen by the user is saved inside the `.omv` and loaded in native code. The analysis now
+  always uses the model included in the module, multilingual-e5-small, and the **Model** list
+  has that model only.
+* **"Compare with a second model" is removed with it**, since a second model is only possible
+  with a model file of the user. The tables *Agreement between the two models* (overall and
+  item by item), the plot *One model against the other* and its check box, and the sentences
+  about the two models in the key findings, the points of uncertainty, the Method paragraph
+  and the reproducibility code go too.
+* **Fewer notices.** The five warnings shown with a model file of the user (not tested by the
+  module, GGUF made for embeddings, large file, not comparable with another model, the
+  `.omv` grows by the size of the file) and the point of uncertainty about it are gone.
+* **One prefix, one model.** **Text prefix** now applies only to the included model (empty
+  uses its own prefix, `query: `); it was shared by the main model and the user's model.
+* **Saved analyses still open.** An analysis saved with "Your own model" opens with the
+  included model and a notice says so; the choice of a second model is ignored. Press
+  "Activate calculations" to run the included model.
+* Help panel, README, `docs/MODEL.md`, `docs/DESIGN.md`, the Spanish catalogue and the
+  end-to-end check (which no longer downloads a second model) follow the change.
+
 # ItemSemanticLab 1.2.0 (released 2026-12-14, DOI 10.5281/zenodo.25200919)
 
 ## Coverage, discrimination and checks of the construct definitions

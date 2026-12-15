@@ -55,14 +55,14 @@
 # .is_key_findings()
 #
 # Input: lang; r - list(n, model (list with name, id), sims, pair (function k ->
-#   two labels), hi, atypical, groups, cutoff, cutoff_type, cutoff_value, wb, cmp,
-#   model2, sfa, psy).
+#   two labels), hi, atypical, groups, cutoff, cutoff_type, cutoff_value, wb, sfa,
+#   psy).
 # Output: markdown with the findings and the points of uncertainty.
 # ES: Salida: markdown con los hallazgos y los puntos de incertidumbre.
 # -----------------------------------------------------------------------------
 .is_key_findings <- function(lang, r) {
     . <- lang$tr
-    sims <- r$sims; cutoff <- r$cutoff; wb <- r$wb; cmp <- r$cmp; psy <- r$psy; sfa <- r$sfa
+    sims <- r$sims; cutoff <- r$cutoff; wb <- r$wb; psy <- r$psy; sfa <- r$sfa
     group_text <- function(g) vapply(g, function(x) paste(x$items, collapse = " + "), "")
     top <- r$pair(r$hi)
     within_yes <- !is.null(wb) && isTRUE(wb$difference > 0) && isTRUE(wb$p < 0.05)
@@ -126,11 +126,6 @@
                     an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
             else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
     }
-    if (!is.null(cmp) && !is.na(cmp$rho))
-        findings <- c(findings, sprintf(
-            if (cmp$rho >= 0.8) .("The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.")
-            else .("The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model."),
-            r$model$name, r$model2$name, cmp$rho, as.integer(cmp$top_shared), as.integer(cmp$top_k)))
     if (!is.null(sfa) && !is.null(sfa$loadings) && is.finite(sfa$agree))
         findings <- c(findings, sprintf(.("A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model."),
                                         as.integer(sfa$nfactors), sprintf("%.0f %%", 100 * sfa$agree)))
@@ -157,10 +152,6 @@
         if (!is.na(cutoff) && n_pass >= 0.9 * n_pairs)
             sprintf(.("The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it."), n_pass, n_pairs),
         if (!is.na(cutoff) && n_pass == 0) .("No pair reaches the cutoff: lower it to see the most similar pairs."),
-        if (!is.null(cmp) && !is.na(cmp$rho) && cmp$rho < 0.8)
-            sprintf(.("The two models disagree about the order of the pairs (Spearman %.2f): the conclusions about specific pairs depend on the model."), cmp$rho),
-        if (isTRUE(r$model$custom) || isTRUE(r$model2$custom))
-            .("One of the models is a file that you provided: the module has not tested it or verified its origin, so check that it is a text-embedding model and compare the result with a model of the list."),
         if (length(psy$warnings) > 0)
             .("The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care."),
         if (fit_weak)

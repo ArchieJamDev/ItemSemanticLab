@@ -41,22 +41,6 @@ msgstr "Activar cálculos"
 msgid "Add New Factor"
 msgstr "Agregar un factor"
 
-#: semsim/results/compareItems.columns.title
-msgid "Agreement (Spearman)"
-msgstr "Acuerdo (Spearman)"
-
-#: semsim/results/modelCompare.title
-msgid "Agreement between the two models"
-msgstr "Acuerdo entre los dos modelos"
-
-#: semsim/results/compareItems.title
-msgid "Agreement between the two models, item by item"
-msgstr "Acuerdo entre los dos modelos, ítem por ítem"
-
-#: R/semsim.b.R
-msgid "Agreement by item needs at least four items."
-msgstr "El acuerdo por ítem necesita al menos cuatro ítems."
-
 #: R/semsim.b.R
 msgid ""
 "Arrows: standardized loadings; double arrows: correlations between factors "
@@ -155,10 +139,6 @@ msgstr "Cambio en R²"
 msgid "Chi-square"
 msgstr "Chi-cuadrado"
 
-#: R/texts.R
-msgid "Choose the .gguf file of your model."
-msgstr "Elige el archivo .gguf de tu modelo."
-
 #: semsim/options/networkLayout/circle.title
 #: semsim/options/nodeShape/circle.title
 msgid "Circle"
@@ -167,10 +147,6 @@ msgstr "Círculo"
 #: semsim/options/networkLayout/factorCircle.title
 msgid "Circle grouped by factor"
 msgstr "Círculo agrupado por factor"
-
-#: semsim/options/compareModel.title
-msgid "Compare with a second model"
-msgstr "Comparar con un segundo modelo"
 
 #: semsim/results/sfaEigen.columns.title
 msgid "Component"
@@ -196,24 +172,19 @@ msgstr "Similitud coseno entre ítems"
 msgid ""
 "Cosine similarity between the items of a scale computed with a local "
 "sentence-embedding model: matrix, heat map, most similar pairs, groups of "
-"connected items and dendrogram; comparison of two models; link with the "
-"residual correlations of a factor model and with differential item "
-"functioning; network and diagrams; and an optional semantic factor analysis."
+"connected items and dendrogram; link with the residual correlations of a "
+"factor model and with differential item functioning; network and diagrams; "
+"and an optional semantic factor analysis."
 msgstr ""
 "Similitud coseno entre los ítems de una escala calculada con un modelo local "
 "de incrustación de oraciones: matriz, mapa de calor, pares más similares, "
-"grupos de ítems conectados y dendrograma; comparación de dos modelos; "
-"vínculo con las correlaciones residuales de un modelo factorial y con el "
-"funcionamiento diferencial de los ítems; red y diagramas; y un análisis "
-"factorial semántico opcional."
+"grupos de ítems conectados y dendrograma; vínculo con las correlaciones "
+"residuales de un modelo factorial y con el funcionamiento diferencial de los "
+"ítems; red y diagramas; y un análisis factorial semántico opcional."
 
 #: semsim/options/cutoffType/cosine.title
 msgid "Cosine value"
 msgstr "Valor del coseno"
-
-#: R/semsim.b.R
-msgid "Cosine with %s"
-msgstr "Coseno con %s"
 
 #: package/datasets/CPC-12Ritems,EnglishandGerman(12items).name
 msgid "CPC-12R items, English and German (12 items)"
@@ -442,23 +413,17 @@ msgstr ""
 "Resaltados: los pares candidatos (similitud alta y correlación residual "
 "alta), nombrados en el gráfico."
 
-#: R/semsim.b.R
-msgid "Highlighted: the pairs where the two models disagree most, named on the plot."
-msgstr ""
-"Resaltados: los pares en que los dos modelos discrepan más, nombrados en el "
-"gráfico."
-
 #: semsim/results/modelsInfo.columns.title
 msgid "In use"
 msgstr "En uso"
 
 #: R/semsim.b.R
 msgid ""
-"Included for its small size among multilingual models; a larger model can be "
-"used as your own model file."
+"Included for its small size among multilingual models: the module runs it on "
+"this computer, with no download."
 msgstr ""
-"Incluido por ser pequeño entre los modelos multilingües; un modelo más "
-"grande se puede usar como archivo de modelo propio."
+"Incluido por ser pequeño entre los modelos multilingües: el módulo lo "
+"ejecuta en este equipo, sin descargas."
 
 #: semsim/results/modelsInfo.title
 msgid "Included model"
@@ -474,7 +439,6 @@ msgstr "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
 
 #: semsim/results/summary.columns.title
 #: semsim/results/pairs.columns.title
-#: semsim/results/compareItems.columns.title
 #: semsim/results/dif.columns.title
 #: semsim/results/sfaLoadings.columns.title
 msgid "Item"
@@ -557,18 +521,18 @@ msgstr "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
 #: package.description
 msgid ""
 "ItemSemanticLab computes the semantic similarity of scale items with an "
-"embedding model included in the module (multilingual-e5-small) or a model "
-"file of your own, run locally without downloading anything, and relates it "
-"to the scale's psychometrics: residual correlations of a factor model, "
-"differential item functioning and an optional semantic factor analysis. Full "
-"manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab"
+"embedding model included in the module (multilingual-e5-small), run locally "
+"without downloading anything, and relates it to the scale's psychometrics: "
+"residual correlations of a factor model, differential item functioning and "
+"an optional semantic factor analysis. Full manual and worked examples: "
+"https://imetric.es/index.php/en/itemsemanticlab"
 msgstr ""
 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala "
-"con un modelo de incrustación incluido en el módulo (multilingual-e5-small) "
-"o con un archivo de modelo propio, ejecutados localmente sin descargar nada, "
-"y la relaciona con la psicometría de la escala: correlaciones residuales de "
-"un modelo factorial, funcionamiento diferencial de los ítems y un análisis "
-"factorial semántico opcional. Manual completo y ejemplos: "
+"con un modelo de incrustación incluido en el módulo (multilingual-e5-small), "
+"ejecutado localmente sin descargar nada, y la relaciona con la psicometría "
+"de la escala: correlaciones residuales de un modelo factorial, "
+"funcionamiento diferencial de los ítems y un análisis factorial semántico "
+"opcional. Manual completo y ejemplos: "
 "https://imetric.es/index.php/en/itemsemanticlab"
 
 #: semsim/results/sfaFit.columns.title
@@ -582,16 +546,6 @@ msgstr "Tamaño de las etiquetas"
 #: semsim/results/modelsInfo.columns.title
 msgid "Languages"
 msgstr "Idiomas"
-
-#: R/texts.R
-msgid ""
-"Large file (%.1f GB): loading it can take minutes and needs about that much "
-"free memory; if jamovi closes or becomes very slow, the computer ran out of "
-"memory."
-msgstr ""
-"Archivo grande (%.1f GB): cargarlo puede tardar minutos y necesita más o "
-"menos esa memoria libre; si jamovi se cierra o se vuelve muy lento, el "
-"equipo se quedó sin memoria."
 
 #: semsim/options/networkLayout.title
 msgid "Layout of the network"
@@ -653,10 +607,6 @@ msgid "Lowest similarity inside"
 msgstr "Similitud más baja dentro del grupo"
 
 #: R/semsim.b.R
-msgid "Main model"
-msgstr "Modelo principal"
-
-#: R/semsim.b.R
 msgid ""
 "Many pairs pass the cutoff: raise it, or use the option to hide the weaker "
 "lines, to see only the strongest."
@@ -713,36 +663,19 @@ msgstr "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s.
 msgid "Model status"
 msgstr "Estado del modelo"
 
-#: R/semsim.b.R
-msgid "Models compared: %s and %s."
-msgstr "Modelos comparados: %s y %s."
-
 #: semsim/results/summary.columns.title
 msgid "Most similar item"
 msgstr "Ítem más parecido"
 
-#: semsim/results/compareItems.columns.title
-msgid "Most similar item, first model"
-msgstr "Ítem más similar, primer modelo"
-
-#: semsim/results/compareItems.columns.title
-msgid "Most similar item, second model"
-msgstr "Ítem más similar, segundo modelo"
-
 #: semsim/results/pairs.title
 msgid "Most similar pairs"
 msgstr "Pares más similares"
-
-#: semsim/results/modelCompare.columns.title
-msgid "Most similar pairs considered"
-msgstr "Pares más similares considerados"
 
 #: semsim/options/networkLayout/mds.title
 msgid "Multidimensional scaling (by meaning)"
 msgstr "Escalamiento multidimensional (por significado)"
 
 #: semsim/options/model/e5small.title
-#: semsim/options/compareModel/e5small.title
 msgid "multilingual-e5-small (included)"
 msgstr "multilingual-e5-small (incluido)"
 
@@ -807,10 +740,6 @@ msgstr "Tamaño de los nodos (red)"
 msgid "Nodes, Points and Labels"
 msgstr "Nodos, Puntos y Etiquetas"
 
-#: semsim/options/compareModel/none.title
-msgid "None"
-msgstr "Ninguno"
-
 #: R/semsim.b.R
 msgid "not computable"
 msgstr "no calculable"
@@ -822,14 +751,6 @@ msgstr "Número de pares a listar"
 #: semsim/options/sfaFactors.title
 msgid "Number of semantic factors (0 = those you defined)"
 msgstr "Número de factores semánticos (0 = los que definiste)"
-
-#: semsim/results/modelCompare.columns.title
-msgid "Of them, in both models"
-msgstr "De ellos, en ambos modelos"
-
-#: semsim/results/modelScatter.title
-msgid "One model against the other"
-msgstr "Un modelo frente al otro"
 
 #: semsim/options/networkScope/byFactor.title
 msgid "One network for each factor"
@@ -861,10 +782,6 @@ msgstr "Ordenar el mapa de calor por grupos"
 msgid "Ordered categories (WLSMV)"
 msgstr "Categorías ordenadas (WLSMV)"
 
-#: R/semsim.b.R
-msgid "Own model file: %s (%s); SHA-256: %s"
-msgstr "Archivo del modelo propio: %s (%s); SHA-256: %s"
-
 #: semsim/results/dif.columns.title
 msgid "p (Holm)"
 msgstr "p (Holm)"
@@ -882,7 +799,6 @@ msgid "Pair"
 msgstr "Par"
 
 #: R/semsim.b.R
-#: semsim/results/modelCompare.columns.title
 #: semsim/results/residualLink.columns.title
 msgid "Pairs"
 msgstr "Pares"
@@ -906,10 +822,6 @@ msgstr "Pares dentro de los factores"
 #: R/semsim.b.R
 msgid "Place a grouping variable in its box to compute this table."
 msgstr "Coloca una variable de agrupación en su caja para calcular esta tabla."
-
-#: semsim/options/showModelScatter.title
-msgid "Plot of one model against the other"
-msgstr "Gráfico de un modelo frente al otro"
 
 #: semsim/options/showSimResidual.title
 msgid "Plot of the similarity against the residual correlation"
@@ -1013,10 +925,6 @@ msgstr "RMSR"
 #: R/semsim.b.R
 msgid "Same factor"
 msgstr "Mismo factor"
-
-#: R/semsim.b.R
-msgid "Second model"
-msgstr "Segundo modelo"
 
 #: R/semsim.b.R
 msgid "Second order"
@@ -1154,20 +1062,12 @@ msgid "Size of the values"
 msgstr "Tamaño de los valores"
 
 #: R/semsim.b.R
-msgid "Spearman %.2f"
-msgstr "Spearman %.2f"
-
-#: R/semsim.b.R
 msgid "Spearman %.2f, permutation p %s"
 msgstr "Spearman %.2f, p de permutación %s"
 
 #: semsim/results/residualLink.columns.title
 msgid "Spearman correlation"
 msgstr "Correlación de Spearman"
-
-#: semsim/results/modelCompare.columns.title
-msgid "Spearman correlation of the pairs"
-msgstr "Correlación de Spearman de los pares"
 
 #: semsim/options/networkLayout/spring.title
 msgid "Spring (Fruchterman-Reingold)"
@@ -1202,33 +1102,9 @@ msgstr ""
 "texto, para pegarlos en el editor de los textos de los ítems: véase "
 "data/README.md"
 
-#: R/reproducibility.R
-msgid ""
-"The agreement between %s and %s was assessed with the Spearman correlation "
-"between the similarities of the pairs (rho = %.2f)."
-msgstr ""
-"El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las "
-"similitudes de los pares (rho = %.2f)."
-
-#: R/semsim.b.R
-msgid ""
-"The comparison model is the same as the main model, so there is nothing to "
-"compare."
-msgstr ""
-"El modelo de comparación es el mismo que el principal, así que no hay nada "
-"que comparar."
-
 #: R/semsim.b.R
 msgid "The congruence needs two or more factors defined in the Factors box."
 msgstr "La congruencia necesita dos o más factores definidos en la caja Factores."
-
-#: R/semsim.b.R
-msgid ""
-"The correlation is not computable: it needs at least three pairs with "
-"different similarities."
-msgstr ""
-"La correlación no se puede calcular: necesita al menos tres pares con "
-"similitudes distintas."
 
 #: R/semsim.b.R
 msgid ""
@@ -1261,22 +1137,6 @@ msgid "The factor model could not be fitted"
 msgstr "No se pudo ajustar el modelo factorial"
 
 #: R/semsim.b.R
-msgid "The file could not be used as an embedding model: %s"
-msgstr "El archivo no se pudo usar como modelo de incrustación: %s"
-
-#: R/texts.R
-msgid "The file is not a .gguf file."
-msgstr "El archivo no es un archivo .gguf."
-
-#: R/semsim.b.R
-msgid ""
-"The file loaded but its vectors are not valid embeddings: use a GGUF model "
-"made to produce text embeddings."
-msgstr ""
-"El archivo se cargó pero sus vectores no son incrustaciones válidas: usa un "
-"modelo GGUF hecho para producir incrustaciones de texto."
-
-#: R/semsim.b.R
 msgid "The grouping variable needs at least two groups with 10 respondents each."
 msgstr ""
 "La variable de agrupación necesita al menos dos grupos con 10 participantes "
@@ -1307,23 +1167,11 @@ msgstr ""
 "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el "
 "disco?)."
 
-#: R/texts.R
-msgid "The model file could not be found."
-msgstr "No se encontró el archivo del modelo."
-
 #: R/shared-helpers.R
 msgid "The model file in the folder did not match its SHA-256 and was joined again."
 msgstr ""
 "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió "
 "a unir."
-
-#: R/texts.R
-msgid ""
-"The model file is copied into the analysis and saved inside the .omv file, "
-"which grows by its size (%.0f MB)."
-msgstr ""
-"El archivo del modelo se copia al análisis y se guarda dentro del archivo "
-".omv, que crece en su tamaño (%.0f MB)."
 
 #: R/texts.R
 msgid "The model file is not part of this installation of the module."
@@ -1369,14 +1217,6 @@ msgstr "No se pudieron unir las piezas del modelo:"
 #: R/semsim.b.R
 msgid "The results are not calculated yet."
 msgstr "Los resultados aún no están calculados."
-
-#: R/texts.R
-msgid ""
-"The results are not comparable with those of another model: compare them "
-"with the included model before drawing conclusions."
-msgstr ""
-"Los resultados no son comparables con los de otro modelo: compáralos con el "
-"modelo incluido antes de sacar conclusiones."
 
 #: R/semsim.b.R
 msgid ""
@@ -1461,9 +1301,10 @@ msgstr ""
 #: R/semsim.b.R
 msgid ""
 "This analysis was saved with a model that is no longer included in the "
-"module (%s); choose the model again, or give that model as your own model "
-"file."
-msgstr "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s); vuelve a elegir el modelo o usa ese modelo como archivo de modelo propio."
+"module (%s): it now uses the included model, multilingual-e5-small."
+msgstr ""
+"Este análisis se guardó con un modelo que ya no está incluido en el módulo "
+"(%s): ahora usa el modelo incluido, multilingual-e5-small."
 
 #: R/semsim.b.R
 msgid "This comparison needs at least two factors, each with items."
@@ -1508,16 +1349,6 @@ msgid ""
 msgstr ""
 "Congruencia de Tucker entre cada uno de tus factores y el factor semántico "
 "al que más se parece; cerca de 1 significa el mismo patrón."
-
-#: R/texts.R
-msgid ""
-"Use a GGUF model made to produce text embeddings, with the text prefix that "
-"its card asks for; a model with an architecture newer than the library that "
-"runs the models may not load."
-msgstr ""
-"Usa un modelo GGUF hecho para producir incrustaciones de texto, con el "
-"prefijo de texto que pide su ficha; un modelo con una arquitectura más nueva "
-"que la biblioteca que ejecuta los modelos puede no cargarse."
 
 #: semsim/options/showEdgeLabels.title
 msgid "Values on the lines of the model diagram"
@@ -1602,27 +1433,6 @@ msgstr "tu umbral"
 msgid "Your factor"
 msgstr "Tu factor"
 
-#: R/texts.R
-msgid "Your file"
-msgstr "Tu archivo"
-
-#: semsim/options/customFile.title
-msgid "Your model file (.gguf)"
-msgstr "Archivo de tu modelo (.gguf)"
-
-#: semsim/options/model/custom.title
-#: semsim/options/compareModel/custom.title
-msgid "Your own model (.gguf file)"
-msgstr "Tu propio modelo (archivo .gguf)"
-
-#: R/texts.R
-msgid ""
-"Your own model: the module has not tested it and cannot verify its origin, "
-"its license or its quality."
-msgstr ""
-"Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen, "
-"su licencia ni su calidad."
-
 #: semsim/results/summary.columns.title
 msgid "z of the mean"
 msgstr "z de la media"
@@ -1636,8 +1446,14 @@ msgid "Check that each text is next to its variable: a wrong link changes every 
 msgstr "Comprueba que cada texto esté junto a su variable: un vínculo equivocado cambia todos los demás resultados."
 
 #: R/semsim.b.R
-msgid "Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero."
-msgstr "Coseno entre las incrustaciones de los textos: 1 es el mismo significado. Con estos modelos la mayoría de los pares tiene valores altos, así que compara los valores entre sí y no con cero."
+msgid ""
+"Cosine between the embeddings of the texts: 1 is the same meaning. With this "
+"model most pairs score high, so compare the values with each other rather "
+"than with zero."
+msgstr ""
+"Coseno entre las incrustaciones de los textos: 1 es el mismo significado. "
+"Con este modelo la mayoría de los pares tiene valores altos, así que compara "
+"los valores entre sí y no con cero."
 
 #: R/semsim.b.R
 msgid "%s is the item least like the rest (z = %.2f): check whether it measures the same as the others."
@@ -1690,14 +1506,6 @@ msgstr "Los puntos arriba a la derecha son pares con redacción parecida que ade
 #: R/semsim.b.R
 msgid "The dotted line is the residual correlation to flag."
 msgstr "La línea punteada es la correlación residual que se marca."
-
-#: R/semsim.b.R
-msgid "Pairs along a rising line are ranked alike by both models."
-msgstr "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos."
-
-#: R/semsim.b.R
-msgid "The named pairs are those where the two models disagree most."
-msgstr "Los pares nombrados son aquellos en que los dos modelos más discrepan."
 
 #: R/semsim.b.R
 msgid "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."
@@ -1854,16 +1662,6 @@ msgstr "No se detectaron puntos de incertidumbre."
 
 #: R/interpretation.R
 msgid ""
-"One of the models is a file that you provided: the module has not tested it "
-"or verified its origin, so check that it is a text-embedding model and "
-"compare the result with a model of the list."
-msgstr ""
-"Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha "
-"probado ni ha verificado su origen, así que comprueba que sea un modelo de "
-"incrustación de texto y compara el resultado con un modelo de la lista."
-
-#: R/interpretation.R
-msgid ""
 "Pairs that are both similar in wording and have a residual correlation of "
 "at least %.2f (%d): %s."
 msgstr ""
@@ -1946,32 +1744,6 @@ msgstr "El par más similar es %s y %s (coseno %.2f)."
 #: R/interpretation.R
 msgid "The residual correlations could not be computed (see their table)."
 msgstr "No se pudieron calcular las correlaciones residuales (ver su tabla)."
-
-#: R/interpretation.R
-msgid ""
-"The two models (%s and %s) order the pairs differently (Spearman %.2f), and "
-"only %d of the %d most similar pairs are the same, so conclusions about "
-"specific pairs depend on the model."
-msgstr ""
-"Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman "
-"%.2f), y solo %d de los %d pares más similares son los mismos, de modo que "
-"las conclusiones sobre pares concretos dependen del modelo."
-
-#: R/interpretation.R
-msgid ""
-"The two models (%s and %s) order the pairs in nearly the same way (Spearman "
-"%.2f), and %d of the %d most similar pairs are the same."
-msgstr ""
-"Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y "
-"%d de los %d pares más similares son los mismos."
-
-#: R/interpretation.R
-msgid ""
-"The two models disagree about the order of the pairs (Spearman %.2f): the "
-"conclusions about specific pairs depend on the model."
-msgstr ""
-"Los dos modelos discrepan en el orden de los pares (Spearman %.2f): las "
-"conclusiones sobre pares concretos dependen del modelo."
 
 #: R/interpretation.R
 msgid ""
@@ -2283,3 +2055,11 @@ msgstr "Definiciones muy cortas (menos de %d palabras): %s. Una etiqueta no es u
 #: R/anchors.R
 msgid "Very short"
 msgstr "Muy corta"
+
+#: R/texts.R
+msgid ""
+"This analysis was saved with a model file of your own, which the module no "
+"longer accepts: it now uses the included model, multilingual-e5-small."
+msgstr ""
+"Este análisis se guardó con un archivo de modelo propio, que el módulo ya no "
+"acepta: ahora usa el modelo incluido, multilingual-e5-small."

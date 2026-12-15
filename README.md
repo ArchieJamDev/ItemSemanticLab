@@ -16,8 +16,7 @@ residual correlations of a confirmatory factor analysis (local dependence) and t
 differential item functioning (DIF).
 
 > **Version 1.2.0.** Semantic similarity of the items of a scale with an embedding model
-> included in the module (nothing is downloaded), comparison with your own model file, an
-> optional semantic factor analysis, and the link with the answers (residual correlations of
+> included in the module (nothing is downloaded), an optional semantic factor analysis, and the link with the answers (residual correlations of
 > a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
 > the similarity of each item with the definitions, a semantic confusion matrix and the
 > candidates for misassignment. New in 1.2.0: the coverage of each definition by the items
@@ -54,14 +53,13 @@ secondary use of the same similarity.
   heat map, most similar pairs with their shared words, summary and atypical items,
   groups of items connected at a cutoff you set, and a dendrogram.
 - **Dimensional structure:** similarity within and between factors, with a permutation test.
-- **Comparison of two models:** agreement of the order of the pairs and of each item; one
-  of the two can be a model file of your own (`.gguf`).
 - **Link with the answers:** residual correlations of a lavaan factor model against the
   similarity (Mantel-type permutation test), candidates for local dependence, and DIF by group.
 - **Semantic factor analysis (optional):** an exploratory factor analysis of the cosine
   matrix with psych, compared with the factors you defined.
 - **Graphics:** network of the items, diagram of the fitted factor model with residuals
-  coloured by similarity, and two scatter plots, all customisable in Plot Options.
+  coloured by similarity, and a scatter plot of the similarity against the residual
+  correlations, all customisable in Plot Options.
 - **Between language versions (secondary):** the same similarity between two versions of
   the same items.
 
@@ -159,13 +157,11 @@ Spanish).
 |---|---|---|
 | multilingual-e5-small (included) | 126 MB | MIT |
 
-You can also use a model file of your own: choose "Your own model (.gguf file)" and pick the
-file with jamovi's file dialog. It is copied into the analysis and saved inside the `.omv`,
-which grows by the size of the model, so the analysis travels with its model. The module does
-not verify the model and shows warnings. The models that earlier versions offered
-(paraphrase-multilingual-MiniLM-L12-v2, LaBSE and bge-m3) can be used this way: their GGUF
-files are in the release
-[ItemSemanticLab-models v1.0.0](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0).
+The included model is the only one. Versions up to 1.2.0 also accepted a model file of your
+own ("Your own model (.gguf file)") and a second model to compare with; both were removed at
+the request of the jamovi Library, because a file chosen by the user is saved inside the
+`.omv` and loaded in native code. An analysis saved with your own model opens with the
+included model and a notice says so.
 
 ## Example datasets
 
@@ -279,9 +275,9 @@ su propia computadora, y la relaciona con las correlaciones residuales de un
 análisis factorial confirmatorio (dependencia local) y con el funcionamiento
 diferencial de los ítems. Desde la 1.0.5 **no se descarga nada**: el módulo incluye
 el modelo multilingual-e5-small (126 MB) y funciona sin conexión; ningún texto sale
-de su equipo. También admite comparar con un archivo de modelo propio (`.gguf`),
-elegido con la opción de archivo de jamovi, y ofrece un análisis factorial semántico
-opcional. Los textos de ayuda que antes aparecían en los resultados están en
+de su equipo. Es el único modelo: la opción «Tu propio modelo» (archivo `.gguf`) y la
+comparación con un segundo modelo se quitaron después de la 1.2.0 a petición de la
+biblioteca de jamovi. Ofrece también un análisis factorial semántico opcional. Los textos de ayuda que antes aparecían en los resultados están en
 [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
 constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
 matriz de confusión semántica y los candidatos a mala asignación, con avisos cuando las

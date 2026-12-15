@@ -175,26 +175,6 @@ test_that("every model of the catalog has facts for the models table", {
     expect_equal(ItemSemanticLab:::.is_model_facts("e5small", lang)$tokens, 512L)
 })
 
-test_that("a model file of the user is checked without downloading anything", {
-    ns <- asNamespace("ItemSemanticLab")
-    file <- function(p) list(path = p, filename = basename(p))
-    none <- ns$.is_model("custom", NULL, "")
-    expect_true(none$custom)
-    expect_equal(ns$.is_ensure_model(none, tempdir())$code, "custom_empty")
-    gone <- ns$.is_model("custom", file(file.path(tempdir(), "nothing.gguf")), "")
-    expect_equal(ns$.is_ensure_model(gone, tempdir())$code, "custom_missing")
-    txt <- tempfile(fileext = ".txt"); writeLines("x", txt)
-    expect_equal(ns$.is_ensure_model(ns$.is_model("custom", file(txt), ""), tempdir())$code, "custom_ext")
-    gg <- tempfile(fileext = ".gguf"); writeLines("x", gg)
-    m <- ns$.is_model("custom", file(gg), "query: ")
-    expect_equal(ns$.is_ensure_model(m, tempdir())$code, "custom")
-    expect_equal(m$prefix, "query: ")
-    # the cache key changes when the file changes
-    k1 <- ns$.is_sim_key("a", m, "")
-    writeLines("yy", gg)
-    expect_false(identical(k1, ns$.is_sim_key("a", ns$.is_model("custom", file(gg), "query: "), "")))
-})
-
 test_that("the permutation draws equal replicate() and call the checkpoint", {
     ns <- asNamespace("ItemSemanticLab")
     set.seed(5); a <- replicate(450, mean(sample(10, 3)))
@@ -271,25 +251,10 @@ test_that("text for jamovi's Text results escapes what markdown would read as fo
     expect_equal(ns$.is_md_strong("Method_x"), "**Method\\_x**")
 })
 
-test_that("the user's model is the file chosen with jamovi's dialog, named by its filename", {
-    cf <- ItemSemanticLab:::.is_custom_file
-    chosen <- list(customFile = list(path = "/session/abc123", filename = "bge-small.gguf"))
-    expect_equal(cf(chosen), list(path = "/session/abc123", filename = "bge-small.gguf"))
-    expect_null(cf(list(customFile = "")))
-    expect_null(cf(list(customFile = NULL)))
-    m <- ItemSemanticLab:::.is_model("custom", cf(chosen), "")
-    expect_equal(m$name, "bge-small.gguf")
-    expect_equal(m$file, "bge-small.gguf")
-    expect_equal(m$path, "/session/abc123")
-})
-
-test_that("the cache key of the user's model does not depend on where jamovi keeps its copy", {
+test_that("only the included model is accepted", {
     ns <- asNamespace("ItemSemanticLab")
-    a <- tempfile(fileext = ".bin"); b <- tempfile(fileext = ".bin")
-    writeBin(as.raw(rep(1:200, 50)), a); file.copy(a, b)
-    ma <- ns$.is_model("custom", list(path = a, filename = "m.gguf"), "")
-    mb <- ns$.is_model("custom", list(path = b, filename = "m.gguf"), "")
-    expect_identical(ns$.is_sim_key("t", ma, ""), ns$.is_sim_key("t", mb, ""))
-    other <- ns$.is_model("custom", list(path = b, filename = "other.gguf"), "")
-    expect_false(identical(ns$.is_sim_key("t", ma, ""), ns$.is_sim_key("t", other, "")))
+    expect_error(ns$.is_model("custom"), "Unknown model")
+    m <- ns$.is_model("e5small")
+    expect_equal(m$prefix, "query: ")
+    expect_null(m$custom)
 })

@@ -38,12 +38,13 @@ the differences between items look small and must be read against the rest of th
 matrix; it needs the prefix `query: `, which the module adds; and low-resource languages
 may perform worse (its authors' warning).
 
-**Other models remain available.** Any GGUF embedding model can be used as "Your own
-model (.gguf file)" through jamovi's file dialog, including the three that left the
-list. Their files stay in the release
-[ItemSemanticLab-models v1.0.0](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0).
-A larger model, such as bge-m3 or LaBSE, is a good second model to check that a
-conclusion does not depend on the included one.
+**The only model.** Versions 1.0.5 to 1.2.0 also accepted any GGUF embedding model as
+"Your own model (.gguf file)", and a second model to compare with. Both were removed after
+1.2.0 at the request of the jamovi Library: a file chosen by the user is saved inside the
+`.omv` and loaded in native code, which the Library does not accept. The files of the
+three models that left the list in 1.0.5 stay in the release
+[ItemSemanticLab-models v1.0.0](https://github.com/ArchieJamDev/ItemSemanticLab-models/releases/tag/v1.0.0)
+for work outside jamovi.
 
 ## Español
 
@@ -75,7 +76,9 @@ diferencias entre ítems parecen pequeñas y hay que leerlas frente al resto de 
 necesita el prefijo `query: `, que el módulo añade; y sus autores advierten que los
 idiomas con pocos recursos pueden funcionar peor.
 
-**Los demás modelos siguen disponibles.** Cualquier modelo GGUF de incrustaciones se
-puede usar como «Tu propio modelo (archivo .gguf)» con el diálogo de archivos de jamovi,
-incluidos los tres que salieron de la lista. Un modelo más grande, como bge-m3 o LaBSE,
-es un buen segundo modelo para comprobar que una conclusión no depende del incluido.
+**El único modelo.** De la 1.0.5 a la 1.2.0 también se podía usar cualquier modelo GGUF
+de incrustaciones como «Tu propio modelo (archivo .gguf)» y comparar con un segundo modelo.
+Las dos opciones se quitaron después de la 1.2.0 a petición de la biblioteca de jamovi: un
+archivo elegido por el usuario se guarda dentro del `.omv` y se carga en código nativo, y la
+biblioteca no lo acepta. Los archivos de los tres modelos que salieron de la lista en la
+1.0.5 siguen en la release ItemSemanticLab-models v1.0.0 para trabajar fuera de jamovi.

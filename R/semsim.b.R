@@ -78,8 +78,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
         .migrated = list(),
 
-        # A message of the run that the user should see (joining the model, a comparison
-        # model equal to the main one, repeated identifiers): a note of the status table.
+        # A message of the run that the user should see (joining the model, repeated
+        # identifiers): a note of the status table.
         # Versions and times are not shown: the versions are in the reproducibility record.
         # ES: Un mensaje de la ejecución que el usuario debe ver: una nota de la tabla de
         # estado. Las versiones y los tiempos no se muestran: las versiones están en el
@@ -112,26 +112,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showReadingNotes)) text else NULL
         },
 
-        # The table of the models included in the module (one row each); it marks the main
-        # model and the second one.
-        # ES: La tabla de los modelos incluidos en el módulo (una fila cada uno); marca el
-        # modelo principal y el segundo.
+        # The table of the model included in the module (one row for each model of the
+        # catalog); it marks the model in use.
+        # ES: La tabla del modelo incluido en el módulo (una fila por cada modelo del
+        # catálogo); marca el modelo en uso.
         .fillModelsInfo = function(model, .) {
             tbl <- self$results$modelsInfo
             models <- .is_models_table()
-            cm <- self$options$compareModel
             for (i in seq_len(nrow(models))) {
                 id <- models$id[i]
                 facts <- .is_model_facts(id, .)
                 tbl$addRow(rowKey = i, values = list(
                     model = models$name[i],
-                    inuse = if (identical(id, model$id)) .("Main model")
-                            else if (!identical(cm, "none") && identical(id, cm)) .("Second model") else "",
+                    inuse = if (identical(id, model$id)) .("Yes") else "",
                     languages = facts$languages, tokens = facts$tokens,
                     dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
                     license = models$license[i]))
             }
-            private$.readNote(tbl, "multi", .("Included for its small size among multilingual models; a larger model can be used as your own model file."), init = FALSE)
+            private$.readNote(tbl, "multi", .("Included for its small size among multilingual models: the module runs it on this computer, with no download."), init = FALSE)
         },
 
         .setStatus = function(model, text, path, folder, key = 1) {
@@ -140,7 +138,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 model  = model$name,
                 size   = .is_fmt_size(size),
                 state  = text,
-                folder = if (isTRUE(model$custom)) "" else folder))
+                folder = folder))
         },
 
         # Fill the link table, or explain what is wrong with the link.
@@ -202,12 +200,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
                     item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
-            cm <- self$options$compareModel
-            if (!identical(cm, "none") && !identical(cm, self$options$model)) {
-                compare <- self$results$compareItems
-                for (i in seq_along(labels))
-                    compare$addRow(rowKey = i, values = list(item = labels[i]))
-            }
             levels_f <- unique(stats::na.omit(factor))
             if (length(levels_f) >= 2) {
                 arr <- self$results$semNetworkFactors
@@ -506,17 +498,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # stay until the calculation goes ahead, so that the items are shown before it.
             # ES: Las filas que .init() construyó con las opciones (resumen y acuerdo por
             # ítem) se quedan hasta que el cálculo sigue, para que los ítems se vean antes.
-            for (nm in c("modelsInfo", "status", "link", "pairs", "withinBetween", "groups", "modelCompare",
+            for (nm in c("modelsInfo", "status", "link", "pairs", "withinBetween", "groups",
                          "residualFit", "residualLink", "residualPairs", "dif",
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
             if (length(private$.migrated) > 0)
                 .is_insert_notices(self$results, self$options,
-                                   sprintf(.("This analysis was saved with a model that is no longer included in the module (%s); choose the model again, or give that model as your own model file."),
-                                           paste(unique(unlist(private$.migrated)), collapse = ", ")),
+                                   .is_migrated_text(private$.migrated, .),
                                    tag = "islMigrated")
-            model <- .is_model(self$options$model, .is_custom_file(self$options), self$options$prefix)
+            model <- .is_model(self$options$model)
             private$.describeModels(model, lang)
 
             folder <- .is_model_folder()
@@ -535,15 +526,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             checked <- private$.checkModels(model, folder, .)
             if (!checked$ok)
                 return()
-            ensured <- checked$ensured; model2 <- checked$model2; ensured2 <- checked$ensured2
+            ensured <- checked$ensured
 
             # 2. The button starts the calculation (see .readyWithoutButton()).
             # ES: El botón inicia el cálculo (ver .readyWithoutButton()).
             if (!isTRUE(self$options$run) && !private$.readyWithoutButton(model, linked, problem, .))
                 return()
 
-            for (nm in c("summary", "compareItems"))
-                self$results[[nm]]$deleteRows()
+            self$results$summary$deleteRows()
 
             # 3. Item texts, linked to the variables (Category A when the link is
             #    incomplete: the message says exactly what is missing).
@@ -585,12 +575,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             DD <- if (nrow(defs) > 0) S_all[only_defs, only_defs, drop = FALSE]
             Fc <- if (nrow(facets) > 0) S_all[only_facets, only_items, drop = FALSE]
 
-            # 4b. Optional second model: the same texts, compared with the first.
-            # ES: Segundo modelo opcional: los mismos textos, comparados con el primero.
-            S2_all <- if (!is.null(model2))
-                private$.similarity(model2, ensured2$path, all_texts, model2$prefix, .)
-            S2 <- if (!is.null(S2_all)) S2_all[only_items, only_items, drop = FALSE]
-
             # 5. Tables and plot.
             private$.fillSim(S, labels, .)
 
@@ -616,9 +600,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
-            cmp <- if (!is.null(S2)) private$.fillCompare(S, S2, labels, model, model2, .)
-            private$.setPlotStates(S, S2, labels, factor, cutoff, hc, all_texts, prefix, model, model2, cmp, .,
-                                   S_all = S_all, S2_all = S2_all, D = D, defs = defs$factor)
+            private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
+                                   S_all = S_all, D = D, defs = defs$factor)
             # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
             # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
             checks <- .is_check_texts(texts, labels, .)
@@ -626,9 +609,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
-                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb, cmp, psy, defs)
+                private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
-                private$.interpret(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa, anchors)
+                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors)
 
         },
 
@@ -638,12 +621,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillModelsInfo(model, lang$tr)
         },
 
-        # Check the main model and the second one, when there is one (the included model is
-        # unpacked before its first use); each has its row in the status table. `ok` is FALSE
-        # when a model is not ready, and then the run stops there.
-        # ES: Comprobar el modelo principal y el segundo, si lo hay (el incluido se desempaqueta
-        # antes de su primer uso); cada uno tiene su fila en la tabla de estado. `ok` es FALSE si un modelo
-        # no está listo, y entonces la ejecución se detiene ahí.
+        # Check the included model (it is unpacked before its first use); it has its row in
+        # the status table. `ok` is FALSE when the model is not ready, and then the run stops
+        # there.
+        # ES: Comprobar el modelo incluido (se desempaqueta antes de su primer uso); tiene su
+        # fila en la tabla de estado. `ok` es FALSE si el modelo no está listo, y entonces la
+        # ejecución se detiene ahí.
         .checkModels = function(model, folder, .) {
             ensured <- .is_ensure_model(
                 model, folder,
@@ -652,32 +635,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 . = .)
             private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
             private$.readNote(self$results$status, "local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
-
-            model2 <- NULL; ensured2 <- NULL
-            cm <- self$options$compareModel
-            if (!identical(cm, "none")) {
-                if (identical(cm, model$id)) {
-                    private$.note(.("The comparison model is the same as the main model, so there is nothing to compare."))
-                } else {
-                    model2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
-                    ensured2 <- .is_ensure_model(
-                        model2, folder,
-                        checkpoint     = function() private$.checkpoint(),
-                        note           = function(text) private$.note(text),
-                        . = .)
-                    private$.setStatus(model2, .is_status_text(ensured2$code, .), ensured2$path, folder, 2)
-                }
-            }
-            # The warnings of a model file of the user, as jamovi notices.
-            # ES: Las advertencias de un archivo de modelo del usuario, como avisos de jamovi.
-            if (identical(ensured$code, "custom") || identical(ensured2$code, "custom"))
-                .is_insert_notices(self$results, self$options,
-                                   c(.is_custom_notices(model, ., model2),
-                                     .is_custom_file_notice(model, ., model2)),
-                                   tag = "islModel")
-            ready <- c("cached", "assembled", "custom")
-            ok <- ensured$code %in% ready && (is.null(ensured2) || ensured2$code %in% ready)
-            list(ok = ok, ensured = ensured, model2 = model2, ensured2 = ensured2)
+            list(ok = ensured$code %in% c("cached", "assembled"), ensured = ensured)
         },
 
         # Without the button, the results are still shown when every embedding they need is
@@ -702,13 +660,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               .is_link_definitions(self$options$definitionsText,
                                                    .is_factor_labels(self$options$factors))$defs$text)
                 p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-                keys <- list(.is_sim_key(t0_texts, model, p0))
-                cm <- self$options$compareModel
-                if (!identical(cm, "none") && !identical(cm, model$id)) {
-                    m2 <- .is_model(cm, .is_custom_file(self$options), self$options$prefix)
-                    keys <- c(keys, list(.is_sim_key(t0_texts, m2, m2$prefix)))
-                }
-                ready <- all(vapply(keys, function(k) !is.null(saved[[k]]), logical(1)))
+                ready <- !is.null(saved[[.is_sim_key(t0_texts, model, p0)]])
             }
             if (!ready) {
                 # The state of the results, as a jamovi notice (it follows the theme).
@@ -734,15 +686,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 names(vals) <- paste0("c", shown)
                 sim$setRow(rowKey = i, values = vals)
             }
-            private$.readNote(sim, "how", .("Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero."), init = FALSE)
+            private$.readNote(sim, "how", .("Cosine between the embeddings of the texts: 1 is the same meaning. With this model most pairs score high, so compare the values with each other rather than with zero."), init = FALSE)
             if (length(shown) < length(labels))
                 sim$setNote("cut", sprintf(.("The table shows the first %d of the %d items; the other results use all the items."), length(shown), length(labels)), init = FALSE)
         },
 
         # The states that the graphics draw from (small pieces only, so that exports work).
         # ES: Los estados de los que dibujan los gráficos (solo piezas pequeñas).
-        .setPlotStates = function(S, S2, labels, factor, cutoff, hc, texts, prefix, model, model2, cmp, .,
-                                  S_all = S, S2_all = S2, D = NULL, defs = character()) {
+        .setPlotStates = function(S, labels, factor, cutoff, hc, texts, prefix, model, .,
+                                  S_all = S, D = NULL, defs = character()) {
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
             # The cache keeps the whole matrix of the texts that were embedded (items and
@@ -750,8 +702,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: La caché guarda la matriz completa de los textos incrustados (ítems y
             # definiciones), con la clave de esos textos.
             mats <- stats::setNames(list(S_all), .is_sim_key(texts, model, prefix))
-            if (!is.null(S2_all))
-                mats[[.is_sim_key(texts, model2, model2$prefix)]] <- S2_all
             self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats,
                                                dims = private$.dims[intersect(names(mats), names(private$.dims))]))
             if (!is.null(hc))
@@ -783,16 +733,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                        defs = if (!is.na(own)) f))
                 }
 
-            if (!is.null(cmp)) {
-                lo <- lower.tri(S)
-                idx2 <- which(lo, arr.ind = TRUE)
-                v1 <- S[lo]; v2 <- S2[lo]
-                rank_diff <- abs(rank(v1) - rank(v2))
-                worst <- order(rank_diff, decreasing = TRUE)[seq_len(min(5, length(v1)))]
-                self$results$modelScatter$setState(list(
-                    v1 = v1, v2 = v2, rho = cmp$rho, name1 = model$name, name2 = model2$name,
-                    worst = worst, pair = paste(labels[idx2[, 2]], labels[idx2[, 1]], sep = " \u2013 ")))
-            }
         },
 
         # Cosine matrix of the texts with one model; kept in memory per texts, model
@@ -809,16 +749,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 private$.timing[[model$name]] <- list(reused = TRUE, n = length(texts))
                 return(cached)
             }
-            emb <- if (isTRUE(model$custom)) {
-                e <- tryCatch(.is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint()),
-                              error = function(e) {
-                                  .is_keep_restart(e)
-                                  jmvcore::reject(sprintf(.("The file could not be used as an embedding model: %s"), conditionMessage(e)), code = "custom_model")
-                              })
-                if (!all(is.finite(e$E)) || ncol(e$E) < 2 || all(apply(e$E, 2, stats::sd) < 1e-12))
-                    jmvcore::reject(.("The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings."), code = "custom_model")
-                e
-            } else .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
+            emb <- .is_embed(path, texts, prefix, checkpoint = function() private$.checkpoint())
             private$.dims[[key]] <- ncol(emb$E)
             private$.timing[[model$name]] <- list(reused = FALSE, n = length(texts), dim = ncol(emb$E),
                                                   loaded = emb$loaded, load = emb$seconds_load,
@@ -846,37 +777,19 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
-        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, model2, ensured2, cutoff, wb = NULL, cmp = NULL, psy = NULL, defs = NULL) {
+        .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL) {
             . <- lang$tr
             opt <- self$options
-            # A model file of the user: its SHA-256 goes in the record (computed once per file).
-            # ES: Un archivo de modelo del usuario: su SHA-256 va en el registro (se calcula una vez).
-            own <- character(0)
-            for (m in list(model, model2))
-                if (!is.null(m) && isTRUE(m$custom) && file.exists(m$path)) {
-                    if (is.null(.is_state$sha[[m$sha256]]))
-                        .is_state$sha[[m$sha256]] <- .is_sha256(m$path)
-                    own <- c(own, sprintf(.("Own model file: %s (%s); SHA-256: %s"), m$file,
-                                          .is_fmt_size(file.size(m$path)), .is_state$sha[[m$sha256]]))
-                }
-            # A model file of the user is written as "path/to/<its name>": the copy that jamovi
-            # keeps in the session is not a file the user can find, and it is gone afterwards.
-            # ES: Un archivo de modelo del usuario se escribe como "path/to/<su nombre>": la copia
-            # que jamovi guarda en la sesión no es un archivo que el usuario pueda encontrar.
-            code_path <- function(m, e) if (isTRUE(m$custom)) paste0("path/to/", m$file) else e$path
-            models <- list(list(path = code_path(model, ensured), prefix = prefix, custom = isTRUE(model$custom)))
-            if (!is.null(model2) && !is.null(ensured2))
-                models[[2]] <- list(path = code_path(model2, ensured2), prefix = model2$prefix,
-                                    custom = isTRUE(model2$custom))
+            models <- list(list(path = ensured$path, prefix = prefix))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs)
-            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)), own,
+            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
                        .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0))
             version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
             method <- .is_method_text(., list(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
                       else { d <- private$.dims[[.is_sim_key(c(texts, defs$text), model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
-                seed = opt$seed, wb = wb, model2 = if (!is.null(cmp)) model2$name, rho_models = if (!is.null(cmp)) cmp$rho,
+                seed = opt$seed, wb = wb,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
@@ -890,18 +803,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
-        .interpret = function(lang, model, model2, S, labels, factor, texts, cutoff, wb, cmp, psy, sfa, anchors = NULL) {
+        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL) {
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
             sm <- .is_item_summary(S, labels, factor, texts)
-            r <- list(n = length(labels), model = model, model2 = model2, sims = sims,
+            r <- list(n = length(labels), model = model, sims = sims,
                       pair = function(k) c(labels[idx[k, 2]], labels[idx[k, 1]]),
                       hi = which.max(sims), lo = which.min(sims),
                       atypical = sm$item[sm$atypical],
                       groups = if (!is.na(cutoff)) .is_redundant_groups(S, labels, cutoff) else list(),
                       cutoff = cutoff, cutoff_type = self$options$cutoffType,
                       cutoff_value = self$options$cutoffValue,
-                      wb = wb, cmp = cmp, sfa = sfa, psy = psy,
+                      wb = wb, sfa = sfa, psy = psy,
                       anchors = if (!is.null(anchors)) list(
                           agree = anchors$agree,
                           candidates = vapply(anchors$candidates, function(i)
@@ -912,26 +825,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))
                 self$results$interpretation$setContent(.is_applied_interpretation(lang, r))
-        },
-
-        # Agreement between the two models: a short table and one row per item.
-        # ES: Acuerdo entre los dos modelos: una tabla corta y una fila por ítem.
-        .fillCompare = function(S1, S2, labels, model1, model2, .) {
-            cmp <- .is_compare_models(S1, S2, labels)
-            tbl <- self$results$modelCompare
-            tbl$addRow(rowKey = 1, values = list(
-                rho = cmp$rho, pairs = cmp$n_pairs, topK = cmp$top_k, shared = cmp$top_shared))
-            tbl$setNote("models", sprintf(.("Models compared: %s and %s."), model1$name, model2$name), init = FALSE)
-            if (is.na(cmp$rho))
-                tbl$setNote("na", .("The correlation is not computable: it needs at least three pairs with different similarities."), init = FALSE)
-            if (any(is.na(cmp$items$rho)))
-                tbl$setNote("na_items", .("Agreement by item needs at least four items."), init = FALSE)
-            it <- self$results$compareItems
-            for (i in seq_len(nrow(cmp$items)))
-                it$addRow(rowKey = i, values = list(
-                    item = cmp$items$item[i], rho = cmp$items$rho[i],
-                    partner1 = cmp$items$partner1[i], partner2 = cmp$items$partner2[i]))
-            cmp
         },
 
         # The columns of the items of the factor boxes, as numbers, from the data set.
@@ -1507,42 +1400,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             g <- g + .is_caption(private$.readCaption(.("Points to the upper right are pairs worded alike that also show local dependence.")),
                                  .("The dotted line is the residual correlation to flag."),
                                  if (hl_cand) .("Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot."))
-            print(g)
-            TRUE
-        },
-
-        # Plot of the similarities of the pairs with one model against the other.
-        # ES: Gráfico de las similitudes de los pares con un modelo frente al otro.
-        .modelscatter = function(image, ggtheme, theme, ...) {
-            state <- image$state
-            if (is.null(state))
-                return(FALSE)
-            lang <- .is_lang(self$options)
-            . <- lang$tr
-            df <- data.frame(v1 = state$v1, v2 = state$v2, pair = state$pair, stringsAsFactors = FALSE)
-            if (nrow(df) < 3)
-                return(FALSE)
-            sub <- if (!is.na(state$rho)) sprintf(.("Spearman %.2f"), state$rho) else NULL
-            pal <- .is_global_palette(1, theme, type = "color")
-            po <- .is_plot_opts(self$options)
-            g <- ggplot2::ggplot(df, ggplot2::aes(x = v1, y = v2)) +
-                .is_trend(po$trend) +
-                ggplot2::geom_point(colour = pal[1], size = po$psize, alpha = 0.85) +
-                ggplot2::geom_text(data = df[state$worst, , drop = FALSE], ggplot2::aes(label = pair),
-                                   size = po$lsize * 0.9, nudge_y = diff(range(df$v2)) * 0.04, check_overlap = TRUE) +
-                ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.18))) +
-                ggplot2::labs(x = sprintf(.("Cosine with %s"), state$name1), y = sprintf(.("Cosine with %s"), state$name2),
-                              subtitle = sub, title = if (nzchar(po$title)) po$title) +
-                ggtheme
-            # Highlight: the pairs where the two models disagree most (also named) take the colour.
-            # ES: Resalte: los pares en que los dos modelos discrepan más (también nombrados).
-            hl_worst <- !is.null(po$hl) && length(state$worst) > 0
-            if (hl_worst)
-                g <- g + ggplot2::geom_point(data = df[state$worst, , drop = FALSE], shape = 21, fill = po$hl,
-                                             colour = "grey15", size = po$psize * 1.5, stroke = 0.5)
-            g <- g + .is_caption(private$.readCaption(.("Pairs along a rising line are ranked alike by both models.")),
-                                 if (hl_worst) .("Highlighted: the pairs where the two models disagree most, named on the plot.")
-                                 else .("The named pairs are those where the two models disagree most."))
             print(g)
             TRUE
         },

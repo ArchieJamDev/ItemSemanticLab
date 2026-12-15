@@ -45,10 +45,6 @@
         not_included   = .("The model file is not part of this installation of the module."),
         bad_hash       = .("The unpacked model does not match its SHA-256; it was deleted."),
         write_error    = .("The model could not be unpacked into the folder shown (is the disk full?)."),
-        custom         = .("Your file"),
-        custom_empty   = .("Choose the .gguf file of your model."),
-        custom_missing = .("The model file could not be found."),
-        custom_ext     = .("The file is not a .gguf file."),
         code)
 }
 
@@ -62,27 +58,14 @@
         list(languages = "", tokens = NA_integer_))
 }
 
-# The warnings (jamovi notices, at the top of the results) of a model file of the user.
-# ES: Las advertencias (avisos de jamovi, arriba de los resultados) de un archivo de modelo del usuario.
-.is_custom_notices <- function(model, ., model2 = NULL) {
-    own <- Filter(function(m) !is.null(m) && isTRUE(m$custom), list(model, model2))
-    if (length(own) == 0)
-        return(character(0))
-    size <- own[[1]]$size_mb
-    c(.("Your own model: the module has not tested it and cannot verify its origin, its license or its quality."),
-      .("Use a GGUF model made to produce text embeddings, with the text prefix that its card asks for; a model with an architecture newer than the library that runs the models may not load."),
-      if (isTRUE(size > 1500))
-          sprintf(.("Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory."), size / 1024),
-      .("The results are not comparable with those of another model: compare them with the included model before drawing conclusions."))
-}
-
-# The user's model file is copied into the analysis and saved in the .omv file.
-# ES: El archivo del modelo propio se copia al análisis y se guarda en el archivo .omv.
-.is_custom_file_notice <- function(model, ., model2 = NULL) {
-    own <- Filter(function(m) !is.null(m) && isTRUE(m$custom), list(model, model2))
-    if (length(own) == 0)
-        return(character(0))
-    size <- own[[1]]$size_mb
-    sprintf(.("The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB)."),
-            if (is.na(size)) 0 else size)
+# The notice of an analysis saved with a model that the module no longer offers
+# (.is_migrate_options()): the included model is used instead.
+# ES: El aviso de un análisis guardado con un modelo que el módulo ya no ofrece: se usa
+# el modelo incluido.
+.is_migrated_text <- function(migrated, .) {
+    values <- unique(unlist(migrated))
+    if (identical(values, "custom"))
+        return(.("This analysis was saved with a model file of your own, which the module no longer accepts: it now uses the included model, multilingual-e5-small."))
+    sprintf(.("This analysis was saved with a model that is no longer included in the module (%s): it now uses the included model, multilingual-e5-small."),
+            paste(values, collapse = ", "))
 }

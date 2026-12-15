@@ -26,18 +26,6 @@
             "Add New Factor": [
                 "Agregar un factor"
             ],
-            "Agreement (Spearman)": [
-                "Acuerdo (Spearman)"
-            ],
-            "Agreement between the two models": [
-                "Acuerdo entre los dos modelos"
-            ],
-            "Agreement between the two models, item by item": [
-                "Acuerdo entre los dos modelos, ítem por ítem"
-            ],
-            "Agreement by item needs at least four items.": [
-                "El acuerdo por ítem necesita al menos cuatro ítems."
-            ],
             "Arrows: standardized loadings; double arrows: correlations between factors (or loadings of the second-order factor). Dashed arcs: residual correlations at or above the value chosen; color = similarity of the wording of the pair, thickness = size of the residual.": [
                 "Flechas: cargas estandarizadas; flechas dobles: correlaciones entre factores (o cargas del factor de segundo orden). Arcos discontinuos: correlaciones residuales iguales o superiores al valor elegido; color = similitud de la redacción del par, grosor = tamaño del residuo."
             ],
@@ -98,17 +86,11 @@
             "Chi-square": [
                 "Chi-cuadrado"
             ],
-            "Choose the .gguf file of your model.": [
-                "Elige el archivo .gguf de tu modelo."
-            ],
             "Circle": [
                 "Círculo"
             ],
             "Circle grouped by factor": [
                 "Círculo agrupado por factor"
-            ],
-            "Compare with a second model": [
-                "Comparar con un segundo modelo"
             ],
             "Component": [
                 "Componente"
@@ -125,14 +107,11 @@
             "Cosine similarity between items": [
                 "Similitud coseno entre ítems"
             ],
-            "Cosine similarity between the items of a scale computed with a local sentence-embedding model: matrix, heat map, most similar pairs, groups of connected items and dendrogram; comparison of two models; link with the residual correlations of a factor model and with differential item functioning; network and diagrams; and an optional semantic factor analysis.": [
-                "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz, mapa de calor, pares más similares, grupos de ítems conectados y dendrograma; comparación de dos modelos; vínculo con las correlaciones residuales de un modelo factorial y con el funcionamiento diferencial de los ítems; red y diagramas; y un análisis factorial semántico opcional."
+            "Cosine similarity between the items of a scale computed with a local sentence-embedding model: matrix, heat map, most similar pairs, groups of connected items and dendrogram; link with the residual correlations of a factor model and with differential item functioning; network and diagrams; and an optional semantic factor analysis.": [
+                "Similitud coseno entre los ítems de una escala calculada con un modelo local de incrustación de oraciones: matriz, mapa de calor, pares más similares, grupos de ítems conectados y dendrograma; vínculo con las correlaciones residuales de un modelo factorial y con el funcionamiento diferencial de los ítems; red y diagramas; y un análisis factorial semántico opcional."
             ],
             "Cosine value": [
                 "Valor del coseno"
-            ],
-            "Cosine with %s": [
-                "Coseno con %s"
             ],
             "CPC-12R items, English and German (12 items)": [
                 "Ítems de la CPC-12R, en inglés y alemán (12 ítems)"
@@ -281,14 +260,11 @@
             "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot.": [
                 "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
             ],
-            "Highlighted: the pairs where the two models disagree most, named on the plot.": [
-                "Resaltados: los pares en que los dos modelos discrepan más, nombrados en el gráfico."
-            ],
             "In use": [
                 "En uso"
             ],
-            "Included for its small size among multilingual models; a larger model can be used as your own model file.": [
-                "Incluido por ser pequeño entre los modelos multilingües; un modelo más grande se puede usar como archivo de modelo propio."
+            "Included for its small size among multilingual models: the module runs it on this computer, with no download.": [
+                "Incluido por ser pequeño entre los modelos multilingües: el módulo lo ejecuta en este equipo, sin descargas."
             ],
             "Included model": [
                 "Modelo incluido"
@@ -344,8 +320,8 @@
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
-            "ItemSemanticLab computes the semantic similarity of scale items with an embedding model included in the module (multilingual-e5-small) or a model file of your own, run locally without downloading anything, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
-                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small) o con un archivo de modelo propio, ejecutados localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+            "ItemSemanticLab computes the semantic similarity of scale items with an embedding model included in the module (multilingual-e5-small), run locally without downloading anything, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
+                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small), ejecutado localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
             ],
             "KMO": [
                 "KMO"
@@ -355,9 +331,6 @@
             ],
             "Languages": [
                 "Idiomas"
-            ],
-            "Large file (%.1f GB): loading it can take minutes and needs about that much free memory; if jamovi closes or becomes very slow, the computer ran out of memory.": [
-                "Archivo grande (%.1f GB): cargarlo puede tardar minutos y necesita más o menos esa memoria libre; si jamovi se cierra o se vuelve muy lento, el equipo se quedó sin memoria."
             ],
             "Layout of the network": [
                 "Disposición de la red"
@@ -398,9 +371,6 @@
             "Lowest similarity inside": [
                 "Similitud más baja dentro del grupo"
             ],
-            "Main model": [
-                "Modelo principal"
-            ],
             "Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.": [
                 "Muchos pares superan el umbral: súbelo, o usa la opción de ocultar las líneas más débiles, para ver solo las más fuertes."
             ],
@@ -437,23 +407,11 @@
             "Model status": [
                 "Estado del modelo"
             ],
-            "Models compared: %s and %s.": [
-                "Modelos comparados: %s y %s."
-            ],
             "Most similar item": [
                 "Ítem más parecido"
             ],
-            "Most similar item, first model": [
-                "Ítem más similar, primer modelo"
-            ],
-            "Most similar item, second model": [
-                "Ítem más similar, segundo modelo"
-            ],
             "Most similar pairs": [
                 "Pares más similares"
-            ],
-            "Most similar pairs considered": [
-                "Pares más similares considerados"
             ],
             "Multidimensional scaling (by meaning)": [
                 "Escalamiento multidimensional (por significado)"
@@ -503,9 +461,6 @@
             "Nodes, Points and Labels": [
                 "Nodos, Puntos y Etiquetas"
             ],
-            "None": [
-                "Ninguno"
-            ],
             "not computable": [
                 "no calculable"
             ],
@@ -514,12 +469,6 @@
             ],
             "Number of semantic factors (0 = those you defined)": [
                 "Número de factores semánticos (0 = los que definiste)"
-            ],
-            "Of them, in both models": [
-                "De ellos, en ambos modelos"
-            ],
-            "One model against the other": [
-                "Un modelo frente al otro"
             ],
             "One network for each factor": [
                 "Una red para cada factor"
@@ -538,9 +487,6 @@
             ],
             "Ordered categories (WLSMV)": [
                 "Categorías ordenadas (WLSMV)"
-            ],
-            "Own model file: %s (%s); SHA-256: %s": [
-                "Archivo del modelo propio: %s (%s); SHA-256: %s"
             ],
             "p (Holm)": [
                 "p (Holm)"
@@ -571,9 +517,6 @@
             ],
             "Place a grouping variable in its box to compute this table.": [
                 "Coloca una variable de agrupación en su caja para calcular esta tabla."
-            ],
-            "Plot of one model against the other": [
-                "Gráfico de un modelo frente al otro"
             ],
             "Plot of the similarity against the residual correlation": [
                 "Gráfico de la similitud frente a la correlación residual"
@@ -646,9 +589,6 @@
             ],
             "Same factor": [
                 "Mismo factor"
-            ],
-            "Second model": [
-                "Segundo modelo"
             ],
             "Second order": [
                 "Segundo orden"
@@ -734,17 +674,11 @@
             "Size of the values": [
                 "Tamaño de los valores"
             ],
-            "Spearman %.2f": [
-                "Spearman %.2f"
-            ],
             "Spearman %.2f, permutation p %s": [
                 "Spearman %.2f, p de permutación %s"
             ],
             "Spearman correlation": [
                 "Correlación de Spearman"
-            ],
-            "Spearman correlation of the pairs": [
-                "Correlación de Spearman de los pares"
             ],
             "Spring (Fruchterman-Reingold)": [
                 "Resorte (Fruchterman-Reingold)"
@@ -767,17 +701,8 @@
             "The 25 IPIP Big Five items of psych::bfi with their factor, keying and text, to paste in the editor of the item texts - see data/README.md": [
                 "Los 25 ítems Big Five del IPIP de psych::bfi con su factor, su signo y su texto, para pegarlos en el editor de los textos de los ítems: véase data/README.md"
             ],
-            "The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f).": [
-                "El acuerdo entre %s y %s se evaluó con la correlación de Spearman entre las similitudes de los pares (rho = %.2f)."
-            ],
-            "The comparison model is the same as the main model, so there is nothing to compare.": [
-                "El modelo de comparación es el mismo que el principal, así que no hay nada que comparar."
-            ],
             "The congruence needs two or more factors defined in the Factors box.": [
                 "La congruencia necesita dos o más factores definidos en la caja Factores."
-            ],
-            "The correlation is not computable: it needs at least three pairs with different similarities.": [
-                "La correlación no se puede calcular: necesita al menos tres pares con similitudes distintas."
             ],
             "The cosine matrix was centered on the mean item before the analysis, which removes what all the texts share; the eigenvalues and the loadings are those of the centered matrix.": [
                 "La matriz de cosenos se centró sobre el ítem medio antes del análisis, lo que quita lo que comparten todos los textos; los valores propios y las cargas son los de la matriz centrada."
@@ -794,15 +719,6 @@
             "The factor model could not be fitted": [
                 "No se pudo ajustar el modelo factorial"
             ],
-            "The file could not be used as an embedding model: %s": [
-                "El archivo no se pudo usar como modelo de incrustación: %s"
-            ],
-            "The file is not a .gguf file.": [
-                "El archivo no es un archivo .gguf."
-            ],
-            "The file loaded but its vectors are not valid embeddings: use a GGUF model made to produce text embeddings.": [
-                "El archivo se cargó pero sus vectores no son incrustaciones válidas: usa un modelo GGUF hecho para producir incrustaciones de texto."
-            ],
             "The grouping variable needs at least two groups with 10 respondents each.": [
                 "La variable de agrupación necesita al menos dos grupos con 10 participantes cada uno."
             ],
@@ -815,14 +731,8 @@
             "The model could not be unpacked into the folder shown (is the disk full?).": [
                 "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el disco?)."
             ],
-            "The model file could not be found.": [
-                "No se encontró el archivo del modelo."
-            ],
             "The model file in the folder did not match its SHA-256 and was joined again.": [
                 "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió a unir."
-            ],
-            "The model file is copied into the analysis and saved inside the .omv file, which grows by its size (%.0f MB).": [
-                "El archivo del modelo se copia al análisis y se guarda dentro del archivo .omv, que crece en su tamaño (%.0f MB)."
             ],
             "The model file is not part of this installation of the module.": [
                 "El archivo del modelo no forma parte de esta instalación del módulo."
@@ -847,9 +757,6 @@
             ],
             "The results are not calculated yet.": [
                 "Los resultados aún no están calculados."
-            ],
-            "The results are not comparable with those of another model: compare them with the included model before drawing conclusions.": [
-                "Los resultados no son comparables con los de otro modelo: compáralos con el modelo incluido antes de sacar conclusiones."
             ],
             "The rotation (oblimin) did not converge, so the factors may change slightly with the starting point; read the loadings with caution.": [
                 "La rotación (oblimin) no convergió, así que los factores pueden cambiar un poco según el punto de partida; lee las cargas con cuidado."
@@ -887,8 +794,8 @@
             "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
                 "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
             ],
-            "This analysis was saved with a model that is no longer included in the module (%s); choose the model again, or give that model as your own model file.": [
-                "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s); vuelve a elegir el modelo o usa ese modelo como archivo de modelo propio."
+            "This analysis was saved with a model that is no longer included in the module (%s): it now uses the included model, multilingual-e5-small.": [
+                "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s): ahora usa el modelo incluido, multilingual-e5-small."
             ],
             "This comparison needs at least two factors, each with items.": [
                 "Esta comparación necesita al menos dos factores, cada uno con ítems."
@@ -916,9 +823,6 @@
             ],
             "Tucker's congruence between each of your factors and the semantic factor it resembles most; near 1 means the same pattern.": [
                 "Congruencia de Tucker entre cada uno de tus factores y el factor semántico al que más se parece; cerca de 1 significa el mismo patrón."
-            ],
-            "Use a GGUF model made to produce text embeddings, with the text prefix that its card asks for; a model with an architecture newer than the library that runs the models may not load.": [
-                "Usa un modelo GGUF hecho para producir incrustaciones de texto, con el prefijo de texto que pide su ficha; un modelo con una arquitectura más nueva que la biblioteca que ejecuta los modelos puede no cargarse."
             ],
             "Values on the lines of the model diagram": [
                 "Valores en las líneas del diagrama del modelo"
@@ -974,18 +878,6 @@
             "Your factor": [
                 "Tu factor"
             ],
-            "Your file": [
-                "Tu archivo"
-            ],
-            "Your model file (.gguf)": [
-                "Archivo de tu modelo (.gguf)"
-            ],
-            "Your own model (.gguf file)": [
-                "Tu propio modelo (archivo .gguf)"
-            ],
-            "Your own model: the module has not tested it and cannot verify its origin, its license or its quality.": [
-                "Tu propio modelo: el módulo no lo ha probado y no puede verificar su origen, su licencia ni su calidad."
-            ],
             "z of the mean": [
                 "z de la media"
             ],
@@ -995,8 +887,8 @@
             "Check that each text is next to its variable: a wrong link changes every other result.": [
                 "Comprueba que cada texto esté junto a su variable: un vínculo equivocado cambia todos los demás resultados."
             ],
-            "Cosine between the embeddings of the texts: 1 is the same meaning. With these models most pairs score high, so compare the values with each other rather than with zero.": [
-                "Coseno entre las incrustaciones de los textos: 1 es el mismo significado. Con estos modelos la mayoría de los pares tiene valores altos, así que compara los valores entre sí y no con cero."
+            "Cosine between the embeddings of the texts: 1 is the same meaning. With this model most pairs score high, so compare the values with each other rather than with zero.": [
+                "Coseno entre las incrustaciones de los textos: 1 es el mismo significado. Con este modelo la mayoría de los pares tiene valores altos, así que compara los valores entre sí y no con cero."
             ],
             "%s is the item least like the rest (z = %.2f): check whether it measures the same as the others.": [
                 "%s es el ítem menos parecido al resto (z = %.2f): revisa si mide lo mismo que los demás."
@@ -1036,12 +928,6 @@
             ],
             "The dotted line is the residual correlation to flag.": [
                 "La línea punteada es la correlación residual que se marca."
-            ],
-            "Pairs along a rising line are ranked alike by both models.": [
-                "Los pares a lo largo de una línea ascendente se ordenan igual en ambos modelos."
-            ],
-            "The named pairs are those where the two models disagree most.": [
-                "Los pares nombrados son aquellos en que los dos modelos más discrepan."
             ],
             "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning.": [
                 "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado."
@@ -1085,12 +971,6 @@
             "Candidates for redundancy (every pair of the group reaches the cutoff): %s.": [
                 "Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
             ],
-            "The two models (%s and %s) order the pairs in nearly the same way (Spearman %.2f), and %d of the %d most similar pairs are the same.": [
-                "Los dos modelos (%s y %s) ordenan los pares casi igual (Spearman %.2f), y %d de los %d pares más similares son los mismos."
-            ],
-            "The two models (%s and %s) order the pairs differently (Spearman %.2f), and only %d of the %d most similar pairs are the same, so conclusions about specific pairs depend on the model.": [
-                "Los dos modelos (%s y %s) ordenan los pares de forma distinta (Spearman %.2f), y solo %d de los %d pares más similares son los mismos, de modo que las conclusiones sobre pares concretos dependen del modelo."
-            ],
             "A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model.": [
                 "Un análisis factorial semántico con %d factores coloca %s de los ítems en el factor semántico que corresponde a su propio factor. Describe lo que reproduce la redacción por sí sola y depende del modelo."
             ],
@@ -1117,12 +997,6 @@
             ],
             "No pair reaches the cutoff: lower it to see the most similar pairs.": [
                 "Ningún par alcanza el umbral: bájalo para ver los pares más similares."
-            ],
-            "The two models disagree about the order of the pairs (Spearman %.2f): the conclusions about specific pairs depend on the model.": [
-                "Los dos modelos discrepan en el orden de los pares (Spearman %.2f): las conclusiones sobre pares concretos dependen del modelo."
-            ],
-            "One of the models is a file that you provided: the module has not tested it or verified its origin, so check that it is a text-embedding model and compare the result with a model of the list.": [
-                "Uno de los modelos es un archivo que aportaste tú: el módulo no lo ha probado ni ha verificado su origen, así que comprueba que sea un modelo de incrustación de texto y compara el resultado con un modelo de la lista."
             ],
             "The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care.": [
                 "El modelo factorial produjo advertencias (ver los avisos al inicio de los resultados): lee las correlaciones residuales con cuidado."
@@ -1375,6 +1249,9 @@
             ],
             "Very short": [
                 "Muy corta"
+            ],
+            "This analysis was saved with a model file of your own, which the module no longer accepts: it now uses the included model, multilingual-e5-small.": [
+                "Este análisis se guardó con un archivo de modelo propio, que el módulo ya no acepta: ahora usa el modelo incluido, multilingual-e5-small."
             ]
         }
     }
