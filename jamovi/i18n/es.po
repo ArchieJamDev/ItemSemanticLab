@@ -2283,3 +2283,19 @@ msgstr "Definiciones muy cortas (menos de %d palabras): %s. Una etiqueta no es u
 #: R/anchors.R
 msgid "Very short"
 msgstr "Muy corta"
+
+#: R/semsim.b.R
+msgid "Covered narrowly"
+msgstr "Cubierta por poco"
+
+#: R/semsim.b.R
+msgid "margin"
+msgstr "margen"
+
+#: R/semsim.b.R
+msgid "Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s."
+msgstr "Facetas cubiertas por poco (margen menor que %.2f: su ítem más cercano del factor y el de los demás factores casi empatan): %s."
+
+#: R/semsim.b.R
+msgid "Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s."
+msgstr "Facetas cubiertas por poco (margen menor que %.2f), que un cambio en un ítem u otro modelo puede dejar sin cubrir (%d de %d): %s."
