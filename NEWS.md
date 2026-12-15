@@ -106,7 +106,7 @@
   now two factors with a definition and items; the reproducibility code applies the same rule.
 
 * **Model status** lists only the models used, the size of each file and whether it is ready;
-  the folder column is gone. Sizes are in decimal megabytes (96.4 MB), the same unit as the
+  the folder column is gone. Sizes are in decimal megabytes with three decimals (96.439 MB), the same unit as the
   help and the option lists, and *Included model* shows the size of the installed file under
   *File size* instead of *Download size*, since nothing is downloaded.
 
