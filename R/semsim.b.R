@@ -126,19 +126,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     model = models$name[i],
                     inuse = if (identical(id, model$id)) .("Yes") else "",
                     languages = facts$languages, tokens = facts$tokens,
-                    dim = as.integer(models$dim[i]), size = sprintf("%.1f MB", models$size_mb[i]),
+                    dim = as.integer(models$dim[i]), size = .is_fmt_size(file.size(file.path(.is_bundled_dir(), models$file[i]))),
                     license = models$license[i]))
             }
             private$.readNote(tbl, "multi", .("Included for its small size among multilingual models: the module runs it on this computer, with no download."), init = FALSE)
         },
 
-        .setStatus = function(model, text, path, folder, key = 1) {
+        .setStatus = function(model, text, path, key = 1) {
             size <- if (file.exists(path)) file.size(path) else NA
             self$results$status$addRow(rowKey = key, values = list(
                 model  = model$name,
                 size   = .is_fmt_size(size),
-                state  = text,
-                folder = folder))
+                state  = text))
         },
 
         # Fill the link table, or explain what is wrong with the link.
@@ -542,8 +541,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 return(not_ready(.("The NLI model is not ready (see the status table), so the membership judgement was not computed.")))
 
             lang_items <- .is_guess_lang(texts)
-            hyps <- .is_nli_hypotheses(defs, o$nliHypothesis, o$nliTemplate, lang_items)
-            units <- .is_nli_units(defs, o$nliHypothesis, o$nliTemplate, lang_items)
+            hyps <- .is_nli_hypotheses(defs, o$nliHypothesis, lang_items)
+            units <- .is_nli_units(defs, o$nliHypothesis, lang_items)
             facet_mode <- identical(o$nliHypothesis, "facet")
             pairs <- .is_nli_pairs(D, factor, defs$factor, o$nliOthers)
             pairs <- pairs[pairs$def %in% units$def, , drop = FALSE]
@@ -627,7 +626,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         paste(labels[fit$overlap], collapse = ", ")), init = FALSE)
             lang_hyps <- .is_guess_lang(hyps)
             tbl$setNote("lang", if (show && identical(o$nliHypothesis, "label") && !is.na(lang_items) && !lang_items %in% c("en", "es"))
-                .("The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use your own template in the language of the items.")
+                .("The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use the facets or the whole definition, written in the language of the items.")
             else if (show && !is.na(lang_hyps) && !is.na(lang_items) && lang_hyps != lang_items)
                 sprintf(.("The hypotheses seem to be written in %s and the items in %s: the judgement needs both in the same language."),
                         .is_lang_name(lang_hyps, .), .is_lang_name(lang_items, .)), init = FALSE)
@@ -797,7 +796,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 checkpoint     = function() private$.checkpoint(),
                 note           = function(text) private$.note(text),
                 . = .)
-            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, dirname(ensured$path), 1)
+            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, 1)
             private$.readNote(self$results$status, "local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
             # The NLI model (membership judgement), only when its option is on and there
             # are definitions; a model that is not ready does not stop the other results.
@@ -811,8 +810,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     checkpoint     = function() private$.checkpoint(),
                     note           = function(text) private$.note(text),
                     . = .)
-                private$.setStatus(nli_model, .is_status_text(ensured_nli$code, .), ensured_nli$path,
-                                   dirname(ensured_nli$path), 2)
+                private$.setStatus(nli_model, .is_status_text(ensured_nli$code, .), ensured_nli$path, 2)
             }
             list(ok = ensured$code %in% c("ready", "verified"), ensured = ensured,
                  nli_model = nli_model, ensured_nli = ensured_nli)

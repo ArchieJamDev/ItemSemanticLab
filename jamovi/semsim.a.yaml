@@ -172,21 +172,20 @@ options:
       title: NLI model
       type: List
       options:
-        - title: multilingual MiniLMv2 L12 mnli-xnli (96 MB, included)
+        - title: MiniLMv2-L12 mnli-xnli (included)
           name:  mminilm12
       default: mminilm12
 
     # The hypothesis that each item is read against: the definition itself, the
     # sentence "This item measures {factor}." in the language of the items, each
-    # facet of the definition (the facet that the item implies most counts), or a
-    # template of the user with {factor} and {definition}.
+    # facet of the definition (the facet that the item implies most counts).
     # Facets are the default: in the test of the module with the BFI-25 and definitions
     # of four facets, the own factor came first for 17 of 25 items with facets and for
     # 9 with the whole definition (docs/MODEL.md). A definition of one sentence is one
     # facet, so it is read whole either way.
     # ES: La hipótesis frente a la que se lee cada ítem: la definición, la oración
     # «Este ítem mide {factor}.» en el idioma de los ítems, cada faceta de la
-    # definición (cuenta la faceta que el ítem más implica) o una plantilla propia.
+    # definición (cuenta la faceta que el ítem más implica).
     # Las facetas son la opción por defecto: en la prueba con el BFI-25 y definiciones de
     # cuatro facetas, el factor propio quedó primero en 17 de 25 ítems con facetas y en 9
     # con la definición completa. Una definición de una oración es una faceta.
@@ -200,14 +199,7 @@ options:
           name:  definition
         - title: '"This item measures {factor}."'
           name:  label
-        - title: Own template
-          name:  template
       default: facet
-
-    - name: nliTemplate
-      title: 'Own template ({factor}, {definition})'
-      type: String
-      default: ''
 
     # The prefilter: besides its own definition, each item is judged against the
     # closest other definitions in the embeddings (0 = all the definitions).

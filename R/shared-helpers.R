@@ -286,7 +286,7 @@
 .is_fmt_size <- function(bytes) {
     if (is.null(bytes) || is.na(bytes))
         return("")
-    sprintf("%.1f MB", bytes / 1024^2)
+    sprintf("%.1f MB", bytes / 1e6)
 }
 
 .is_sha256 <- function(path) {

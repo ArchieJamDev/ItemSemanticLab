@@ -47,9 +47,6 @@ items:
         - name: state
           title: Status
           type: text
-        - name: folder
-          title: Folder
-          type: text
 
     - name: modelsInfo
       title: Included model
@@ -78,7 +75,7 @@ items:
           title: Vector dimension
           type: integer
         - name: size
-          title: Download size
+          title: File size
           type: text
         - name: license
           title: License
@@ -483,7 +480,6 @@ items:
         - nli
         - nliModel
         - nliHypothesis
-        - nliTemplate
         - nliOthers
         - nliFacets
       columns:

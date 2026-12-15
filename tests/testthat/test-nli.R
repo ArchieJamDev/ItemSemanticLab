@@ -43,10 +43,6 @@ test_that("the hypotheses follow the chosen form and the language of the items",
     # Any other language, or an unknown one, gets the English sentence.
     expect_equal(ItemSemanticLab:::.is_nli_hypotheses(defs[1, ], "label", lang = NA),
                  "This item measures Anxiety.")
-    expect_equal(ItemSemanticLab:::.is_nli_hypotheses(defs[2, ], "template", "{factor} means {definition}"),
-                 "Sociability means Enjoying the company of other people.")
-    # An empty template falls back to the definition.
-    expect_equal(ItemSemanticLab:::.is_nli_hypotheses(defs[3, ], "template", "  "), defs$text[3])
 })
 
 test_that("the prefilter keeps the own definition and the closest other ones", {

@@ -183,10 +183,7 @@ for 17 of the 25 items with facets and for 9 with the whole definition
 (docs/MODEL.md). A definition of one sentence is a single facet, so it is read
 whole either way. **The whole definition** uses the definition as written.
 **"This item measures {factor}."** writes that sentence, in Spanish when the
-items are in Spanish, as in zero-shot classification (Yin et al., 2019). **Own
-template** uses your sentence, where `{factor}` is replaced by the name of the
-factor and `{definition}` by its definition: for example, `This person
-{definition}`.
+items are in Spanish, as in zero-shot classification (Yin et al., 2019).
 
 **Facets per definition**: with facets, each definition is judged with the
 facets closest to the item in the embeddings (2 by default; 0 judges every
@@ -311,8 +308,8 @@ the results.
 
 ### Model Status and Included Model
 
-Whether the model is ready (its file checked against its SHA-256) and the
-folder of the module where it is installed, and, if you tick
+The models used, the size of each file and whether it is ready (its file
+checked against its SHA-256), and, if you tick
 **Information about the included model**, the facts of the included model.
 
 ### Link Between the Variables and the Texts

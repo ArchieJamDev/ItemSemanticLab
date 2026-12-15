@@ -119,11 +119,6 @@ children:
             name: nliHypothesis
             enable: (nli)
           - type: TextBox
-            name: nliTemplate
-            format: string
-            stretchFactor: 1
-            enable: (nli && nliHypothesis:template)
-          - type: TextBox
             name: nliOthers
             format: number
             enable: (nli)

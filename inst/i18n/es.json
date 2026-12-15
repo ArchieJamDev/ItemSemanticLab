@@ -158,8 +158,8 @@
             "Distance (1 - cosine)": [
                 "Distancia (1 - coseno)"
             ],
-            "Download size": [
-                "Tamaño de descarga"
+            "File size": [
+                "Tamaño del archivo"
             ],
             "drag a variable here": [
                 "arrastra una variable aquí"
@@ -208,9 +208,6 @@
             ],
             "Fitting this factor model took %.0f minutes; the fit is kept while the data, the factors and the scale of the items do not change.": [
                 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems."
-            ],
-            "Folder": [
-                "Carpeta"
             ],
             "For orientation only: no rule for the number of factors is applied.": [
                 "Solo como orientación: no se aplica ninguna regla para el número de factores."
@@ -1265,9 +1262,6 @@
             "%d pairs judged: each item with the definition of its own factor and the %d closest other definitions in the embeddings.": [
                 "%d pares juzgados: cada ítem con la definición de su propio factor y las %d definiciones ajenas más cercanas en las incrustaciones."
             ],
-            "a template written by the user": [
-                "una plantilla escrita por el usuario"
-            ],
             "Another definition is more probable": [
                 "Otra definición es más probable"
             ],
@@ -1316,8 +1310,8 @@
             "Most probable other": [
                 "Otra más probable"
             ],
-            "multilingual MiniLMv2 L12 mnli-xnli (96 MB, included)": [
-                "multilingual MiniLMv2 L12 mnli-xnli (96 MB, incluido)"
+            "MiniLMv2-L12 mnli-xnli (included)": [
+                "MiniLMv2-L12 mnli-xnli (incluido)"
             ],
             "Neutral": [
                 "Neutral"
@@ -1339,12 +1333,6 @@
             ],
             "Other definitions per item (0 = all)": [
                 "Otras definiciones por ítem (0 = todas)"
-            ],
-            "Own template": [
-                "Plantilla propia"
-            ],
-            "Own template ({factor}, {definition})": [
-                "Plantilla propia ({factor}, {definition})"
             ],
             "Press \"Activate calculations\" to judge the %d pairs of items and definitions.": [
                 "Pulsa «Activar cálculos» para juzgar los %d pares de ítems y definiciones."
@@ -1376,8 +1364,8 @@
             "the sentence \"This item measures [factor].\"": [
                 "la oración «Este ítem mide [factor].»"
             ],
-            "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use your own template in the language of the items.": [
-                "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa una plantilla propia en el idioma de los ítems."
+            "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use the facets or the whole definition, written in the language of the items.": [
+                "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa las facetas o la definición completa, escritas en el idioma de los ítems."
             ],
             "Cautions under the table": [
                 "Advertencias bajo la tabla"

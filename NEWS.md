@@ -16,9 +16,9 @@
   encoder differ from those of the original model by 0.007 on average, with the same most
   probable label for 99 % of them; the Q5_0 token table moves them by 0.012 on average more,
   with the same label for 98.4 % of 250 public pairs (docs/MODEL.md).
-* **Hypothesis:** each facet of the definition (default), the whole definition, the sentence
-  "This item measures {factor}." in the language of the items (English or Spanish), or an own
-  template with `{factor}` and `{definition}`. With facets (the same cut as the coverage),
+* **Hypothesis:** each facet of the definition (default), the whole definition,
+  or the sentence "This item measures {factor}." in the language of the items (English or
+  Spanish). With facets (the same cut as the coverage),
   each facet is read on its own and the facet that the item implies most stands for the
   definition; **Facets per definition** keeps the facets closest to the item in the embeddings
   (2 by default, the same number for every definition), a new **Facet** column gives the own
@@ -104,6 +104,11 @@
   could be the closest item to a facet and mark it *No close item of its factor* although the
   items of its own factor were not farther than those of the other constructs. The table needs
   now two factors with a definition and items; the reproducibility code applies the same rule.
+
+* **Model status** lists only the models used, the size of each file and whether it is ready;
+  the folder column is gone. Sizes are in decimal megabytes (96.4 MB), the same unit as the
+  help and the option lists, and *Included model* shows the size of the installed file under
+  *File size* instead of *Download size*, since nothing is downloaded.
 
 ## Coverage of the definitions
 

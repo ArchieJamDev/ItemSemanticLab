@@ -68,7 +68,7 @@
 # .is_nli_models_table() / .is_nli_model()
 #
 # The catalog of NLI models (inst/nli-models.csv): id, name, hf_id, hf_commit, file
-# (the GGUF of the encoder, in pieces in inst/models), size_mb, sha256, head (the
+# (the GGUF of the encoder, one file in inst/models), size_mb, sha256, head (the
 # classification head, an .rds file), head_sha256, license, layers. Kept apart
 # from inst/models.csv so that an NLI model never shows up as an embedding model.
 # ES: El catálogo de modelos NLI, aparte de inst/models.csv para que un modelo NLI
@@ -110,8 +110,7 @@
 #
 # Input: defs - the linked definitions (factor, text); mode - "definition" (the
 #   definition itself is the hypothesis), "label" (the sentence "This item measures
-#   {factor}." in the language of the items) or "template" (the user's template);
-#   template - the user's template, with {factor} and {definition}; lang - the code
+#   {factor}." in the language of the items); lang - the code
 #   of the language of the items (.is_guess_lang(), NA when unknown).
 # Output: one hypothesis per definition, in the order of defs.
 #
@@ -131,11 +130,8 @@
     if (identical(lang, "es")) "Este ítem mide {factor}." else "This item measures {factor}."
 }
 
-.is_nli_hypotheses <- function(defs, mode = "definition", template = "", lang = NA_character_) {
-    tpl <- switch(mode,
-                  label = .is_nli_label_template(lang),
-                  template = if (nzchar(trimws(template))) template else "{definition}",
-                  "{definition}")
+.is_nli_hypotheses <- function(defs, mode = "definition", lang = NA_character_) {
+    tpl <- if (identical(mode, "label")) .is_nli_label_template(lang) else "{definition}"
     out <- character(nrow(defs))
     for (j in seq_len(nrow(defs))) {
         h <- gsub("{factor}", defs$factor[j], tpl, fixed = TRUE)
@@ -177,8 +173,8 @@
 # -----------------------------------------------------------------------------
 # .is_nli_units() / .is_nli_expand() / .is_nli_collapse()
 #
-# The hypotheses that the model reads. With the definition, the label sentence or a
-# template there is one hypothesis per definition. With "facet" there is one per
+# The hypotheses that the model reads. With the definition or the label sentence
+# there is one hypothesis per definition. With "facet" there is one per
 # facet of each definition (.is_definition_facets(), the same cut as the coverage):
 # a long definition that joins several ideas lowers every entailment, while an item
 # usually speaks of one facet, so the facet it implies most stands for the
@@ -199,7 +195,7 @@
 # implies another.
 #
 # ES: Las hipótesis que lee el modelo: una por definición (definición, oración con la
-# etiqueta o plantilla) o, con "facet", una por faceta de cada definición (el mismo
+# etiqueta) o, con "facet", una por faceta de cada definición (el mismo
 # corte que la cobertura). Una definición larga que une varias ideas baja todas las
 # implicaciones, mientras que un ítem suele hablar de una faceta, así que la faceta
 # que más implica representa a la definición. .is_nli_expand() forma los juicios
@@ -209,7 +205,7 @@
 # vuelve a una fila por par: las probabilidades de la unidad con mayor implicación, su
 # faceta y su texto, y la mayor contradicción entre las unidades con su faceta.
 # -----------------------------------------------------------------------------
-.is_nli_units <- function(defs, mode = "definition", template = "", lang = NA_character_) {
+.is_nli_units <- function(defs, mode = "definition", lang = NA_character_) {
     if (identical(mode, "facet")) {
         f <- .is_definition_facets(defs)
         def <- match(f$factor, defs$factor)
@@ -222,7 +218,7 @@
         return(data.frame(def = def, facet = f$facet, text = text, stringsAsFactors = FALSE))
     }
     data.frame(def = seq_len(nrow(defs)), facet = rep(NA_integer_, nrow(defs)),
-               text = .is_nli_hypotheses(defs, mode, template, lang), stringsAsFactors = FALSE)
+               text = .is_nli_hypotheses(defs, mode, lang), stringsAsFactors = FALSE)
 }
 
 .is_nli_expand <- function(pairs, units, Fc = NULL, per_def = 0L) {

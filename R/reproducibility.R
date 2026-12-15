@@ -339,7 +339,6 @@
     if (!is.null(i$nli)) {
         hyp <- switch(i$nli$mode,
                       label = .("the sentence \"This item measures [factor].\""),
-                      template = .("a template written by the user"),
                       facet = if (is.null(i$nli$facets) || is.na(i$nli$facets) || i$nli$facets <= 0)
                           .("each facet of the definition (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)")
                       else sprintf(.("each facet of the definition, the %d closest to the item in the embeddings (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)"),

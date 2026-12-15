@@ -258,8 +258,8 @@ msgid "Distance (1 - cosine)"
 msgstr "Distancia (1 - coseno)"
 
 #: semsim/results/modelsInfo.columns.title
-msgid "Download size"
-msgstr "Tamaño de descarga"
+msgid "File size"
+msgstr "Tamaño del archivo"
 
 #: semsim/ui[0][1]/groupVar.ghostText
 msgid "drag a variable here"
@@ -340,10 +340,6 @@ msgid ""
 msgstr ""
 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva "
 "mientras no cambien los datos, los factores ni la escala de los ítems."
-
-#: semsim/results/status.columns.title
-msgid "Folder"
-msgstr "Carpeta"
 
 #: R/semsim.b.R
 msgid "For orientation only: no rule for the number of factors is applied."
@@ -2078,10 +2074,6 @@ msgstr "%d pares juzgados: cada ítem con todas las definiciones."
 msgid "%d pairs judged: each item with the definition of its own factor and the %d closest other definitions in the embeddings."
 msgstr "%d pares juzgados: cada ítem con la definición de su propio factor y las %d definiciones ajenas más cercanas en las incrustaciones."
 
-#: R/reproducibility.R
-msgid "a template written by the user"
-msgstr "una plantilla escrita por el usuario"
-
 #: R/semsim.b.R
 msgid "Another definition is more probable"
 msgstr "Otra definición es más probable"
@@ -2149,8 +2141,8 @@ msgid "Most probable other"
 msgstr "Otra más probable"
 
 #: semsim/options/nliModel/mminilm12.title
-msgid "multilingual MiniLMv2 L12 mnli-xnli (96 MB, included)"
-msgstr "multilingual MiniLMv2 L12 mnli-xnli (96 MB, incluido)"
+msgid "MiniLMv2-L12 mnli-xnli (included)"
+msgstr "MiniLMv2-L12 mnli-xnli (incluido)"
 
 #: semsim/results/nliTable.columns.title
 msgid "Neutral"
@@ -2179,14 +2171,6 @@ msgstr "No calculable"
 #: semsim/options/nliOthers.title
 msgid "Other definitions per item (0 = all)"
 msgstr "Otras definiciones por ítem (0 = todas)"
-
-#: semsim/options/nliHypothesis/template.title
-msgid "Own template"
-msgstr "Plantilla propia"
-
-#: semsim/options/nliTemplate.title
-msgid "Own template ({factor}, {definition})"
-msgstr "Plantilla propia ({factor}, {definition})"
 
 #: R/semsim.b.R
 msgid "Press \"Activate calculations\" to judge the %d pairs of items and definitions."
@@ -2229,8 +2213,8 @@ msgid "the sentence \"This item measures [factor].\""
 msgstr "la oración «Este ítem mide [factor].»"
 
 #: R/semsim.b.R
-msgid "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use your own template in the language of the items."
-msgstr "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa una plantilla propia en el idioma de los ítems."
+msgid "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use the facets or the whole definition, written in the language of the items."
+msgstr "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa las facetas o la definición completa, escritas en el idioma de los ítems."
 
 #: semsim/options/nliCautions.title
 msgid "Cautions under the table"

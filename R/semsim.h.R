@@ -20,7 +20,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             nli = FALSE,
             nliModel = "mminilm12",
             nliHypothesis = "facet",
-            nliTemplate = "",
             nliOthers = 2,
             nliFacets = 2,
             nliContradiction = 0.5,
@@ -160,13 +159,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=list(
                     "facet",
                     "definition",
-                    "label",
-                    "template"),
+                    "label"),
                 default="facet")
-            private$..nliTemplate <- jmvcore::OptionString$new(
-                "nliTemplate",
-                nliTemplate,
-                default="")
             private$..nliOthers <- jmvcore::OptionInteger$new(
                 "nliOthers",
                 nliOthers,
@@ -460,7 +454,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..nli)
             self$.addOption(private$..nliModel)
             self$.addOption(private$..nliHypothesis)
-            self$.addOption(private$..nliTemplate)
             self$.addOption(private$..nliOthers)
             self$.addOption(private$..nliFacets)
             self$.addOption(private$..nliContradiction)
@@ -528,7 +521,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         nli = function() private$..nli$value,
         nliModel = function() private$..nliModel$value,
         nliHypothesis = function() private$..nliHypothesis$value,
-        nliTemplate = function() private$..nliTemplate$value,
         nliOthers = function() private$..nliOthers$value,
         nliFacets = function() private$..nliFacets$value,
         nliContradiction = function() private$..nliContradiction$value,
@@ -595,7 +587,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..nli = NA,
         ..nliModel = NA,
         ..nliHypothesis = NA,
-        ..nliTemplate = NA,
         ..nliOthers = NA,
         ..nliFacets = NA,
         ..nliContradiction = NA,
@@ -719,10 +710,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="state", 
                         `title`="Status", 
-                        `type`="text"),
-                    list(
-                        `name`="folder", 
-                        `title`="Folder", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -758,7 +745,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="integer"),
                     list(
                         `name`="size", 
-                        `title`="Download size", 
+                        `title`="File size", 
                         `type`="text"),
                     list(
                         `name`="license", 
@@ -1204,7 +1191,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "nli",
                     "nliModel",
                     "nliHypothesis",
-                    "nliTemplate",
                     "nliOthers",
                     "nliFacets"),
                 columns=list(
@@ -1835,7 +1821,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param nli .
 #' @param nliModel .
 #' @param nliHypothesis .
-#' @param nliTemplate .
 #' @param nliOthers .
 #' @param nliFacets .
 #' @param nliContradiction .
@@ -1950,7 +1935,6 @@ semsim <- function(
     nli = FALSE,
     nliModel = "mminilm12",
     nliHypothesis = "facet",
-    nliTemplate = "",
     nliOthers = 2,
     nliFacets = 2,
     nliContradiction = 0.5,
@@ -2029,7 +2013,6 @@ semsim <- function(
         nli = nli,
         nliModel = nliModel,
         nliHypothesis = nliHypothesis,
-        nliTemplate = nliTemplate,
         nliOthers = nliOthers,
         nliFacets = nliFacets,
         nliContradiction = nliContradiction,
