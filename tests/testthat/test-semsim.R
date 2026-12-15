@@ -42,9 +42,10 @@ test_that("without the button nothing is computed, and the table shows the items
     expect_true(all(is.na(sim[setdiff(names(sim), "item")])))
 })
 
-test_that("an own model without a file says what to do and computes nothing", {
-    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "custom", run = TRUE)
-    expect_match(as.data.frame(res$status)$state, "Choose the .gguf file")
+test_that("the module offers only the included model: no file of the user, no second model", {
+    opts <- ItemSemanticLab:::semsimOptions$new()
+    expect_null(tryCatch(opts$option("customFile"), error = function(e) NULL))
+    expect_null(tryCatch(opts$option("compareModel"), error = function(e) NULL))
 })
 
 test_that("the included model is in the module, in pieces small enough for GitHub", {
@@ -63,15 +64,28 @@ test_that("an analysis saved with a model that left the list opens with the incl
     options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
     # jamovi hands over the saved values as they are (1.0.4 offered minilm, labse and bgem3)
     saved_model <- options$option("model"); saved_model$value <- "labse"
-    saved_second <- options$option("compareModel"); saved_second$value <- "minilm"
     analysis <- ns$semsimClass$new(options = options, data = data.frame())
     expect_error(analysis$init(), NA)
     analysis$run()
     expect_equal(analysis$options$model, "e5small")
-    expect_equal(analysis$options$compareModel, "none")
     expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
     notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
-    expect_true(any(vapply(notices, function(n) grepl("labse, minilm", n$content, fixed = TRUE), logical(1))))
+    expect_true(any(vapply(notices, function(n) grepl("(labse)", n$content, fixed = TRUE), logical(1))))
+})
+
+test_that("an analysis saved with the model file of the user opens with the included model", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
+    # an .omv of 1.2.0 or earlier, saved with "Your own model (.gguf file)"
+    saved_model <- options$option("model"); saved_model$value <- "custom"
+    analysis <- ns$semsimClass$new(options = options, data = data.frame())
+    expect_error(analysis$init(), NA)
+    analysis$run()
+    expect_equal(analysis$options$model, "e5small")
+    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
+    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
+    expect_true(any(vapply(notices, function(n) grepl("model file of your own", n$content, fixed = TRUE), logical(1))))
 })
 
 test_that("each table gets a short note, and the notes about the result appear only when they apply", {

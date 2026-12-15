@@ -33,30 +33,19 @@ repro_opts <- list(itemScale = "ordinal", residualCut = 0.1, showResiduals = TRU
 test_that("the equivalent R code is valid R and names what the run did", {
     labels <- c("a1", "a2", "b1", "b2")
     texts <- c("I feel hopeful.", "I feel \"confident\".", "I am tired.", "I sleep badly.")
-    models <- list(list(path = "C:/models/e5.gguf", prefix = "query: "),
-                   list(path = "C:/models/minilm.gguf", prefix = ""))
+    models <- list(list(path = "C:/models/e5.gguf", prefix = "query: "))
     code <- ItemSemanticLab:::.is_repro_code(labels, texts, c("A", "A", "B", "B"), models,
                                               cutoff = 0.88, seed = 1234L, opt = repro_opts)
     expect_silent(parse(text = paste(code, collapse = "\n")))
     joined <- paste(code, collapse = "\n")
     expect_match(joined, "edge_load_model", fixed = TRUE)
-    expect_match(joined, "S2 <- similarity", fixed = TRUE)
+    expect_match(joined, "S <- similarity(\"C:/models/e5.gguf\", \"query: \")", fixed = TRUE)
     expect_match(joined, "set.seed(1234)", fixed = TRUE)
     expect_match(joined, "WLSMV", fixed = TRUE)
     expect_match(joined, "MASS::polr", fixed = TRUE)
     expect_match(joined, "F1 =~ a1 + a2", fixed = TRUE)
     # the quotes of a text are escaped, so the code still runs
     expect_match(joined, "\\\"confident\\\"", fixed = TRUE)
-})
-
-test_that("the equivalent R code names the user's model by its filename, as a placeholder", {
-    code <- ItemSemanticLab:::.is_repro_code(c("a", "b"), c("x", "y"), rep(NA_character_, 2),
-                                              list(list(path = "path/to/my-model.gguf", prefix = "", custom = TRUE)),
-                                              cutoff = NA_real_, seed = 1L, opt = list(itemScale = "ordinal", residualCut = 0.1))
-    joined <- paste(code, collapse = "\n")
-    expect_match(joined, "similarity(\"path/to/my-model.gguf\"", fixed = TRUE)
-    expect_match(joined, "# Replace path/to/", fixed = TRUE)
-    expect_silent(parse(text = joined))
 })
 
 test_that("the equivalent R code leaves out what the run did not do", {
@@ -93,7 +82,7 @@ test_that("the Method paragraph tells what the run did and nothing else", {
     lang <- function(x) x
     base <- list(n = 12, model = "multilingual-e5-small", dim = 384L, edgemodelr = "0.7.0", prefix = "query: ",
                  cutoff = NA_real_, cutoff_type = "cosine", cutoff_value = 0, seed = 1234L, wb = NULL,
-                 model2 = NULL, rho_models = NA_real_, cfa = NULL, dif_group = NULL)
+                 cfa = NULL, dif_group = NULL)
     plain <- ItemSemanticLab:::.is_method_text(lang, base)
     expect_match(plain, "12 items", fixed = TRUE)
     expect_match(plain, "without a cutoff", fixed = TRUE)
@@ -101,13 +90,12 @@ test_that("the Method paragraph tells what the run did and nothing else", {
     full <- base
     full$cutoff <- 0.88
     full$wb <- list(within = 0.873, between = 0.856, p = 0.007)
-    full$model2 <- "LaBSE"; full$rho_models <- 0.61
     full$cfa <- list(n = 300, factors = 4, scale = "ordinal", lavaan = "0.6-19", rho = 0.07, p = 0.282)
     full$dif_group <- "sex"
     text <- ItemSemanticLab:::.is_method_text(lang, full)
     expect_match(text, "cosine cutoff of 0.88", fixed = TRUE)
     expect_match(text, "p = .007", fixed = TRUE)
-    expect_match(text, "LaBSE", fixed = TRUE)
+    expect_false(grepl("agreement between", text, fixed = TRUE))
     expect_match(text, "WLSMV", fixed = TRUE)
     expect_match(text, "by sex", fixed = TRUE)
 })

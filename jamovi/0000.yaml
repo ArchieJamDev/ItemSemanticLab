@@ -8,8 +8,8 @@ authors:
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
   ItemSemanticLab computes the semantic similarity of scale items with an
-  embedding model included in the module (multilingual-e5-small) or a model file
-  of your own, run locally without downloading anything, and relates it to the
+  embedding model included in the module (multilingual-e5-small), run locally
+  without downloading anything, and relates it to the
   scale's psychometrics: residual correlations of a factor model, differential
   item functioning and an optional semantic factor analysis. Full manual and
   worked examples: https://imetric.es/index.php/en/itemsemanticlab
@@ -27,7 +27,7 @@ analyses:
     description: >
       Cosine similarity between the items of a scale computed with a local
       sentence-embedding model: matrix, heat map, most similar pairs, groups of
-      connected items and dendrogram; comparison of two models; link with the
+      connected items and dendrogram; link with the
       residual correlations of a factor model and with differential item
       functioning; network and diagrams; and an optional semantic factor
       analysis.

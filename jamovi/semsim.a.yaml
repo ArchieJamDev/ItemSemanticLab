@@ -42,52 +42,28 @@ options:
     - name: data
       type: Data
 
-    # Which embedding model computes the similarity: the model included in the module
-    # (inst/models, nothing is downloaded) or a model file of the user. Changing it clears
-    # the results and recalculates nothing until the button is pressed again.
-    # ES: Qué modelo calcula la similitud: el modelo incluido en el módulo (inst/models, no
-    # se descarga nada) o un archivo de modelo del usuario.
+    # The embedding model that computes the similarity: only the model included in the
+    # module (inst/models, nothing is downloaded). jamovi asked for a single included model:
+    # a model file chosen by the user would be saved in the .omv and loaded in native code
+    # (until 1.2.0 there were "Your own model (.gguf file)" and a second model to compare).
+    # The list keeps its name, so that a saved analysis opens; a value that is no longer in
+    # the list is replaced by the included model (.is_migrate_options()).
+    # ES: El modelo que calcula la similitud: solo el modelo incluido en el módulo
+    # (inst/models, no se descarga nada). jamovi pidió un único modelo incluido: un archivo
+    # de modelo elegido por el usuario se guardaría en el .omv y se cargaría en código
+    # nativo (hasta la 1.2.0 existían «Tu propio modelo» y un segundo modelo para comparar).
     - name: model
       title: Model
       type: List
       options:
         - title: multilingual-e5-small (included)
           name:  e5small
-        - title: Your own model (.gguf file)
-          name:  custom
       default: e5small
 
-    # A model file that the user provides (a GGUF embedding model), chosen with jamovi's file
-    # dialog: it is copied into the session and saved in the .omv, so the analysis travels
-    # with its model.
-    # ES: Un archivo de modelo que aporta el usuario (un modelo de incrustaciones GGUF),
-    # elegido con el diálogo de archivos de jamovi: se copia a la sesión y se guarda en el
-    # .omv, así que el análisis viaja con su modelo.
-    - name: customFile
-      title: Your model file (.gguf)
-      type: File
-      extensions:
-        - gguf
-
-    # Optional second model: both are computed in the same run and compared.
-    # ES: Segundo modelo opcional: ambos se calculan en la misma corrida y se comparan.
-    - name: compareModel
-      title: Compare with a second model
-      type: List
-      options:
-        - title: None
-          name:  none
-        - title: multilingual-e5-small (included)
-          name:  e5small
-        - title: Your own model (.gguf file)
-          name:  custom
-      default: none
-
-    # Text added before every item by the main model and by your own model. Empty uses the
-    # model's own prefix (inst/models.csv; e5 models need "query: "), and none for your own
-    # model.
-    # ES: Texto que se añade antes de cada ítem en el modelo principal y en el modelo propio.
-    # Vacío usa el prefijo del modelo (los e5 necesitan "query: ") y ninguno en el modelo propio.
+    # Text added before every item. Empty uses the model's own prefix (inst/models.csv;
+    # multilingual-e5-small was trained with "query: ").
+    # ES: Texto que se añade antes de cada ítem. Vacío usa el prefijo del modelo
+    # (inst/models.csv; multilingual-e5-small se entrenó con "query: ").
     - name: prefix
       title: Text prefix (empty = the model's own)
       type: String
@@ -386,9 +362,8 @@ options:
 
     # Optional highlight colour (jamovi 28.14 Color option). Off by default: every
     # graphic follows jamovi's theme. On, only what deserves attention takes the colour
-    # (candidate pairs, pairs across factors, the closest pairs, the pairs where the two
-    # models disagree most); the colour is never the only cue and each caption says
-    # what it marks.
+    # (candidate pairs, pairs across factors, the closest pairs); the colour is never the
+    # only cue and each caption says what it marks.
     # ES: Color de resalte opcional (opción Color de jamovi 28.14). Desactivado por
     # defecto: todo sigue el tema de jamovi. Activado, solo lo que merece atención toma
     # el color; el color nunca es la única señal y cada pie dice qué marca.
@@ -512,11 +487,6 @@ options:
     # defecto; la explicación completa está en el panel de ayuda.
     - name: showReadingNotes
       title: Reading notes under the tables
-      type: Bool
-      default: false
-
-    - name: showModelScatter
-      title: Plot of one model against the other
       type: Bool
       default: false
 

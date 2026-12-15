@@ -47,8 +47,7 @@
 # .is_repro_code()
 #
 # Input: labels, texts, factor (factor of each item, NA = none), prefix, models
-#   (list of list(path, prefix, custom) for the main and, if any, the second model;
-#   the path of a model file of the user is "path/to/<its name>"),
+#   (a list with one list(path, prefix): the included model),
 #   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
 #   showResiduals, showDif, groupVar); defs (optional) the construct definitions,
 #   a data frame (factor, text).
@@ -72,8 +71,6 @@
         "    E <- E / sqrt(rowSums(E^2))",
         "    E %*% t(E)",
         "}",
-        if (any(vapply(models, function(m) isTRUE(m$custom), logical(1))))
-            "# Replace path/to/ with the folder that holds your model file.",
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")
@@ -127,12 +124,6 @@
                       paste0("which(upper.tri(DD) & DD >= ", format(cut), ", arr.ind = TRUE)"))
         }
     }
-    if (length(models) > 1)
-        code <- c(code,
-                  paste0("S2 <- similarity(", encodeString(models[[2]]$path, quote = "\""), ", ",
-                         encodeString(models[[2]]$prefix, quote = "\""), ")"),
-                  "# Agreement between the two models: Spearman correlation of the pairs",
-                  "cor(S[lower.tri(S)], S2[lower.tri(S2)], method = \"spearman\")")
     code <- c(code, "",
               if (!is.na(cutoff)) c(paste0("# Pairs at or above the cutoff (", format(cutoff), ")"),
                                     paste0("which(lower.tri(S) & S >= ", format(cutoff), ", arr.ind = TRUE)")))
@@ -247,7 +238,7 @@
 #
 # A paragraph for the Method section of a report, written from what the run did.
 # Input: i - list(n, model, dim, edgemodelr, prefix, cutoff (NA = none), cutoff_type,
-#   cutoff_value, seed, wb (within / between result or NULL), model2, rho_models,
+#   cutoff_value, seed, wb (within / between result or NULL),
 #   cfa (list(n, factors, scale, lavaan, rho, p) or NULL), dif_group (name or NULL)).
 # Output: one character string.
 # ES: Un párrafo para la sección de Método de un informe, escrito con lo que hizo la
@@ -271,9 +262,6 @@
     if (!is.null(i$wb))
         parts <- c(parts, sprintf(.("The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s)."),
                                   i$wb$within, i$wb$between, as.integer(i$seed), fmt_p(i$wb$p)))
-    if (!is.null(i$model2) && !is.na(i$rho_models))
-        parts <- c(parts, sprintf(.("The agreement between %s and %s was assessed with the Spearman correlation between the similarities of the pairs (rho = %.2f)."),
-                                  i$model, i$model2, i$rho_models))
     if (!is.null(i$cfa))
         parts <- c(parts, sprintf(.("A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s)."),
                                   as.integer(i$cfa$factors), i$cfa$lavaan,

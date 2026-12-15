@@ -36,9 +36,7 @@ items:
         - edgemodelr_pkg
       clearWith:
         - model
-        - customFile
         - prefix
-        - compareModel
       columns:
         - name: model
           title: Model
@@ -62,9 +60,7 @@ items:
         - wang_2024
       clearWith:
         - model
-        - customFile
         - prefix
-        - compareModel
       columns:
         - name: model
           title: Model
@@ -129,7 +125,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - itemsText
         - maxMatrix
       columns:
@@ -146,7 +141,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
       columns:
@@ -187,7 +181,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - topN
@@ -226,7 +219,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - seed
@@ -295,7 +287,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - definitionsText
@@ -329,7 +320,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - definitionsText
@@ -355,7 +345,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - definitionsText
@@ -399,7 +388,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - definitionsText
@@ -448,7 +436,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - definitionsText
         - defPairCut
@@ -466,61 +453,6 @@ items:
           title: Status
           type: text
 
-    - name: modelCompare
-      title: Agreement between the two models
-      type: Table
-      rows: 0
-      visible: (compareModel:e5small || compareModel:custom)
-      refs:
-        - reimers_2019
-        - ethayarajh_2019
-      clearWith:
-        - model
-        - compareModel
-        - prefix
-        - customFile
-        - factors
-        - itemsText
-      columns:
-        - name: rho
-          title: Spearman correlation of the pairs
-          type: number
-        - name: pairs
-          title: Pairs
-          type: integer
-        - name: topK
-          title: Most similar pairs considered
-          type: integer
-        - name: shared
-          title: Of them, in both models
-          type: integer
-
-    - name: compareItems
-      title: Agreement between the two models, item by item
-      type: Table
-      rows: 0
-      visible: (compareModel:e5small || compareModel:custom)
-      clearWith:
-        - model
-        - compareModel
-        - prefix
-        - customFile
-        - factors
-        - itemsText
-      columns:
-        - name: item
-          title: Item
-          type: text
-        - name: rho
-          title: Agreement (Spearman)
-          type: number
-        - name: partner1
-          title: Most similar item, first model
-          type: text
-        - name: partner2
-          title: Most similar item, second model
-          type: text
-
     - name: residualFit
       title: Fit of the factor model
       type: Table
@@ -533,7 +465,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - itemScale
@@ -567,7 +498,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - itemScale
@@ -605,7 +535,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - itemScale
@@ -637,7 +566,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - itemsText
         - factors
         - itemScale
@@ -675,7 +603,6 @@ items:
         - showReadingNotes
         - model
         - prefix
-        - customFile
         - itemsText
         - factors
         - itemScale
@@ -715,7 +642,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - groupVar
@@ -747,41 +673,6 @@ items:
           title: Size of the effect
           type: text
 
-    - name: modelScatter
-      title: One model against the other
-      type: Image
-      width: 560
-      height: 460
-      renderFun: .modelscatter
-      visible: (showModelScatter && (compareModel:e5small || compareModel:custom))
-      clearWith:
-        - showReadingNotes
-        - model
-        - compareModel
-        - prefix
-        - customFile
-        - itemsText
-        - plotTitle
-        - networkLayout
-        - nodeSize
-        - nodeShape
-        - nodeAlpha
-        - labelSize
-        - edgeSize
-        - highlight
-        - highlightColor
-        - edgeMin
-        - maxLines
-        - showEdgeLabels
-        - showNetworkLabels
-        - edgeLabelSize
-        - edgeLabelDigits
-        - showLegend
-        - legendPosition
-        - legendTitle
-        - pointSize
-        - showTrend
-
     - name: groups
       title: Groups of items connected at the cutoff
       type: Table
@@ -793,7 +684,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - cutoffType
@@ -832,7 +722,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - sfaFactors
@@ -865,7 +754,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - sfaFactors
@@ -889,7 +777,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - sfaFactors
@@ -921,7 +808,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - factors
         - itemsText
         - sfaFactors
@@ -943,7 +829,6 @@ items:
       clearWith:
         - model
         - prefix
-        - customFile
         - itemsText
 
     - name: dendrogram
@@ -958,7 +843,6 @@ items:
         - showReadingNotes
         - model
         - prefix
-        - customFile
         - itemsText
         - factors
 
@@ -973,7 +857,6 @@ items:
         - showReadingNotes
         - model
         - prefix
-        - customFile
         - itemsText
         - definitionsText
         - showAnchors
@@ -1010,7 +893,6 @@ items:
         - showReadingNotes
         - model
         - prefix
-        - customFile
         - itemsText
         - definitionsText
         - showAnchors

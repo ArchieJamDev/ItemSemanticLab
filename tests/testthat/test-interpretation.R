@@ -34,12 +34,12 @@ S <- matrix(c(1, .9, .2, .1,
               .2, .3, 1, .4,
               .1, .2, .4, 1), 4, dimnames = list(letters[1:4], letters[1:4]))
 idx <- which(lower.tri(S), arr.ind = TRUE)
-base <- list(n = 4L, model = list(name = "M"), model2 = NULL, sims = S[idx],
+base <- list(n = 4L, model = list(name = "M"), sims = S[idx],
              pair = function(k) c(letters[idx[k, 2]], letters[idx[k, 1]]),
              hi = which.max(S[idx]), lo = which.min(S[idx]), atypical = character(0),
              groups = list(list(items = c("a", "b"), complete = TRUE)),
              cutoff = 0.8, cutoff_type = "cosine", cutoff_value = 0.8,
-             wb = NULL, cmp = NULL, sfa = NULL, psy = list())
+             wb = NULL, sfa = NULL, psy = list())
 
 test_that("the key findings name the results of the run and nothing generic", {
     md <- ItemSemanticLab:::.is_key_findings(lang, base)
