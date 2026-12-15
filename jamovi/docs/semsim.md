@@ -292,32 +292,37 @@ similarity**, **Semantic confusion matrix**, **Coverage of the definitions** and
 **Discrimination between the definitions**, which appear only when there are
 construct definitions), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
-paragraph** (all on by default; untick any of them to leave it out). **Reading
-notes under the tables** adds the fixed notes that explain how to read each
-table, and the fixed sentence of each plot caption on how to read the plot (off
-by default: they are the same with any data, and this page explains every table
-and plot); notes written from your results, warnings and keys of codes (what a
-colour, a line or a size marks) are always shown. **Information about the
-included model** (off by default) adds the table with the facts of the included
-model, which are the same with any data. The
+paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed, the times of the run
-and the equivalent R code. The general explanation of every table and plot is this help page, not
-the results.
+and the equivalent R code.
+
+The notes under the tables and the captions of the plots are only those written
+from your results (numbers, names of items and factors, warnings about this
+run) and the keys of codes (what a colour, a line or a size marks). Everything
+that is the same with any data, how to read each table and plot and the facts
+of the included model, is on this help page, not in the results.
 
 ## Results
 
-### Model Status and Included Model
+### Model Status
 
 The models used, the size of each file and whether it is ready (its file
-checked against its SHA-256), and, if you tick
-**Information about the included model**, the facts of the included model.
+checked against its SHA-256). The model runs on this computer: the item texts
+are not sent anywhere.
+
+The included model, multilingual-e5-small, was chosen for its small size among
+multilingual models, so that the module runs it on your computer with no
+download. Its facts, the same with any data: about 100 languages; recommended
+length of a text, 512 tokens; vector dimension, 384; file
+of 96 MB; MIT licence (Wang et al., 2024). See *Semantic Model* above.
 
 ### Link Between the Variables and the Texts
 
 Which text was assigned to each variable, its factor, and whether the link was
 made by name or by position. If something does not fit, the module does not
 guess: it says which names are not among the items, which items have more than
-one text or none, or how many texts are left over.
+one text or none, or how many texts are left over. Check that each text is next
+to its variable: a wrong link changes every other result.
 
 ### Cosine Similarity Between Items
 
@@ -350,7 +355,8 @@ candidates for local dependence and redundancy (Yen, 1993; Chen & Thissen,
 
 Lexical closeness is a known source of inflated correlations (Gefen & Larsen,
 2017): a high similarity with high word overlap points to repeated words, and
-with little overlap to a paraphrase. A similar pair is not proof that the
+with little overlap to a paraphrase. Shared words are a clue about the wording,
+not an explanation of what the model did. A similar pair is not proof that the
 answers correlate; check it against the residual correlations.
 
 ### Similarity Within and Between Factors
@@ -358,7 +364,7 @@ answers correlate; check it against the residual correlations.
 The mean similarity of pairs within the same factor and between factors, their
 difference and a permutation p value. If the factors are defined by content,
 items of one factor should be somewhat closer in meaning. The factor labels are
-shuffled among the items many times (Good, 2005), because the pairs share items
+shuffled among the items many times (2000 permutations; Good, 2005), because the pairs share items
 and an ordinary test would not be valid. With many items a tiny difference can
 be significant, so look at its size.
 
@@ -455,7 +461,7 @@ large group: raise it.
 ### Fit of the Factor Model, and Its Link With the Similarity
 
 The fit of the confirmatory model (as a reference, CFI and TLI near .95 or more
-and RMSEA near .06 or less; Hu & Bentler, 1999), and the Spearman correlation
+RMSEA near .06 or less and SRMR of .08 or less; Hu & Bentler, 1999), and the Spearman correlation
 between the similarity and the residual correlation of all pairs. Its p value
 comes from shuffling the items among the rows and columns of one matrix (a
 Mantel test; Mantel, 1967), one-sided, because the hypothesis is that similar
@@ -470,7 +476,9 @@ missing factor.
 ### Residual Correlation and Similarity of the Pairs
 
 The pairs with the largest residual correlations, with their similarity, and
-whether they are candidates.
+whether they are candidates. A residual correlation at or above the value you
+chose suggests local dependence; when the pair is also worded alike, the
+wording is a likely cause.
 
 ### Differential Item Functioning by Group
 
@@ -486,7 +494,9 @@ in the content, the translation or the sample.
 ### Semantic Factor Analysis
 
 An exploratory factor analysis of the cosine matrix (minimum residual, oblimin;
-Revelle, psych). No retention rule is applied: rules designed for responses are
+Revelle, psych); RMSR is the root mean square of its residuals. The semantic
+factors are numbered in the order of the analysis, not by size, and the highest
+loading of each item decides its semantic factor. No retention rule is applied: rules designed for responses are
 not reliable with embedding matrices, and the eigenvalues are only an
 orientation. Most of the variance is usually in one general factor; centring
 the matrix takes it out. Tucker's congruence compares each of your factors with
@@ -510,8 +520,9 @@ wrong.
   of similar items appear along the diagonal. The colour scale is relative to
   this matrix.
 - **Dendrogram**: average linkage on 1 − cosine (Kaufman & Rousseeuw, 1990;
-  Murtagh & Contreras, 2012). Items that join low are close in meaning; only
-  the heights and branches carry information, not the order of the leaves.
+  Murtagh & Contreras, 2012). Items that join low are close in meaning, and
+  a branch that mixes factors points to overlap between them; only the heights
+  and branches carry information, not the order of the leaves.
 - **Network of the items**: items close in meaning are placed close together
   (classical multidimensional scaling of 1 − cosine). Lines join pairs at or
   above the cutoff; node size is the mean cosine and colour the factor. A node

@@ -567,22 +567,6 @@ options:
       type: Bool
       default: true
 
-    # Fixed notes on how to read each table (the same with any data): off by default;
-    # the full explanation is in the help panel.
-    # ES: Notas fijas sobre cómo leer cada tabla (iguales con cualquier dato): apagadas por
-    # defecto; la explicación completa está en el panel de ayuda.
-    - name: showReadingNotes
-      title: Reading notes under the tables
-      type: Bool
-      default: false
-
-    # The table of the included model is the same with any data: off by default.
-    # ES: La tabla del modelo incluido es igual con cualquier dato: apagada por defecto.
-    - name: showModelsInfo
-      title: Information about the included model
-      type: Bool
-      default: false
-
     - name: showNetwork
       title: Network of the items
       type: Bool

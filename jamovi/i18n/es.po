@@ -17,10 +17,6 @@ msgstr ""
 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como "
 "máximo %d."
 
-#: R/texts.R
-msgid "100 languages"
-msgstr "100 idiomas"
-
 #: R/reproducibility.R
 msgid ""
 "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, "
@@ -60,16 +56,6 @@ msgstr "Se necesitan al menos cuatro ítems para un análisis factorial."
 #: semsim/results/summary.columns.title
 msgid "Atypical"
 msgstr "Atípico"
-
-#: R/semsim.b.R
-msgid ""
-"Atypical: the mean similarity with the rest of the scale is more than two "
-"standard deviations below the average of the items. It is a description, not "
-"a test."
-msgstr ""
-"Atípico: la similitud media con el resto de la escala está a más de dos "
-"desviaciones estándar por debajo del promedio de los ítems. Es una "
-"descripción, no una prueba."
 
 #: R/semsim.b.R
 msgid "Between"
@@ -257,10 +243,6 @@ msgstr "Funcionamiento diferencial de los ítems por grupo"
 msgid "Distance (1 - cosine)"
 msgstr "Distancia (1 - coseno)"
 
-#: semsim/results/modelsInfo.columns.title
-msgid "File size"
-msgstr "Tamaño del archivo"
-
 #: semsim/ui[0][1]/groupVar.ghostText
 msgid "drag a variable here"
 msgstr "arrastra una variable aquí"
@@ -268,15 +250,6 @@ msgstr "arrastra una variable aquí"
 #: semsim/ui[0][0]/factors.template/blockList.ghostText
 msgid "drag variables here"
 msgstr "arrastra las variables aquí"
-
-#: R/semsim.b.R
-msgid ""
-"Each group is a set of items linked by pairs at or above the cutoff; only a "
-"group whose pairs all reach it (share 1) is a candidate for redundancy."
-msgstr ""
-"Cada grupo es un conjunto de ítems unidos por pares iguales o superiores al "
-"umbral; solo un grupo cuyos pares lo alcanzan todos (proporción 1) es "
-"candidato a redundancia."
 
 #: semsim/results/sfaEigen.columns.title
 msgid "Eigenvalue"
@@ -289,14 +262,6 @@ msgstr "Valores propios de la matriz de similitud"
 #: semsim/results/reproducibilityCode.title
 msgid "Equivalent R code"
 msgstr "Código R equivalente"
-
-#: R/semsim.b.R
-msgid ""
-"Exploratory factor analysis of the cosine matrix (minimum residual, "
-"oblimin); RMSR is the root mean square of its residuals."
-msgstr ""
-"Análisis factorial exploratorio de la matriz de cosenos (residuo mínimo, "
-"oblimin); RMSR es la raíz cuadrática media de sus residuos."
 
 #: R/semsim.b.R
 #: semsim/results/link.columns.title
@@ -340,10 +305,6 @@ msgid ""
 msgstr ""
 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva "
 "mientras no cambien los datos, los factores ni la escala de los ítems."
-
-#: R/semsim.b.R
-msgid "For orientation only: no rule for the number of factors is applied."
-msgstr "Solo como orientación: no se aplica ninguna regla para el número de factores."
 
 #: semsim/results/groups.columns.title
 msgid "Group"
@@ -408,26 +369,6 @@ msgid ""
 msgstr ""
 "Resaltados: los pares candidatos (similitud alta y correlación residual "
 "alta), nombrados en el gráfico."
-
-#: semsim/results/modelsInfo.columns.title
-msgid "In use"
-msgstr "En uso"
-
-#: R/semsim.b.R
-msgid ""
-"Included for its small size among multilingual models: the module runs it on "
-"this computer, with no download."
-msgstr ""
-"Incluido por ser pequeño entre los modelos multilingües: el módulo lo "
-"ejecuta en este equipo, sin descargas."
-
-#: semsim/results/modelsInfo.title
-msgid "Included model"
-msgstr "Modelo incluido"
-
-#: semsim/options/showModelsInfo.title
-msgid "Information about the included model"
-msgstr "Información sobre el modelo incluido"
 
 #: package/datasets/IPIPBigFiveitemsfromtheSAPAPersonalityInventory(70items).name
 msgid "IPIP Big Five items from the SAPA Personality Inventory (70 items)"
@@ -539,10 +480,6 @@ msgstr "KMO"
 msgid "Label size"
 msgstr "Tamaño de las etiquetas"
 
-#: semsim/results/modelsInfo.columns.title
-msgid "Languages"
-msgstr "Idiomas"
-
 #: semsim/options/networkLayout.title
 msgid "Layout of the network"
 msgstr "Disposición de la red"
@@ -564,10 +501,6 @@ msgstr "Posición de la leyenda"
 msgid "Legend title"
 msgstr "Título de la leyenda"
 
-#: semsim/results/modelsInfo.columns.title
-msgid "License"
-msgstr "Licencia"
-
 #: semsim/ui[7][2][0].label
 msgid "Lines"
 msgstr "Líneas"
@@ -587,16 +520,6 @@ msgstr "Tabla de vínculo"
 #: semsim/results/link.columns.title
 msgid "Linked"
 msgstr "Vinculado"
-
-#: R/semsim.b.R
-msgid ""
-"Loadings of the items on the semantic factors (the factors are numbered in "
-"the order of the analysis, not by size). The highest loading is the one that "
-"decides the semantic factor of each item."
-msgstr ""
-"Cargas de los ítems en los factores semánticos (los factores se numeran en "
-"el orden del análisis, no por tamaño). La carga más alta es la que decide el "
-"factor semántico de cada ítem."
 
 #: semsim/results/groups.columns.title
 msgid "Lowest similarity inside"
@@ -647,7 +570,6 @@ msgstr "MLR, ítems continuos"
 
 #: semsim/options/model.title
 #: semsim/results/status.columns.title
-#: semsim/results/modelsInfo.columns.title
 msgid "Model"
 msgstr "Modelo"
 
@@ -857,10 +779,6 @@ msgstr ""
 "género, educación y edad, para probar el vínculo con el modelo factorial y "
 "el DIF: véase data/README.md"
 
-#: semsim/results/modelsInfo.columns.title
-msgid "Recommended length (tokens)"
-msgstr "Longitud recomendada (tokens)"
-
 #: semsim/options/sfaCenter.title
 msgid "Remove what all the texts share (center on the mean item)"
 msgstr "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
@@ -998,15 +916,6 @@ msgstr "Proporción del total"
 #: semsim/results/pairs.columns.title
 msgid "Shared words"
 msgstr "Palabras compartidas"
-
-#: R/semsim.b.R
-msgid ""
-"Shared words are a clue about the wording, not an explanation of what the "
-"model did: similar meaning with few shared words suggests a paraphrase."
-msgstr ""
-"Las palabras compartidas son una pista sobre la redacción, no una "
-"explicación de lo que hizo el modelo: un significado parecido con pocas "
-"palabras compartidas sugiere una paráfrasis."
 
 #: R/semsim.b.R
 #: package/analyses/semsim.menuSubgroup
@@ -1169,15 +1078,6 @@ msgstr ""
 "El número de factores semánticos debe ser al menos 1 y no más de la mitad "
 "del número de ítems."
 
-#: R/semsim.b.R
-msgid ""
-"The p value comes from shuffling the factor labels among the items (2000 "
-"permutations); the pairs share items, so an ordinary test would not be valid."
-msgstr ""
-"El valor p sale de barajar las etiquetas de factor entre los ítems (2000 "
-"permutaciones); los pares comparten ítems, así que una prueba ordinaria no "
-"sería válida."
-
 #: R/reproducibility.R
 msgid "The pairs of items were examined at a cosine cutoff of %s."
 msgstr "Los pares de ítems se examinaron con un umbral de coseno de %s."
@@ -1322,14 +1222,6 @@ msgstr "Línea de tendencia (diagramas de dispersión)"
 msgid "Triangle"
 msgstr "Triángulo"
 
-#: R/semsim.b.R
-msgid ""
-"Tucker's congruence between each of your factors and the semantic factor it "
-"resembles most; near 1 means the same pattern."
-msgstr ""
-"Congruencia de Tucker entre cada uno de tus factores y el factor semántico "
-"al que más se parece; cerca de 1 significa el mismo patrón."
-
 #: semsim/options/showEdgeLabels.title
 msgid "Values on the lines of the model diagram"
 msgstr "Valores en las líneas del diagrama del modelo"
@@ -1345,10 +1237,6 @@ msgstr "Variable"
 #: semsim/results/sfaFit.columns.title
 msgid "Variance explained"
 msgstr "Varianza explicada"
-
-#: semsim/results/modelsInfo.columns.title
-msgid "Vector dimension"
-msgstr "Dimensión del vector"
 
 #: R/similarity.R
 msgid "Very long items (more than 40 words): %s. Check that they ask a single thing."
@@ -1418,24 +1306,6 @@ msgid "z of the mean"
 msgstr "z de la media"
 
 #: R/semsim.b.R
-msgid "The model runs on this computer: the item texts are not sent anywhere."
-msgstr "El modelo se ejecuta en este computador: los textos de los ítems no se envían a ninguna parte."
-
-#: R/semsim.b.R
-msgid "Check that each text is next to its variable: a wrong link changes every other result."
-msgstr "Comprueba que cada texto esté junto a su variable: un vínculo equivocado cambia todos los demás resultados."
-
-#: R/semsim.b.R
-msgid ""
-"Cosine between the embeddings of the texts: 1 is the same meaning. With this "
-"model most pairs score high, so compare the values with each other rather "
-"than with zero."
-msgstr ""
-"Coseno entre las incrustaciones de los textos: 1 es el mismo significado. "
-"Con este modelo la mayoría de los pares tiene valores altos, así que compara "
-"los valores entre sí y no con cero."
-
-#: R/semsim.b.R
 msgid "%s is the item least like the rest (z = %.2f): check whether it measures the same as the others."
 msgstr "%s es el ítem menos parecido al resto (z = %.2f): revisa si mide lo mismo que los demás."
 
@@ -1452,16 +1322,8 @@ msgid "The wording is not clearly more alike within the factors than between the
 msgstr "La redacción no es claramente más parecida dentro de los factores que entre ellos: los textos por sí solos no reflejan la estructura factorial."
 
 #: R/semsim.b.R
-msgid "As a reference, CFI and TLI of .95 or more, RMSEA of .06 or less and SRMR of .08 or less indicate a good fit (Hu & Bentler, 1999)."
-msgstr "Como referencia, CFI y TLI de .95 o más, RMSEA de .06 o menos y SRMR de .08 o menos indican un buen ajuste (Hu y Bentler, 1999)."
-
-#: R/semsim.b.R
 msgid "Pairs worded more alike have higher residual correlations: part of the local dependence may come from the wording."
 msgstr "Los pares con una redacción más parecida tienen correlaciones residuales más altas: parte de la dependencia local puede venir de la redacción."
-
-#: R/semsim.b.R
-msgid "A residual correlation of %s or more suggests local dependence; when the pair is also worded alike, the wording is a likely cause."
-msgstr "Una correlación residual de %s o más sugiere dependencia local; si además el par tiene una redacción parecida, la redacción es una causa probable."
 
 #: R/semsim.b.R
 msgid "%d pairs meet both conditions; the five most alike: %s."
@@ -1480,24 +1342,12 @@ msgid "The first component holds %.0f%% of the total: it is what all the texts s
 msgstr "El primer componente reúne el %.0f%% del total: es lo que comparten todos los textos y no separa tus factores. La opción para quitar lo que comparten todos los textos lo elimina."
 
 #: R/semsim.b.R
-msgid "Points to the upper right are pairs worded alike that also show local dependence."
-msgstr "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local."
-
-#: R/semsim.b.R
 msgid "The dotted line is the residual correlation to flag."
 msgstr "La línea punteada es la correlación residual que se marca."
 
 #: R/semsim.b.R
 msgid "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."
 msgstr "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado."
-
-#: R/semsim.b.R
-msgid "Similarity of the wording, not of the answers."
-msgstr "Similitud de la redacción, no de las respuestas."
-
-#: R/semsim.b.R
-msgid "Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them."
-msgstr "Los ítems que se unen más abajo tienen una redacción más parecida; una rama que mezcla factores señala solapamiento entre ellos."
 
 #: R/interpretation.R
 msgid ""
@@ -1753,10 +1603,6 @@ msgstr ""
 "Con menos de 10 ítems no se aplica la marca de atípico, y la z de las "
 "medias es inestable."
 
-#: semsim/options/showReadingNotes.title
-msgid "Reading notes under the tables"
-msgstr "Notas de lectura bajo las tablas"
-
 #: R/semsim.b.R
 msgid "%d of %d items (%s) are closest to the definition of their own factor."
 msgstr "%d de %d ítems (%s) están más cerca de la definición de su propio factor."
@@ -1804,10 +1650,6 @@ msgstr "Definiciones de constructo (anclas)"
 #: semsim/ui[2].label
 msgid "Construct Definitions (optional, one per line, as factor name: definition)"
 msgstr "Definiciones de constructo (opcional, una por línea, como nombre del factor: definición)"
-
-#: R/semsim.b.R
-msgid "Cosine between the embedding of each item and the embedding of each definition. Margin: the cosine with the own definition minus the cosine with the closest other definition; below zero, the item is closer to another construct."
-msgstr "Coseno entre la incrustación de cada ítem y la de cada definición. Margen: el coseno con la definición propia menos el coseno con la otra definición más cercana; por debajo de cero, el ítem está más cerca de otro constructo."
 
 #: R/semsim.b.R
 msgid "Cosine with the definition of"
@@ -1859,10 +1701,6 @@ msgstr "Definición propia"
 #: R/anchors.R
 msgid "Portuguese"
 msgstr "portugués"
-
-#: R/semsim.b.R
-msgid "Rows: the factor each item was written for. Columns: the definition whose embedding is closest to the item. The diagonal counts the items closest to their own definition."
-msgstr "Filas: el factor para el que se escribió cada ítem. Columnas: la definición cuya incrustación está más cerca del ítem. La diagonal cuenta los ítems más cercanos a su propia definición."
 
 #: semsim/options/showConfusion.title
 #: semsim/results/confusion.title
@@ -1969,10 +1807,6 @@ msgstr "Cada faceta de las definiciones tiene un ítem de su factor más cerca q
 msgid "Facets of the definitions without a close item of their factor (%d of %d): %s."
 msgstr "Facetas de las definiciones sin un ítem cercano de su factor (%d de %d): %s."
 
-#: R/semsim.b.R
-msgid "Facets: the sentences of each definition, or its parts separated by semicolons. Margin: the cosine with the closest item of the factor minus the cosine with the closest item of the other factors; below zero, no item of the factor speaks of the facet more than the rest of the scale does."
-msgstr "Facetas: las oraciones de cada definición, o sus partes separadas por punto y coma. Margen: el coseno con el ítem más cercano del factor menos el coseno con el ítem más cercano de los demás factores; por debajo de cero, ningún ítem del factor habla de la faceta más que el resto de la escala."
-
 #: R/anchors.R
 msgid "In %s?"
 msgstr "¿En %s?"
@@ -1997,10 +1831,6 @@ msgstr "Algunas definiciones son muy cortas o muy largas (%s): sus cosenos con l
 #: R/interpretation.R
 msgid "Some definitions seem to be written in another language than the items (%s): the model places texts closer when they share a language, so write them in the language of the items."
 msgstr "Algunas definiciones parecen estar escritas en otro idioma que los ítems (%s): el modelo acerca los textos que comparten idioma, así que escríbalas en el idioma de los ítems."
-
-#: R/semsim.b.R
-msgid "The cut is a cosine of the model: the default (0.90) was chosen with multilingual-e5-small, between definitions of constructs that overlap and of constructs that do not; with another model, compare the pairs with each other and adjust it."
-msgstr "El corte es un coseno del modelo: el valor por defecto (0,90) se eligió con multilingual-e5-small, entre definiciones de constructos que se solapan y de constructos que no; con otro modelo, compare los pares entre sí y ajústelo."
 
 #: R/interpretation.R
 msgid "The definitions differ much in length (from %d to %d words), so they are not compared with the items on equal terms."
@@ -2175,10 +2005,6 @@ msgstr "Otras definiciones por ítem (0 = todas)"
 #: R/semsim.b.R
 msgid "Press \"Activate calculations\" to judge the %d pairs of items and definitions."
 msgstr "Pulsa «Activar cálculos» para juzgar los %d pares de ítems y definiciones."
-
-#: R/semsim.b.R
-msgid "Probabilities that the item implies, does not decide or contradicts the hypothesis of its own definition. Margin: own entailment minus the entailment of the most probable other definition."
-msgstr "Probabilidades de que el ítem implique, no decida o contradiga la hipótesis de su propia definición. Margen: implicación propia menos la implicación de la otra definición más probable."
 
 #: R/semsim.b.R
 msgid "Shares words with the hypothesis (%s)"

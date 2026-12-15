@@ -321,8 +321,6 @@ children:
         margin: large
         children:
           - type: CheckBox
-            name: showModelsInfo
-          - type: CheckBox
             name: showNetwork
           - type: ComboBox
             name: networkScope
@@ -345,7 +343,5 @@ children:
             name: showInterpretation
           - type: CheckBox
             name: showMethod
-          - type: CheckBox
-            name: showReadingNotes
           - type: CheckBox
             name: showRepro

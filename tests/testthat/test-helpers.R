@@ -166,17 +166,6 @@ test_that("p values are formatted in APA style", {
     expect_equal(ItemSemanticLab:::.is_fmt_p(0.0071), "= .007")
 })
 
-test_that("every model of the catalog has facts for the models table", {
-    lang <- function(x) x
-    models <- ItemSemanticLab:::.is_models_table()
-    for (id in models$id) {
-        facts <- ItemSemanticLab:::.is_model_facts(id, lang)
-        expect_true(nzchar(facts$languages), info = id)
-        expect_true(facts$tokens >= 128, info = id)
-    }
-    expect_equal(ItemSemanticLab:::.is_model_facts("e5small", lang)$tokens, 512L)
-})
-
 test_that("the permutation draws equal replicate() and call the checkpoint", {
     ns <- asNamespace("ItemSemanticLab")
     set.seed(5); a <- replicate(450, mean(sample(10, 3)))
