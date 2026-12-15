@@ -129,6 +129,17 @@ It is the only model: the module does not accept a model file of your own, so
 that every analysis is computed with a model whose origin, licence and quality
 were checked.
 
+The model is one GGUF file of 96 MB inside the module, run on your computer
+with edgemodelr; nothing is downloaded and no text leaves your computer. Its
+twelve layers are stored with 8-bit precision (Q8_0) and its table of 250,000
+tokens with 5-bit precision (Q5_0), so that the file stays under the 100 MB that
+the jamovi Library accepts. Compared with the 8-bit file used up to version
+1.2.0, the cosines between items change by at most 0.004, so results of earlier
+versions can differ in the third decimal. Before the first use in each session
+the module checks the file against its SHA-256 and does not use a file that
+does not match. Origin, file and checks: `docs/MODEL.md` and
+`docs/THIRD_PARTY.md` in the repository.
+
 **Text prefix** replaces the model's own prefix. Leave it empty unless you know
 that another prefix suits your texts.
 
@@ -202,7 +213,8 @@ the results.
 
 ### Model Status and Included Model
 
-Whether the model is ready and where it is kept, and, if you tick
+Whether the model is ready (its file checked against its SHA-256) and the
+folder of the module where it is installed, and, if you tick
 **Information about the included model**, the facts of the included model.
 
 ### Link Between the Variables and the Texts

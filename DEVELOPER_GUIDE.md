@@ -446,7 +446,7 @@ the user and reported)
 
 ↓
 
-Model check (included model joined from its pieces, SHA-256) and embedding calls,
+Model check (SHA-256 of the included model, once per session) and embedding calls,
 wrapped in .is_capture() (errors -> reject or Category B, warnings ->
 translated jamovi notices, console output discarded)
 
@@ -891,15 +891,20 @@ These rules come from the packaging test of edgemodelr inside a jamovi module
   "https://repo.jamovi.org/cran/2025-05-25,https://cloud.r-project.org"`. The
   current CRAN binaries of edgemodelr and Rcpp load in jamovi's R 4.5.0
   without DLL conflicts.
-- **Cache folder.** Models live in `tools::R_user_dir("ItemSemanticLab",
-  "cache")`. jamovi's engine on Windows does not pass `LOCALAPPDATA`, and then
-  `R_user_dir()` returns `/R/cache/...` (`C:\R\...`). `.is_cache_dir()` rebuilds
-  `LOCALAPPDATA` from `USERPROFILE` first.
-- **No downloads.** The included model is stored in `inst/models` as
-  `<file>.part1`, `.part2`, ... (each under 50 MB, see docs/THIRD_PARTY.md).
-  `.is_ensure_model()` joins them into a temporary file of the process, verifies
-  the SHA-256 from `models.csv`, then renames it; the final file name only ever
-  holds a verified model, and an existing file is checked once per engine.
+- **Cache folder.** Up to 1.2.0 the model was joined into
+  `tools::R_user_dir("ItemSemanticLab", "cache")`; since 1.3.0
+  `.is_remove_old_copies()` only deletes that old copy (`.gguf` and leftover
+  `.tmp` files, once per engine). jamovi's engine on Windows does not pass
+  `LOCALAPPDATA`, and then `R_user_dir()` returns `/R/cache/...` (`C:\R\...`).
+  `.is_cache_dir()` rebuilds `LOCALAPPDATA` from `USERPROFILE` first.
+- **No downloads.** The included model is one GGUF file in `inst/models`
+  (96.4 MB: the jamovi Library accepts one file of less than 100 MB; layers Q8_0,
+  token table Q5_0, see docs/MODEL.md and docs/THIRD_PARTY.md).
+  `.is_ensure_model()` verifies its SHA-256 from `models.csv` once per engine and
+  returns the path where the module is installed; a file that does not match is
+  never loaded. A new model must be one file under 100 MB: for an XLM-R
+  vocabulary use `llama-quantize --token-embedding-type q5_0 ... Q8_0`, since
+  K-quants do not apply to 384-dimensional tensors.
 - **Model memory.** The model context is kept in a package-level environment
   and reused while jamovi's R engine lives; it is freed
   (`edgemodelr::edge_free_model()`) before another model loads or the file is

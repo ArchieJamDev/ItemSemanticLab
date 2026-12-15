@@ -66,8 +66,9 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
   heat map and all the other results use every item.
 
 ### Models
-- One multilingual GGUF model (multilingual-e5-small, Q8_0), included in `inst/models` in
-  pieces and checked with its SHA-256 (catalog in `inst/models.csv`).
+- One multilingual GGUF model (multilingual-e5-small, layers Q8_0 and token table Q5_0),
+  included in `inst/models` as one file of 96.4 MB (under the 100 MB of the jamovi Library)
+  and checked with its SHA-256 (catalog in `inst/models.csv`; see `docs/MODEL.md`).
 - Only the included model: a model file of the user and the second model to compare with
   were removed after 1.2.0 at the request of the jamovi Library (a file chosen by the user
   is saved in the `.omv` and loaded in native code).
@@ -108,11 +109,12 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
 - The module is built with jamovi-compiler's `--mirror` option because edgemodelr is not in
   jamovi's frozen copy of CRAN; see DEVELOPER_GUIDE.md §19 for the packaging findings.
 - jamovi's engine does not pass `LOCALAPPDATA`: it is rebuilt from `USERPROFILE` before
-  `tools::R_user_dir()` finds the cache folder.
+  `tools::R_user_dir()` finds the cache folder, where versions up to 1.2.0 joined the model
+  (since 1.3.0 only to delete that old copy).
 - Everything that depends on the data is computed in `.run()`, because `.init()` receives
   a data set without rows.
-- Nothing is downloaded: the included model is stored in `inst/models` in pieces, joined
-  into a temporary file of the process, checked with SHA-256 and renamed.
+- Nothing is downloaded or copied: the included model is loaded from `inst/models` of the
+  installed module after its SHA-256 is checked once per session.
 - Long calculations call jamovi's checkpoint, and the handlers that turn errors into
   notices let jamovi's stop request through.
 

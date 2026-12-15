@@ -231,8 +231,8 @@ ItemSemanticLab/
 Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.is_*()`) duplicated identically across two or more analysis files —
 translation, HTML block builders, row-adding wrappers, number cleaning, plot
-palettes and shared plot settings, text and response preparation, the model
-folder and the unpacking of the included model, and error capture. A new duplicate belongs there,
+palettes and shared plot settings, text and response preparation, the
+check of the included model (SHA-256), and error capture. A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -247,7 +247,8 @@ read an `icon:` key), and the translations in `jamovi/i18n/`.
 Package-installed resources: the translations (`inst/i18n/`), the plain-text `CITATION` file and `inst/models.csv`,
 the catalog of embedding models (origin, commit, file, size, SHA-256, licence,
 prefix, dimension) that feeds the model list, and `inst/models/`, the included
-model in pieces of under 50 MB with its licence (see docs/THIRD_PARTY.md).
+model as one GGUF file of 96.4 MB (layers Q8_0, token table Q5_0) with its licence
+(see docs/MODEL.md and docs/THIRD_PARTY.md).
 
 ### data/ and data-raw/
 
@@ -359,7 +360,7 @@ Model choice (one model per calculation, from models.csv)
 
 ↓
 
-Model check: the included model joined from its pieces, SHA-256
+Model check: the SHA-256 of the included model, once per session
 (a calculation never starts without a verified model file)
 
 ↓
@@ -835,12 +836,11 @@ Five conditions shape every ItemSemanticLab analysis.
 
 **Local models only.** Embeddings are computed on the user's computer with
 edgemodelr and a GGUF model; no text leaves the computer and no API key
-exists. Nothing is downloaded: the included model is stored in `inst/models` in
-pieces and joined once into `tools::R_user_dir("ItemSemanticLab", "cache")`
-(rebuilt from `USERPROFILE` when jamovi's engine does not pass `LOCALAPPDATA`;
-R's temporary folder when the cache folder cannot be written), verified against
-the SHA-256 in `models.csv`, and renamed only when the hash matches. A model file
-of the user comes through jamovi's File option.
+exists. Nothing is downloaded or copied: the included model is one GGUF file in
+`inst/models` (96.4 MB, under the 100 MB that the jamovi Library accepts), loaded
+where the module is installed after its SHA-256 matches the one in `models.csv`
+(checked once per session). The copy that versions up to 1.2.0 joined into
+`tools::R_user_dir("ItemSemanticLab", "cache")` is deleted.
 
 **One model per calculation.** The "Activar cálculos" button (an `Action`
 option) fires one calculation and is available again when it ends. Changing
@@ -863,8 +863,10 @@ made.
 
 **Known quirks, handled explicitly.** Models that need a prefix (e5 models
 need `query: `) get it from `models.csv`; the user may override it. Embeddings
-of quantized (Q8_0) models differ from the Python reference in the third
-decimal (r > 0.999); `validation/` checks this. `.init()` receives header-only
+of quantized models differ from the Python reference in the third decimal; the
+included file (layers Q8_0, token table Q5_0) keeps the cosines between items
+within 0.004 of the Q8_0 file (r > 0.999, docs/MODEL.md); `validation/` checks
+that the module equals direct edgemodelr calls. `.init()` receives header-only
 data, so tables whose shape depends on the data are built in `.run()`.
 
 -------------------------------------------------------------------------------

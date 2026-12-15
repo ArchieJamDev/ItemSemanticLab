@@ -48,13 +48,14 @@ test_that("the module offers only the included model: no file of the user, no se
     expect_null(tryCatch(opts$option("compareModel"), error = function(e) NULL))
 })
 
-test_that("the included model is in the module, in pieces small enough for GitHub", {
+test_that("the included model is in the module as one GGUF file under 100 MB", {
     models <- ItemSemanticLab:::.is_models_table()
     dir <- ItemSemanticLab:::.is_bundled_dir()
     for (f in models$file) {
-        parts <- list.files(dir, pattern = paste0("^", gsub(".", "\\.", f, fixed = TRUE), "\\.part[0-9]+$"), full.names = TRUE)
-        expect_gte(length(parts), 1)
-        expect_true(all(file.size(parts) < 100 * 1024^2))
+        path <- file.path(dir, f)
+        expect_true(file.exists(path))
+        expect_lt(file.size(path), 100e6)        # jamovi library and GitHub: under 100 MB
+        expect_equal(length(list.files(dir, pattern = "\\.part[0-9]+$")), 0)
     }
 })
 

@@ -401,8 +401,8 @@
             "Model": [
                 "Modelo"
             ],
-            "Model joined from its %d pieces and verified (SHA-256) in %.1f s.": [
-                "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
+            "Model file verified (SHA-256) in %.1f s.": [
+                "Archivo del modelo verificado (SHA-256) en %.1f s."
             ],
             "Model status": [
                 "Estado del modelo"
@@ -536,8 +536,8 @@
             "Ready": [
                 "Listo"
             ],
-            "Ready (unpacked now)": [
-                "Listo (desempaquetado ahora)"
+            "Ready (verified now)": [
+                "Listo (verificado ahora)"
             ],
             "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
                 "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
@@ -728,12 +728,6 @@
             "The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s).": [
                 "La similitud media de los pares de ítems del mismo factor (%.2f) y de factores distintos (%.2f) se comparó con una prueba de permutación (2000 permutaciones de las etiquetas de factor, semilla %d; p %s)."
             ],
-            "The model could not be unpacked into the folder shown (is the disk full?).": [
-                "No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el disco?)."
-            ],
-            "The model file in the folder did not match its SHA-256 and was joined again.": [
-                "El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió a unir."
-            ],
             "The model file is not part of this installation of the module.": [
                 "El archivo del modelo no forma parte de esta instalación del módulo."
             ],
@@ -751,9 +745,6 @@
             ],
             "The pairs of items were ranked by similarity, without a cutoff.": [
                 "Los pares de ítems se ordenaron por similitud, sin umbral."
-            ],
-            "The pieces of the model could not be joined:": [
-                "No se pudieron unir las piezas del modelo:"
             ],
             "The results are not calculated yet.": [
                 "Los resultados aún no están calculados."
@@ -773,8 +764,8 @@
             "the top quarter of the pairs": [
                 "el cuarto superior de los pares"
             ],
-            "The unpacked model does not match its SHA-256; it was deleted.": [
-                "El modelo desempaquetado no coincide con su SHA-256; se eliminó."
+            "The model file does not match its SHA-256 and was not used; install the module again.": [
+                "El archivo del modelo no coincide con su SHA-256 y no se usó; vuelva a instalar el módulo."
             ],
             "There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name.": [
                 "Hay %d textos sin nombre y no quedan ítems para ellos. Agrega los ítems a los factores o ponle nombre a cada texto."
