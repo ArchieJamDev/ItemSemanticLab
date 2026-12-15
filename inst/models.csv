@@ -1,2 +1,2 @@
 id,name,hf_id,hf_commit,file,size_mb,sha256,license,prefix,dim
-e5small,multilingual-e5-small,intfloat/multilingual-e5-small,614241f622f53c4eeff9890bdc4f31cfecc418b3,multilingual-e5-small-Q8_0.gguf,126.3,c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425,MIT,"query: ",384
+e5small,multilingual-e5-small,intfloat/multilingual-e5-small,614241f622f53c4eeff9890bdc4f31cfecc418b3,multilingual-e5-small-Q8_0-tokens-Q5_0.gguf,92.0,c254f5a5d55dcbbe13e4ceb2b06f73446f2ab11981289b2ff705661c976d47e8,MIT,"query: ",384

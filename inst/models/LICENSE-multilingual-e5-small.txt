@@ -1,6 +1,7 @@
 multilingual-e5-small
 https://huggingface.co/intfloat/multilingual-e5-small
-(file multilingual-e5-small-Q8_0.gguf: the model converted to GGUF, Q8_0)
+(file multilingual-e5-small-Q8_0-tokens-Q5_0.gguf: the model converted to GGUF,
+layers quantised to Q8_0 and token embedding table to Q5_0)
 
 MIT License
 

@@ -90,10 +90,10 @@ jobs:
           Rscript .github/scripts/run-tests.R
 
       # Every number ItemSemanticLab reports must equal direct edgemodelr calls; the
-      # script downloads the test model (126 MB) once and exits non-zero when any
+      # script uses the included model (96 MB) and exits non-zero when any
       # comparison fails.
       # ES: Cada número que informa ItemSemanticLab debe ser igual a las llamadas
-      # directas a edgemodelr; el script descarga el modelo de prueba (126 MB) una
+      # directas a edgemodelr; el script usa el modelo incluido (96 MB) una
       # vez y termina con error si alguna comparación falla.
       - name: Check numerical equivalence with edgemodelr
         run: Rscript validation/edgemodelr_equivalence.R

@@ -13,16 +13,25 @@ builds from a fresh clone.
   `614241f622f53c4eeff9890bdc4f31cfecc418b3`), by Liang Wang, Nan Yang, Xiaolong
   Huang, Linjun Yang, Rangan Majumder and Furu Wei. MIT licence (see
   `inst/models/LICENSE-multilingual-e5-small.txt`).
-- File: `multilingual-e5-small-Q8_0.gguf`, the model converted to GGUF with Q8_0
-  quantisation, 132,440,576 bytes, SHA-256
-  `c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425` (the same file
-  that versions 1.0.0 to 1.0.4 downloaded).
-- Stored in `inst/models` as three pieces made with `split -n 3`
-  (`.part1` to `.part3`, under 50 MB each, because GitHub does not accept files of
-  more than 100 MB). The module joins them in order before the first use and
-  checks the SHA-256 of the result. To rebuild the pieces:
-  `split -n 3 -d -a 1 multilingual-e5-small-Q8_0.gguf p` and rename `p0`, `p1`,
-  `p2` to `.part1`, `.part2`, `.part3`.
+- File: `inst/models/multilingual-e5-small-Q8_0-tokens-Q5_0.gguf`, one GGUF file of
+  96,439,392 bytes (96.4 MB, 92.0 MiB), SHA-256
+  `c254f5a5d55dcbbe13e4ceb2b06f73446f2ab11981289b2ff705661c976d47e8`. The weights of
+  the transformer layers are quantised to Q8_0 and the token embedding table
+  (`token_embd`, 250,037 tokens × 384 dimensions) to Q5_0. The module checks the
+  SHA-256 before the first use in each session and loads the file where it is
+  installed.
+- Derived from the file used until 1.2.0, `multilingual-e5-small-Q8_0.gguf` (the
+  model converted to GGUF with Q8_0 quantisation, 132,440,576 bytes, SHA-256
+  `c7ee8051558801010dbd24cac87008283e859c208741929651fff3ebe3b29425`, the same file
+  that versions 1.0.0 to 1.0.4 downloaded), with llama.cpp `llama-quantize`
+  (commit `603610e`):
+  `llama-quantize --allow-requantize --token-embedding-type q5_0 multilingual-e5-small-Q8_0.gguf multilingual-e5-small-Q8_0-tokens-Q5_0.gguf Q8_0`.
+  The layers stay as they were; only the token table is quantised again.
+  Quantisation is deterministic, so the same command gives the same SHA-256.
+- Why: the jamovi Library accepts a bundled model as one GGUF file of less than
+  100 MB, and GitHub does not accept files of more than 100 MB. The token table
+  alone is 97 MiB in Q8_0. `docs/MODEL.md` gives the reasons for this
+  quantisation and how much it changes the results.
 
 
 ## Ace editor, through the npm package `brace`

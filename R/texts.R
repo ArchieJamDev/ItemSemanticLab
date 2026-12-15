@@ -40,11 +40,10 @@
 # ES: Estado del modelo, como texto de la columna «Status».
 .is_status_text <- function(code, .) {
     switch(code,
-        cached         = .("Ready"),
-        assembled      = .("Ready (unpacked now)"),
+        ready          = .("Ready"),
+        verified       = .("Ready (verified now)"),
         not_included   = .("The model file is not part of this installation of the module."),
-        bad_hash       = .("The unpacked model does not match its SHA-256; it was deleted."),
-        write_error    = .("The model could not be unpacked into the folder shown (is the disk full?)."),
+        bad_hash       = .("The model file does not match its SHA-256 and was not used; install the module again."),
         code)
 }
 

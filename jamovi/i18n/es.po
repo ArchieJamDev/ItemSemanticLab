@@ -656,8 +656,8 @@ msgid "Model"
 msgstr "Modelo"
 
 #: R/shared-helpers.R
-msgid "Model joined from its %d pieces and verified (SHA-256) in %.1f s."
-msgstr "Modelo unido a partir de sus %d piezas y verificado (SHA-256) en %.1f s."
+msgid "Model file verified (SHA-256) in %.1f s."
+msgstr "Archivo del modelo verificado (SHA-256) en %.1f s."
 
 #: semsim/results/status.title
 msgid "Model status"
@@ -848,8 +848,8 @@ msgid "Ready"
 msgstr "Listo"
 
 #: R/texts.R
-msgid "Ready (unpacked now)"
-msgstr "Listo (desempaquetado ahora)"
+msgid "Ready (verified now)"
+msgstr "Listo (verificado ahora)"
 
 #: package/datasets/BFIresponses(2800respondents).description
 msgid ""
@@ -1162,18 +1162,6 @@ msgstr ""
 "permutaciones de las etiquetas de factor, semilla %d; p %s)."
 
 #: R/texts.R
-msgid "The model could not be unpacked into the folder shown (is the disk full?)."
-msgstr ""
-"No se pudo desempaquetar el modelo en la carpeta indicada (¿está lleno el "
-"disco?)."
-
-#: R/shared-helpers.R
-msgid "The model file in the folder did not match its SHA-256 and was joined again."
-msgstr ""
-"El archivo del modelo en la carpeta no coincidía con su SHA-256 y se volvió "
-"a unir."
-
-#: R/texts.R
 msgid "The model file is not part of this installation of the module."
 msgstr "El archivo del modelo no forma parte de esta instalación del módulo."
 
@@ -1209,10 +1197,6 @@ msgstr ""
 #: R/reproducibility.R
 msgid "The pairs of items were ranked by similarity, without a cutoff."
 msgstr "Los pares de ítems se ordenaron por similitud, sin umbral."
-
-#: R/shared-helpers.R
-msgid "The pieces of the model could not be joined:"
-msgstr "No se pudieron unir las piezas del modelo:"
 
 #: R/semsim.b.R
 msgid "The results are not calculated yet."
@@ -1259,8 +1243,8 @@ msgid "the top quarter of the pairs"
 msgstr "el cuarto superior de los pares"
 
 #: R/texts.R
-msgid "The unpacked model does not match its SHA-256; it was deleted."
-msgstr "El modelo desempaquetado no coincide con su SHA-256; se eliminó."
+msgid "The model file does not match its SHA-256 and was not used; install the module again."
+msgstr "El archivo del modelo no coincide con su SHA-256 y no se usó; vuelva a instalar el módulo."
 
 #: R/shared-helpers.R
 msgid ""

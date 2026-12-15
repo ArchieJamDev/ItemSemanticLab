@@ -26,7 +26,7 @@
 # ES: Pruebas de los helpers compartidos.
 #
 # Nothing here needs a model file besides the one included in the module: the
-# unpacking of that model, the catalog, the cosine
+# verification of that model, the catalog, the cosine
 # similarity and the pairs are checked on their own.
 # ES: Nada aquí necesita un archivo de modelo.
 # -----------------------------------------------------------------------------
@@ -58,40 +58,42 @@ test_that("cosine similarity of normalized embeddings is symmetric with unit dia
     expect_true(all(S <= 1 & S >= -1))
 })
 
-test_that("the included model is joined from its pieces, verified and then reused", {
-    folder <- withr::local_tempdir()
+test_that("the included model is verified where it is installed and then reused", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir())
     model <- ItemSemanticLab:::.is_model("e5small")
-    parts <- list.files(ItemSemanticLab:::.is_bundled_dir(), pattern = "\\.part[0-9]+$")
-    expect_length(parts, 3)
-    expect_true(all(file.size(file.path(ItemSemanticLab:::.is_bundled_dir(), parts)) < 50 * 1024^2))
-    res <- ItemSemanticLab:::.is_ensure_model(model, folder)
-    expect_equal(res$code, "assembled")
+    path <- file.path(ItemSemanticLab:::.is_bundled_dir(), model$file)
+    state <- ItemSemanticLab:::.is_state      # an environment: changed in place
+    state$verified[[path]] <- NULL
+    res <- ItemSemanticLab:::.is_ensure_model(model)
+    expect_equal(res$code, "verified")
+    expect_equal(res$path, path)
     expect_equal(ItemSemanticLab:::.is_sha256(res$path), model$sha256)
-    expect_equal(length(list.files(folder)), 1)          # no temporary file is left
-    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "cached")
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model)$code, "ready")
 })
 
-test_that("the included model is joined into a folder that does not exist yet", {
-    folder <- file.path(withr::local_tempdir(), "new", "folder")
-    res <- ItemSemanticLab:::.is_ensure_model(ItemSemanticLab:::.is_model("e5small"), folder)
-    expect_equal(res$code, "assembled")
-})
-
-test_that("a damaged or missing included model is reported and never used", {
-    folder <- withr::local_tempdir()
-    pieces <- withr::local_tempdir()
+test_that("a damaged or missing included model is reported, never used and not deleted", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir())
+    dir <- withr::local_tempdir()
     model <- ItemSemanticLab:::.is_model("e5small")
-    local_mocked_bindings(.is_bundled_dir = function() pieces, .package = "ItemSemanticLab")
-    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "not_included")
-    writeBin(as.raw(1:10), file.path(pieces, paste0(model$file, ".part1")))
-    writeBin(as.raw(11:20), file.path(pieces, paste0(model$file, ".part2")))
-    res <- ItemSemanticLab:::.is_ensure_model(model, folder)
+    local_mocked_bindings(.is_bundled_dir = function() dir, .package = "ItemSemanticLab")
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model)$code, "not_included")
+    writeBin(as.raw(1:10), file.path(dir, model$file))
+    res <- ItemSemanticLab:::.is_ensure_model(model)
     expect_equal(res$code, "bad_hash")
-    expect_false(file.exists(res$path))
-    expect_equal(length(list.files(folder)), 0)
-    # a file in the folder that does not match is joined again (here: still damaged)
-    writeBin(as.raw(1:5), res$path)
-    expect_equal(ItemSemanticLab:::.is_ensure_model(model, folder)$code, "bad_hash")
+    expect_true(file.exists(res$path))
+    expect_equal(ItemSemanticLab:::.is_ensure_model(model)$code, "bad_hash")
+})
+
+test_that("the copy of the model left by an earlier version in the cache folder is deleted", {
+    folder <- withr::local_tempdir()
+    old <- file.path(folder, c("multilingual-e5-small-Q8_0.gguf",
+                               "multilingual-e5-small-Q8_0.gguf.123.tmp", "notes.txt"))
+    for (f in old) writeBin(as.raw(1:3), f)
+    state <- ItemSemanticLab:::.is_state      # an environment: changed in place
+    withr::defer(state$old_copies_checked <- NULL)
+    state$old_copies_checked <- NULL
+    ItemSemanticLab:::.is_remove_old_copies(folder)
+    expect_equal(list.files(folder), "notes.txt")
 })
 
 test_that("item lines are parsed as 'id: text' or as plain text", {

@@ -14,8 +14,8 @@
 # ES: Comprobación de extremo a extremo en cada sistema operativo.
 #
 # Runs the whole analysis on the synthetic CPC-12R responses with every option
-# switched on, with the model included in the module (unpacked from its pieces
-# and verified by the module's own code), the only model it offers. Also the
+# switched on, with the model included in the module (one GGUF file, its
+# SHA-256 verified by the module's own code), the only model it offers. Also the
 # factor model and the differential item functioning (lavaan and MASS), and every
 # graphic, rendered to a file. It proves that the installed module works on this
 # system with its real dependencies. Exits with status 1 when anything fails.
@@ -37,7 +37,6 @@ check <- function(label, ok) {
 cache <- tempfile("isl-e2e-")
 dir.create(cache)
 Sys.setenv(R_USER_CACHE_DIR = cache)
-folder <- ns$.is_model_folder()
 
 responses <- read.csv("data-raw/test-data/cpc12r_SYNTHETIC_responses.csv")
 responses$sex <- factor(responses$sex)

@@ -146,16 +146,16 @@ builds it for those systems.
 
 Embeddings are computed with [edgemodelr](https://cran.r-project.org/package=edgemodelr)
 on your computer. **Nothing is downloaded:** the module includes the GGUF model
-multilingual-e5-small (126 MB, MIT licence; stored in `inst/models` in three pieces that the
-module joins and checks with their SHA-256 before the first use; see
-[`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
+multilingual-e5-small (one GGUF file of 96 MB, MIT licence, layers in Q8_0 and token table
+in Q5_0; the module checks its SHA-256 before the first use; see
+[`docs/MODEL.md`](docs/MODEL.md) and [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
 API key. Calculation time depends on the model and your computer. It was chosen mainly for its
 size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
 Spanish).
 
 | Model | Size | Licence |
 |---|---|---|
-| multilingual-e5-small (included) | 126 MB | MIT |
+| multilingual-e5-small (included) | 96 MB | MIT |
 
 The included model is the only one. Versions up to 1.2.0 also accepted a model file of your
 own ("Your own model (.gguf file)") and a second model to compare with; both were removed at
@@ -274,7 +274,8 @@ los ítems de una escala** con un modelo de incrustación de oraciones que corre
 su propia computadora, y la relaciona con las correlaciones residuales de un
 análisis factorial confirmatorio (dependencia local) y con el funcionamiento
 diferencial de los ítems. Desde la 1.0.5 **no se descarga nada**: el módulo incluye
-el modelo multilingual-e5-small (126 MB) y funciona sin conexión; ningún texto sale
+el modelo multilingual-e5-small (un solo archivo GGUF de 96 MB, con las capas en Q8_0 y
+la tabla de fichas en Q5_0; ver [`docs/MODEL.md`](docs/MODEL.md)) y funciona sin conexión; ningún texto sale
 de su equipo. Es el único modelo: la opción «Tu propio modelo» (archivo `.gguf`) y la
 comparación con un segundo modelo se quitaron después de la 1.2.0 a petición de la
 biblioteca de jamovi. Ofrece también un análisis factorial semántico opcional. Los textos de ayuda que antes aparecían en los resultados están en

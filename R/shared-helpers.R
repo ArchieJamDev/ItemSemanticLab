@@ -29,14 +29,14 @@
 #
 # Same contract as MokkenLab's shared-helpers.R: this file holds plumbing
 # (translation, HTML assembly, the model catalog, the included model and its
-# unpacking, embeddings, similarity, palettes). Narrative text lives in
+# verification, embeddings, similarity, palettes). Narrative text lives in
 # texts.R; statistical decisions live in each analysis' .b.R. Every helper
 # uses the `.is_` prefix so that this module can be loaded next to the other
 # Lab modules in the same R session without name clashes.
 #
 # ES: Mismo contrato que el shared-helpers.R de MokkenLab: este archivo
 # contiene plomería (traducción, HTML, catálogo de modelos, caché de modelos
-# y su desempaquetado, incrustaciones, similitud, paletas). El texto narrativo vive
+# y su verificación, incrustaciones, similitud, paletas). El texto narrativo vive
 # en texts.R; las decisiones estadísticas viven en el .b.R de cada análisis.
 # Cada helper usa el prefijo `.is_` para que este módulo pueda cargarse junto
 # a los demás módulos Lab en la misma sesión de R sin choques de nombres.
@@ -44,17 +44,15 @@
 
 # Package-level state that lives while jamovi's R engine lives: only what cannot
 # be a result state. The loaded model context (a native handle that cannot be
-# serialised), the model files already verified and the SHA-256 of the user's
-# model files. The results (similarity matrices, factor model, DIF) are kept in the
+# serialised) and the model files already verified. The results (similarity matrices, factor model, DIF) are kept in the
 # $state of the results elements instead.
 # ES: Estado a nivel de paquete que vive mientras viva el motor R de jamovi: solo lo
 # que no puede ser un estado de resultados. El contexto del modelo cargado (un
-# recurso nativo que no se puede serializar), los archivos de modelo ya verificados
-# y el SHA-256 de los archivos de modelo del usuario. Los resultados se guardan en el
+# recurso nativo que no se puede serializar) y los archivos de modelo ya
+# verificados. Los resultados se guardan en el
 # $state de los elementos de resultados.
 .is_state <- new.env(parent = emptyenv())
 .is_state$verified <- list()
-.is_state$sha <- list()
 
 # -----------------------------------------------------------------------------
 # .is_lang()
@@ -296,18 +294,28 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_cache_dir()
+# .is_cache_dir() / .is_remove_old_copies()
 #
-# The folder where models are kept: tools::R_user_dir("ItemSemanticLab",
-# "cache"). In jamovi's engine on Windows LOCALAPPDATA is not passed and
-# R_user_dir() would return "/R/cache/..." (the root of the drive), so the
+# Until version 1.2 the included model was stored in pieces and joined into
+# one file in tools::R_user_dir("ItemSemanticLab", "cache") before its first
+# use. Since 1.3 the module holds the model as one file and loads it from where
+# it is installed, so that folder is no longer used: the copy that an earlier
+# version left there (126 MB) is deleted once per engine. Only model files
+# (.gguf) and the temporary files of the joining are deleted, and only in the
+# module's own folder. In jamovi's engine on Windows LOCALAPPDATA is not passed
+# and R_user_dir() would return "/R/cache/..." (the root of the drive), so the
 # same folder is built from USERPROFILE, without changing the environment
 # (found in the packaging test, DEVELOPER_GUIDE.md section 19).
 #
-# ES: La carpeta donde se guardan los modelos. En el motor de jamovi en
-# Windows no se pasa LOCALAPPDATA y R_user_dir() devolvería "/R/cache/..."
-# (la raíz de la unidad), así que la misma carpeta se construye desde
-# USERPROFILE, sin cambiar el entorno.
+# ES: Hasta la versión 1.2 el modelo incluido se guardaba en piezas que se unían
+# en un archivo en la carpeta de caché del módulo antes de su primer uso. Desde
+# la 1.3 el módulo contiene el modelo como un solo archivo y lo carga desde donde
+# está instalado, así que esa carpeta ya no se usa: la copia que dejó una versión
+# anterior (126 MB) se borra una vez por motor. Solo se borran archivos de modelo
+# (.gguf) y los temporales de la unión, y solo en la carpeta propia del módulo. En
+# el motor de jamovi en Windows no se pasa LOCALAPPDATA y R_user_dir() devolvería
+# "/R/cache/..." (la raíz de la unidad), así que la misma carpeta se construye
+# desde USERPROFILE, sin cambiar el entorno.
 # -----------------------------------------------------------------------------
 .is_cache_dir <- function() {
     if (.Platform$OS.type == "windows" && !nzchar(Sys.getenv("LOCALAPPDATA")) &&
@@ -327,6 +335,18 @@
                   winslash = "/", mustWork = FALSE)
 }
 
+
+.is_remove_old_copies <- function(folder = .is_cache_dir()) {
+    if (isTRUE(.is_state$old_copies_checked))
+        return(invisible(character()))
+    .is_state$old_copies_checked <- TRUE
+    if (!dir.exists(folder))
+        return(invisible(character()))
+    old <- list.files(folder, pattern = "\\.gguf$|\\.gguf\\.[0-9]+\\.tmp$", full.names = TRUE)
+    if (length(old) > 0)
+        try(unlink(old), silent = TRUE)
+    invisible(old)
+}
 # -----------------------------------------------------------------------------
 # .is_free_context()
 # Release the loaded model (a memory-mapped file cannot be deleted on Windows
@@ -386,21 +406,17 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_bundled_dir() / .is_model_folder()
+# .is_bundled_dir()
 #
 # The included model is part of the module: its GGUF file is stored in
-# inst/models in pieces of about 42 MB (GitHub does not accept files of more
-# than 100 MB, and jamovi builds the module from the repository). Before the
-# first use the pieces are joined into one file in the user's cache folder, or
-# in the temporary folder of R when the cache folder cannot be written, because
-# the library that runs the model reads one file. Nothing is downloaded.
+# inst/models as one file of 92 MiB (96.4 MB), under the limit of 100 MB of
+# GitHub and of the jamovi library, and the library that runs the model reads
+# it from there. Nothing is downloaded and nothing is copied.
 #
 # ES: El modelo incluido forma parte del módulo: su archivo GGUF se guarda en
-# inst/models en piezas de unos 42 MB (GitHub no acepta archivos de más de 100 MB
-# y jamovi compila el módulo desde el repositorio). Antes del primer uso las
-# piezas se unen en un solo archivo en la carpeta de caché del usuario, o en la
-# carpeta temporal de R si la de caché no se puede escribir, porque la biblioteca
-# que ejecuta el modelo lee un solo archivo. No se descarga nada.
+# inst/models como un solo archivo de 92 MiB (96,4 MB), por debajo del límite de
+# 100 MB de GitHub y de la biblioteca de jamovi, y la biblioteca que ejecuta el
+# modelo lo lee desde ahí. No se descarga ni se copia nada.
 # -----------------------------------------------------------------------------
 .is_bundled_dir <- function() {
     path <- system.file("models", package = "ItemSemanticLab")
@@ -409,86 +425,40 @@
     path
 }
 
-.is_model_folder <- function(folder = .is_cache_dir()) {
-    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-    if (dir.exists(folder) && file.access(folder, 2) == 0)
-        return(folder)
-    tmp <- file.path(tempdir(), "ItemSemanticLab")
-    dir.create(tmp, recursive = TRUE, showWarnings = FALSE)
-    normalizePath(tmp, winslash = "/", mustWork = FALSE)
-}
-
 # -----------------------------------------------------------------------------
 # .is_ensure_model()
 #
-# Input: model (an entry of the catalog), folder (where the joined file is
-#   kept), checkpoint (a function called between slow steps), note (a function
-#   that records a line of technical information), tr (translator).
-# Output: list(code, path). `code` is one of "cached", "assembled",
-#   "not_included", "bad_hash", "write_error".
+# Input: model (an entry of the catalog), checkpoint (a function called before
+#   the slow step), note (a function that records a line of technical
+#   information), tr (translator).
+# Output: list(code, path). `code` is one of "ready" (already verified by this
+#   engine), "verified" (verified now), "not_included", "bad_hash".
 #
-# The model file name only ever holds a verified model: the pieces are joined
-# into a temporary file of this process, its SHA-256 is compared with the
-# catalog and only then it is renamed. A file that is already there is checked
-# once per engine.
+# Before its first use in an engine, the SHA-256 of the model file is compared
+# with the catalog; a file that does not match is never loaded (it is not
+# deleted: it belongs to the installation of the module).
 #
-# ES: El archivo con el nombre final solo contiene un modelo verificado: las
-# piezas se unen en un archivo temporal de este proceso, se compara su SHA-256
-# con el catálogo y solo entonces se renombra. Un archivo que ya existe se
-# comprueba una vez por motor.
+# ES: Antes de su primer uso en un motor, el SHA-256 del archivo del modelo se
+# compara con el catálogo; un archivo que no coincide nunca se carga (no se
+# borra: pertenece a la instalación del módulo).
 # -----------------------------------------------------------------------------
-.is_ensure_model <- function(model, folder,
+.is_ensure_model <- function(model,
                              checkpoint = function() NULL,
                              note = function(...) NULL,
                              . = identity) {
-
-    dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-    path <- file.path(folder, model$file)
-    if (file.exists(path)) {
-        if (isTRUE(.is_state$verified[[path]]))
-            return(list(code = "cached", path = path))
-        checkpoint()
-        if (identical(tolower(.is_sha256(path)), tolower(model$sha256))) {
-            .is_state$verified[[path]] <- TRUE
-            return(list(code = "cached", path = path))
-        }
-        note(.("The model file in the folder did not match its SHA-256 and was joined again."))
-        .is_free_context()
-        unlink(path)
-    }
-
-    parts <- list.files(.is_bundled_dir(), pattern = paste0("^", gsub(".", "\\.", model$file, fixed = TRUE),
-                                                            "\\.part[0-9]+$"), full.names = TRUE)
-    parts <- parts[order(as.integer(sub(".*\\.part", "", parts)))]
-    if (length(parts) == 0)
+    .is_remove_old_copies()
+    path <- file.path(.is_bundled_dir(), model$file)
+    if (!file.exists(path) || dir.exists(path))
         return(list(code = "not_included", path = path))
-
+    if (isTRUE(.is_state$verified[[path]]))
+        return(list(code = "ready", path = path))
     checkpoint()
     started <- proc.time()[["elapsed"]]
-    tmp <- paste0(path, ".", Sys.getpid(), ".tmp")
-    on.exit(unlink(tmp), add = TRUE)
-    ok <- tryCatch({
-        out <- file(tmp, "wb")
-        for (piece in parts)
-            writeBin(readBin(piece, "raw", file.size(piece)), out)
-        close(out)
-        TRUE
-    }, error = function(e) {
-        note(paste(.("The pieces of the model could not be joined:"), conditionMessage(e)))
-        FALSE
-    })
-    if (!ok)
-        return(list(code = "write_error", path = path))
-    checkpoint()
-    hash <- .is_sha256(tmp)
-    if (!identical(tolower(hash), tolower(model$sha256)))
+    if (!identical(tolower(.is_sha256(path)), tolower(model$sha256)))
         return(list(code = "bad_hash", path = path))
-    if (!file.rename(tmp, path) && !file.exists(path))
-        return(list(code = "write_error", path = path))
     .is_state$verified[[path]] <- TRUE
-    note(sprintf(.("Model joined from its %d pieces and verified (SHA-256) in %.1f s."),
-                 length(parts), proc.time()[["elapsed"]] - started))
-    list(code = "assembled", path = path)
+    note(sprintf(.("Model file verified (SHA-256) in %.1f s."), proc.time()[["elapsed"]] - started))
+    list(code = "verified", path = path)
 }
 
 # -----------------------------------------------------------------------------

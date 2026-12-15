@@ -523,8 +523,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             model <- .is_model(self$options$model)
             private$.describeModels(model, lang)
 
-            folder <- .is_model_folder()
-
             # 0. Link between the variables of the "Items" box and the texts of the
             #    editor. It is shown even before the model is ready.
             # ES: Vínculo entre las variables de la caja «Items» y los textos del
@@ -534,9 +532,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
             private$.fillLink(linked, problem, .)
 
-            # 1. Check the models (the included one is unpacked before its first use).
-            # ES: Comprobar los modelos (el incluido se desempaqueta antes de su primer uso).
-            checked <- private$.checkModels(model, folder, .)
+            # 1. Check the included model (its SHA-256, before its first use).
+            # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).
+            checked <- private$.checkModels(model, .)
             if (!checked$ok)
                 return()
             ensured <- checked$ensured
@@ -634,21 +632,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillModelsInfo(model, lang$tr)
         },
 
-        # Check the included model (it is unpacked before its first use); it has its row in
+        # Check the included model (its SHA-256 before its first use); it has its row in
         # the status table. `ok` is FALSE when the model is not ready, and then the run stops
         # there.
-        # ES: Comprobar el modelo incluido (se desempaqueta antes de su primer uso); tiene su
+        # ES: Comprobar el modelo incluido (su SHA-256 antes de su primer uso); tiene su
         # fila en la tabla de estado. `ok` es FALSE si el modelo no está listo, y entonces la
         # ejecución se detiene ahí.
-        .checkModels = function(model, folder, .) {
+        .checkModels = function(model, .) {
             ensured <- .is_ensure_model(
-                model, folder,
+                model,
                 checkpoint     = function() private$.checkpoint(),
                 note           = function(text) private$.note(text),
                 . = .)
-            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, folder, 1)
+            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, dirname(ensured$path), 1)
             private$.readNote(self$results$status, "local", .("The model runs on this computer: the item texts are not sent anywhere."), init = FALSE)
-            list(ok = ensured$code %in% c("cached", "assembled"), ensured = ensured)
+            list(ok = ensured$code %in% c("ready", "verified"), ensured = ensured)
         },
 
         # Without the button, the results are still shown when every embedding they need is

@@ -1,5 +1,26 @@
 # ItemSemanticLab (development version)
 
+## The included model in one file of 96 MB
+
+* **One file instead of three pieces.** The jamovi Library accepts a bundled model as one GGUF
+  file of less than 100 MB. multilingual-e5-small is now
+  `inst/models/multilingual-e5-small-Q8_0-tokens-Q5_0.gguf` (96.4 MB, SHA-256 `c254f5a5…76d47e8`):
+  the twelve transformer layers stay in Q8_0, as before, and only the token table (250,037 tokens
+  × 384 dimensions, three quarters of the file) is quantised to Q5_0. It was derived from the
+  Q8_0 file of earlier versions with llama.cpp's `llama-quantize --token-embedding-type q5_0`.
+* **Nothing is joined or copied.** The module checks the SHA-256 of the file before its first use
+  in each session and loads it where the module is installed; the copy of 126 MB that earlier
+  versions joined into the cache folder is deleted. The status table says *Ready (verified now)*
+  and shows the folder of the module.
+* **Results move in the third decimal.** Against the Q8_0 file, on 144 public item texts in
+  English, Spanish and German, the cosines between items correlate at least 0.999 and none
+  changes by more than 0.004; the closest item or factor changed only where two values were
+  almost tied. An analysis saved with an earlier version shows its results after pressing
+  "Activate calculations" again.
+* `docs/MODEL.md` (new section *The file included*, in English and Spanish),
+  `docs/THIRD_PARTY.md`, the help panel, README and the developer documents describe the file,
+  its origin, the command that makes it and how much it changes the results.
+
 ## Only the included model
 
 * **"Your own model (.gguf file)" is removed.** The jamovi Library asked for it: a model file
