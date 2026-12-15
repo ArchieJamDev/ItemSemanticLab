@@ -366,7 +366,9 @@
 # ítem más cercano de los demás factores y su coseno, el margen (propio menos ajeno) y
 # `uncovered`: TRUE cuando ningún ítem del factor está más cerca de la faceta que el
 # ítem más cercano de otro factor (margen menor que cero); NA si no hay ítems de otros
-# factores con qué comparar. Por qué esta regla: los cosenos de un modelo no tienen
+# factores con qué comparar. Solo cuentan como «demás factores» los que tienen
+# definición: los ítems de un factor sin definición no pertenecen a ningún constructo
+# y no sirven de referencia para ninguna faceta. Por qué esta regla: los cosenos de un modelo no tienen
 # una escala fija, así que un coseno fijo no puede decir «cerca». Los ítems de los
 # demás factores son la referencia que da la propia escala. Es la misma regla que la
 # de los candidatos a mala asignación, vista desde la definición.
@@ -377,7 +379,7 @@
     other_item <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
     for (j in seq_len(n)) {
         own <- which(factor == facets$factor[j])
-        rest <- which(!is.na(factor) & factor != facets$factor[j])
+        rest <- which(factor %in% facets$factor & factor != facets$factor[j])
         if (length(own) > 0) {
             b <- own[which.max(Fc[j, own])]
             own_item[j] <- labels[b]; own_sim[j] <- Fc[j, b]

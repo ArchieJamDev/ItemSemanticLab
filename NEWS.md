@@ -1,3 +1,14 @@
+# ItemSemanticLab (development version)
+
+## Fixes
+
+* **Coverage of the definitions**: only the factors that have a definition are the reference.
+  Items of a factor without a definition (for instance a variable that groups every item, or
+  items left out of the constructs) were counted among "the other factors", so one of them
+  could be the closest item to a facet and mark it *No close item of its factor* although the
+  items of its own factor were not farther than those of the other constructs. The table needs
+  now two factors with a definition and items; the reproducibility code applies the same rule.
+
 # ItemSemanticLab 1.2.0 (released 2026-12-14, DOI 10.5281/zenodo.25200919)
 
 ## Coverage, discrimination and checks of the construct definitions

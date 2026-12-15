@@ -257,7 +257,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
             self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
             self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
-            self$results$coverage$setVisible(k > 0 && n_factors >= 2 && isTRUE(o$showCoverage))
+            # Coverage needs two factors with a definition and items (.fillCoverage()).
+            # ES: La cobertura necesita dos factores con definición e ítems.
+            n_defined <- length(intersect(stats::na.omit(factor), defs$factor))
+            self$results$coverage$setVisible(k > 0 && n_defined >= 2 && isTRUE(o$showCoverage))
             self$results$defPairs$setVisible(k >= 2 && isTRUE(o$showDefPairs))
             if (k == 0)
                 return(invisible(NULL))
@@ -442,7 +445,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # factor y de los demás factores. Necesita ítems de dos o más factores, porque los
         # ítems de los demás factores son la referencia.
         .fillCoverage = function(Fc, defs, labels, factor, .) {
-            if (length(unique(stats::na.omit(factor))) < 2)
+            # Two factors with a definition and items: items of a factor without a
+            # definition are not a reference (.is_coverage()).
+            # ES: Dos factores con definición e ítems: los ítems de un factor sin
+            # definición no son referencia.
+            if (length(intersect(stats::na.omit(factor), defs$factor)) < 2)
                 return(NULL)
             facets <- .is_definition_facets(defs)
             cov <- .is_coverage(Fc, facets, factor, labels)
