@@ -342,6 +342,16 @@
     out
 }
 
+# The margin under which a covered facet is called covered narrowly: its closest
+# item of the factor and its closest item of the other factors are nearly tied, so a
+# change in the wording of one item, or another model, can uncover it. It is a
+# difference of cosines of the model: with multilingual-e5-small the cosines between
+# facets and items spread over about 0.10, so 0.01 is a tenth of that spread.
+# ES: El margen por debajo del cual una faceta cubierta se dice cubierta por poco: su
+# ítem más cercano del factor y el de los demás factores casi empatan, así que un
+# cambio en la redacción de un ítem, u otro modelo, puede dejarla sin cubrir.
+.is_coverage_narrow <- 0.01
+
 # -----------------------------------------------------------------------------
 # .is_coverage()
 #
@@ -373,7 +383,7 @@
 # demás factores son la referencia que da la propia escala. Es la misma regla que la
 # de los candidatos a mala asignación, vista desde la definición.
 # -----------------------------------------------------------------------------
-.is_coverage <- function(Fc, facets, factor, labels) {
+.is_coverage <- function(Fc, facets, factor, labels, narrow = .is_coverage_narrow) {
     n <- nrow(facets)
     own_item <- rep(NA_character_, n); own_sim <- rep(NA_real_, n)
     other_item <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
@@ -394,6 +404,7 @@
                own_item = own_item, own_sim = own_sim,
                other_item = other_item, other_sim = other_sim,
                margin = margin, uncovered = margin < 0,
+               narrow = margin >= 0 & margin < narrow,
                stringsAsFactors = FALSE)
 }
 
@@ -487,6 +498,14 @@
 # A text cut to at most `n` characters, at a space, with an ellipsis when it was cut.
 # ES: Un texto recortado a `n` caracteres como máximo, en un espacio, con puntos
 # suspensivos si se recortó.
+# The facets covered narrowly, as a list for a note or a finding: factor, the start
+# of the facet and its margin.
+# ES: Las facetas cubiertas por poco, en lista para una nota o un hallazgo.
+.is_narrow_list <- function(cov, .) {
+    paste(sprintf("%s: \"%s\" (%s %.4f)", cov$factor, .is_shorten(cov$text, 60), .("margin"), cov$margin),
+          collapse = "; ")
+}
+
 .is_shorten <- function(x, n = 60) {
     vapply(x, function(t) {
         if (nchar(t) <= n)

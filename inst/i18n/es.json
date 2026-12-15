@@ -1375,6 +1375,18 @@
             ],
             "Very short": [
                 "Muy corta"
+            ],
+            "Covered narrowly": [
+                "Cubierta por poco"
+            ],
+            "margin": [
+                "margen"
+            ],
+            "Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s.": [
+                "Facetas cubiertas por poco (margen menor que %.2f: su ítem más cercano del factor y el de los demás factores casi empatan): %s."
+            ],
+            "Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s.": [
+                "Facetas cubiertas por poco (margen menor que %.2f), que un cambio en un ítem u otro modelo puede dejar sin cubrir (%d de %d): %s."
             ]
         }
     }

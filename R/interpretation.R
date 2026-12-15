@@ -118,6 +118,10 @@
                     nrow(unc), nrow(an$coverage),
                     paste(sprintf("%s: \"%s\"", unc$factor, .is_shorten(unc$text, 60)), collapse = "; "))
             else .("Every facet of the definitions has an item of its factor closer to it than any item of the other factors."))
+        nar <- an$coverage[an$coverage$narrow %in% TRUE, , drop = FALSE]
+        if (nrow(nar) > 0)
+            findings <- c(findings, sprintf(.("Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s."),
+                                            .is_coverage_narrow, nrow(nar), nrow(an$coverage), .is_narrow_list(nar, .)))
     }
     if (!is.null(an$pairs) && nrow(an$pairs) > 0 && isTRUE(an$cut > 0)) {
         close <- an$pairs[an$pairs$close, , drop = FALSE]

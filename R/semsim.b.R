@@ -459,12 +459,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     ownItem = if (is.na(cov$own_item[r])) "" else cov$own_item[r], ownSim = cov$own_sim[r],
                     otherItem = if (is.na(cov$other_item[r])) "" else cov$other_item[r], otherSim = cov$other_sim[r],
                     margin = cov$margin[r],
-                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor") else ""))
+                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor")
+                             else if (isTRUE(cov$narrow[r])) .("Covered narrowly") else ""))
             n_unc <- sum(cov$uncovered, na.rm = TRUE)
             cv$setNote("total", if (n_unc > 0)
                 sprintf(.("%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation."),
                         as.integer(n_unc), nrow(cov))
                 else .("Every facet has an item of its factor closer to it than any item of the other factors."), init = FALSE)
+            nar <- which(cov$narrow %in% TRUE)
+            cv$setNote("narrow", if (length(nar) > 0)
+                sprintf(.("Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s."),
+                        .is_coverage_narrow, .is_narrow_list(cov[nar, , drop = FALSE], .))
+                else NULL, init = FALSE)
             single <- setdiff(defs$factor, facets$factor[facets$facet > 1])
             if (length(single) > 0)
                 cv$setNote("single", sprintf(.("These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons."),

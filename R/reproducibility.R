@@ -114,7 +114,9 @@
                       "})",
                       "names(coverage) <- facets",
                       "# Below zero: no item of the factor is closer to the facet than the rest of the scale",
-                      "sort(coverage[coverage < 0])")
+                      "sort(coverage[coverage < 0])",
+                      sprintf("# Covered narrowly: margin from 0 to under %.2f", .is_coverage_narrow),
+                      sprintf("sort(coverage[coverage >= 0 & coverage < %.2f])", .is_coverage_narrow))
         if (nrow(defs) >= 2) {
             cut <- if (is.null(opt$defPairCut)) 0.9 else opt$defPairCut
             code <- c(code,
