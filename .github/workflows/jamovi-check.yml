@@ -98,6 +98,13 @@ jobs:
       - name: Check numerical equivalence with edgemodelr
         run: Rscript validation/edgemodelr_equivalence.R
 
+      # The membership judgement by NLI: the included NLI model gives
+      # the probabilities of the original model, and its table equals direct calls.
+      # ES: El juicio de pertenencia por NLI: el modelo incluido da las probabilidades
+      # del modelo original, y su tabla es igual a las llamadas directas.
+      - name: Check the NLI model against the original model
+        run: Rscript validation/nli_equivalence.R
+
       # The whole analysis with every option on, the included model, lavaan and every
       # graphic (ES: el análisis completo con todas las opciones, el modelo incluido,
       # lavaan y todos los gráficos).

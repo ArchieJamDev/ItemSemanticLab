@@ -258,8 +258,8 @@ msgid "Distance (1 - cosine)"
 msgstr "Distancia (1 - coseno)"
 
 #: semsim/results/modelsInfo.columns.title
-msgid "Download size"
-msgstr "Tamaño de descarga"
+msgid "File size"
+msgstr "Tamaño del archivo"
 
 #: semsim/ui[0][1]/groupVar.ghostText
 msgid "drag a variable here"
@@ -340,10 +340,6 @@ msgid ""
 msgstr ""
 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva "
 "mientras no cambien los datos, los factores ni la escala de los ítems."
-
-#: semsim/results/status.columns.title
-msgid "Folder"
-msgstr "Carpeta"
 
 #: R/semsim.b.R
 msgid "For orientation only: no rule for the number of factors is applied."
@@ -1932,10 +1928,12 @@ msgid "Very close from cosine"
 msgstr "Muy cercanas desde el coseno"
 
 #: semsim/results/anchors.columns.title
+#: semsim/results/nliTable.columns.title
 msgid "Check"
 msgstr "Comprobación"
 
 #: semsim/results/coverage.columns.title
+#: semsim/results/nliTable.columns.title
 msgid "Facet"
 msgstr "Faceta"
 
@@ -2063,3 +2061,213 @@ msgstr "Facetas cubiertas por poco (margen menor que %.2f: su ítem más cercano
 #: R/semsim.b.R
 msgid "Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s."
 msgstr "Facetas cubiertas por poco (margen menor que %.2f), que un cambio en un ítem u otro modelo puede dejar sin cubrir (%d de %d): %s."
+
+#: semsim/options/nliHypothesis/label.title
+msgid "\"This item measures {factor}.\""
+msgstr "«Este ítem mide {factor}.»"
+
+#: R/semsim.b.R
+msgid "%d pairs judged: each item with every definition."
+msgstr "%d pares juzgados: cada ítem con todas las definiciones."
+
+#: R/semsim.b.R
+msgid "%d pairs judged: each item with the definition of its own factor and the %d closest other definitions in the embeddings."
+msgstr "%d pares juzgados: cada ítem con la definición de su propio factor y las %d definiciones ajenas más cercanas en las incrustaciones."
+
+#: R/semsim.b.R
+msgid "Another definition is more probable"
+msgstr "Otra definición es más probable"
+
+#: R/reproducibility.R
+msgid "As a membership judgement, each item was read as the premise of a natural language inference model (%s, run locally) with %s as the hypothesis, which gives the probabilities of entailment, neutral and contradiction; %d pairs were judged, each item with its own definition and %s, and a contradiction of %.2f or more was flagged. This judgement describes the text and is not evidence of validity on its own."
+msgstr "Como juicio de pertenencia, cada ítem se leyó como la premisa de un modelo de inferencia en lenguaje natural (%s, ejecutado localmente) con %s como hipótesis, que da las probabilidades de implicación, neutral y contradicción; se juzgaron %d pares, cada ítem con su propia definición y %s, y se marcó una contradicción de %.2f o más. Este juicio describe el texto y no es por sí solo evidencia de validez."
+
+#: semsim/results/nliTable.columns.title
+msgid "Contradiction"
+msgstr "Contradicción"
+
+#: R/semsim.b.R
+msgid "Contradicts its own definition"
+msgstr "Contradice su propia definición"
+
+#: semsim/results/nliTable.columns.title
+msgid "Entailment"
+msgstr "Implicación"
+
+#: R/reproducibility.R
+msgid "every other definition"
+msgstr "todas las demás definiciones"
+
+#: semsim/options/nliContradiction.title
+msgid "High contradiction from"
+msgstr "Contradicción alta desde"
+
+#: semsim/options/nliHypothesis.title
+msgid "Hypothesis"
+msgstr "Hipótesis"
+
+#: R/interpretation.R
+msgid "Items for which NLI finds another definition more probable than their own (%d): %s."
+msgstr "Ítems para los que NLI encuentra otra definición más probable que la propia (%d): %s."
+
+#: R/interpretation.R
+msgid "Items that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."
+msgstr "Ítems que contradicen su propia definición (contradicción de %.2f o más), candidatos a redacción invertida o a mala asignación (%d): %s."
+
+#: R/interpretation.R
+msgid "Items with a high entailment that share several words with their hypothesis (%s): the NLI model can take shared words for implication, so read these items before trusting their judgement."
+msgstr "Ítems con una implicación alta que comparten varias palabras con su hipótesis (%s): el modelo NLI puede tomar las palabras compartidas por implicación, así que lee estos ítems antes de confiar en su juicio."
+
+#: semsim/ui[3].label
+msgid "Membership Judgement (NLI)"
+msgstr "Juicio de Pertenencia (NLI)"
+
+#: R/interpretation.R
+msgid "Membership judgement (NLI): for %s of %d items the most probable definition is their own."
+msgstr "Juicio de pertenencia (NLI): para el %s de %d ítems la definición más probable es la propia."
+
+#: semsim/options/nli.title
+#: semsim/results/nliTable.title
+#: semsim/results/nliProgress.title
+msgid "Membership judgement (NLI)"
+msgstr "Juicio de pertenencia (NLI)"
+
+#: R/nli.R
+msgid "Membership judgement (NLI): %d of %d pairs (%d %%)."
+msgstr "Juicio de pertenencia (NLI): %d de %d pares (%d %%)."
+
+#: semsim/results/nliTable.columns.title
+msgid "Most probable other"
+msgstr "Otra más probable"
+
+#: semsim/options/nliModel/mminilm12.title
+msgid "MiniLMv2-L12 mnli-xnli (included)"
+msgstr "MiniLMv2-L12 mnli-xnli (incluido)"
+
+#: semsim/results/nliTable.columns.title
+msgid "Neutral"
+msgstr "Neutral"
+
+#: R/interpretation.R
+msgid "NLI and the embeddings choose the same closest definition for %s of the items."
+msgstr "NLI y las incrustaciones eligen la misma definición más cercana para el %s de los ítems."
+
+#: semsim/options/nliModel.title
+msgid "NLI model"
+msgstr "Modelo NLI"
+
+#: R/interpretation.R
+msgid "No item contradicts its own definition with a probability of %.2f or more."
+msgstr "Ningún ítem contradice su propia definición con una probabilidad de %.2f o más."
+
+#: R/semsim.b.R
+msgid "No own definition"
+msgstr "Sin definición propia"
+
+#: R/semsim.b.R
+msgid "Not computable"
+msgstr "No calculable"
+
+#: semsim/options/nliOthers.title
+msgid "Other definitions per item (0 = all)"
+msgstr "Otras definiciones por ítem (0 = todas)"
+
+#: R/semsim.b.R
+msgid "Press \"Activate calculations\" to judge the %d pairs of items and definitions."
+msgstr "Pulsa «Activar cálculos» para juzgar los %d pares de ítems y definiciones."
+
+#: R/semsim.b.R
+msgid "Probabilities that the item implies, does not decide or contradicts the hypothesis of its own definition. Margin: own entailment minus the entailment of the most probable other definition."
+msgstr "Probabilidades de que el ítem implique, no decida o contradiga la hipótesis de su propia definición. Margen: implicación propia menos la implicación de la otra definición más probable."
+
+#: R/semsim.b.R
+msgid "Shares words with the hypothesis (%s)"
+msgstr "Comparte palabras con la hipótesis (%s)"
+
+#: R/reproducibility.R
+msgid "the %d closest other definitions in the embeddings"
+msgstr "las %d definiciones ajenas más cercanas en las incrustaciones"
+
+#: R/reproducibility.R
+msgid "the definition of the factor"
+msgstr "la definición del factor"
+
+#: semsim/options/nliHypothesis/definition.title
+msgid "The whole definition"
+msgstr "La definición completa"
+
+#: R/semsim.b.R
+msgid "The NLI model failed: %s"
+msgstr "El modelo NLI falló: %s"
+
+#: R/semsim.b.R
+msgid "The NLI model is not ready (see the status table), so the membership judgement was not computed."
+msgstr "El modelo NLI no está listo (ver la tabla de estado), así que no se calculó el juicio de pertenencia."
+
+#: R/interpretation.R
+msgid "The NLI model reads %s as contradicting their own definition. A reversed item is expected to do so; for an item that was not written reversed, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."
+msgstr "El modelo NLI lee %s como contrarios a su propia definición. Es lo esperable en un ítem invertido; en un ítem que no se redactó invertido, apunta a una redacción que dice lo contrario del constructo o a un ítem asignado al factor equivocado. Es el juicio de un modelo sobre el texto, así que lee los ítems antes de decidir."
+
+#: R/reproducibility.R
+msgid "the sentence \"This item measures [factor].\""
+msgstr "la oración «Este ítem mide [factor].»"
+
+#: R/semsim.b.R
+msgid "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use the facets or the whole definition, written in the language of the items."
+msgstr "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa las facetas o la definición completa, escritas en el idioma de los ítems."
+
+#: semsim/options/nliCautions.title
+msgid "Cautions under the table"
+msgstr "Advertencias bajo la tabla"
+
+#: R/semsim.b.R
+msgid "Read the %d marked items before deciding anything about them: this is evidence about their content, not a certification of their validity."
+msgstr "Lee los %d ítems marcados antes de decidir nada sobre ellos: esto es evidencia sobre su contenido, no una certificación de su validez."
+
+#: R/semsim.b.R
+msgid "Items that share several words with their hypothesis (%s): small NLI models can take shared vocabulary for entailment."
+msgstr "Ítems que comparten varias palabras con su hipótesis (%s): los modelos NLI pequeños pueden confundir el vocabulario compartido con implicación."
+
+#: R/semsim.b.R
+msgid "The hypotheses seem to be written in %s and the items in %s: the judgement needs both in the same language."
+msgstr "Las hipótesis parecen estar escritas en %s y los ítems en %s: el juicio necesita ambos en el mismo idioma."
+
+#: R/semsim.b.R
+msgid "Most items get a low entailment with their own definition (median %.2f): the result depends on how the hypotheses are worded, so compare it with shorter, concrete hypotheses before drawing conclusions."
+msgstr "La mayoría de los ítems obtiene una implicación baja con su propia definición (mediana %.2f): el resultado depende de cómo estén redactadas las hipótesis, así que compáralo con hipótesis más cortas y concretas antes de sacar conclusiones."
+
+#: semsim/options/nliHypothesis/facet.title
+msgid "Each facet of the definition"
+msgstr "Cada faceta de la definición"
+
+#: semsim/options/nliFacets.title
+msgid "Facets per definition (0 = all)"
+msgstr "Facetas por definición (0 = todas)"
+
+#: R/semsim.b.R
+msgid "Contradicts facet %d of its own definition"
+msgstr "Contradice la faceta %d de su propia definición"
+
+#: R/semsim.b.R
+msgid "Each definition was read facet by facet, every facet: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet."
+msgstr "Cada definición se leyó faceta por faceta, con todas sus facetas: las probabilidades son las de la faceta que el ítem más implica (Faceta), y se marca la contradicción con cualquier faceta."
+
+#: R/semsim.b.R
+msgid "Each definition was read facet by facet, the %d facets closest to the item in the embeddings: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet."
+msgstr "Cada definición se leyó faceta por faceta, con las %d facetas más cercanas al ítem en las incrustaciones: las probabilidades son las de la faceta que el ítem más implica (Faceta), y se marca la contradicción con cualquier faceta."
+
+#: R/reproducibility.R
+msgid "each facet of the definition (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)"
+msgstr "cada faceta de la definición (la faceta con mayor implicación representa a la definición, y se marca la contradicción con cualquier faceta)"
+
+#: R/reproducibility.R
+msgid "each facet of the definition, the %d closest to the item in the embeddings (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)"
+msgstr "cada faceta de la definición, las %d más cercanas al ítem en las incrustaciones (la faceta con mayor implicación representa a la definición, y se marca la contradicción con cualquier faceta)"
+
+#: R/reproducibility.R
+msgid "%s: the %d judgements of the membership judgement were reused from the saved results; the model did not run again."
+msgstr "%s: los %d juicios del juicio de pertenencia se reutilizaron de los resultados guardados; el modelo no volvió a ejecutarse."
+
+#: R/reproducibility.R
+msgid "%s: %d judgements of item and hypothesis in %.1f s, with the model loaded for them."
+msgstr "%s: %d juicios de ítem e hipótesis en %.1f s, con el modelo cargado para ellos."

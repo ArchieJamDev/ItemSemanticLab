@@ -39,6 +39,38 @@ still have to be checked in the books themselves.
   *Multilingual E5 text embeddings: A technical report* (arXiv:2402.05672).
   arXiv. https://arxiv.org/abs/2402.05672 (multilingual-e5-small)
 
+## Natural language inference (membership judgement)
+
+- Bowman, S. R., Angeli, G., Potts, C., & Manning, C. D. (2015). A large annotated
+  corpus for learning natural language inference. In *Proceedings of the 2015
+  Conference on Empirical Methods in Natural Language Processing* (pp. 632–642).
+  Association for Computational Linguistics. https://doi.org/10.18653/v1/D15-1075
+- Conneau, A., Rinott, R., Lample, G., Williams, A., Bowman, S., Schwenk, H., &
+  Stoyanov, V. (2018). XNLI: Evaluating cross-lingual sentence representations. In
+  *Proceedings of the 2018 Conference on Empirical Methods in Natural Language
+  Processing* (pp. 2475–2485). Association for Computational Linguistics.
+  https://doi.org/10.18653/v1/D18-1269
+- Laurer, M., van Atteveldt, W., Casas, A., & Welbers, K. (2024). Less annotating, more
+  classifying: Addressing the data scarcity issue of supervised machine learning with
+  deep transfer learning and BERT-NLI. *Political Analysis, 32*(1), 84–100.
+  https://doi.org/10.1017/pan.2023.20 (multilingual-MiniLMv2-L12-mnli-xnli)
+- Wang, W., Bao, H., Huang, S., Dong, L., & Wei, F. (2021). MiniLMv2: Multi-head
+  self-attention relation distillation for compressing pretrained transformers. In
+  *Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021*
+  (pp. 2140–2151). Association for Computational Linguistics.
+  https://doi.org/10.18653/v1/2021.findings-acl.188
+- Williams, A., Nangia, N., & Bowman, S. R. (2018). A broad-coverage challenge corpus
+  for sentence understanding through inference. In *Proceedings of the 2018
+  Conference of the North American Chapter of the Association for Computational
+  Linguistics: Human Language Technologies* (Vol. 1, pp. 1112–1122). Association for
+  Computational Linguistics. https://doi.org/10.18653/v1/N18-1101
+- Yin, W., Hay, J., & Roth, D. (2019). Benchmarking zero-shot text classification:
+  Datasets, evaluation and entailment approach. In *Proceedings of the 2019
+  Conference on Empirical Methods in Natural Language Processing and the 9th
+  International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)*
+  (pp. 3914–3923). Association for Computational Linguistics.
+  https://doi.org/10.18653/v1/D19-1404
+
 ## Software
 
 - Mali, P. R. (2026). *edgemodelr: Local large language model inference engine*

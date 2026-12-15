@@ -25,7 +25,7 @@
 name:  semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.2.0'
+version: '1.3.0'
 jas: '1.2'
 
 # The `data` option is needed since the psychometric link reads the answers and
@@ -154,6 +154,92 @@ options:
       min: 0
       max: 1
       default: 0.9
+
+    # Membership judgement by natural language inference (R/nli.R), optional and
+    # off by default: an NLI model, included in the module, reads each item with a
+    # hypothesis built from a definition and gives the probabilities of entailment,
+    # neutral and contradiction. It runs with the button, like the embeddings.
+    # ES: Juicio de pertenencia por inferencia en lenguaje natural (R/nli.R),
+    # opcional y apagado por defecto: un modelo NLI incluido en el módulo lee cada
+    # ítem con una hipótesis construida con una definición y da las probabilidades de
+    # implicación, neutral y contradicción. Se ejecuta con el botón.
+    - name: nli
+      title: Membership judgement (NLI)
+      type: Bool
+      default: false
+
+    - name: nliModel
+      title: NLI model
+      type: List
+      options:
+        - title: MiniLMv2-L12 mnli-xnli (included)
+          name:  mminilm12
+      default: mminilm12
+
+    # The hypothesis that each item is read against: the definition itself, the
+    # sentence "This item measures {factor}." in the language of the items, each
+    # facet of the definition (the facet that the item implies most counts).
+    # Facets are the default: in the test of the module with the BFI-25 and definitions
+    # of four facets, the own factor came first for 17 of 25 items with facets and for
+    # 9 with the whole definition (docs/MODEL.md). A definition of one sentence is one
+    # facet, so it is read whole either way.
+    # ES: La hipótesis frente a la que se lee cada ítem: la definición, la oración
+    # «Este ítem mide {factor}.» en el idioma de los ítems, cada faceta de la
+    # definición (cuenta la faceta que el ítem más implica).
+    # Las facetas son la opción por defecto: en la prueba con el BFI-25 y definiciones de
+    # cuatro facetas, el factor propio quedó primero en 17 de 25 ítems con facetas y en 9
+    # con la definición completa. Una definición de una oración es una faceta.
+    - name: nliHypothesis
+      title: Hypothesis
+      type: List
+      options:
+        - title: Each facet of the definition
+          name:  facet
+        - title: The whole definition
+          name:  definition
+        - title: '"This item measures {factor}."'
+          name:  label
+      default: facet
+
+    # The prefilter: besides its own definition, each item is judged against the
+    # closest other definitions in the embeddings (0 = all the definitions).
+    # ES: El filtro previo: además de su definición, cada ítem se juzga frente a las
+    # definiciones ajenas más cercanas en las incrustaciones (0 = todas).
+    - name: nliOthers
+      title: Other definitions per item (0 = all)
+      type: Integer
+      min: 0
+      max: 50
+      default: 2
+
+    # With facets: the facets of each definition judged per item, the closest to the
+    # item in the embeddings, the same number for every definition (0 = all).
+    # ES: Con facetas: las facetas de cada definición que se juzgan por ítem, las más
+    # cercanas al ítem en las incrustaciones, igual número en cada definición (0 = todas).
+    - name: nliFacets
+      title: Facets per definition (0 = all)
+      type: Integer
+      min: 0
+      max: 20
+      default: 2
+
+    - name: nliContradiction
+      title: High contradiction from
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+
+    # Short cautions under the table that depend on this run (shared words, language
+    # of the hypotheses, low entailments, flagged items); the fixed cautions are in
+    # the help panel.
+    # ES: Advertencias breves bajo la tabla que dependen de esta ejecución (palabras
+    # compartidas, idioma de las hipótesis, implicaciones bajas, ítems marcados); las
+    # advertencias fijas están en el panel de ayuda.
+    - name: nliCautions
+      title: Cautions under the table
+      type: Bool
+      default: true
 
     # Shows the table that says which text went with which variable. It is shown
     # anyway when the link has a problem.

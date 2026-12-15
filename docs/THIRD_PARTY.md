@@ -33,6 +33,30 @@ builds from a fresh clone.
   alone is 97 MiB in Q8_0. `docs/MODEL.md` gives the reasons for this
   quantisation and how much it changes the results.
 
+## multilingual-MiniLMv2-L12-mnli-xnli (natural language inference model)
+
+- Used by the membership judgement (NLI), only when that option is on.
+- Model: `MoritzLaurer/multilingual-MiniLMv2-L12-mnli-xnli` (commit
+  `0d55db361c5f291640208c51ff8c181146aa8eff`), fine-tuned on MultiNLI and XNLI by
+  Moritz Laurer from multilingual-MiniLM-L12 (Microsoft Corporation). MIT licence (see
+  `inst/models/LICENSE-multilingual-MiniLMv2-L12-mnli-xnli.txt`).
+- File: `inst/models/multilingual-MiniLMv2-L12-mnli-xnli-Q8_0-tokens-Q5_0.gguf`, the
+  encoder of the model (XLM-RoBERTa architecture, CLS pooling), one GGUF file of
+  96,427,712 bytes (96.4 MB, 92.0 MiB), SHA-256
+  `ee440c96f248431851e20efe8e69729f564ef257d4dd5da8d3e48c0f4a167d2a`. The transformer
+  layers are quantised to Q8_0 and the token embedding table (`token_embd`) to Q5_0.
+  The module checks the SHA-256 before the first use in each session.
+- Derived from `multilingual-MiniLMv2-L12-mnli-xnli-Q8_0.gguf` (the encoder converted
+  to GGUF with Q8_0 quantisation, 132,423,872 bytes, SHA-256
+  `bf8aa9b1a1ad1b58f99055e8624e78d3fee7aab163af4201445cc4214405d0e9`) with llama.cpp
+  `llama-quantize` (commit `603610e`):
+  `llama-quantize --allow-requantize --token-embedding-type q5_0 multilingual-MiniLMv2-L12-mnli-xnli-Q8_0.gguf multilingual-MiniLMv2-L12-mnli-xnli-Q8_0-tokens-Q5_0.gguf Q8_0`.
+  The same reasons as for the embedding model apply (one file of less than 100 MB).
+- Classification head: `multilingual-MiniLMv2-L12-mnli-xnli-head.rds`, the weights of its classification
+  head (dense 384 x 384, output 3 x 384, and the label order), unchanged, SHA-256
+  `268403d169b8cf9ea0fe2c0acbcd0095ef66fa39c580c8eac526e7b59bef8cfe`. How they were
+  made and checked: docs/MODEL.md.
+
 
 ## Ace editor, through the npm package `brace`
 

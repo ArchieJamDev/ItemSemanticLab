@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.2.0-E6AC40" alt="Version 1.2.0">
+  <img src="https://img.shields.io/badge/version-1.3.0-E6AC40" alt="Version 1.3.0">
 </p>
 
 A jamovi module that computes the **semantic similarity of the items of a scale**
@@ -15,13 +15,15 @@ with sentence-embedding models that run on your own computer, and relates it to
 residual correlations of a confirmatory factor analysis (local dependence) and to
 differential item functioning (DIF).
 
-> **Version 1.2.0.** Semantic similarity of the items of a scale with an embedding model
+> **Version 1.3.0.** Semantic similarity of the items of a scale with an embedding model
 > included in the module (nothing is downloaded), an optional semantic factor analysis, and the link with the answers (residual correlations of
 > a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
 > the similarity of each item with the definitions, a semantic confusion matrix and the
 > candidates for misassignment. New in 1.2.0: the coverage of each definition by the items
 > (facets without an item), the discrimination between definitions (pairs that are too close)
-> and checks of their length and language. See [`NEWS.md`](NEWS.md) for the changes and
+> and checks of their length and language. New in 1.3.0: an optional membership judgement by
+> natural language inference (NLI), with a second model included, that reads each item against
+> each facet of the definitions. See [`NEWS.md`](NEWS.md) for the changes and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
@@ -99,6 +101,28 @@ secondary use of the same similarity.
   definitions must be in the language of the items.
 - The reproducibility code adds the facets, the coverage and the cosines between definitions.
 
+### Membership judgement by NLI (new in 1.3.0)
+
+- An optional second reading of the construct definitions, off by default: a natural language
+  inference model, included in the module and run locally like the embedding model
+  (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI, MIT licence), reads each
+  item with a hypothesis built from a definition and gives the probabilities that the item
+  implies it, contradicts it or neither.
+- One row per item: the probabilities with its own definition, the most probable other
+  definition and the margin, with marks for a contradiction (reversed wording or
+  misassignment), another definition that is more probable, and words shared with the
+  hypothesis (the model can take them for implication).
+- By default each facet of a definition (its sentences, or its parts separated by
+  semicolons) is a hypothesis of its own, and the facet that the item implies most stands
+  for the definition: an item usually speaks of one facet, and a long definition that joins
+  several ideas lowers every entailment.
+- Each item is judged against its own definition and the closest other ones in the
+  embeddings; the pairs go through the model in batches, with a progress bar, after the
+  button, and the result is saved with the file.
+- It is evidence about the text, not about validity. Short notes under the table warn when the
+  run gives a reason (marked items, shared words, another language, low entailments), and the
+  help panel lists the fixed cautions.
+
 ### Report and help
 
 The report shows the text written from the results of the run, each part with its own check
@@ -119,7 +143,8 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
-| 1.2.0 (current) | 28.14 or later | Build from source |
+| 1.3.0 (current) | 28.14 or later | Build from source |
+| 1.2.0 | 28.14 or later | Build from source |
 | 1.1.0 | 28.14 or later | Build from source |
 | 1.0.5 | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
@@ -133,11 +158,11 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
   `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
   [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
-- **jamovi 2.7.x.** Versions 1.0.5, 1.1.0 and 1.2.0 do not install there. Use 1.0.3: download its `.jmo` and
+- **jamovi 2.7.x.** Versions 1.0.5, 1.1.0, 1.2.0 and 1.3.0 do not install there. Use 1.0.3: download its `.jmo` and
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4, 1.0.5, 1.1.0 and 1.2.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4, 1.0.5, 1.1.0, 1.2.0 and 1.3.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -290,10 +315,15 @@ definiciones, con aviso desde 0,90, ajustable) y **comprobaciones de cada defini
 generales en el panel de ayuda (la cercanía semántica no sustituye el juicio experto ni
 la evidencia de las respuestas; las definiciones muy cortas o muy largas distorsionan la
 comparación; el idioma de las definiciones debe coincidir con el de los ítems).
+La 1.3.0 añade un **juicio de pertenencia por inferencia en lenguaje natural
+(NLI)**, apagado por defecto: un segundo modelo incluido (MiniLMv2 multilingüe de 12 capas,
+licencia MIT) lee cada ítem junto a cada faceta de una definición, como hipótesis, y da la
+probabilidad de que la implique, la contradiga o ninguna de las dos. Es evidencia sobre el
+texto, no sobre la validez.
 
-**Instalación.** Las versiones 1.0.5, 1.1.0 y 1.2.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
+**Instalación.** Las versiones 1.0.5, 1.1.0, 1.2.0 y 1.3.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
 se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
-enviada); la 1.1.0 y la 1.2.0, por ahora, se compilan desde el código fuente.
+enviada); la 1.1.0, la 1.2.0 y la 1.3.0, por ahora, se compilan desde el código fuente.
 Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.

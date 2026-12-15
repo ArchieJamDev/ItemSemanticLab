@@ -1,4 +1,57 @@
-# ItemSemanticLab (development version)
+# ItemSemanticLab 1.3.0 (not released yet)
+
+## Membership judgement by natural language inference
+
+* **Membership judgement (NLI)**, a new optional section under the construct
+  definitions, off by default. A natural language inference model reads each item as the premise
+  and a sentence built from a definition as the hypothesis, and gives the probabilities of
+  entailment, neutral and contradiction. It is a second reading of the definitions, pair by pair,
+  next to the embeddings: it can tell an item from its negation, which the embeddings place very
+  close, but it gives no matrix, network or factors.
+* **Model included, nothing downloaded:** multilingual MiniLMv2 with 12 layers, fine-tuned on
+  MultiNLI and XNLI (`MoritzLaurer/multilingual-MiniLMv2-L12-mnli-xnli`, MIT licence, about 100
+  languages). Its encoder runs in edgemodelr as one GGUF file of 96 MB (CLS pooling; layers in Q8_0 and
+  token table in Q5_0, like the embedding model; checked with SHA-256 before the first use) and
+  its classification head is applied in R. On 393 test pairs the probabilities of the Q8_0
+  encoder differ from those of the original model by 0.007 on average, with the same most
+  probable label for 99 % of them; the Q5_0 token table moves them by 0.012 on average more,
+  with the same label for 98.4 % of 250 public pairs (docs/MODEL.md).
+* **Hypothesis:** each facet of the definition (default), the whole definition,
+  or the sentence "This item measures {factor}." in the language of the items (English or
+  Spanish). With facets (the same cut as the coverage),
+  each facet is read on its own and the facet that the item implies most stands for the
+  definition; **Facets per definition** keeps the facets closest to the item in the embeddings
+  (2 by default, the same number for every definition), a new **Facet** column gives the own
+  facet, and a contradiction with any facet judged is flagged. In the test with the BFI-25 and
+  definitions of four facets, the own factor came first for 17 of 25 items with facets and for
+  9 with the whole definition (docs/MODEL.md).
+* **Prefilter:** each item is judged against the definition of its own factor and, by default,
+  the two closest other definitions in the embeddings (0 judges all of them), so that a scale
+  with many factors stays fast.
+* **Table** (one row per item): entailment, neutral and contradiction with the own definition,
+  the most probable other definition and its entailment, the margin, and a column that marks a
+  contradiction with the own definition (from 0.50, adjustable), another definition that is more
+  probable, and words shared with the hypothesis.
+* **Key findings:** the share of items whose most probable definition is their own, the items
+  that contradict their own definition (candidates for reversed wording or misassignment), those
+  for which another definition is more probable, and how often NLI and the embeddings choose the
+  same closest definition. A point of uncertainty names the items whose high entailment may come
+  from shared words.
+* **Computation:** after the "Activate calculations" button, in batches of 16 pairs sorted by
+  length, with a progress bar and jamovi's checkpoint between batches; the result is kept with the
+  file and only recomputed when the texts, the definitions, the models or the NLI options change.
+* **Method paragraph and reproducibility code** include the judgement (model, hypothesis,
+  number of pairs, prefilter, cut).
+* **Cautions.** Under the table, short notes that depend on the run (**Cautions under the
+  table**, on by default): marked items to read before deciding, items that share words with
+  their hypothesis, hypotheses in another language than the items, and low entailments overall
+  that point to the wording of the hypotheses. The help panel has a new *Cautions With the
+  Membership Judgement (NLI)*: textual membership, not validity; evidence about content, not a
+  certification; small models confuse shared vocabulary with entailment; the result depends on
+  the wording of the hypothesis; the language must match; polarity is not guaranteed; review
+  the marked items before deciding.
+* References: Bowman et al. (2015), Williams et al. (2018), Conneau et al. (2018), Wang et al.
+  (2021), Laurer et al. (2024) and Yin et al. (2019).
 
 ## The included model in one file of 96 MB
 
@@ -51,6 +104,11 @@
   could be the closest item to a facet and mark it *No close item of its factor* although the
   items of its own factor were not farther than those of the other constructs. The table needs
   now two factors with a definition and items; the reproducibility code applies the same rule.
+
+* **Model status** lists only the models used, the size of each file and whether it is ready;
+  the folder column is gone. Sizes are in decimal megabytes with three decimals (96.439 MB), the same unit as the
+  help and the option lists, and *Included model* shows the size of the installed file under
+  *File size* instead of *Download size*, since nothing is downloaded.
 
 ## Coverage of the definitions
 

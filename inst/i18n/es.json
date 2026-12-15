@@ -158,8 +158,8 @@
             "Distance (1 - cosine)": [
                 "Distancia (1 - coseno)"
             ],
-            "Download size": [
-                "Tamaño de descarga"
+            "File size": [
+                "Tamaño del archivo"
             ],
             "drag a variable here": [
                 "arrastra una variable aquí"
@@ -208,9 +208,6 @@
             ],
             "Fitting this factor model took %.0f minutes; the fit is kept while the data, the factors and the scale of the items do not change.": [
                 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems."
-            ],
-            "Folder": [
-                "Carpeta"
             ],
             "For orientation only: no rule for the number of factors is applied.": [
                 "Solo como orientación: no se aplica ninguna regla para el número de factores."
@@ -932,62 +929,80 @@
             "%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f.": [
                 "Se compararon %d ítems con el modelo %s: la similitud media entre ítems es %.2f, entre %.2f y %.2f."
             ],
-            "The most similar pair is %s and %s (cosine %.2f).": [
-                "El par más similar es %s y %s (coseno %.2f)."
+            "A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model.": [
+                "Un análisis factorial semántico con %d factores coloca %s de los ítems en el factor semántico que corresponde a su propio factor. Describe lo que reproduce la redacción por sí sola y depende del modelo."
             ],
-            "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).": [
-                "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f, p de permutación %s)."
-            ],
-            "No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).": [
-                "No hay evidencia de que los ítems del mismo factor estén más cerca en significado que los de factores distintos (%.2f frente a %.2f, p de permutación %s)."
+            "Applied interpretation": [
+                "Interpretación aplicada"
             ],
             "Atypical items (low similarity with the rest of the scale): %s.": [
                 "Ítems atípicos (baja similitud con el resto de la escala): %s."
             ],
-            "No cutoff is set, so the pairs are only ranked by similarity: a ranking always has candidates, even in a good scale, and it is not evidence of redundancy.": [
-                "No se fijó ningún umbral, así que los pares solo se ordenan por similitud: un orden siempre tiene candidatos, incluso en una buena escala, y no es evidencia de redundancia."
+            "Candidates for redundancy (every pair of the group reaches the cutoff): %s.": [
+                "Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
             ],
-            "The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of the %d pairs reach it.": [
-                "El umbral es el %s %% superior de los pares, que equivale a un coseno de %s: %d de los %d pares lo alcanzan."
-            ],
-            "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s).": [
-                "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
+            "Findings": [
+                "Hallazgos"
             ],
             "Groups of items connected at the cutoff you set (%d): %s.": [
                 "Grupos de ítems conectados al umbral que fijaste (%d): %s."
             ],
-            "No items are linked at the cutoff you set.": [
-                "Con el umbral que fijaste no hay ítems unidos."
-            ],
-            "Candidates for redundancy (every pair of the group reaches the cutoff): %s.": [
-                "Candidatos a redundancia (todos los pares del grupo alcanzan el umbral): %s."
-            ],
-            "A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model.": [
-                "Un análisis factorial semántico con %d factores coloca %s de los ítems en el factor semántico que corresponde a su propio factor. Describe lo que reproduce la redacción por sí sola y depende del modelo."
-            ],
             "In your data, pairs of items with more similar wording tend to have higher residual correlations (Spearman %.2f, permutation p %s).": [
                 "En tus datos, los pares de ítems con redacción más similar tienden a tener correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
             ],
-            "There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s).": [
-                "No hay evidencia en tus datos de que los pares con redacción más similar tengan correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
+            "Items of the same factor are not clearly closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording alone does not separate the proposed factors with this model.": [
+                "Los ítems del mismo factor no están claramente más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción sola no separa los factores propuestos con este modelo."
             ],
-            "Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s.": [
-                "Pares que son a la vez similares en redacción y tienen una correlación residual de al menos %.2f (%d): %s."
+            "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).": [
+                "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f, p de permutación %s)."
             ],
-            "No pair is both similar in wording and has a residual correlation of at least %.2f.": [
-                "Ningún par es a la vez similar en redacción y tiene una correlación residual de al menos %.2f."
+            "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording of the items reflects, to some extent, the proposed factors.": [
+                "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción de los ítems refleja, hasta cierto punto, los factores propuestos."
             ],
             "Items with a moderate or large DIF effect and a significant adjusted p: %s.": [
                 "Ítems con un efecto DIF moderado o grande y una p ajustada significativa: %s."
             ],
+            "Key findings": [
+                "Hallazgos clave"
+            ],
+            "No cutoff is set, so the pairs are only ranked by similarity: a ranking always has candidates, even in a good scale, and it is not evidence of redundancy.": [
+                "No se fijó ningún umbral, así que los pares solo se ordenan por similitud: un orden siempre tiene candidatos, incluso en una buena escala, y no es evidencia de redundancia."
+            ],
+            "No evidence that items of the same factor are closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).": [
+                "No hay evidencia de que los ítems del mismo factor estén más cerca en significado que los de factores distintos (%.2f frente a %.2f, p de permutación %s)."
+            ],
+            "No findings to report.": [
+                "No hay hallazgos que informar."
+            ],
             "No item shows a moderate or large DIF effect with a significant adjusted p.": [
                 "Ningún ítem muestra un efecto DIF moderado o grande con una p ajustada significativa."
             ],
-            "The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it.": [
-                "El umbral conserva casi todos los pares (%d de %d), así que no distingue unos de otros: súbelo."
+            "No items are linked at the cutoff you set.": [
+                "Con el umbral que fijaste no hay ítems unidos."
+            ],
+            "No pair is both similar in wording and has a residual correlation of at least %.2f.": [
+                "Ningún par es a la vez similar en redacción y tiene una correlación residual de al menos %.2f."
             ],
             "No pair reaches the cutoff: lower it to see the most similar pairs.": [
                 "Ningún par alcanza el umbral: bájalo para ver los pares más similares."
+            ],
+            "No points of uncertainty were detected.": [
+                "No se detectaron puntos de incertidumbre."
+            ],
+            "Pairs that are both similar in wording and have a residual correlation of at least %.2f (%d): %s.": [
+                "Pares que son a la vez similares en redacción y tienen una correlación residual de al menos %.2f (%d): %s."
+            ],
+            "Points of uncertainty": [
+                "Puntos de incertidumbre"
+            ],
+            "The cutoff is a cosine of %s: %d of the %d pairs reach it (%s).": [
+                "El umbral es un coseno de %s: %d de los %d pares lo alcanzan (%s)."
+            ],
+            "The cutoff is the top %s %% of the pairs, which is a cosine of %s: %d of the %d pairs reach it.": [
+                "El umbral es el %s %% superior de los pares, que equivale a un coseno de %s: %d de los %d pares lo alcanzan."
+            ],
+            "The cutoff keeps almost every pair (%d of %d), so it does not tell pairs apart: raise it.": [
+                "El umbral conserva casi todos los pares (%d de %d), así que no distingue unos de otros: súbelo."
             ],
             "The factor model produced warnings (see the notices at the top of the results): read the residual correlations with care.": [
                 "El modelo factorial produjo advertencias (ver los avisos al inicio de los resultados): lee las correlaciones residuales con cuidado."
@@ -995,44 +1010,26 @@
             "The fit of the factor model is limited (CFI %.2f, RMSEA %.2f), so the residual correlations can also reflect a misspecified model.": [
                 "El ajuste del modelo factorial es limitado (CFI %.2f, RMSEA %.2f), así que las correlaciones residuales también pueden reflejar un modelo mal especificado."
             ],
-            "The residual correlations could not be computed (see their table).": [
-                "No se pudieron calcular las correlaciones residuales (ver su tabla)."
-            ],
-            "With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable.": [
-                "Con menos de 10 ítems no se aplica la marca de atípico, y la z de las medias es inestable."
-            ],
-            "Findings": [
-                "Hallazgos"
-            ],
-            "No findings to report.": [
-                "No hay hallazgos que informar."
-            ],
-            "Points of uncertainty": [
-                "Puntos de incertidumbre"
-            ],
-            "No points of uncertainty were detected.": [
-                "No se detectaron puntos de incertidumbre."
-            ],
-            "What happened. %d items were compared with the model %s. The mean similarity between items is %.2f. The pair with the most similar wording is %s and %s (%.2f), and the pair with the least similar wording is %s and %s (%.2f).": [
-                "Qué ocurrió. Se compararon %d ítems con el modelo %s. La similitud media entre ítems es %.2f. El par con la redacción más similar es %s y %s (%.2f), y el par con la redacción menos similar es %s y %s (%.2f)."
-            ],
-            "Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording of the items reflects, to some extent, the proposed factors.": [
-                "Los ítems del mismo factor están algo más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción de los ítems refleja, hasta cierto punto, los factores propuestos."
-            ],
-            "Items of the same factor are not clearly closer in meaning than items of different factors (%.2f against %.2f; permutation p %s), so the wording alone does not separate the proposed factors with this model.": [
-                "Los ítems del mismo factor no están claramente más cerca en significado que los de factores distintos (%.2f frente a %.2f; p de permutación %s), de modo que la redacción sola no separa los factores propuestos con este modelo."
+            "The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items.": [
+                "Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos por pares que lo alcanzan, no necesariamente ítems intercambiables; un grupo en el que todos los pares alcanzan el umbral es un candidato a redundancia, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias). Decide con el contenido de los ítems."
             ],
             "The items flagged as atypical (%s) are less similar to the rest of the scale than the others; this can mean a different aspect of the construct, a different wording style or an item that is off topic, and it is a reason to read them, not to remove them.": [
                 "Los ítems marcados como atípicos (%s) se parecen menos al resto de la escala que los demás; esto puede significar otro aspecto del constructo, otro estilo de redacción o un ítem fuera de tema, y es un motivo para leerlos, no para eliminarlos."
             ],
-            "The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items.": [
-                "Los grupos de ítems conectados al umbral (%s) son conjuntos de ítems unidos por pares que lo alcanzan, no necesariamente ítems intercambiables; un grupo en el que todos los pares alcanzan el umbral es un candidato a redundancia, lo que puede inflar la consistencia interna sin aportar información sobre el rasgo (Clark y Watson, 1995; ver referencias). Decide con el contenido de los ítems."
+            "The most similar pair is %s and %s (cosine %.2f).": [
+                "El par más similar es %s y %s (coseno %.2f)."
             ],
-            "Key findings": [
-                "Hallazgos clave"
+            "The residual correlations could not be computed (see their table).": [
+                "No se pudieron calcular las correlaciones residuales (ver su tabla)."
             ],
-            "Applied interpretation": [
-                "Interpretación aplicada"
+            "There is no evidence in your data that pairs with more similar wording have higher residual correlations (Spearman %.2f, permutation p %s).": [
+                "No hay evidencia en tus datos de que los pares con redacción más similar tengan correlaciones residuales más altas (Spearman %.2f, p de permutación %s)."
+            ],
+            "What happened. %d items were compared with the model %s. The mean similarity between items is %.2f. The pair with the most similar wording is %s and %s (%.2f), and the pair with the least similar wording is %s and %s (%.2f).": [
+                "Qué ocurrió. Se compararon %d ítems con el modelo %s. La similitud media entre ítems es %.2f. El par con la redacción más similar es %s y %s (%.2f), y el par con la redacción menos similar es %s y %s (%.2f)."
+            ],
+            "With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable.": [
+                "Con menos de 10 ítems no se aplica la marca de atípico, y la z de las medias es inestable."
             ],
             "Reading notes under the tables": [
                 "Notas de lectura bajo las tablas"
@@ -1255,6 +1252,162 @@
             ],
             "Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s.": [
                 "Facetas cubiertas por poco (margen menor que %.2f), que un cambio en un ítem u otro modelo puede dejar sin cubrir (%d de %d): %s."
+            ],
+            "\"This item measures {factor}.\"": [
+                "«Este ítem mide {factor}.»"
+            ],
+            "%d pairs judged: each item with every definition.": [
+                "%d pares juzgados: cada ítem con todas las definiciones."
+            ],
+            "%d pairs judged: each item with the definition of its own factor and the %d closest other definitions in the embeddings.": [
+                "%d pares juzgados: cada ítem con la definición de su propio factor y las %d definiciones ajenas más cercanas en las incrustaciones."
+            ],
+            "Another definition is more probable": [
+                "Otra definición es más probable"
+            ],
+            "As a membership judgement, each item was read as the premise of a natural language inference model (%s, run locally) with %s as the hypothesis, which gives the probabilities of entailment, neutral and contradiction; %d pairs were judged, each item with its own definition and %s, and a contradiction of %.2f or more was flagged. This judgement describes the text and is not evidence of validity on its own.": [
+                "Como juicio de pertenencia, cada ítem se leyó como la premisa de un modelo de inferencia en lenguaje natural (%s, ejecutado localmente) con %s como hipótesis, que da las probabilidades de implicación, neutral y contradicción; se juzgaron %d pares, cada ítem con su propia definición y %s, y se marcó una contradicción de %.2f o más. Este juicio describe el texto y no es por sí solo evidencia de validez."
+            ],
+            "Contradiction": [
+                "Contradicción"
+            ],
+            "Contradicts its own definition": [
+                "Contradice su propia definición"
+            ],
+            "Entailment": [
+                "Implicación"
+            ],
+            "every other definition": [
+                "todas las demás definiciones"
+            ],
+            "High contradiction from": [
+                "Contradicción alta desde"
+            ],
+            "Hypothesis": [
+                "Hipótesis"
+            ],
+            "Items for which NLI finds another definition more probable than their own (%d): %s.": [
+                "Ítems para los que NLI encuentra otra definición más probable que la propia (%d): %s."
+            ],
+            "Items that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s.": [
+                "Ítems que contradicen su propia definición (contradicción de %.2f o más), candidatos a redacción invertida o a mala asignación (%d): %s."
+            ],
+            "Items with a high entailment that share several words with their hypothesis (%s): the NLI model can take shared words for implication, so read these items before trusting their judgement.": [
+                "Ítems con una implicación alta que comparten varias palabras con su hipótesis (%s): el modelo NLI puede tomar las palabras compartidas por implicación, así que lee estos ítems antes de confiar en su juicio."
+            ],
+            "Membership Judgement (NLI)": [
+                "Juicio de Pertenencia (NLI)"
+            ],
+            "Membership judgement (NLI): for %s of %d items the most probable definition is their own.": [
+                "Juicio de pertenencia (NLI): para el %s de %d ítems la definición más probable es la propia."
+            ],
+            "Membership judgement (NLI)": [
+                "Juicio de pertenencia (NLI)"
+            ],
+            "Membership judgement (NLI): %d of %d pairs (%d %%).": [
+                "Juicio de pertenencia (NLI): %d de %d pares (%d %%)."
+            ],
+            "Most probable other": [
+                "Otra más probable"
+            ],
+            "MiniLMv2-L12 mnli-xnli (included)": [
+                "MiniLMv2-L12 mnli-xnli (incluido)"
+            ],
+            "Neutral": [
+                "Neutral"
+            ],
+            "NLI and the embeddings choose the same closest definition for %s of the items.": [
+                "NLI y las incrustaciones eligen la misma definición más cercana para el %s de los ítems."
+            ],
+            "NLI model": [
+                "Modelo NLI"
+            ],
+            "No item contradicts its own definition with a probability of %.2f or more.": [
+                "Ningún ítem contradice su propia definición con una probabilidad de %.2f o más."
+            ],
+            "No own definition": [
+                "Sin definición propia"
+            ],
+            "Not computable": [
+                "No calculable"
+            ],
+            "Other definitions per item (0 = all)": [
+                "Otras definiciones por ítem (0 = todas)"
+            ],
+            "Press \"Activate calculations\" to judge the %d pairs of items and definitions.": [
+                "Pulsa «Activar cálculos» para juzgar los %d pares de ítems y definiciones."
+            ],
+            "Probabilities that the item implies, does not decide or contradicts the hypothesis of its own definition. Margin: own entailment minus the entailment of the most probable other definition.": [
+                "Probabilidades de que el ítem implique, no decida o contradiga la hipótesis de su propia definición. Margen: implicación propia menos la implicación de la otra definición más probable."
+            ],
+            "Shares words with the hypothesis (%s)": [
+                "Comparte palabras con la hipótesis (%s)"
+            ],
+            "the %d closest other definitions in the embeddings": [
+                "las %d definiciones ajenas más cercanas en las incrustaciones"
+            ],
+            "the definition of the factor": [
+                "la definición del factor"
+            ],
+            "The whole definition": [
+                "La definición completa"
+            ],
+            "The NLI model failed: %s": [
+                "El modelo NLI falló: %s"
+            ],
+            "The NLI model is not ready (see the status table), so the membership judgement was not computed.": [
+                "El modelo NLI no está listo (ver la tabla de estado), así que no se calculó el juicio de pertenencia."
+            ],
+            "The NLI model reads %s as contradicting their own definition. A reversed item is expected to do so; for an item that was not written reversed, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding.": [
+                "El modelo NLI lee %s como contrarios a su propia definición. Es lo esperable en un ítem invertido; en un ítem que no se redactó invertido, apunta a una redacción que dice lo contrario del constructo o a un ítem asignado al factor equivocado. Es el juicio de un modelo sobre el texto, así que lee los ítems antes de decidir."
+            ],
+            "the sentence \"This item measures [factor].\"": [
+                "la oración «Este ítem mide [factor].»"
+            ],
+            "The sentence \"This item measures {factor}.\" is only written in English and Spanish: it was used in English, while the items seem to be in another language. Use the facets or the whole definition, written in the language of the items.": [
+                "La oración «Este ítem mide {factor}.» solo está escrita en inglés y en español: se usó en inglés, aunque los ítems parecen estar en otro idioma. Usa las facetas o la definición completa, escritas en el idioma de los ítems."
+            ],
+            "Cautions under the table": [
+                "Advertencias bajo la tabla"
+            ],
+            "Read the %d marked items before deciding anything about them: this is evidence about their content, not a certification of their validity.": [
+                "Lee los %d ítems marcados antes de decidir nada sobre ellos: esto es evidencia sobre su contenido, no una certificación de su validez."
+            ],
+            "Items that share several words with their hypothesis (%s): small NLI models can take shared vocabulary for entailment.": [
+                "Ítems que comparten varias palabras con su hipótesis (%s): los modelos NLI pequeños pueden confundir el vocabulario compartido con implicación."
+            ],
+            "The hypotheses seem to be written in %s and the items in %s: the judgement needs both in the same language.": [
+                "Las hipótesis parecen estar escritas en %s y los ítems en %s: el juicio necesita ambos en el mismo idioma."
+            ],
+            "Most items get a low entailment with their own definition (median %.2f): the result depends on how the hypotheses are worded, so compare it with shorter, concrete hypotheses before drawing conclusions.": [
+                "La mayoría de los ítems obtiene una implicación baja con su propia definición (mediana %.2f): el resultado depende de cómo estén redactadas las hipótesis, así que compáralo con hipótesis más cortas y concretas antes de sacar conclusiones."
+            ],
+            "Each facet of the definition": [
+                "Cada faceta de la definición"
+            ],
+            "Facets per definition (0 = all)": [
+                "Facetas por definición (0 = todas)"
+            ],
+            "Contradicts facet %d of its own definition": [
+                "Contradice la faceta %d de su propia definición"
+            ],
+            "Each definition was read facet by facet, every facet: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet.": [
+                "Cada definición se leyó faceta por faceta, con todas sus facetas: las probabilidades son las de la faceta que el ítem más implica (Faceta), y se marca la contradicción con cualquier faceta."
+            ],
+            "Each definition was read facet by facet, the %d facets closest to the item in the embeddings: the probabilities are those of the facet that the item implies most (Facet), and a contradiction is flagged with any facet.": [
+                "Cada definición se leyó faceta por faceta, con las %d facetas más cercanas al ítem en las incrustaciones: las probabilidades son las de la faceta que el ítem más implica (Faceta), y se marca la contradicción con cualquier faceta."
+            ],
+            "each facet of the definition (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)": [
+                "cada faceta de la definición (la faceta con mayor implicación representa a la definición, y se marca la contradicción con cualquier faceta)"
+            ],
+            "each facet of the definition, the %d closest to the item in the embeddings (the facet with the highest entailment stands for the definition, and a contradiction with any facet is flagged)": [
+                "cada faceta de la definición, las %d más cercanas al ítem en las incrustaciones (la faceta con mayor implicación representa a la definición, y se marca la contradicción con cualquier faceta)"
+            ],
+            "%s: the %d judgements of the membership judgement were reused from the saved results; the model did not run again.": [
+                "%s: los %d juicios del juicio de pertenencia se reutilizaron de los resultados guardados; el modelo no volvió a ejecutarse."
+            ],
+            "%s: %d judgements of item and hypothesis in %.1f s, with the model loaded for them.": [
+                "%s: %d juicios de ítem e hipótesis en %.1f s, con el modelo cargado para ellos."
             ]
         }
     }

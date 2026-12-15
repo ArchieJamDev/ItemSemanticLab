@@ -151,3 +151,162 @@ el factor más cercano en 2 de 144, siempre en casi empates. Los resultados de v
 anteriores difieren de la 1.3.0 en la tercera cifra decimal; un análisis guardado con una
 versión anterior muestra sus resultados al pulsar de nuevo «Activar cálculos», porque las
 matrices guardadas pertenecen al archivo que las calculó.
+
+---
+
+# The NLI model of the membership judgement
+
+## English
+
+The membership judgement (since version 1.3.0) uses a second model,
+also included in the module: `MoritzLaurer/multilingual-MiniLMv2-L12-mnli-xnli` (commit
+`0d55db36`, MIT licence), a 12-layer multilingual MiniLMv2 fine-tuned on MultiNLI and XNLI
+(Laurer et al., 2024). Its authors report an XNLI accuracy of 0.82 in English and 0.78 in
+Spanish (0.75 on average over 15 languages).
+
+**Why this model.** The multilingual model that judged the test pairs best, mDeBERTa-v3-base
+(1.1 GB), cannot be converted to GGUF, the format that edgemodelr runs: llama.cpp does not
+convert DeBERTa. The MiniLMv2 models use the XLM-RoBERTa architecture, which it does convert.
+Of the 6- and 12-layer versions, the 12-layer one placed the own definition first more often
+and kept paraphrases as entailment in both languages; it is about twice as slow.
+
+**How the files were made.** The sequence-classification model was split into its encoder and
+its classification head with transformers. The encoder was saved with a sentence-transformers
+pooling configuration that takes the CLS token and converted with llama.cpp's
+`convert_hf_to_gguf.py --outtype q8_0` (132.4 MB; see *The file included* below). The head (a
+dense layer of 384 x 384 with tanh, and an output layer of 3 x 384) was saved unchanged as
+`multilingual-MiniLMv2-L12-mnli-xnli-head.rds`. The module gives the encoder the text
+`premise</s></s>hypothesis` (XLM-RoBERTa's pair format), takes the CLS vector from
+`edge_embeddings(normalize = FALSE)` and applies the head and a softmax in R. SHA-256 of both
+files: docs/THIRD_PARTY.md.
+
+**Check against the original model.** On 393 pairs written for the check (items and
+definitions of the public BFI-25 with five definitions written for the test, plus a probe item
+in English and Spanish with its paraphrase, negation, a sentence that shares its words with
+another meaning, and a recipe), the probabilities of the GGUF version differ from those of the
+original model in transformers by 0.007 on average; 391 of the 393 pairs differ by less than
+0.05 (the largest difference is 0.10, from the Q8_0 quantisation), and the most probable label
+is the same in 99 % of the pairs. `validation/nli_equivalence.R` repeats part of this check in
+CI. In the probe, the paraphrase comes out as entailment (0.95 in English, 0.99 in Spanish), the
+negation as contradiction (1.00 in both) and the recipe and the sentence with shared words as
+neutral.
+
+**The file included.** Since 1.3.0 the encoder is one file,
+`inst/models/multilingual-MiniLMv2-L12-mnli-xnli-Q8_0-tokens-Q5_0.gguf`: 96,427,712 bytes
+(96.4 MB, 92.0 MiB), SHA-256 `ee440c96f248431851e20efe8e69729f564ef257d4dd5da8d3e48c0f4a167d2a`.
+As with the embedding model, the twelve layers stay in Q8_0 and only the token table
+(`token_embd`) is quantised to Q5_0, so that the
+file stays under the 100 MB that the jamovi Library accepts for a bundled model. It was derived
+from the Q8_0 file above (SHA-256 `bf8aa9b1…d0e9`) with llama.cpp's `llama-quantize` (commit
+`603610e`): `--allow-requantize --token-embedding-type q5_0 … Q8_0`; the quantisation is
+deterministic. The classification head does not change. Against the Q8_0 file, on 250 public
+pairs (BFI-25 items in English and Spanish against five hypotheses), the probabilities differ by
+0.012 on average (largest 0.21), the most probable label is the same for 98.4 % of the pairs and
+the factor with the highest entailment changed for 1 of 50 items. Against the original model,
+`validation/nli_equivalence.R` still finds a largest difference of 0.0075 on its probe pairs. The
+figures of the check above and of *Which hypothesis* were measured with the Q8_0 file; those of
+*Facets of the definition* were repeated with the included file.
+
+**Which hypothesis.** With the BFI-25 and short definitions written for the test, the own factor
+had the highest entailment for 11 of 25 items when the hypothesis was the definition, for 9 with
+a short sentence about the person ("This person cares about other people.") and for 4 with "This
+item measures {factor}." (chance is 5). That is why the label sentence is not the default. The figures
+also show the limits of the method: reversed items come out as contradiction of their own
+definition (as expected), and many items written for a trait are read as neutral, because an
+item is an example of a behaviour rather than a statement that implies the definition. With the
+same items and definitions, the embeddings put 64 % of the items closest to their own
+definition; NLI and the embeddings agreed on the closest definition for 40 %. The judgement is
+a second, different reading, not a better one.
+
+**Facets of the definition (default).** The same 25 items were judged against five definitions
+of four facets each, written for the test and separated by semicolons (for example
+"Getting upset or irritated easily; worrying often; frequent changes of mood; feeling sad or
+overwhelmed."). With each item judged against its own definition and the two closest other
+ones, the own factor came first for 9 of 25 items with the whole definition as hypothesis and
+for 16 to 17 when each facet was a hypothesis and the facet the item implies most stood for the
+definition (17 with the 2 facets closest to the item, 16 with 3 or all 4, 15 with 1). With every
+definition judged, 7 against 15 to 16. The mean entailment with the own definition rose from
+0.18 to 0.42, and NLI and the embeddings agreed on the closest definition for 72 % of the items
+instead of 40 %. A whole definition that joins several ideas is rarely implied by one item, while
+one facet often is; that is why facets are the default, with the 2 facets closest to the item in
+the embeddings: they kept the result of all the facets with half the pairs. With a single facet,
+fewer contradictions were found (1 against 7), since the facet that the item contradicts may not
+be the closest one.
+
+**Time.** On a computer with four processor threads the model judges 4.4 to 6.8 pairs per
+second (160 pairs, Windows 11, R 4.5.0, edgemodelr 0.7.0). The size of each call of the model
+(1 to 160 pairs) and sorting the pairs by length changed the speed by less than the variation
+between repeated runs; the module uses calls of 16 pairs sorted by length, which keeps the
+progress bar moving and lets jamovi stop an out-of-date run between calls. The prefilter matters
+more: 50 items with 11 definitions are 550 pairs (about 100 seconds), but 150 when each item is
+judged against its own definition and the two closest other ones (about 30 seconds). The 25
+BFI items with five definitions (75 pairs) took 19 seconds. Facets are shorter texts, so each
+pair is faster: the 25 items with 2 facets of 3 definitions (150 pairs) took 11 to 16 seconds,
+9 to 13 pairs per second, and with all 4 facets (300 pairs) 22 to 36 seconds (repeated runs).
+
+## Español
+
+El juicio de pertenencia usa un segundo modelo, también incluido en el módulo:
+`MoritzLaurer/multilingual-MiniLMv2-L12-mnli-xnli` (licencia MIT), un MiniLMv2 multilingüe de
+12 capas ajustado con MultiNLI y XNLI. Sus autores informan una exactitud en XNLI de 0,82 en
+inglés y 0,78 en español.
+
+**Por qué este modelo.** El modelo multilingüe que mejor juzgó los pares de prueba,
+mDeBERTa-v3-base (1,1 GB), no se puede convertir a GGUF: llama.cpp no convierte DeBERTa. Los
+MiniLMv2 usan la arquitectura XLM-RoBERTa, que sí convierte. La versión de 12 capas puso primero
+la definición propia más a menudo que la de 6 y mantuvo las paráfrasis como implicación en los
+dos idiomas; es unas dos veces más lenta.
+
+**Cómo se hicieron los archivos.** El codificador se convirtió a GGUF (Q8_0, agrupación CLS) con
+`convert_hf_to_gguf.py` de llama.cpp, y la cabeza de clasificación se guardó sin cambios como
+`.rds`. El módulo da al codificador el texto `premisa</s></s>hipótesis`, toma el vector CLS y
+aplica la cabeza y un softmax en R.
+
+**El archivo incluido.** Desde la 1.3.0 el codificador es un solo archivo,
+`inst/models/multilingual-MiniLMv2-L12-mnli-xnli-Q8_0-tokens-Q5_0.gguf`: 96.427.712 bytes
+(96,4 MB, 92,0 MiB), SHA-256 `ee440c96f248431851e20efe8e69729f564ef257d4dd5da8d3e48c0f4a167d2a`.
+Igual que en el modelo de incrustaciones, las doce capas quedan en Q8_0 y solo la tabla de fichas
+(`token_embd`) pasa a Q5_0, para que el archivo quede por debajo de los 100 MB que la biblioteca de
+jamovi acepta para un modelo incluido. Se obtuvo del archivo Q8_0 (SHA-256 `bf8aa9b1…d0e9`) con
+`llama-quantize` de llama.cpp (commit `603610e`):
+`--allow-requantize --token-embedding-type q5_0 … Q8_0`. La cabeza no cambia. Frente al Q8_0, en
+250 pares públicos (ítems del BFI-25 en inglés y en español frente a cinco hipótesis), las
+probabilidades difieren en 0,012 de media (0,21 como máximo), la etiqueta más probable coincide
+en el 98,4 % de los pares y el factor con más implicación cambió en 1 de 50 ítems. Las cifras de
+la comprobación y de *Qué hipótesis* se midieron con el Q8_0; las de *Facetas* se repitieron con
+el archivo incluido.
+
+**Comprobación frente al modelo original.** En 393 pares escritos para la prueba, las
+probabilidades difieren de las del modelo original en 0,007 de media; 391 de 393 pares difieren
+en menos de 0,05 (la mayor diferencia, 0,10, se debe a la cuantización Q8_0) y la etiqueta más
+probable coincide en el 99 % de los pares. La paráfrasis sale implicación, la negación
+contradicción y la receta y la frase con palabras compartidas, neutral.
+
+**Qué hipótesis.** Con el BFI-25 y definiciones breves escritas para la prueba, el factor propio
+tuvo la implicación más alta en 11 de 25 ítems con la definición como hipótesis, en 9 con una
+frase breve sobre la persona y en 4 con «Este ítem mide {factor}.» (el azar es 5). Por eso la frase
+con la etiqueta no es la opción por defecto. Los ítems invertidos salen como contradicción de su
+definición, como se espera, y muchos ítems salen neutrales. Con los mismos datos, las
+incrustaciones ponen el 64 % de los ítems más cerca de su definición; NLI y las incrustaciones
+coinciden en el 40 %. Es una segunda lectura, distinta, no una mejor.
+
+**Facetas de la definición (opción por defecto).** Los mismos 25 ítems se juzgaron frente a
+cinco definiciones de cuatro facetas, escritas para la prueba y separadas por punto y coma. Con
+cada ítem frente a su definición y las dos más cercanas, el factor propio quedó primero en 9 de
+25 ítems con la definición completa y en 16 o 17 con cada faceta como hipótesis, tomando la
+faceta que el ítem más implica (17 con las 2 facetas más cercanas al ítem). Frente a todas las
+definiciones, 7 frente a 15 o 16. La implicación media con la definición propia subió de 0,18 a
+0,42, y NLI y las incrustaciones coincidieron en el 72 % de los ítems en lugar del 40 %. Una
+definición que une varias ideas rara vez la implica un solo ítem, y una faceta a menudo sí; por
+eso las facetas son la opción por defecto, con las 2 más cercanas al ítem, que dieron el mismo
+resultado que todas con la mitad de los pares. Con una sola faceta se hallaron menos
+contradicciones (1 frente a 7).
+
+**Tiempo.** Con cuatro hilos de procesador el modelo juzga de 4,4 a 6,8 pares por segundo. El
+tamaño de cada llamada y el orden por longitud cambiaron la velocidad menos que la variación
+entre repeticiones; el módulo usa llamadas de 16 pares ordenados por longitud, que mantienen la
+barra de progreso en movimiento y dejan que jamovi detenga una ejecución desactualizada. El
+filtro previo pesa más: 50 ítems con 11 definiciones son 550 pares (unos 100 segundos), pero 150
+si cada ítem se juzga con su definición y las dos ajenas más cercanas (unos 30 segundos).
+Las facetas son textos más cortos, así que cada par es más rápido: los 25 ítems con 2 facetas de
+3 definiciones (150 pares) tardaron de 11 a 16 segundos, de 9 a 13 pares por segundo.
