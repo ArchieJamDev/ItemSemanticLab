@@ -204,6 +204,43 @@ test_that("a facet is uncovered when no item of its factor is closer than an ite
     expect_true(all(is.na(one$uncovered)))
 })
 
+test_that("a covered facet with a margin under the cut is covered narrowly", {
+    facets <- data.frame(factor = c("A", "A", "B"), facet = c(1L, 2L, 1L),
+                         text = c("first facet", "second facet", "third facet"))
+    Fc <- rbind(c(0.805, 0.70, 0.80, 0.60),   # margin 0.005: narrow
+                c(0.90, 0.60, 0.70, 0.50),    # margin 0.20: covered
+                c(0.80, 0.50, 0.60, 0.79))    # margin -0.01: uncovered, not narrow
+    cv <- ItemSemanticLab:::.is_coverage(Fc, facets, c("A", "A", "B", "B"), c("x1", "x2", "y1", "y2"))
+    expect_equal(cv$narrow, c(TRUE, FALSE, FALSE))
+    expect_equal(cv$uncovered, c(FALSE, FALSE, TRUE))
+    expect_equal(ItemSemanticLab:::.is_coverage(Fc, facets, c("A", "A", "B", "B"), letters[1:4], narrow = 0.3)$narrow,
+                 c(TRUE, TRUE, FALSE))
+    # The list for the note and the finding: factor, facet and margin.
+    # ES: La lista para la nota y el hallazgo: factor, faceta y margen.
+    expect_equal(ItemSemanticLab:::.is_narrow_list(cv[1, ], function(x) x),
+                 "A: \"first facet\" (margin 0.0050)")
+})
+
+test_that("items of a factor without a definition are not a reference for the coverage", {
+    # z1 and z2 belong to a factor that groups every item and has no definition: they
+    # are the closest items to every facet, but they must not uncover any of them.
+    # ES: z1 y z2 son de un factor sin definición que agrupa todos los ítems: son los
+    # más cercanos a cada faceta, pero no deben dejar ninguna sin cubrir.
+    facets <- data.frame(factor = c("A", "B"), facet = c(1L, 1L), text = c("a1", "b1"))
+    Fc <- rbind(c(0.80, 0.70, 0.75, 0.60, 0.95, 0.90),
+                c(0.60, 0.65, 0.70, 0.85, 0.95, 0.90))
+    factor <- c("A", "A", "B", "B", "All", "All")
+    cv <- ItemSemanticLab:::.is_coverage(Fc, facets, factor, c("x1", "x2", "y1", "y2", "z1", "z2"))
+    expect_equal(cv$other_item, c("y1", "x2"))
+    expect_equal(cv$margin, c(0.05, 0.20))
+    expect_equal(cv$uncovered, c(FALSE, FALSE))
+    # With a single factor with items, the factor without a definition is no
+    # reference either.
+    # ES: Con un solo factor con ítems, el que no tiene definición tampoco sirve.
+    two <- ItemSemanticLab:::.is_coverage(Fc[1, , drop = FALSE], facets[1, ], c("A", "A", "All", "All", "All", "All"), letters[1:6])
+    expect_true(is.na(two$uncovered))
+})
+
 test_that("pairs of definitions are listed closest first and marked from the cut", {
     DD <- matrix(c(1, 0.92, 0.85, 0.92, 1, 0.88, 0.85, 0.88, 1), 3)
     p <- ItemSemanticLab:::.is_def_pairs(DD, c("A", "B", "C"), 0.9)
@@ -247,6 +284,8 @@ test_that("coverage and discrimination tables are filled, and the facets stay ou
                              "thinking of ways around a problem"))
     expect_equal(cv$margin, cv$ownSim - cv$otherSim)
     expect_true(all(cv$ownItem %in% c("a1", "a2", "p1", "p2")))
+    expect_equal(cv$status == "Covered narrowly" & !is.na(cv$status),
+                 cv$margin >= 0 & cv$margin < ItemSemanticLab:::.is_coverage_narrow)
     dp <- as.data.frame(res$defPairs)
     expect_equal(nrow(dp), 1)
     expect_equal(dp$status == "Very close" & !is.na(dp$status), dp$cosine >= 0.01)
@@ -270,6 +309,7 @@ test_that("the reproducibility code adds the coverage and the pairs of definitio
                                              NA_real_, 1L, list(defPairCut = 0.85), defs)
     expect_true(any(grepl("facets <- c(A = \"first\", A = \"second\", B = \"third\")", code, fixed = TRUE)))
     expect_true(any(grepl("sort(coverage[coverage < 0])", code, fixed = TRUE)))
+    expect_true(any(grepl("sort(coverage[coverage >= 0 & coverage < 0.01])", code, fixed = TRUE)))
     expect_true(any(grepl("DD >= 0.85", code, fixed = TRUE)))
     expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
 })

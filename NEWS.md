@@ -22,6 +22,24 @@
 * Help panel, README, `docs/MODEL.md`, `docs/DESIGN.md`, the Spanish catalogue and the
   end-to-end check (which no longer downloads a second model) follow the change.
 
+## Fixes
+
+* **Coverage of the definitions**: only the factors that have a definition are the reference.
+  Items of a factor without a definition (for instance a variable that groups every item, or
+  items left out of the constructs) were counted among "the other factors", so one of them
+  could be the closest item to a facet and mark it *No close item of its factor* although the
+  items of its own factor were not farther than those of the other constructs. The table needs
+  now two factors with a definition and items; the reproducibility code applies the same rule.
+
+## Coverage of the definitions
+
+* **Covered narrowly**: a covered facet whose margin is under 0.01 is marked *Covered narrowly*
+  in the table, listed in a note (factor, facet and margin) and in the key findings. Its closest
+  item of the factor and its closest item of the other factors nearly tie, so a change in one
+  item or another model can uncover it. The cut is a difference of cosines of the model (about a
+  tenth of the spread of facet-item cosines with multilingual-e5-small). The note and the
+  finding appear only when some facet is covered narrowly. The reproducibility code lists them.
+
 # ItemSemanticLab 1.2.0 (released 2026-12-14, DOI 10.5281/zenodo.25200919)
 
 ## Coverage, discrimination and checks of the construct definitions

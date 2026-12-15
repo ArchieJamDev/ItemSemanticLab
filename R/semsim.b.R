@@ -249,7 +249,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
             self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
             self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
-            self$results$coverage$setVisible(k > 0 && n_factors >= 2 && isTRUE(o$showCoverage))
+            # Coverage needs two factors with a definition and items (.fillCoverage()).
+            # ES: La cobertura necesita dos factores con definición e ítems.
+            n_defined <- length(intersect(stats::na.omit(factor), defs$factor))
+            self$results$coverage$setVisible(k > 0 && n_defined >= 2 && isTRUE(o$showCoverage))
             self$results$defPairs$setVisible(k >= 2 && isTRUE(o$showDefPairs))
             if (k == 0)
                 return(invisible(NULL))
@@ -434,7 +437,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # factor y de los demás factores. Necesita ítems de dos o más factores, porque los
         # ítems de los demás factores son la referencia.
         .fillCoverage = function(Fc, defs, labels, factor, .) {
-            if (length(unique(stats::na.omit(factor))) < 2)
+            # Two factors with a definition and items: items of a factor without a
+            # definition are not a reference (.is_coverage()).
+            # ES: Dos factores con definición e ítems: los ítems de un factor sin
+            # definición no son referencia.
+            if (length(intersect(stats::na.omit(factor), defs$factor)) < 2)
                 return(NULL)
             facets <- .is_definition_facets(defs)
             cov <- .is_coverage(Fc, facets, factor, labels)
@@ -444,12 +451,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     ownItem = if (is.na(cov$own_item[r])) "" else cov$own_item[r], ownSim = cov$own_sim[r],
                     otherItem = if (is.na(cov$other_item[r])) "" else cov$other_item[r], otherSim = cov$other_sim[r],
                     margin = cov$margin[r],
-                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor") else ""))
+                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor")
+                             else if (isTRUE(cov$narrow[r])) .("Covered narrowly") else ""))
             n_unc <- sum(cov$uncovered, na.rm = TRUE)
             cv$setNote("total", if (n_unc > 0)
                 sprintf(.("%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation."),
                         as.integer(n_unc), nrow(cov))
                 else .("Every facet has an item of its factor closer to it than any item of the other factors."), init = FALSE)
+            nar <- which(cov$narrow %in% TRUE)
+            cv$setNote("narrow", if (length(nar) > 0)
+                sprintf(.("Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s."),
+                        .is_coverage_narrow, .is_narrow_list(cov[nar, , drop = FALSE], .))
+                else NULL, init = FALSE)
             single <- setdiff(defs$factor, facets$factor[facets$facet > 1])
             if (length(single) > 0)
                 cv$setNote("single", sprintf(.("These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons."),

@@ -342,6 +342,16 @@
     out
 }
 
+# The margin under which a covered facet is called covered narrowly: its closest
+# item of the factor and its closest item of the other factors are nearly tied, so a
+# change in the wording of one item, or another model, can uncover it. It is a
+# difference of cosines of the model: with multilingual-e5-small the cosines between
+# facets and items spread over about 0.10, so 0.01 is a tenth of that spread.
+# ES: El margen por debajo del cual una faceta cubierta se dice cubierta por poco: su
+# ítem más cercano del factor y el de los demás factores casi empatan, así que un
+# cambio en la redacción de un ítem, u otro modelo, puede dejarla sin cubrir.
+.is_coverage_narrow <- 0.01
+
 # -----------------------------------------------------------------------------
 # .is_coverage()
 #
@@ -366,18 +376,20 @@
 # ítem más cercano de los demás factores y su coseno, el margen (propio menos ajeno) y
 # `uncovered`: TRUE cuando ningún ítem del factor está más cerca de la faceta que el
 # ítem más cercano de otro factor (margen menor que cero); NA si no hay ítems de otros
-# factores con qué comparar. Por qué esta regla: los cosenos de un modelo no tienen
+# factores con qué comparar. Solo cuentan como «demás factores» los que tienen
+# definición: los ítems de un factor sin definición no pertenecen a ningún constructo
+# y no sirven de referencia para ninguna faceta. Por qué esta regla: los cosenos de un modelo no tienen
 # una escala fija, así que un coseno fijo no puede decir «cerca». Los ítems de los
 # demás factores son la referencia que da la propia escala. Es la misma regla que la
 # de los candidatos a mala asignación, vista desde la definición.
 # -----------------------------------------------------------------------------
-.is_coverage <- function(Fc, facets, factor, labels) {
+.is_coverage <- function(Fc, facets, factor, labels, narrow = .is_coverage_narrow) {
     n <- nrow(facets)
     own_item <- rep(NA_character_, n); own_sim <- rep(NA_real_, n)
     other_item <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
     for (j in seq_len(n)) {
         own <- which(factor == facets$factor[j])
-        rest <- which(!is.na(factor) & factor != facets$factor[j])
+        rest <- which(factor %in% facets$factor & factor != facets$factor[j])
         if (length(own) > 0) {
             b <- own[which.max(Fc[j, own])]
             own_item[j] <- labels[b]; own_sim[j] <- Fc[j, b]
@@ -392,6 +404,7 @@
                own_item = own_item, own_sim = own_sim,
                other_item = other_item, other_sim = other_sim,
                margin = margin, uncovered = margin < 0,
+               narrow = margin >= 0 & margin < narrow,
                stringsAsFactors = FALSE)
 }
 
@@ -485,6 +498,14 @@
 # A text cut to at most `n` characters, at a space, with an ellipsis when it was cut.
 # ES: Un texto recortado a `n` caracteres como máximo, en un espacio, con puntos
 # suspensivos si se recortó.
+# The facets covered narrowly, as a list for a note or a finding: factor, the start
+# of the facet and its margin.
+# ES: Las facetas cubiertas por poco, en lista para una nota o un hallazgo.
+.is_narrow_list <- function(cov, .) {
+    paste(sprintf("%s: \"%s\" (%s %.4f)", cov$factor, .is_shorten(cov$text, 60), .("margin"), cov$margin),
+          collapse = "; ")
+}
+
 .is_shorten <- function(x, n = 60) {
     vapply(x, function(t) {
         if (nchar(t) <= n)

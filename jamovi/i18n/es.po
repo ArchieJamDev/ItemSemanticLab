@@ -2063,3 +2063,19 @@ msgid ""
 msgstr ""
 "Este análisis se guardó con un archivo de modelo propio, que el módulo ya no "
 "acepta: ahora usa el modelo incluido, multilingual-e5-small."
+
+#: R/semsim.b.R
+msgid "Covered narrowly"
+msgstr "Cubierta por poco"
+
+#: R/semsim.b.R
+msgid "margin"
+msgstr "margen"
+
+#: R/semsim.b.R
+msgid "Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s."
+msgstr "Facetas cubiertas por poco (margen menor que %.2f: su ítem más cercano del factor y el de los demás factores casi empatan): %s."
+
+#: R/semsim.b.R
+msgid "Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s."
+msgstr "Facetas cubiertas por poco (margen menor que %.2f), que un cambio en un ítem u otro modelo puede dejar sin cubrir (%d de %d): %s."
