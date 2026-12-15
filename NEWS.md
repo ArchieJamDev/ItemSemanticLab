@@ -53,6 +53,32 @@
 * References: Bowman et al. (2015), Williams et al. (2018), Conneau et al. (2018), Wang et al.
   (2021), Laurer et al. (2024) and Yin et al. (2019).
 
+## Fixed texts only in the help panel
+
+jamovi accepts in the results only short notes written from the data of the user, the Method
+paragraph written from the run, and the keys of codes; general guidance on the method or on how
+to read the output goes in the help panel, not even as an option that is off.
+
+* **Removed: Reading notes under the tables** (`showReadingNotes`). The 19 fixed notes that it
+  turned on (how to read the cosine matrix, the item-definition similarity, the confusion matrix,
+  the coverage, the discrimination between definitions, the NLI table, the fit reference of Hu &
+  Bentler, the residual rule, the atypical flag, shared words, the permutation test, the four
+  tables of the semantic factor analysis, the groups, the link table and the status table) and
+  the fixed sentences of three plot captions (similarity and residual, network, dendrogram) are
+  in the help panel; the dendrogram has no caption now.
+* **Removed: Information about the included model** (`showModelsInfo`) and its table, which was
+  the same with any data. The facts of the model (languages, recommended length, dimension, file
+  size, licence) are in the help panel under *Model Status*; the model used is in the status
+  table and in the reproducibility record.
+* **Unchanged:** notes with numbers or names of items and factors, warnings that appear only when
+  the data call for them, the **Cautions under the table** of the NLI (all depend on the run),
+  keys of codes in tables and captions, key findings, applied interpretation, Method paragraph
+  and reproducibility record. An analysis saved with one of the removed options opens without
+  it; an R call that passes `showReadingNotes` or `showModelsInfo` to `semsim()` must drop them.
+* The help panel gains the few sentences that were only in the results (SRMR of .08 or less,
+  2000 permutations, RMSR, numbering of the semantic factors, the dendrogram branches that mix
+  factors, the model facts); Spanish translations of the removed texts are dropped.
+
 ## The included model in one file of 96 MB
 
 * **One file instead of three pieces.** The jamovi Library accepts a bundled model as one GGUF

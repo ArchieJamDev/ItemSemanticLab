@@ -47,16 +47,6 @@
         code)
 }
 
-# Facts of each model, taken from its model card (languages, maximum length of a text in
-# tokens).
-# ES: Datos de cada modelo, tomados de su ficha (idiomas, longitud máxima de un texto en
-# tokens).
-.is_model_facts <- function(id, .) {
-    switch(id,
-        e5small = list(languages = .("100 languages"), tokens = 512L),
-        list(languages = "", tokens = NA_integer_))
-}
-
 # The notice of an analysis saved with a model that the module no longer offers
 # (.is_migrate_options()): the included model is used instead.
 # ES: El aviso de un análisis guardado con un modelo que el módulo ya no ofrece: se usa

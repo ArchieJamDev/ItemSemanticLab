@@ -14,9 +14,6 @@
             "%d pairs are at or above the cutoff (cosine %.3f); at most %d are listed.": [
                 "%d pares están iguales o por encima del umbral (coseno %.3f); se listan como máximo %d."
             ],
-            "100 languages": [
-                "100 idiomas"
-            ],
             "A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s).": [
                 "Se ajustó un modelo factorial confirmatorio con %d factores con lavaan %s (%s, %d participantes) y las correlaciones residuales se compararon con la similitud mediante una prueba de permutación de los ítems (2000 permutaciones, semilla %d; rho de Spearman = %.2f, p %s)."
             ],
@@ -34,9 +31,6 @@
             ],
             "Atypical": [
                 "Atípico"
-            ],
-            "Atypical: the mean similarity with the rest of the scale is more than two standard deviations below the average of the items. It is a description, not a test.": [
-                "Atípico: la similitud media con el resto de la escala está a más de dos desviaciones estándar por debajo del promedio de los ítems. Es una descripción, no una prueba."
             ],
             "Between": [
                 "Entre"
@@ -158,17 +152,11 @@
             "Distance (1 - cosine)": [
                 "Distancia (1 - coseno)"
             ],
-            "File size": [
-                "Tamaño del archivo"
-            ],
             "drag a variable here": [
                 "arrastra una variable aquí"
             ],
             "drag variables here": [
                 "arrastra las variables aquí"
-            ],
-            "Each group is a set of items linked by pairs at or above the cutoff; only a group whose pairs all reach it (share 1) is a candidate for redundancy.": [
-                "Cada grupo es un conjunto de ítems unidos por pares iguales o superiores al umbral; solo un grupo cuyos pares lo alcanzan todos (proporción 1) es candidato a redundancia."
             ],
             "Eigenvalue": [
                 "Valor propio"
@@ -178,9 +166,6 @@
             ],
             "Equivalent R code": [
                 "Código R equivalente"
-            ],
-            "Exploratory factor analysis of the cosine matrix (minimum residual, oblimin); RMSR is the root mean square of its residuals.": [
-                "Análisis factorial exploratorio de la matriz de cosenos (residuo mínimo, oblimin); RMSR es la raíz cuadrática media de sus residuos."
             ],
             "Factor": [
                 "Factor"
@@ -208,9 +193,6 @@
             ],
             "Fitting this factor model took %.0f minutes; the fit is kept while the data, the factors and the scale of the items do not change.": [
                 "Ajustar este modelo factorial tardó %.0f minutos; el ajuste se conserva mientras no cambien los datos, los factores ni la escala de los ítems."
-            ],
-            "For orientation only: no rule for the number of factors is applied.": [
-                "Solo como orientación: no se aplica ninguna regla para el número de factores."
             ],
             "Group": [
                 "Grupo"
@@ -256,18 +238,6 @@
             ],
             "Highlighted: the candidate pairs (high similarity and high residual correlation), named on the plot.": [
                 "Resaltados: los pares candidatos (similitud alta y correlación residual alta), nombrados en el gráfico."
-            ],
-            "In use": [
-                "En uso"
-            ],
-            "Included for its small size among multilingual models: the module runs it on this computer, with no download.": [
-                "Incluido por ser pequeño entre los modelos multilingües: el módulo lo ejecuta en este equipo, sin descargas."
-            ],
-            "Included model": [
-                "Modelo incluido"
-            ],
-            "Information about the included model": [
-                "Información sobre el modelo incluido"
             ],
             "IPIP Big Five items from the SAPA Personality Inventory (70 items)": [
                 "Ítems Big Five del IPIP del SAPA Personality Inventory (70 ítems)"
@@ -326,9 +296,6 @@
             "Label size": [
                 "Tamaño de las etiquetas"
             ],
-            "Languages": [
-                "Idiomas"
-            ],
             "Layout of the network": [
                 "Disposición de la red"
             ],
@@ -344,9 +311,6 @@
             "Legend title": [
                 "Título de la leyenda"
             ],
-            "License": [
-                "Licencia"
-            ],
             "Lines": [
                 "Líneas"
             ],
@@ -361,9 +325,6 @@
             ],
             "Linked": [
                 "Vinculado"
-            ],
-            "Loadings of the items on the semantic factors (the factors are numbered in the order of the analysis, not by size). The highest loading is the one that decides the semantic factor of each item.": [
-                "Cargas de los ítems en los factores semánticos (los factores se numeran en el orden del análisis, no por tamaño). La carga más alta es la que decide el factor semántico de cada ítem."
             ],
             "Lowest similarity inside": [
                 "Similitud más baja dentro del grupo"
@@ -539,9 +500,6 @@
             "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
                 "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
             ],
-            "Recommended length (tokens)": [
-                "Longitud recomendada (tokens)"
-            ],
             "Remove what all the texts share (center on the mean item)": [
                 "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
             ],
@@ -641,9 +599,6 @@
             "Shared words": [
                 "Palabras compartidas"
             ],
-            "Shared words are a clue about the wording, not an explanation of what the model did: similar meaning with few shared words suggests a paraphrase.": [
-                "Las palabras compartidas son una pista sobre la redacción, no una explicación de lo que hizo el modelo: un significado parecido con pocas palabras compartidas sugiere una paráfrasis."
-            ],
             "Similarity": [
                 "Similitud"
             ],
@@ -731,9 +686,6 @@
             "The number of semantic factors must be at least 1 and no more than half the number of items.": [
                 "El número de factores semánticos debe ser al menos 1 y no más de la mitad del número de ítems."
             ],
-            "The p value comes from shuffling the factor labels among the items (2000 permutations); the pairs share items, so an ordinary test would not be valid.": [
-                "El valor p sale de barajar las etiquetas de factor entre los ítems (2000 permutaciones); los pares comparten ítems, así que una prueba ordinaria no sería válida."
-            ],
             "The pairs of items were examined at a cosine cutoff of %s.": [
                 "Los pares de ítems se examinaron con un umbral de coseno de %s."
             ],
@@ -809,9 +761,6 @@
             "Triangle": [
                 "Triángulo"
             ],
-            "Tucker's congruence between each of your factors and the semantic factor it resembles most; near 1 means the same pattern.": [
-                "Congruencia de Tucker entre cada uno de tus factores y el factor semántico al que más se parece; cerca de 1 significa el mismo patrón."
-            ],
             "Values on the lines of the model diagram": [
                 "Valores en las líneas del diagrama del modelo"
             ],
@@ -823,9 +772,6 @@
             ],
             "Variance explained": [
                 "Varianza explicada"
-            ],
-            "Vector dimension": [
-                "Dimensión del vector"
             ],
             "Very long items (more than 40 words): %s. Check that they ask a single thing.": [
                 "Ítems muy largos (más de 40 palabras): %s. Comprueba que preguntan una sola cosa."
@@ -869,15 +815,6 @@
             "z of the mean": [
                 "z de la media"
             ],
-            "The model runs on this computer: the item texts are not sent anywhere.": [
-                "El modelo se ejecuta en este computador: los textos de los ítems no se envían a ninguna parte."
-            ],
-            "Check that each text is next to its variable: a wrong link changes every other result.": [
-                "Comprueba que cada texto esté junto a su variable: un vínculo equivocado cambia todos los demás resultados."
-            ],
-            "Cosine between the embeddings of the texts: 1 is the same meaning. With this model most pairs score high, so compare the values with each other rather than with zero.": [
-                "Coseno entre las incrustaciones de los textos: 1 es el mismo significado. Con este modelo la mayoría de los pares tiene valores altos, así que compara los valores entre sí y no con cero."
-            ],
             "%s is the item least like the rest (z = %.2f): check whether it measures the same as the others.": [
                 "%s es el ítem menos parecido al resto (z = %.2f): revisa si mide lo mismo que los demás."
             ],
@@ -890,14 +827,8 @@
             "The wording is not clearly more alike within the factors than between them: the texts alone do not reflect the factor structure.": [
                 "La redacción no es claramente más parecida dentro de los factores que entre ellos: los textos por sí solos no reflejan la estructura factorial."
             ],
-            "As a reference, CFI and TLI of .95 or more, RMSEA of .06 or less and SRMR of .08 or less indicate a good fit (Hu & Bentler, 1999).": [
-                "Como referencia, CFI y TLI de .95 o más, RMSEA de .06 o menos y SRMR de .08 o menos indican un buen ajuste (Hu y Bentler, 1999)."
-            ],
             "Pairs worded more alike have higher residual correlations: part of the local dependence may come from the wording.": [
                 "Los pares con una redacción más parecida tienen correlaciones residuales más altas: parte de la dependencia local puede venir de la redacción."
-            ],
-            "A residual correlation of %s or more suggests local dependence; when the pair is also worded alike, the wording is a likely cause.": [
-                "Una correlación residual de %s o más sugiere dependencia local; si además el par tiene una redacción parecida, la redacción es una causa probable."
             ],
             "%d pairs meet both conditions; the five most alike: %s.": [
                 "%d pares cumplen ambas condiciones; los cinco más parecidos: %s."
@@ -911,20 +842,11 @@
             "The first component holds %.0f%% of the total: it is what all the texts share, and it does not separate your factors. The option to remove what all the texts share takes it out.": [
                 "El primer componente reúne el %.0f%% del total: es lo que comparten todos los textos y no separa tus factores. La opción para quitar lo que comparten todos los textos lo elimina."
             ],
-            "Points to the upper right are pairs worded alike that also show local dependence.": [
-                "Los puntos arriba a la derecha son pares con redacción parecida que además muestran dependencia local."
-            ],
             "The dotted line is the residual correlation to flag.": [
                 "La línea punteada es la correlación residual que se marca."
             ],
             "Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning.": [
                 "Nodos: ítems, ubicados según su cercanía de significado; tamaño = coseno medio con todos los demás ítems. Líneas: pares iguales o superiores al umbral, más gruesas = más cerca en significado."
-            ],
-            "Similarity of the wording, not of the answers.": [
-                "Similitud de la redacción, no de las respuestas."
-            ],
-            "Items joined lower down are worded more alike; a branch that mixes factors points to overlap between them.": [
-                "Los ítems que se unen más abajo tienen una redacción más parecida; una rama que mezcla factores señala solapamiento entre ellos."
             ],
             "%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f.": [
                 "Se compararon %d ítems con el modelo %s: la similitud media entre ítems es %.2f, entre %.2f y %.2f."
@@ -1031,9 +953,6 @@
             "With fewer than 10 items the atypical flag is not applied, and the z of the means is unstable.": [
                 "Con menos de 10 ítems no se aplica la marca de atípico, y la z de las medias es inestable."
             ],
-            "Reading notes under the tables": [
-                "Notas de lectura bajo las tablas"
-            ],
             "%d of %d items (%s) are closest to the definition of their own factor.": [
                 "%d de %d ítems (%s) están más cerca de la definición de su propio factor."
             ],
@@ -1070,9 +989,6 @@
             "Construct Definitions (optional, one per line, as factor name: definition)": [
                 "Definiciones de constructo (opcional, una por línea, como nombre del factor: definición)"
             ],
-            "Cosine between the embedding of each item and the embedding of each definition. Margin: the cosine with the own definition minus the cosine with the closest other definition; below zero, the item is closer to another construct.": [
-                "Coseno entre la incrustación de cada ítem y la de cada definición. Margen: el coseno con la definición propia menos el coseno con la otra definición más cercana; por debajo de cero, el ítem está más cerca de otro constructo."
-            ],
             "Cosine with the definition of": [
                 "Coseno con la definición de"
             ],
@@ -1108,9 +1024,6 @@
             ],
             "Portuguese": [
                 "portugués"
-            ],
-            "Rows: the factor each item was written for. Columns: the definition whose embedding is closest to the item. The diagonal counts the items closest to their own definition.": [
-                "Filas: el factor para el que se escribió cada ítem. Columnas: la definición cuya incrustación está más cerca del ítem. La diagonal cuenta los ítems más cercanos a su propia definición."
             ],
             "Semantic confusion matrix": [
                 "Matriz de confusión semántica"
@@ -1187,9 +1100,6 @@
             "Facets of the definitions without a close item of their factor (%d of %d): %s.": [
                 "Facetas de las definiciones sin un ítem cercano de su factor (%d de %d): %s."
             ],
-            "Facets: the sentences of each definition, or its parts separated by semicolons. Margin: the cosine with the closest item of the factor minus the cosine with the closest item of the other factors; below zero, no item of the factor speaks of the facet more than the rest of the scale does.": [
-                "Facetas: las oraciones de cada definición, o sus partes separadas por punto y coma. Margen: el coseno con el ítem más cercano del factor menos el coseno con el ítem más cercano de los demás factores; por debajo de cero, ningún ítem del factor habla de la faceta más que el resto de la escala."
-            ],
             "In %s?": [
                 "¿En %s?"
             ],
@@ -1207,9 +1117,6 @@
             ],
             "Some definitions seem to be written in another language than the items (%s): the model places texts closer when they share a language, so write them in the language of the items.": [
                 "Algunas definiciones parecen estar escritas en otro idioma que los ítems (%s): el modelo acerca los textos que comparten idioma, así que escríbalas en el idioma de los ítems."
-            ],
-            "The cut is a cosine of the model: the default (0.90) was chosen with multilingual-e5-small, between definitions of constructs that overlap and of constructs that do not; with another model, compare the pairs with each other and adjust it.": [
-                "El corte es un coseno del modelo: el valor por defecto (0,90) se eligió con multilingual-e5-small, entre definiciones de constructos que se solapan y de constructos que no; con otro modelo, compare los pares entre sí y ajústelo."
             ],
             "The definitions differ much in length (from %d to %d words), so they are not compared with the items on equal terms.": [
                 "Las definiciones difieren mucho en longitud (de %d a %d palabras), así que no se comparan con los ítems en igualdad de condiciones."
@@ -1336,9 +1243,6 @@
             ],
             "Press \"Activate calculations\" to judge the %d pairs of items and definitions.": [
                 "Pulsa «Activar cálculos» para juzgar los %d pares de ítems y definiciones."
-            ],
-            "Probabilities that the item implies, does not decide or contradicts the hypothesis of its own definition. Margin: own entailment minus the entailment of the most probable other definition.": [
-                "Probabilidades de que el ítem implique, no decida o contradiga la hipótesis de su propia definición. Margen: implicación propia menos la implicación de la otra definición más probable."
             ],
             "Shares words with the hypothesis (%s)": [
                 "Comparte palabras con la hipótesis (%s)"

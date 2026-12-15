@@ -48,6 +48,26 @@ test_that("the module offers only the included model: no file of the user, no se
     expect_null(tryCatch(opts$option("compareModel"), error = function(e) NULL))
 })
 
+test_that("the fixed texts are in the help panel: no option turns them on in the results", {
+    # jamovi accepts in the results only notes written from the data, the Method paragraph
+    # and keys of codes; the explanation that is the same with any data is in the help panel.
+    # ES: jamovi solo acepta en los resultados notas escritas con los datos, el párrafo de
+    # Método y claves de códigos; la explicación igual con cualquier dato está en la ayuda.
+    opts <- ItemSemanticLab:::semsimOptions$new()
+    expect_null(tryCatch(opts$option("showReadingNotes"), error = function(e) NULL))
+    expect_null(tryCatch(opts$option("showModelsInfo"), error = function(e) NULL))
+    res <- ItemSemanticLab:::semsimResults$new(options = opts)
+    expect_null(tryCatch(res$modelsInfo, error = function(e) NULL))
+    help <- testthat::test_path("..", "..", "jamovi", "docs", "semsim.md")
+    skip_if_not(file.exists(help), "the help page is only in the source tree")
+    text <- paste(readLines(help, encoding = "UTF-8"), collapse = " ")
+    for (moved in c("SRMR of .08 or less", "2000 permutations", "Check that each text is next to its variable",
+                    "no text leaves your computer", "root mean square of its residuals",
+                    "numbered in the order of the analysis", "a branch that mixes factors",
+                    "a clue about the wording", "suggests local dependence", "512 tokens"))
+        expect_match(text, moved, fixed = TRUE, info = moved)
+})
+
 test_that("the included model is in the module as one GGUF file under 100 MB", {
     models <- ItemSemanticLab:::.is_models_table()
     dir <- ItemSemanticLab:::.is_bundled_dir()
@@ -102,16 +122,12 @@ test_that("each table gets a short note, and the notes about the result appear o
     S[4, 5] <- S[5, 4] <- 0.95
     diag(S) <- 1
     options <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1)
-    # The fixed reading notes are shown only when ticked (off by default).
-    options_on <- ns$semsimOptions$new(itemsText = paste(labels, texts, sep = ". ", collapse = "\n"), run = FALSE, seed = 1,
-                                       showReadingNotes = TRUE)
-    an <- ns$semsimClass$new(options = options_on, data = data.frame())
+    an <- ns$semsimClass$new(options = options, data = data.frame())
     an$init()
     p <- an$.__enclos_env__$private
     tr <- function(x) x
     notes <- function(tbl) vapply(tbl$.__enclos_env__$private$.notes, function(n) n$note, "")
     p$.fillSim(S, labels, tr)
-    expect_match(notes(an$results$sim)[["how"]], "compare the values with each other", fixed = TRUE)
     p$.fillSummary(S, labels, factor, texts, tr)
     expect_match(notes(an$results$summary)[["least"]], "^i01 is the item least like the rest")
     p$.fillPairs(S, labels, factor, texts, 0.7, tr)
@@ -126,13 +142,18 @@ test_that("each table gets a short note, and the notes about the result appear o
     expect_false("least" %in% names(notes(an2$results$summary)))
     an2$.__enclos_env__$private$.fillPairs(S2, labels, factor, texts, 0.7, tr)
     expect_false("top" %in% names(notes(an2$results$pairs)))
-    # By default the fixed notes are not there; the notes written from the results are.
+    # The fixed notes on how to read a table are in the help panel, never in the results;
+    # the notes written from the results are.
+    # ES: Las notas fijas sobre cómo leer una tabla están en el panel de ayuda, nunca en los
+    # resultados; las notas escritas con los resultados sí.
     an2$.__enclos_env__$private$.fillSim(S2, labels, tr)
     expect_false("how" %in% names(notes(an2$results$sim)))
     expect_false("shared" %in% names(notes(an2$results$pairs)))
     an2$.__enclos_env__$private$.fillWithinBetween(S2, factor, tr)
     expect_false("test" %in% names(notes(an2$results$withinBetween)))
     expect_true("read" %in% names(notes(an2$results$withinBetween)))
+    for (tbl in list(an$results$sim, an$results$summary, an$results$pairs, an$results$withinBetween))
+        expect_false(any(c("how", "shared", "test", "atypical") %in% names(notes(tbl))))
     # Every note is at most two sentences.
     all_notes <- c(notes(an$results$sim), notes(an$results$summary), notes(an$results$pairs), notes(an$results$withinBetween))
     expect_true(all(lengths(gregexpr("[.!?](\\s|$)", all_notes)) <= 3))

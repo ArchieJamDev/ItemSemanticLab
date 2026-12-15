@@ -48,39 +48,6 @@ items:
           title: Status
           type: text
 
-    - name: modelsInfo
-      title: Included model
-      type: Table
-      rows: 0
-      visible: (showModelsInfo)
-      refs:
-        - wang_2024
-      clearWith:
-        - model
-        - prefix
-      columns:
-        - name: model
-          title: Model
-          type: text
-        - name: inuse
-          title: In use
-          type: text
-        - name: languages
-          title: Languages
-          type: text
-        - name: tokens
-          title: Recommended length (tokens)
-          type: integer
-        - name: dim
-          title: Vector dimension
-          type: integer
-        - name: size
-          title: File size
-          type: text
-        - name: license
-          title: License
-          type: text
-
     - name: link
       title: Link between the variables and the texts
       type: Table
@@ -666,7 +633,6 @@ items:
       renderFun: .simresidual
       visible: (showSimResidual)
       clearWith:
-        - showReadingNotes
         - model
         - prefix
         - itemsText
@@ -906,7 +872,6 @@ items:
       refs:
         - murtagh_2012
       clearWith:
-        - showReadingNotes
         - model
         - prefix
         - itemsText
@@ -920,7 +885,6 @@ items:
       renderFun: .semnetwork
       visible: (showNetwork && (networkScope:general || networkScope:both))
       clearWith:
-        - showReadingNotes
         - model
         - prefix
         - itemsText
@@ -956,7 +920,6 @@ items:
       items: 0
       visible: (showNetwork && (networkScope:byFactor || networkScope:both))
       clearWith:
-        - showReadingNotes
         - model
         - prefix
         - itemsText

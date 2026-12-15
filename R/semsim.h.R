@@ -66,8 +66,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showMethod = TRUE,
-            showReadingNotes = FALSE,
-            showModelsInfo = FALSE,
             showNetwork = FALSE,
             networkScope = "general",
             showRepro = TRUE,
@@ -413,14 +411,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showMethod",
                 showMethod,
                 default=TRUE)
-            private$..showReadingNotes <- jmvcore::OptionBool$new(
-                "showReadingNotes",
-                showReadingNotes,
-                default=FALSE)
-            private$..showModelsInfo <- jmvcore::OptionBool$new(
-                "showModelsInfo",
-                showModelsInfo,
-                default=FALSE)
             private$..showNetwork <- jmvcore::OptionBool$new(
                 "showNetwork",
                 showNetwork,
@@ -500,8 +490,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
-            self$.addOption(private$..showReadingNotes)
-            self$.addOption(private$..showModelsInfo)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
             self$.addOption(private$..showRepro)
@@ -567,8 +555,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
-        showReadingNotes = function() private$..showReadingNotes$value,
-        showModelsInfo = function() private$..showModelsInfo$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
         showRepro = function() private$..showRepro$value,
@@ -633,8 +619,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showMethod = NA,
-        ..showReadingNotes = NA,
-        ..showModelsInfo = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
         ..showRepro = NA,
@@ -646,7 +630,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Group,
     active = list(
         status = function() private$.items[["status"]],
-        modelsInfo = function() private$.items[["modelsInfo"]],
         link = function() private$.items[["link"]],
         keySummary = function() private$.items[["keySummary"]],
         sim = function() private$.items[["sim"]],
@@ -710,46 +693,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="state", 
                         `title`="Status", 
-                        `type`="text"))))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="modelsInfo",
-                title="Included model",
-                rows=0,
-                visible="(showModelsInfo)",
-                refs=list(
-                    "wang_2024"),
-                clearWith=list(
-                    "model",
-                    "prefix"),
-                columns=list(
-                    list(
-                        `name`="model", 
-                        `title`="Model", 
-                        `type`="text"),
-                    list(
-                        `name`="inuse", 
-                        `title`="In use", 
-                        `type`="text"),
-                    list(
-                        `name`="languages", 
-                        `title`="Languages", 
-                        `type`="text"),
-                    list(
-                        `name`="tokens", 
-                        `title`="Recommended length (tokens)", 
-                        `type`="integer"),
-                    list(
-                        `name`="dim", 
-                        `title`="Vector dimension", 
-                        `type`="integer"),
-                    list(
-                        `name`="size", 
-                        `title`="File size", 
-                        `type`="text"),
-                    list(
-                        `name`="license", 
-                        `title`="License", 
                         `type`="text"))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -1402,7 +1345,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".simresidual",
                 visible="(showSimResidual)",
                 clearWith=list(
-                    "showReadingNotes",
                     "model",
                     "prefix",
                     "itemsText",
@@ -1673,7 +1615,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs=list(
                     "murtagh_2012"),
                 clearWith=list(
-                    "showReadingNotes",
                     "model",
                     "prefix",
                     "itemsText",
@@ -1687,7 +1628,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".semnetwork",
                 visible="(showNetwork && (networkScope:general || networkScope:both))",
                 clearWith=list(
-                    "showReadingNotes",
                     "model",
                     "prefix",
                     "itemsText",
@@ -1723,7 +1663,6 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 items=0,
                 visible="(showNetwork && (networkScope:byFactor || networkScope:both))",
                 clearWith=list(
-                    "showReadingNotes",
                     "model",
                     "prefix",
                     "itemsText",
@@ -1867,8 +1806,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showMethod .
-#' @param showReadingNotes .
-#' @param showModelsInfo .
 #' @param showNetwork .
 #' @param networkScope .
 #' @param showRepro .
@@ -1876,7 +1813,6 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$modelsInfo} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
@@ -1981,8 +1917,6 @@ semsim <- function(
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showMethod = TRUE,
-    showReadingNotes = FALSE,
-    showModelsInfo = FALSE,
     showNetwork = FALSE,
     networkScope = "general",
     showRepro = TRUE,
@@ -2059,8 +1993,6 @@ semsim <- function(
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showMethod = showMethod,
-        showReadingNotes = showReadingNotes,
-        showModelsInfo = showModelsInfo,
         showNetwork = showNetwork,
         networkScope = networkScope,
         showRepro = showRepro,
