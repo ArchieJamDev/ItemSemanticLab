@@ -62,7 +62,8 @@ test_that("the included model is verified where it is installed and then reused"
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir())
     model <- ItemSemanticLab:::.is_model("e5small")
     path <- file.path(ItemSemanticLab:::.is_bundled_dir(), model$file)
-    ItemSemanticLab:::.is_state$verified[[path]] <- NULL
+    state <- ItemSemanticLab:::.is_state      # an environment: changed in place
+    state$verified[[path]] <- NULL
     res <- ItemSemanticLab:::.is_ensure_model(model)
     expect_equal(res$code, "verified")
     expect_equal(res$path, path)
@@ -88,8 +89,9 @@ test_that("the copy of the model left by an earlier version in the cache folder 
     old <- file.path(folder, c("multilingual-e5-small-Q8_0.gguf",
                                "multilingual-e5-small-Q8_0.gguf.123.tmp", "notes.txt"))
     for (f in old) writeBin(as.raw(1:3), f)
-    withr::defer(ItemSemanticLab:::.is_state$old_copies_checked <- NULL)
-    ItemSemanticLab:::.is_state$old_copies_checked <- NULL
+    state <- ItemSemanticLab:::.is_state      # an environment: changed in place
+    withr::defer(state$old_copies_checked <- NULL)
+    state$old_copies_checked <- NULL
     ItemSemanticLab:::.is_remove_old_copies(folder)
     expect_equal(list.files(folder), "notes.txt")
 })
