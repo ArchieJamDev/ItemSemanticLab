@@ -64,8 +64,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             legendPosition = "right",
             legendTitle = "",
             showKeySummary = TRUE,
-            showChoicesGuide = TRUE,
-            showGuides = TRUE,
+            showChoicesGuide = FALSE,
+            showGuides = FALSE,
             showInterpretation = TRUE,
             showMethod = TRUE,
             showNetwork = FALSE,
@@ -398,11 +398,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
                 showChoicesGuide,
-                default=TRUE)
+                default=FALSE)
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=TRUE)
+                default=FALSE)
             private$..showInterpretation <- jmvcore::OptionBool$new(
                 "showInterpretation",
                 showInterpretation,
@@ -2049,8 +2049,8 @@ semsim <- function(
     legendPosition = "right",
     legendTitle = "",
     showKeySummary = TRUE,
-    showChoicesGuide = TRUE,
-    showGuides = TRUE,
+    showChoicesGuide = FALSE,
+    showGuides = FALSE,
     showInterpretation = TRUE,
     showMethod = TRUE,
     showNetwork = FALSE,

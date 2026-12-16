@@ -548,17 +548,18 @@ options:
     # applied interpretation, Method paragraph) is in the report, short, and each
     # block can be turned off, as in MokkenLab and PLSsemLab. The teaching texts that
     # do not change with the data ("About your choices", "How to read each table")
-    # are in the results too, on by default, in the grey style of the suite that sets
-    # them apart from the reportable output (jamovi accepted it on 2026-12-16 until
-    # its help panel is available); jamovi/docs/semsim.md holds the same content.
+    # can be shown in the results too, off by default, each one headed "Guide: ..."
+    # (jamovi accepted on 2026-12-16 that guidance stays in the results, clearly
+    # separated, until its help panel is available); the user decides whether they go
+    # into the report. jamovi/docs/semsim.md holds the same content.
     # ES: Contenido del informe. La interpretación que depende de los datos (hallazgos
     # clave, interpretación aplicada, párrafo de Método) está en el informe, breve, y
     # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. Los textos
     # didácticos que no cambian con los datos («Acerca de sus elecciones», «Cómo leer
-    # cada tabla») también están en los resultados, activados por defecto, con el
-    # estilo gris de la suite que los separa de lo reportable (jamovi lo aceptó el
-    # 2026-12-16 hasta que exista su panel de ayuda); jamovi/docs/semsim.md tiene el
-    # mismo contenido.
+    # cada tabla») también pueden mostrarse en los resultados, apagados por defecto,
+    # cada uno con el título «Guía: ...» (jamovi lo aceptó el 2026-12-16 hasta que
+    # exista su panel de ayuda); el usuario decide si van a su informe.
+    # jamovi/docs/semsim.md tiene el mismo contenido.
     - name: showKeySummary
       title: Key findings
       type: Bool
@@ -567,12 +568,12 @@ options:
     - name: showChoicesGuide
       title: About your choices
       type: Bool
-      default: true
+      default: false
 
     - name: showGuides
       title: How to read each table
       type: Bool
-      default: true
+      default: false
 
     - name: showInterpretation
       title: Applied interpretation

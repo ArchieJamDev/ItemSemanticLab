@@ -70,7 +70,7 @@ test_that("the old reading notes and models table are gone, and the help page ke
         expect_match(text, moved, fixed = TRUE, info = moved)
 })
 
-test_that("the teaching guides are on by default, apart from the results, and can be turned off", {
+test_that("the teaching guides are off by default, headed as guides, and can be turned on", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     ns <- asNamespace("ItemSemanticLab")
     tr <- function(x) x
@@ -85,20 +85,22 @@ test_that("the teaching guides are on by default, apart from the results, and ca
     }
     for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
         expect_false(is.null(tryCatch(res[[name]], error = function(e) NULL)), info = name)
-    expect_true(opts$showGuides)
-    expect_true(opts$showChoicesGuide)
-    # With the defaults, the introduction, the guides and "About your choices" are filled
-    # in, with their heading inside and the grey style that sets them apart.
-    # ES: Con los valores por defecto se llenan la introducción, las guías y «Acerca de sus
-    # elecciones», con su encabezado dentro y el estilo gris que las separa.
-    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
+    expect_false(opts$showGuides)
+    expect_false(opts$showChoicesGuide)
+    # Turned on, the introduction, the guides and "About your choices" are filled
+    # in, each headed "Guide: ...", with a grey bar on its left.
+    # ES: Activadas, se llenan la introducción, las guías y «Acerca de sus
+    # elecciones», cada una con el título «Guía: ...» y una barra gris a la izquierda.
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
+                                 showGuides = TRUE, showChoicesGuide = TRUE)
     intro <- r$intro$content
-    expect_match(intro, "What this analysis does", fixed = TRUE)
+    expect_match(intro, "Guide: What this analysis does", fixed = TRUE)
     expect_match(intro, "border-left: 3px solid", fixed = TRUE)
-    expect_match(r$guidePairs$content, "How to read the pairs", fixed = TRUE)
+    expect_match(r$guidePairs$content, "Guide: How to read the pairs", fixed = TRUE)
     expect_true(r$guidePairs$visible)
     choices <- r$choicesGuide$content
-    expect_match(choices, "About your choices", fixed = TRUE)
+    expect_match(choices, "Guide: About your choices", fixed = TRUE)
+    expect_false(grepl("not part of", paste(intro, choices), fixed = TRUE))
     expect_match(choices, "Model: multilingual-e5-small.", fixed = TRUE)
     expect_match(choices, "Cutoff: none set.", fixed = TRUE)
     expect_match(choices, "no variables (texts only)", fixed = TRUE)
@@ -109,17 +111,16 @@ test_that("the teaching guides are on by default, apart from the results, and ca
     expect_false(r$guideResiduals$visible)
     expect_false(r$guideAnchors$visible)
     expect_false(r$guideNli$visible)
-    # Turned off, nothing of them is shown.
-    # ES: Apagadas, no se muestra nada de ellas.
-    r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
-                                  showGuides = FALSE, showChoicesGuide = FALSE)
+    # With the defaults (off), nothing of them is shown.
+    # ES: Con los valores por defecto (apagadas), no se muestra nada de ellas.
+    r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
     for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
         expect_false(r0[[name]]$visible, info = name)
 })
 
 test_that("the text of a guide is escaped", {
     html <- ItemSemanticLab:::.is_guide_html("A <b> & \"c\"", items = c("x < y", "z"))
-    expect_match(html, "A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
+    expect_match(html, "Guide: A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
     expect_match(html, "<li style=\"margin: 0.15em 0;\">x &lt; y</li>", fixed = TRUE)
 })
 
