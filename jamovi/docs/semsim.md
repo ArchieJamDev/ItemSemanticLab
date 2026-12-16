@@ -296,11 +296,18 @@ paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed, the times of the run
 and the equivalent R code.
 
+Two teaching texts are on by default and can be turned off here: **About your
+choices** explains each decision as it is set now (model, prefix, cutoff, link
+of the texts, factors, seed), and **How to read each table** shows, before each
+table or plot, a short guide (what it shows, how it works, what values to
+expect and the most common misreading) and, at the top, *What this analysis
+does*. They are drawn with a grey bar on the left and grey text, so that they
+are clearly apart from the reportable results; untick both for a report with
+results only. They say what the sections of this help page say.
+
 The notes under the tables and the captions of the plots are only those written
 from your results (numbers, names of items and factors, warnings about this
-run) and the keys of codes (what a colour, a line or a size marks). Everything
-that is the same with any data, how to read each table and plot and the facts
-of the included model, is on this help page, not in the results.
+run) and the keys of codes (what a colour, a line or a size marks).
 
 ## Results
 
