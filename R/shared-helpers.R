@@ -739,3 +739,55 @@
         return(df)
     df[order(abs(df[[by]]), decreasing = TRUE)[seq_len(max)], , drop = FALSE]
 }
+
+# -----------------------------------------------------------------------------
+# .is_html_escape() / .is_guide_html()
+#
+# Input: title - the heading of the block; items - the points of the guide (plain
+#   text); paragraphs - plain text shown as paragraphs before the points;
+#   pairs - list of c(heading, body) shown as paragraphs with a bold heading;
+#   label - the translated template of the heading ("Guide: %s").
+# Output: the HTML of a teaching block ("What this analysis does", "About your
+#   choices", "How to read ..."). Its heading, "Guide: <title>", goes inside the
+#   block, because jamovi does not print the title of an Html result, and it is
+#   what sets the guide apart from the tables and plots (jamovi, 2026-12-16:
+#   guidance may stay in the results if it is clearly separated); a grey bar on
+#   its left marks where it ends. Whether the guides go into a report is the
+#   user's choice (two options of "Report Content"). Every text is escaped.
+#
+# ES: Salida: el HTML de un bloque didáctico («Qué hace este análisis», «Acerca de
+# sus elecciones», «Cómo leer ...»). Su encabezado, «Guía: <título>», va dentro del
+# bloque, porque jamovi no muestra el título de un resultado Html, y es lo que
+# separa la guía de las tablas y gráficos; una barra gris a la izquierda marca dónde
+# termina. Si las guías van al informe lo decide el usuario (dos opciones de
+# «Contenido del informe»). Todo texto se escapa.
+# -----------------------------------------------------------------------------
+.is_html_escape <- function(x) {
+    x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub(">", "&gt;", x, fixed = TRUE)
+    gsub("\"", "&quot;", x, fixed = TRUE)
+}
+
+.IS_GUIDE_STYLE <- paste0(
+    "border-left: 3px solid #b4b4b4; padding: 0.1em 0 0.1em 0.9em; ",
+    "margin: 0.2em 0 0.8em 0; color: #555555; font-size: 0.93em; ",
+    "line-height: 1.40; max-width: 7.25in; box-sizing: border-box;")
+
+.is_guide_html <- function(title, items = character(), paragraphs = character(), pairs = list(),
+                           label = "Guide: %s") {
+    p_style <- "margin: 0.15em 0 0.55em 0;"
+    body <- c(
+        if (length(paragraphs) > 0)
+            paste0("<p style=\"", p_style, "\">", .is_html_escape(paragraphs), "</p>"),
+        vapply(pairs, function(p) paste0("<p style=\"", p_style, "\"><strong>",
+                                         .is_html_escape(p[1]), "</strong> ",
+                                         .is_html_escape(p[2]), "</p>"), character(1)),
+        if (length(items) > 0)
+            paste0("<ul style=\"margin: 0.2em 0 0.4em 0; padding-left: 1.3em;\">",
+                   paste0("<li style=\"margin: 0.15em 0;\">", .is_html_escape(items), "</li>",
+                          collapse = ""), "</ul>"))
+    paste0("<div style=\"", .IS_GUIDE_STYLE, "\">",
+           "<p style=\"margin: 0.2em 0 0.35em 0; font-weight: bold; font-size: 1.05em;\">",
+           .is_html_escape(sprintf(label, title)), "</p>", paste(body, collapse = ""), "</div>")
+}
