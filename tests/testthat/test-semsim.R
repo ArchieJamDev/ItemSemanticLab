@@ -79,34 +79,30 @@ test_that("the included model is in the module as one GGUF file under 100 MB", {
     }
 })
 
-test_that("an analysis saved with a model that left the list opens with the included model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+test_that("a saved model value that left the list is not rewritten: jmvcore rejects it", {
+    # The values removed from the list (minilm, labse, bgem3 in 1.0.5, custom after 1.2.0) were
+    # never in the jamovi library, so they are not migrated through jmvcore's private fields.
     ns <- asNamespace("ItemSemanticLab")
-    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
-    # jamovi hands over the saved values as they are (1.0.4 offered minilm, labse and bgem3)
-    saved_model <- options$option("model"); saved_model$value <- "labse"
-    analysis <- ns$semsimClass$new(options = options, data = data.frame())
-    expect_error(analysis$init(), NA)
-    analysis$run()
-    expect_equal(analysis$options$model, "e5small")
-    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
-    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
-    expect_true(any(vapply(notices, function(n) grepl("(labse)", n$content, fixed = TRUE), logical(1))))
+    expect_false(exists(".is_migrate_options", envir = ns, inherits = FALSE))
+    for (old in c("labse", "custom")) {
+        options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
+        saved_model <- options$option("model"); saved_model$value <- old
+        analysis <- ns$semsimClass$new(options = options, data = data.frame())
+        expect_error(analysis$run(), "must be one of")
+    }
 })
 
-test_that("an analysis saved with the model file of the user opens with the included model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    ns <- asNamespace("ItemSemanticLab")
-    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
-    # an .omv of 1.2.0 or earlier, saved with "Your own model (.gguf file)"
-    saved_model <- options$option("model"); saved_model$value <- "custom"
-    analysis <- ns$semsimClass$new(options = options, data = data.frame())
-    expect_error(analysis$init(), NA)
-    analysis$run()
-    expect_equal(analysis$options$model, "e5small")
-    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
-    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
-    expect_true(any(vapply(notices, function(n) grepl("model file of your own", n$content, fixed = TRUE), logical(1))))
+test_that("every plot is cleared by the options its state and its drawing come from", {
+    skip_if_not_installed("yaml")
+    file <- testthat::test_path("..", "..", "jamovi", "semsim.r.yaml")
+    skip_if_not(file.exists(file), "the results definition is only in the source tree")
+    lines <- readLines(file, encoding = "UTF-8")
+    r <- yaml::yaml.load(paste(lines[-seq_len(match("---", lines))], collapse = "\n"))
+    items_r <- stats::setNames(r$items, vapply(r$items, `[[`, "", "name"))
+    expect_true(all(c("orderByClusters", "factors") %in% unlist(items_r$heatmap$clearWith)))
+    expect_true(all(c("cutoffType", "cutoffValue") %in% unlist(items_r$simResidualPlot$clearWith)))
+    # The cache of the matrices lives in a result that no display option clears.
+    expect_setequal(unlist(items_r$status$clearWith), c("model", "prefix"))
 })
 
 test_that("each table gets a short note, and the notes about the result appear only when they apply", {

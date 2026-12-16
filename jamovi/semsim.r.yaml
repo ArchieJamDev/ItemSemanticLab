@@ -27,6 +27,13 @@ title: Semantic Similarity
 jrs:   '1.1'
 
 items:
+    # The state of this table is the cache of the similarity matrices (saved with the
+    # .omv file): its clearWith lists only what the matrices depend on besides the texts,
+    # which are part of their key, so display options never clear it.
+    # ES: El estado de esta tabla es la caché de las matrices de similitud (se guarda con
+    # el .omv): su clearWith solo lista aquello de lo que dependen las matrices aparte de
+    # los textos, que forman parte de su clave, así que las opciones de presentación nunca
+    # la borran.
     - name: status
       title: Model status
       type: Table
@@ -639,6 +646,8 @@ items:
         - factors
         - itemScale
         - residualCut
+        - cutoffType
+        - cutoffValue
         - seed
         - plotTitle
         - networkLayout
@@ -862,6 +871,8 @@ items:
         - model
         - prefix
         - itemsText
+        - factors
+        - orderByClusters
 
     - name: dendrogram
       title: Hierarchical clustering of the items

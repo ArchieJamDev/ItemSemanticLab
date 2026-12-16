@@ -99,3 +99,17 @@ test_that("the Method paragraph tells what the run did and nothing else", {
     expect_match(text, "WLSMV", fixed = TRUE)
     expect_match(text, "by sex", fixed = TRUE)
 })
+
+test_that("the equivalent R code names the model files as path/to/<file>, never a folder of the computer", {
+    expect_equal(ItemSemanticLab:::.is_code_path("C:/Users/someone/AppData/models/e5.gguf"), "path/to/e5.gguf")
+    models <- list(list(path = ItemSemanticLab:::.is_code_path("/home/someone/R/models/e5.gguf"),
+                        prefix = "query: ", sha256 = "abc123"))
+    code <- ItemSemanticLab:::.is_repro_code(c("a", "b"), c("x", "y"), rep(NA_character_, 2), models,
+                                              cutoff = NA_real_, seed = 1L,
+                                              opt = list(itemScale = "ordinal", residualCut = 0.1))
+    joined <- paste(code, collapse = "\n")
+    expect_silent(parse(text = joined))
+    expect_match(joined, "S <- similarity(\"path/to/e5.gguf\", \"query: \")", fixed = TRUE)
+    expect_match(joined, "digest::digest(file = \"path/to/e5.gguf\", algo = \"sha256\") == \"abc123\"", fixed = TRUE)
+    expect_false(grepl("someone", joined, fixed = TRUE))
+})

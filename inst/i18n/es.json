@@ -734,9 +734,6 @@
             "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
                 "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
             ],
-            "This analysis was saved with a model that is no longer included in the module (%s): it now uses the included model, multilingual-e5-small.": [
-                "Este análisis se guardó con un modelo que ya no está incluido en el módulo (%s): ahora usa el modelo incluido, multilingual-e5-small."
-            ],
             "This comparison needs at least two factors, each with items.": [
                 "Esta comparación necesita al menos dos factores, cada uno con ítems."
             ],
@@ -1144,9 +1141,6 @@
             ],
             "Very short": [
                 "Muy corta"
-            ],
-            "This analysis was saved with a model file of your own, which the module no longer accepts: it now uses the included model, multilingual-e5-small.": [
-                "Este análisis se guardó con un archivo de modelo propio, que el módulo ya no acepta: ahora usa el modelo incluido, multilingual-e5-small."
             ],
             "Covered narrowly": [
                 "Cubierta por poco"

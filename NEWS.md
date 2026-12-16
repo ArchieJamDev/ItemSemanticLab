@@ -89,8 +89,7 @@ to read the output goes in the help panel, not even as an option that is off.
   Q8_0 file of earlier versions with llama.cpp's `llama-quantize --token-embedding-type q5_0`.
 * **Nothing is joined or copied.** The module checks the SHA-256 of the file before its first use
   in each session and loads it where the module is installed; the copy of 126 MB that earlier
-  versions joined into the cache folder is deleted. The status table says *Ready (verified now)*
-  and shows the folder of the module.
+  versions joined into the cache folder is deleted. The status table says *Ready (verified now)*.
 * **Results move in the third decimal.** Against the Q8_0 file, on 144 public item texts in
   English, Spanish and German, the cosines between items correlate at least 0.999 and none
   changes by more than 0.004; the closest item or factor changed only where two values were
@@ -116,13 +115,35 @@ to read the output goes in the help panel, not even as an option that is off.
   `.omv` grows by the size of the file) and the point of uncertainty about it are gone.
 * **One prefix, one model.** **Text prefix** now applies only to the included model (empty
   uses its own prefix, `query: `); it was shared by the main model and the user's model.
-* **Saved analyses still open.** An analysis saved with "Your own model" opens with the
-  included model and a notice says so; the choice of a second model is ignored. Press
-  "Activate calculations" to run the included model.
+* **Model values that are no longer offered are not migrated.** "Your own model" (`custom`,
+  until 1.2.0) and the models removed in 1.0.5 (`minilm`, `labse`, `bgem3`) were only in
+  versions published in this repository, never in the jamovi Library. The code that rewrote
+  those saved values inside jmvcore's private fields, and its notice, are removed (the review
+  of 1.0.5 asked for it): such an analysis now stops with jmvcore's message about the **Model**
+  option; choose the included model and press "Activate calculations". The choice of a second
+  model is ignored.
 * Help panel, README, `docs/MODEL.md`, `docs/DESIGN.md`, the Spanish catalogue and the
   end-to-end check (which no longer downloads a second model) follow the change.
 
 ## Fixes
+
+* **Two plots now redraw when their options change.** jamovi only draws a plot again when an
+  option of its `clearWith` changes. *Order the heat map by clusters* and the factor boxes are
+  now in the `clearWith` of the heat map, so ticking the box reorders it at once; *Cutoff* and
+  *Cutoff value* are in that of *Similarity and residual correlation of the pairs*, so the
+  candidate pairs it names and highlights are always those of the table. The similarity
+  matrices, kept with the file so that results come back without the button, moved from the
+  state of the heat map to that of the *Model status* table, which is cleared only by the model
+  and the prefix: changing the order of the heat map no longer asks for "Activate calculations".
+  Every other plot was checked against its state and its drawing function.
+* **No folder of the computer in the results.** The *Equivalent R code* names the model files
+  as `path/to/<file>` (also the NLI model and its head), with a comment that says where the file
+  comes from and how to check it with its SHA-256; the full path showed the user's account name
+  and only worked on that computer.
+* **`R/semsim.h.R` is exactly what the jamovi compiler writes.** The hand-written fallbacks for
+  an older jmvcore (Color option, Text result) are gone; `DESCRIPTION` asks for
+  `jmvcore (>= 28.3)` instead, and the continuous integration installs jmvcore from jamovi's
+  repository and fails if the committed header differs from the generated one.
 
 * **Coverage of the definitions**: only the factors that have a definition are the reference.
   Items of a factor without a definition (for instance a variable that groups every item, or

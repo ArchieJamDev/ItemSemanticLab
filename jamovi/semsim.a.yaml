@@ -46,12 +46,14 @@ options:
     # module (inst/models, nothing is downloaded). jamovi asked for a single included model:
     # a model file chosen by the user would be saved in the .omv and loaded in native code
     # (until 1.2.0 there were "Your own model (.gguf file)" and a second model to compare).
-    # The list keeps its name, so that a saved analysis opens; a value that is no longer in
-    # the list is replaced by the included model (.is_migrate_options()).
+    # Values removed from the list (minilm, labse, bgem3, custom) were only in pre-releases
+    # that were never in the jamovi library; they are not migrated (NEWS, 1.3.0).
     # ES: El modelo que calcula la similitud: solo el modelo incluido en el módulo
     # (inst/models, no se descarga nada). jamovi pidió un único modelo incluido: un archivo
     # de modelo elegido por el usuario se guardaría en el .omv y se cargaría en código
     # nativo (hasta la 1.2.0 existían «Tu propio modelo» y un segundo modelo para comparar).
+    # Los valores quitados de la lista solo estaban en versiones previas que nunca llegaron
+    # a la biblioteca de jamovi; no se migran.
     - name: model
       title: Model
       type: List
