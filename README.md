@@ -178,7 +178,7 @@ were removed at the request of the jamovi Library).
 
 ItemSemanticLab 1.3.1 in jamovi 28.19 (Spanish interface), with the 25 items of the BFI-25
 bundled with the module (`itemsemanticlab_bfi.csv` and `itemsemanticlab_bfi_items.csv`, public
-IPIP items) and five short construct definitions written for this example.
+IPIP items, with the 2800 answers of the same file for the factor model and the DIF by gender) and five short construct definitions written for this example.
 
 | | |
 |---|---|
@@ -188,8 +188,12 @@ IPIP items) and five short construct definitions written for this example.
 | Semantic confusion matrix, candidates for misassignment and coverage of the definitions | Heat map of the similarity, ordered by clusters |
 | ![Hierarchical clustering of the items](docs/screenshots/05-dendrogram.png) | ![Network of the items](docs/screenshots/06-item-network.png) |
 | Hierarchical clustering of the items | Network of the items with the definitions as anchors |
-| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Applied interpretation and Method paragraph](docs/screenshots/08-interpretation-method.png) |
-| Network of each factor, with its legend | Applied interpretation and Method paragraph |
+| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Diagram of the factor model with residuals and similarity](docs/screenshots/09-factor-model-diagram.png) |
+| Network of each factor, with its legend | Diagram of the factor model (CFA, WLSMV) with the residual correlations and the similarity of the pairs |
+| ![Similarity against the residual correlation](docs/screenshots/10-similarity-vs-residual.png) | ![Differential item functioning by group](docs/screenshots/11-dif-by-group.png) |
+| Similarity of the wording against the residual correlation of every pair | Differential item functioning by gender, next to the mean similarity of each item |
+| ![Semantic factor analysis](docs/screenshots/12-semantic-factor-analysis.png) | ![Applied interpretation and Method paragraph](docs/screenshots/08-interpretation-method.png) |
+| Semantic factor analysis of the texts (centred on the mean item) | Applied interpretation and Method paragraph |
 
 ## Versions
 
