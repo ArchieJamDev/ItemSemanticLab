@@ -745,22 +745,22 @@
 #
 # Input: title - the heading of the block; items - the points of the guide (plain
 #   text); paragraphs - plain text shown as paragraphs before the points;
-#   pairs - list of c(heading, body) shown as paragraphs with a bold heading.
+#   pairs - list of c(heading, body) shown as paragraphs with a bold heading;
+#   label - the translated template of the heading ("Guide: %s").
 # Output: the HTML of a teaching block ("What this analysis does", "About your
-#   choices", "How to read ..."). The heading goes inside the block, because jamovi
-#   does not print the title of an Html result, and the block has a grey border on
-#   its left and grey text: the same style in every teaching block of the suite, so
-#   that a reader tells guidance apart from the reportable results at a glance
-#   (jamovi, 2026-12-16: guidance may stay in the results if it is clearly separated
-#   from the reportable output). Every text is escaped.
+#   choices", "How to read ..."). Its heading, "Guide: <title>", goes inside the
+#   block, because jamovi does not print the title of an Html result, and it is
+#   what sets the guide apart from the tables and plots (jamovi, 2026-12-16:
+#   guidance may stay in the results if it is clearly separated); a grey bar on
+#   its left marks where it ends. Whether the guides go into a report is the
+#   user's choice (two options of "Report Content"). Every text is escaped.
 #
 # ES: Salida: el HTML de un bloque didáctico («Qué hace este análisis», «Acerca de
-# sus elecciones», «Cómo leer ...»). El encabezado va dentro del bloque, porque
-# jamovi no muestra el título de un resultado Html, y el bloque lleva un borde gris
-# a la izquierda y texto gris: el mismo estilo en todos los bloques didácticos de la
-# suite, para que se distinga a simple vista la guía de los resultados reportables
-# (jamovi, 2026-12-16: la guía puede quedarse en los resultados si está claramente
-# separada de lo reportable). Todo texto se escapa.
+# sus elecciones», «Cómo leer ...»). Su encabezado, «Guía: <título>», va dentro del
+# bloque, porque jamovi no muestra el título de un resultado Html, y es lo que
+# separa la guía de las tablas y gráficos; una barra gris a la izquierda marca dónde
+# termina. Si las guías van al informe lo decide el usuario (dos opciones de
+# «Contenido del informe»). Todo texto se escapa.
 # -----------------------------------------------------------------------------
 .is_html_escape <- function(x) {
     x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
@@ -774,7 +774,8 @@
     "margin: 0.2em 0 0.8em 0; color: #555555; font-size: 0.93em; ",
     "line-height: 1.40; max-width: 7.25in; box-sizing: border-box;")
 
-.is_guide_html <- function(title, items = character(), paragraphs = character(), pairs = list()) {
+.is_guide_html <- function(title, items = character(), paragraphs = character(), pairs = list(),
+                           label = "Guide: %s") {
     p_style <- "margin: 0.15em 0 0.55em 0;"
     body <- c(
         if (length(paragraphs) > 0)
@@ -788,5 +789,5 @@
                           collapse = ""), "</ul>"))
     paste0("<div style=\"", .IS_GUIDE_STYLE, "\">",
            "<p style=\"margin: 0.2em 0 0.35em 0; font-weight: bold; font-size: 1.05em;\">",
-           .is_html_escape(title), "</p>", paste(body, collapse = ""), "</div>")
+           .is_html_escape(sprintf(label, title)), "</p>", paste(body, collapse = ""), "</div>")
 }

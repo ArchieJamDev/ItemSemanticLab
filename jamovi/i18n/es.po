@@ -2580,3 +2580,7 @@ msgstr "Cada decisión se explica para la opción fijada ahora, con cuándo conv
 #: semsim/options/showGuides.title
 msgid "How to read each table"
 msgstr "Cómo leer cada tabla"
+
+#: R/semsim.b.R
+msgid "Guide: %s"
+msgstr "Guía: %s"

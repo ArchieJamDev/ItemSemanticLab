@@ -120,12 +120,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .setGuides = function(vars, linked, .) {
             res <- self$results
             o <- self$options
+            label <- .("Guide: %s")
             if (isTRUE(o$showGuides)) {
                 g <- .is_guide_text("intro", .)
-                res$intro$setContent(.is_guide_html(g$title, g$items))
+                res$intro$setContent(.is_guide_html(g$title, g$items, label = label))
                 for (name in names(.IS_GUIDES)) {
                     g <- .is_guide_text(.IS_GUIDES[[name]], .)
-                    res[[name]]$setContent(.is_guide_html(g$title, g$items))
+                    res[[name]]$setContent(.is_guide_html(g$title, g$items, label = label))
                 }
             }
             if (!isTRUE(o$showChoicesGuide))
@@ -139,7 +140,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             ch <- .is_choices_text(o, vars, length(how), sum(how == "name"), n_factors, model,
                                    has_cutoff, .)
             res$choicesGuide$setContent(.is_guide_html(ch$title, paragraphs = ch$intro,
-                                                       pairs = ch$pairs))
+                                                       pairs = ch$pairs, label = label))
         },
 
         # The structure of the results that only depends on the options: the link table,
