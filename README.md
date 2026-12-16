@@ -121,8 +121,8 @@ only. Each table below has its own check box and is on by default once there are
 
 ### Negatively worded items (optional, from 1.4.0)
 
-- A box under the item texts to declare, by their names, which items are **worded in the negative**
-  (reversed), with or without variables. None
+- Lists under the item texts to declare which items are **worded in the negative** (reversed):
+  the names of the items fill the list by themselves, with or without variables. None
   by default; the module never guesses it and no score is recoded: the declaration only changes
   how the results are read, never a cosine.
 - A pair of an item and a reversed item is **similar in topic, opposite in direction**: it is
@@ -133,7 +133,8 @@ only. Each table below has its own check box and is on by default once there are
   **covered only by reversed items** is marked.
 - In NLI a reversed item that **contradicts** its definition is what is expected and is not
   flagged; one that **implies** its definition is the real alarm. Reversed items are left out of
-  the agreement, since neither probability chooses a definition for a negative item.
+  the agreement, since neither probability chooses a definition for a negative item, and get a
+  table of their own that says in words how each one was read.
 - The declared items (or *none*) are always stated under the item summary and in the
   reproducibility record.
 
@@ -441,12 +442,12 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   probabilidad de que la implique, la contradiga o ninguna de las dos, con marcas para una
   contradicción alta, otra definición más probable y palabras compartidas con la hipótesis. Es
   evidencia sobre el texto, no sobre la validez.
-- **Ítems redactados en negativo** (opcional, desde la 1.4.0): una caja bajo los textos para
-  declarar los ítems inversos por su nombre, con o sin variables. El módulo no los deduce ni recodifica puntajes: un par de un ítem y un ítem inverso es
+- **Ítems redactados en negativo** (opcional, desde la 1.4.0): listas bajo los textos para
+  declarar los ítems inversos, que se llenan solas con los nombres de los ítems, con o sin variables. El módulo no los deduce ni recodifica puntajes: un par de un ítem y un ítem inverso es
   «similar en tema, opuesto en sentido» y no cuenta como redundante; los recuentos frente a las
   definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
   la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su
-  definición es la verdadera alarma.
+  definición es la verdadera alarma; una tabla propia dice en palabras cómo se leyó cada uno.
 - **Vínculo con las respuestas** (opcional): correlaciones residuales de un modelo factorial de
   lavaan (WLSMV o MLR) frente a la similitud, con una prueba de permutación tipo Mantel, y DIF por
   regresión logística ordinal; además, un **análisis factorial semántico** opcional de la matriz de

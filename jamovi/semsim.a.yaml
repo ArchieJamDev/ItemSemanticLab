@@ -110,22 +110,21 @@ options:
               - numeric
               - factor
 
-    # Items worded in the negative (reversed), declared by the user: their names as they
-    # start the lines of the item texts (A1: text), separated by commas. Optional, none by
-    # default (then every result is read as before). One box for both modes, since every
-    # item has a text (and a name) even without variables. A name that is not an item of the
-    # editor is left out with a notice. No score is recoded: the polarity only changes how
-    # some results are read. The module never guesses the polarity of an item.
-    # ES: Ítems redactados en negativo (inversos), declarados por el usuario: sus nombres
-    # tal como empiezan las líneas de los textos (A1: texto), separados por comas.
-    # Opcional, ninguno por defecto. Una sola caja para ambos modos, porque todo ítem tiene
-    # un texto (y un nombre) aunque no haya variables. Un nombre que no es un ítem del
-    # editor se deja fuera con un aviso. No se recodifica ningún puntaje. El módulo nunca
-    # deduce la polaridad de un ítem.
+    # Items worded in the negative (reversed), declared by the user: chosen in a list
+    # that jamovi/js/items-editor.js fills with the names of the items (the variables of
+    # the factors, or the names that start the lines of the item texts, A1: text).
+    # Optional, none by default. A name that is no longer an item is left out with a
+    # notice. No score is recoded. The module never guesses the polarity of an item.
+    # ES: Ítems redactados en negativo (inversos), declarados por el usuario: se eligen
+    # en una lista que jamovi/js/items-editor.js llena con los nombres de los ítems (las
+    # variables de los factores, o los nombres con que empiezan las líneas de los textos,
+    # A1: texto). Opcional, ninguno por defecto. Un nombre que ya no es un ítem se deja
+    # fuera con un aviso. No se recodifica ningún puntaje. El módulo nunca deduce la
+    # polaridad de un ítem.
     - name: negItems
-      title: 'Negatively worded items (reversed): their names, separated by commas'
-      type: String
-      default: ""
+      title: Negatively worded items (reversed)
+      type: Terms
+      default:
 
     # The item texts, one per line as "name: text" (a line without a name is
     # linked by position, or gets "Item n" when there are no variables).

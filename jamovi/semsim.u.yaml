@@ -65,6 +65,8 @@ children:
                   name: blockList
                   isTarget: true
                   height: auto
+                  events:
+                    change: ./items-editor::onItemsChanged
                   ghostText: drag variables here
       - type: TargetLayoutBox
         label: Grouping Variable (optional)
@@ -85,12 +87,31 @@ children:
           creating: ./items-editor::creating
       - type: CheckBox
         name: showLink
-      # The items worded in the negative, by their names in the editor above.
-      # ES: Los ítems redactados en negativo, por sus nombres en el editor de arriba.
-      - type: TextBox
-        name: negItems
-        format: string
+      # The items worded in the negative: the list on the left is filled with the names
+      # of the items (jamovi/js/items-editor.js) and the user moves the reversed ones to
+      # the box on the right, as in the model terms of jmv's ANCOVA.
+      # ES: Los ítems redactados en negativo: la lista de la izquierda se llena con los
+      # nombres de los ítems y el usuario pasa los inversos a la caja de la derecha,
+      # como en los términos del modelo del ANCOVA de jmv.
+      - type: Supplier
+        name: negSupplier
+        label: Items
+        persistentItems: false
         stretchFactor: 1
+        format: term
+        events:
+          update: ./items-editor::onUpdateNegSupplier
+          change: ./items-editor::onChangeNegSupplier
+        children:
+          - type: TargetLayoutBox
+            label: Negatively worded items (reversed)
+            children:
+              - type: ListBox
+                name: negItems
+                isTarget: true
+                valueFilter: unique
+                template:
+                  type: TermLabel
   # The definitions of the factors (construct anchors), apart from the items: they are
   # compared with the items but never enter the analysis as items.
   # ES: Las definiciones de los factores (anclas de constructo), aparte de los ítems: se

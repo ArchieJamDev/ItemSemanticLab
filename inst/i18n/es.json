@@ -1787,8 +1787,8 @@
             "Items declared negatively worded can lie farther from their own definition, because the negation moves the embedding even when the topic is the same. They stay in the tables, marked, with the counts apart for each direction; a facet that only reversed items cover is marked as covered only by reversed items.": [
                 "Los ítems declarados redactados en negativo pueden quedar más lejos de su propia definición, porque la negación mueve la incrustación aunque el tema sea el mismo. Siguen en las tablas, marcados, con los recuentos por separado para cada sentido; una faceta que solo cubren ítems inversos se marca como cubierta solo por ítems inversos."
             ],
-            "If you declared the negatively worded items, a contradiction with the own definition is what a reversed item should give, so it is not flagged; a reversed item that implies its own definition is flagged, because its wording or its declaration may be wrong. Reversed items are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several at once.": [
-                "Si declaró los ítems redactados en negativo, una contradicción con la definición propia es lo que debe dar un ítem inverso, así que no se marca; un ítem inverso que implica su propia definición sí se marca, porque su redacción o su declaración pueden estar equivocadas. Los ítems inversos quedan fuera del acuerdo y de la comparación con las demás definiciones: un ítem negativo no implica ninguna definición, y una afirmación negativa contradice varias a la vez."
+            "If you declared the negatively worded items, a contradiction with the own definition is what a reversed item should give, so it is not flagged; a reversed item that implies its own definition is flagged, because its wording or its declaration may be wrong. Reversed items are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several at once. Their own table says in words how each one was read.": [
+                "Si declaró los ítems redactados en negativo, una contradicción con la definición propia es lo que debe dar un ítem inverso, así que no se marca; un ítem inverso que implica su propia definición sí se marca, porque su redacción o su declaración pueden estar equivocadas. Los ítems inversos quedan fuera del acuerdo y de la comparación con las demás definiciones: un ítem negativo no implica ninguna definición, y una afirmación negativa contradice varias a la vez. Su propia tabla dice en palabras cómo se leyó cada uno."
             ],
             "If you declared the negatively worded items, a group that joins items of opposite direction is a group of one topic, not of duplicates, so it is not a candidate for redundancy.": [
                 "Si declaró los ítems redactados en negativo, un grupo que une ítems de sentido opuesto es un grupo de un mismo tema, no de duplicados, así que no es candidato a redundancia."
@@ -1805,17 +1805,47 @@
             "none declared": [
                 "ninguno declarado"
             ],
-            "Negatively worded items (reversed): their names, separated by commas": [
-                "Ítems redactados en negativo (inversos): sus nombres, separados por comas"
-            ],
             "High entailment from": [
                 "Implicación alta desde"
             ],
-            "These names were declared as negatively worded items but are not items of the item texts, so they were ignored: %s. Write each name as it starts its line in the item texts (for example A1 for \"A1: text\"), separated by commas; the items are: %s.": [
-                "Estos nombres se declararon como ítems redactados en negativo pero no son ítems de los textos, así que se ignoraron: %s. Escriba cada nombre tal como empieza su línea en los textos de los ítems (por ejemplo A1 para «A1: texto»), separados por comas; los ítems son: %s."
+            "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
+                "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, páselos a Ítems redactados en negativo, debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
             ],
-            "Every item is read as positively worded. If the scale has items worded in the negative, write their names under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
-                "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, escriba sus nombres debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
+            "Negatively worded items (reversed)": [
+                "Ítems redactados en negativo (inversos)"
+            ],
+            "Negatively worded items in the judgement (NLI)": [
+                "Ítems redactados en negativo en el juicio (NLI)"
+            ],
+            "Most contradicted other": [
+                "Otra más contradicha"
+            ],
+            "Reading": [
+                "Lectura"
+            ],
+            "Contradicts its definition: the negative wording reverses it, as expected.": [
+                "Contradice su definición: la redacción negativa la invierte, como se espera."
+            ],
+            "Implies its definition: check whether it is really worded in the negative or was declared by mistake.": [
+                "Implica su definición: compruebe si de verdad está redactado en negativo o se declaró por error."
+            ],
+            "Implies one part of its definition and contradicts another: the item may mix two ideas.": [
+                "Implica una parte de su definición y contradice otra: el ítem puede mezclar dos ideas."
+            ],
+            "Neither implies nor contradicts its definition: the model did not read the negation; read the item.": [
+                "Ni implica ni contradice su definición: el modelo no leyó la negación; lea el ítem."
+            ],
+            "It contradicts %s at least as much, so the contradiction does not point to its own definition.": [
+                "Contradice %s al menos igual, así que la contradicción no señala a su propia definición."
+            ],
+            "Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded.": [
+                "Implica: implicación desde %.2f (Implicación alta desde). Contradice: contradicción desde %.2f (Contradicción alta desde). Las probabilidades son las del ítem con su propia definición; los puntajes del ítem no se recodifican."
+            ],
+            "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items.": [
+                "Estos ítems se eligieron como redactados en negativo pero ya no son ítems del análisis, así que se ignoraron: %s. Quítelos de Ítems redactados en negativo."
+            ],
+            "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\").": [
+                "Las líneas %s de los textos de los ítems no tienen nombre, así que no aparecen en la lista de ítems redactados en negativo. Escriba cada línea como «nombre: texto» (por ejemplo «A1: Soy el alma de la fiesta.»)."
             ]
         }
     }

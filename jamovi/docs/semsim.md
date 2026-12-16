@@ -132,14 +132,17 @@ item and its name is only a label. **Link table** shows the result.
 
 ### Negatively Worded Items (Reversed)
 
-The box under the item texts. Optional; none by default, and then every result is read as before. Write the
-names of the items that are worded in the negative (for example "Don't talk a
-lot" in an extraversion scale), separated by commas, as they start their lines in
-the item texts: `E1, E2` for `E1: Don't talk a lot.` The same box works with and
-without variables, since every item has a text and a name (a line without a name
-is called *Item n*, a name that changes with the language of jamovi, so give your
-lines their own names). A name may differ in case; a name that is not an item is
-ignored with a notice that lists the names of the items. The module never decides by itself which items are reversed, and no
+The lists under the item texts. Optional; none by default, and then every result
+is read as before. The list **Items** fills itself with the names of the items:
+the variables of the factor boxes, or, without variables, the names that start
+the lines of the item texts (`E1` for `E1: Don't talk a lot.`). Move the items
+that are worded in the negative (for example "Don't talk a lot" in an
+extraversion scale) to **Negatively worded items (reversed)**. The list is
+updated when you leave the editor; an item that disappears from the texts also
+leaves the box. Without variables, a line without a name is not offered (it would
+be called *Item n*, a name that changes with the language of jamovi): when some
+lines have a name and others not, a notice gives the lines to fix, written as
+`name: text`. The module never decides by itself which items are reversed, and no
 score is recoded: the declaration only changes how some results are read, never
 a cosine. The cosine of two texts measures closeness of topic, not direction
 ("I enjoy parties" and "I avoid parties" speak of the same thing), so:
@@ -524,6 +527,15 @@ definition, and a negative statement contradicts several definitions at once,
 so neither probability chooses a definition for it. Items not declared reversed
 that contradict their own definition are named under the table, with the hint
 to declare them if they are worded in the negative.
+
+**Negatively worded items in the judgement (NLI)**, under the table, has one row
+for each item declared reversed: its entailment, neutral and contradiction with
+its own definition, the other definition it contradicts most with that
+probability, and a **Reading** in words: it contradicts its definition as
+expected, it implies it (check the wording or the declaration), it implies one
+part and contradicts another (it may mix two ideas), or neither (the model did
+not read the negation). When another definition is contradicted at least as much,
+the reading says that the contradiction does not point to the own definition.
 
 ### Groups of Items Connected at the Cutoff
 

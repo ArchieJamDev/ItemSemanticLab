@@ -132,8 +132,8 @@ test_that("the analysis reads the declared items without changing the similariti
     run <- function(neg) do.call(ItemSemanticLab::semsim, list(
         data = pol_data, factors = pol_factors, itemsText = pol_items, definitionsText = pol_defs,
         negItems = neg, model = "e5small", cutoffType = "cosine", cutoffValue = 0.01, run = TRUE))
-    r0 <- run("")
-    r1 <- run("a2, x")
+    r0 <- run(NULL)
+    r1 <- run(list("a2", "x"))
     expect_equal(as.data.frame(r1$sim), as.data.frame(r0$sim))
     expect_equal(as.data.frame(r1$defSim)$own, as.data.frame(r0$defSim)$own)
     # The columns of the polarity only appear when something is declared.
@@ -150,7 +150,6 @@ test_that("the analysis reads the declared items without changing the similariti
     # Always one line with the declared items; the ignored variable gets a notice.
     notice <- tryCatch(r1$get(".islRev1")$content, error = function(e) NULL)
     expect_match(notice, "ignored: x.", fixed = TRUE)
-    expect_match(notice, "the items are: a1, a2, p1, p2", fixed = TRUE)
     note0 <- r0$summary$notes$rev$note
     expect_match(note0, "(reversed): none.", fixed = TRUE)
     expect_match(r1$summary$notes$rev$note, "(reversed): a2.", fixed = TRUE)
@@ -166,7 +165,7 @@ test_that("without variables (texts only) the items are declared by the names of
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     local_mocked_bindings(.is_embed = pol_embed, .package = "ItemSemanticLab")
     texts <- "g1: I pursue my goals with energy.\ng2: I do not pursue my goals.\ng3: I find ways around problems."
-    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, negItems = "g2",
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, negItems = list("g2"),
                                  model = "e5small", run = TRUE)
     expect_true(r$summary$getColumn("rev")$visible)
     expect_equal(as.data.frame(r$summary)$rev %in% "Yes", c(FALSE, TRUE, FALSE))
@@ -174,4 +173,30 @@ test_that("without variables (texts only) the items are declared by the names of
     r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, model = "e5small", run = TRUE)
     expect_false(r0$summary$getColumn("rev")$visible)
     expect_match(r0$summary$notes$rev$note, "none", fixed = TRUE)
+})
+
+test_that("names chosen in the list stay whole, and lines without a name are pointed out", {
+    expect_equal(ItemSemanticLab:::.is_split_names(list("item one", "B2")), c("item one", "B2"))
+    expect_equal(ItemSemanticLab:::.is_split_names("A1, B2"), c("A1", "B2"))
+    expect_equal(ItemSemanticLab:::.is_split_names(NULL), character(0))
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = pol_embed, .package = "ItemSemanticLab")
+    texts <- "g1: I pursue my goals with energy.\ng2 I do not pursue my goals.\ng3: I find ways around problems."
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, model = "e5small", run = TRUE)
+    notice <- tryCatch(r$get(".islNoName1")$content, error = function(e) NULL)
+    expect_match(notice, "Lines 2 of the item texts have no name", fixed = TRUE)
+    plain <- "I pursue my goals with energy.\nI do not pursue my goals."
+    r2 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = plain, model = "e5small", run = TRUE)
+    expect_null(tryCatch(r2$get(".islNoName1"), error = function(e) NULL))
+})
+
+test_that("NLI gives the other definition that a reversed item contradicts most", {
+    pairs <- data.frame(item = c(1, 1, 1), def = c(1, 2, 3), own = c(TRUE, FALSE, FALSE))
+    P <- cbind(entailment = c(0.01, 0.02, 0.03), neutral = c(0.29, 0.88, 0.17),
+               contradiction = c(0.70, 0.10, 0.80))
+    fit <- ItemSemanticLab:::.is_nli_fit(pairs, P, "A", c("A", "B", "C"), "I am not tidy.",
+                                         c("h1", "h2", "h3"), rev = TRUE)
+    expect_equal(fit$table$other_con_def, "C")
+    expect_equal(fit$table$other_con, 0.80)
+    expect_equal(fit$table$reading, "expected")
 })

@@ -198,7 +198,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.prepareSim(labels)
             defs <- .is_link_definitions(self$options$definitionsText, .is_factor_labels(self$options$factors))$defs
             private$.prepareAnchors(defs, labels, factor, ., texts = items$text)
-            private$.prepareNli(defs, labels, factor)
+            private$.prepareNli(defs, labels, factor, rev = pol$rev)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -536,16 +536,61 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: La tabla del juicio de pertenencia: una fila por ítem, dispuesta desde las
         # opciones para que los ítems se vean antes del botón. Solo con la opción activada
         # y con definiciones.
-        .prepareNli = function(defs, labels, factor) {
+        # The table of the items declared reversed: their probabilities with the own
+        # definition, the other definition they contradict most and a reading in words.
+        # ES: La tabla de los ítems declarados inversos: sus probabilidades con la
+        # definición propia, la otra definición que más contradicen y una lectura en palabras.
+        .fillNliReversed = function(tb, rev, labels, .) {
+            rtbl <- self$results$nliReversed
+            revs <- which(rev %in% TRUE)
+            if (length(revs) == 0)
+                return(invisible(NULL))
+            for (i in revs) {
+                reading <- tb$reading[i]
+                words <- if (is.na(reading)) .("No own definition")
+                    else switch(reading,
+                        expected = .("Contradicts its definition: the negative wording reverses it, as expected."),
+                        implies = .("Implies its definition: check whether it is really worded in the negative or was declared by mistake."),
+                        both = .("Implies one part of its definition and contradicts another: the item may mix two ideas."),
+                        neutral = .("Neither implies nor contradicts its definition: the model did not read the negation; read the item."),
+                        "")
+                if (!is.na(reading) && !is.na(tb$other_con[i]) && !is.na(tb$con[i]) &&
+                    tb$other_con[i] >= tb$con[i] && tb$other_con[i] >= as.numeric(self$options$nliContradiction))
+                    words <- paste(words, sprintf(.("It contradicts %s at least as much, so the contradiction does not point to its own definition."),
+                                                  tb$other_con_def[i]))
+                rtbl$setRow(rowKey = i, values = list(
+                    ent = tb$ent[i], neu = tb$neu[i], con = tb$con[i],
+                    otherCon = if (is.na(tb$other_con_def[i])) "" else tb$other_con_def[i],
+                    otherConP = tb$other_con[i],
+                    reading = words))
+            }
+            rtbl$setNote("cut", sprintf(.("Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded."),
+                                        as.numeric(self$options$nliEntailment), as.numeric(self$options$nliContradiction)),
+                         init = FALSE)
+            invisible(NULL)
+        },
+
+        .prepareNli = function(defs, labels, factor, rev = NULL) {
             show <- isTRUE(self$options$nli) && nrow(defs) > 0
             tbl <- self$results$nliTable
             tbl$setVisible(show)
             self$results$guideNli$setVisible(show && isTRUE(self$options$showGuides))
+            # The items declared reversed get a table of their own under the judgement,
+            # which says in words how their negative wording was read.
+            # ES: Los ítems declarados inversos tienen una tabla propia bajo el juicio, que
+            # dice en palabras cómo se leyó su redacción negativa.
+            revs <- if (is.null(rev)) integer(0) else which(rev %in% TRUE)
+            rtbl <- self$results$nliReversed
+            rtbl$setVisible(show && length(revs) > 0)
             if (!show)
                 return(invisible(NULL))
             tbl$deleteRows()
             for (i in seq_along(labels))
                 tbl$addRow(rowKey = i, values = list(
+                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
+            rtbl$deleteRows()
+            for (i in revs)
+                rtbl$addRow(rowKey = i, values = list(
                     item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
             invisible(NULL)
         },
@@ -566,12 +611,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.null(rev))
                 rev <- rep(FALSE, length(labels))
             tbl <- self$results$nliTable
-            private$.prepareNli(defs, labels, factor)
+            private$.prepareNli(defs, labels, factor, rev = rev)
             if (!isTRUE(o$nli) || nrow(defs) == 0)
                 return(NULL)
+            rtbl <- self$results$nliReversed
             not_ready <- function(msg) {
                 for (i in seq_along(labels))
                     tbl$setRow(rowKey = i, values = list(flag = .("Not computable")))
+                for (i in which(rev))
+                    rtbl$setRow(rowKey = i, values = list(reading = .("Not computable")))
                 tbl$setNote("ready", msg, init = FALSE)
                 NULL
             }
@@ -649,6 +697,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     otherEnt = tb$other_ent[i], margin = tb$margin[i],
                     flag = paste(flags, collapse = "; ")))
             }
+            private$.fillNliReversed(tb, rev, labels, .)
             others <- as.integer(o$nliOthers)
             tbl$setNote("pairs", if (others <= 0 || others >= nrow(defs) - 1)
                 sprintf(.("%d pairs judged: each item with every definition."), fit$n_judged)
@@ -760,9 +809,22 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # cómo escribirlos (solo si el vínculo de los textos no tiene un problema propio).
             if (length(pol$ignored) > 0 && !nzchar(problem))
                 .is_insert_notices(self$results, self$options,
-                                   sprintf(.("These names were declared as negatively worded items but are not items of the item texts, so they were ignored: %s. Write each name as it starts its line in the item texts (for example A1 for \"A1: text\"), separated by commas; the items are: %s."),
-                                           paste(pol$ignored, collapse = ", "),
-                                           paste(utils::head(linked$items$variable, 30), collapse = ", ")), tag = "islRev")
+                                   sprintf(.("These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items."),
+                                           paste(pol$ignored, collapse = ", ")), tag = "islRev")
+            # Without variables only the lines with a name can be chosen as negatively
+            # worded; when some lines have one and others not, the format is probably
+            # wrong, so the lines without a name are pointed out.
+            # ES: Sin variables solo las líneas con nombre se pueden elegir como redactadas
+            # en negativo; si unas tienen nombre y otras no, el formato probablemente está
+            # mal, así que se señalan las líneas sin nombre.
+            if (length(vars) == 0 && !nzchar(problem)) {
+                parsed <- .is_parse_items(self$options$itemsText)
+                unnamed <- which(!parsed$named)
+                if (length(unnamed) > 0 && any(parsed$named))
+                    .is_insert_notices(self$results, self$options,
+                                       sprintf(.("Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\")."),
+                                               paste(utils::head(unnamed, 20), collapse = ", ")), tag = "islNoName")
+            }
 
             # 1. Check the included model (its SHA-256, before its first use).
             # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).

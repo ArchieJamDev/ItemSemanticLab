@@ -2,11 +2,13 @@
 
 ## Negatively worded items (reversed), declared by the user
 
-* **New box under the item texts, *Negatively worded items (reversed)*:** the names of the
-  reversed items, separated by commas, as they start their lines in the editor (option
-  `negItems`). It works with and without variables, since every item has a text and a name.
-  None by default, and then every result is as in 1.3.1. A name that is not an item is ignored
-  with a notice that lists the names of the items. The
+* **New lists under the item texts:** *Items* fills itself with the names of the items (the
+  variables of the factors or, without variables, the names that start the lines of the editor),
+  and the reversed ones are moved to *Negatively worded items (reversed)* (option `negItems`,
+  native jamovi lists as in the model terms of jmv's ANCOVA). None by default, and then every
+  result is as in 1.3.1. Without variables, when some lines have a name and others not, a notice
+  gives the lines without a name; a chosen item that is no longer an item is ignored with a
+  notice. The
   module never decides by itself which items are reversed, and no score is recoded: the
   declaration changes how some results are read, never a cosine.
 * **Pairs and groups:** a *Direction* column says whether the two items of a pair go the same way
@@ -24,7 +26,9 @@
   *Another definition is more probable*, of the share of items whose own definition is the most
   probable and of the agreement with the embeddings, since neither probability chooses a
   definition for a negative item. Items not declared reversed that contradict their own definition
-  are named, with the hint to declare them.
+  are named, with the hint to declare them. A new table, *Negatively worded items in the
+  judgement (NLI)*, gives for each reversed item its probabilities with its own definition, the
+  other definition it contradicts most and a reading in words.
 * **Semantic factor analysis:** a semantic factor made mostly of reversed items of several factors
   is noted (it may gather the negative wording).
 * **Report:** a note under the item summary always says which items were declared (or *none*); the

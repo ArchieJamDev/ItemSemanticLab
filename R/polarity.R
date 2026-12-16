@@ -60,22 +60,33 @@
 # .is_reversed()
 #
 # Input: items - the names of the items, in the order of the analysis (the variables, or
-#   the names of the lines of the editor in the texts-only mode); neg - the text of the
-#   negItems option: names separated by commas, semicolons or spaces, as they start the
-#   lines of the item texts (A1: text). A name matches its item exactly or, failing
+#   the names of the lines of the editor in the texts-only mode); neg - the negItems
+#   option: the names chosen in its list (Terms, one name per term) or, from R, one
+#   string of names separated by commas, semicolons or spaces. A name matches its item exactly or, failing
 #   that, without regard to case.
 # Output: list(rev, declared, ignored): `rev` is TRUE for the items declared reversed;
 #   `declared` are their names, in the order of the items; `ignored` are the declared
 #   names that are not items (they are left out with a notice).
 # ES: Entrada: los nombres de los ítems (las variables, o los nombres de las líneas del
-# editor sin variables) y el texto de la opción negItems: nombres separados por comas,
-# punto y coma o espacios, tal como empiezan las líneas de los textos. Un nombre coincide
+# editor sin variables) y la opción negItems: los nombres elegidos en su lista (Terms, un
+# nombre por término) o, desde R, una cadena de nombres separados por comas, punto y coma
+# o espacios. Un nombre coincide
 # con su ítem exactamente o, si no, sin distinguir mayúsculas. Salida: `rev`, `declared`
 # y `ignored` (los nombres declarados que no son ítems, que se dejan fuera con un aviso).
 # -----------------------------------------------------------------------------
 .is_split_names <- function(x) {
-    x <- paste(as.character(unlist(x)), collapse = ",")
-    w <- trimws(strsplit(x, "[,;[:space:]]+")[[1]])
+    # The option comes from a list of items (Terms: one name per term), so each name is
+    # kept whole, even with spaces; a single string (from R) is split at commas,
+    # semicolons or spaces.
+    # ES: La opción viene de una lista de ítems (Terms: un nombre por término), así que
+    # cada nombre se conserva entero, aunque tenga espacios; una sola cadena (desde R)
+    # se separa por comas, punto y coma o espacios.
+    if (is.list(x) || length(x) > 1)
+        w <- trimws(as.character(unlist(x)))
+    else {
+        x <- paste(as.character(unlist(x)), collapse = ",")
+        w <- trimws(strsplit(x, "[,;[:space:]]+")[[1]])
+    }
     unique(w[!is.na(w) & nzchar(w)])
 }
 

@@ -583,6 +583,58 @@ items:
           title: Check
           type: text
 
+    # The items declared reversed in the judgement, with a reading in words of their
+    # negative wording. Shown only when NLI runs and some items are declared reversed.
+    # ES: Los ítems declarados inversos en el juicio, con una lectura en palabras de su
+    # redacción negativa. Solo cuando NLI corre y hay ítems declarados inversos.
+    - name: nliReversed
+      title: Negatively worded items in the judgement (NLI)
+      type: Table
+      rows: 0
+      visible: false
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - definitionsText
+        - negItems
+        - nli
+        - nliModel
+        - nliHypothesis
+        - nliOthers
+        - nliFacets
+        - nliContradiction
+        - nliEntailment
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+        - name: ent
+          title: Entailment
+          type: number
+          superTitle: Own definition
+        - name: neu
+          title: Neutral
+          type: number
+          superTitle: Own definition
+        - name: con
+          title: Contradiction
+          type: number
+          superTitle: Own definition
+        - name: otherCon
+          title: Most contradicted other
+          type: text
+        - name: otherConP
+          title: Contradiction
+          type: number
+        - name: reading
+          title: Reading
+          type: text
+
     - name: guideResiduals
       title: How to read the residual correlations
       type: Html

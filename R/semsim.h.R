@@ -10,7 +10,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             factors = list(
                 list(label="Factor 1", vars=list())),
-            negItems = "",
+            negItems = NULL,
             itemsText = "",
             definitionsText = "",
             showDefSim = TRUE,
@@ -113,10 +113,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             permitted=list(
                                 "numeric",
                                 "factor")))))
-            private$..negItems <- jmvcore::OptionString$new(
+            private$..negItems <- jmvcore::OptionTerms$new(
                 "negItems",
                 negItems,
-                default="")
+                default=NULL)
             private$..itemsText <- jmvcore::OptionString$new(
                 "itemsText",
                 itemsText,
@@ -677,6 +677,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         guideNli = function() private$.items[["guideNli"]],
         nliProgress = function() private$.items[["nliProgress"]],
         nliTable = function() private$.items[["nliTable"]],
+        nliReversed = function() private$.items[["nliReversed"]],
         guideResiduals = function() private$.items[["guideResiduals"]],
         residualFit = function() private$.items[["residualFit"]],
         residualLink = function() private$.items[["residualLink"]],
@@ -1305,6 +1306,62 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="flag", 
                         `title`="Check", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="nliReversed",
+                title="Negatively worded items in the judgement (NLI)",
+                rows=0,
+                visible=FALSE,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "negItems",
+                    "nli",
+                    "nliModel",
+                    "nliHypothesis",
+                    "nliOthers",
+                    "nliFacets",
+                    "nliContradiction",
+                    "nliEntailment"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="ent", 
+                        `title`="Entailment", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="neu", 
+                        `title`="Neutral", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="con", 
+                        `title`="Contradiction", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="otherCon", 
+                        `title`="Most contradicted other", 
+                        `type`="text"),
+                    list(
+                        `name`="otherConP", 
+                        `title`="Contradiction", 
+                        `type`="number"),
+                    list(
+                        `name`="reading", 
+                        `title`="Reading", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -2024,6 +2081,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$guideNli} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliProgress} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$nliReversed} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
@@ -2067,7 +2125,7 @@ semsim <- function(
     prefix = "",
     factors = list(
                 list(label="Factor 1", vars=list())),
-    negItems = "",
+    negItems = NULL,
     itemsText = "",
     definitionsText = "",
     showDefSim = TRUE,
@@ -2142,6 +2200,7 @@ semsim <- function(
             `if`( ! missing(groupVar), groupVar, NULL))
 
     for (v in groupVar) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    if (inherits(negItems, "formula")) negItems <- jmvcore::decomposeFormula(negItems)
 
     options <- semsimOptions$new(
         model = model,

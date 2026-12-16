@@ -362,6 +362,7 @@
                      other_ent = na, margin = na, top = rep(NA_character_, n),
                      contradicts = rep(FALSE, n), facet = rep(NA_integer_, n),
                      con_facet = rep(NA_integer_, n), shared = rep("", n), n_shared = rep(0L, n),
+                     other_con_def = rep(NA_character_, n), other_con = na,
                      stringsAsFactors = FALSE)
     for (i in seq_len(n)) {
         k <- which(pairs$item == i)
@@ -393,6 +394,13 @@
             b <- rest[which.max(P[rest, "entailment"])]
             tb$other[i] <- defs[pairs$def[b]]
             tb$other_ent[i] <- P[b, "entailment"]
+            # The other definition that the item contradicts most: for a negatively worded
+            # item it shows whether its contradiction is specific to its own definition.
+            # ES: La otra definición que el ítem más contradice: en un ítem redactado en
+            # negativo muestra si su contradicción es propia de su definición.
+            bc <- rest[which.max(P[rest, "contradiction"])]
+            tb$other_con_def[i] <- defs[pairs$def[bc]]
+            tb$other_con[i] <- P[bc, "contradiction"]
         }
     }
     tb$margin <- tb$ent - tb$other_ent

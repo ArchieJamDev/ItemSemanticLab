@@ -129,6 +129,83 @@ const safely = function(name, handler) {
             console.error('ItemSemanticLab editor (' + name + ')', e);
         }
     };
+
+// -----------------------------------------------------------------------------
+// The list of items for the negatively worded items (Supplier `negSupplier`, target
+// option `negItems`). With variables in the factors the items are those variables;
+// without them, the names that start the lines of the item texts, read with the same
+// rule as R (.is_split_line() in R/shared-helpers.R): "A1: text", or a name with a
+// digit followed by ".", ";", ")" or a tab ("Ho2. text"). A line without a name is
+// not offered: R gives it "Item n", which changes with the language of jamovi; the
+// results say which lines have no name.
+// ES: La lista de ítems para los ítems redactados en negativo. Con variables en los
+// factores, los ítems son esas variables; sin ellas, los nombres con que empiezan las
+// líneas de los textos, leídos con la misma regla que R: «A1: texto», o un nombre con
+// un dígito seguido de «.», «;», «)» o tabulador («Ho2. texto»). Una línea sin nombre
+// no se ofrece: R le da «Ítem n», que cambia con el idioma de jamovi; los resultados
+// dicen qué líneas no tienen nombre.
+const COLON = /^([^\s:]+)\s*:\s*\S/;
+const PUNCT = /^([^\s:.;)]*[0-9][^\s:.;)]*)([.;)]|\t)\s*\S/;
+
+const lineNames = function(text) {
+    let names = [];
+    for (let raw of String(text || '').replace(/\r/g, '').split('\n')) {
+        let line = raw.trim();
+        if (line.length === 0)
+            continue;
+        let m = COLON.exec(line) || PUNCT.exec(line);
+        if (m !== null && names.indexOf(m[1]) === -1)
+            names.push(m[1]);
+    }
+    return names;
+};
+
+const factorVariables = function(ui) {
+    let names = [];
+    let factors = ui.factors.value();
+    if (!Array.isArray(factors))
+        return names;
+    for (let f of factors) {
+        let vars = (f && Array.isArray(f.vars)) ? f.vars : [];
+        for (let v of vars)
+            if (v !== null && v !== undefined && names.indexOf(v) === -1)
+                names.push(v);
+    }
+    return names;
+};
+
+const itemNames = function(ui) {
+    let vars = factorVariables(ui);
+    return vars.length > 0 ? vars : lineNames(readOption(ui, 'itemsText'));
+};
+
+// Fill the list with the current item names and take out of the box the names that
+// are no longer items.
+// ES: Llenar la lista con los nombres actuales de los ítems y sacar de la caja los
+// nombres que ya no son ítems.
+const refreshNegItems = function(ui, context) {
+    if (ui.negSupplier === undefined || context === undefined || context === null)
+        return;
+    let names = itemNames(ui);
+    let terms = names.map((n) => [n]);
+    ui.negSupplier.setValue(context.valuesToItems(terms, FormatDef.term));
+    pruneNegItems(ui, names);
+};
+
+// With no names at all (texts not read yet) nothing is taken out, so that a saved
+// choice is never lost while the analysis loads.
+// ES: Sin ningún nombre (textos aún sin leer) no se saca nada, para que una elección
+// guardada nunca se pierda mientras carga el análisis.
+const pruneNegItems = function(ui, names) {
+    if (names.length === 0)
+        return;
+    let chosen = ui.negItems.value();
+    if (Array.isArray(chosen)) {
+        let kept = chosen.filter((t) => Array.isArray(t) && t.length === 1 && names.indexOf(t[0]) !== -1);
+        if (kept.length !== chosen.length)
+            ui.negItems.setValue(kept);
+    }
+};
 };
 
 // Show the text of the analysis `id` in one editor (`state` is that editor's state).
@@ -220,8 +297,11 @@ const start = function(ui, spec) {
     state.editor.on('changeSession', state.togglePlaceholder);
 
     state.editor.on('blur', () => {
-        if (state.ui !== undefined)
+        if (state.ui !== undefined) {
             writeOption(state.ui, spec.option, state.editor.getValue());
+            if (spec.option === 'itemsText')
+                safely('refresh negItems', refreshNegItems)(state.ui, state.context);
+        }
     });
     return state;
 };
@@ -242,6 +322,7 @@ const events = {
             let state = safely('loaded ' + key, start)(ui, EDITORS[key]);
             if (state === null || state === undefined)
                 continue;
+            state.context = this;
             this.states[key] = state;
             // an `update` that arrived before the editor existed
             if (this.pending !== undefined)
@@ -251,6 +332,18 @@ const events = {
         }
     }),
 
+    onUpdateNegSupplier: safely('onUpdateNegSupplier', function(ui) {
+        refreshNegItems(ui, this);
+    }),
+
+    onChangeNegSupplier: safely('onChangeNegSupplier', function(ui) {
+        pruneNegItems(ui, itemNames(ui));
+    }),
+
+    onItemsChanged: safely('onItemsChanged', function(ui) {
+        refreshNegItems(ui, this);
+    }),
+
     update: safely('update', function(ui, event) {
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
         if (this.states === undefined)
@@ -258,6 +351,7 @@ const events = {
         else
             for (let key of Object.keys(this.states))
                 safely('update ' + key, showSession)(this.states[key], ui, id);
+        safely('update negItems', refreshNegItems)(ui, this);
     })
 };
 
