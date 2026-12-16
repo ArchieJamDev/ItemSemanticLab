@@ -172,6 +172,12 @@ to read the output goes in the help panel, not even as an option that is off.
   the folder column is gone. Sizes are in decimal megabytes with three decimals (96.439 MB), the same unit as the
   help and the option lists, and *Included model* shows the size of the installed file under
   *File size* instead of *Download size*, since nothing is downloaded.
+* **The module's description names both included models**: the description of the module and
+  of the analysis (`jamovi/0000.yaml`) and of the package (`DESCRIPTION`) now say that the
+  membership judgement uses a natural language inference model included in the module. The
+  model catalogues (`inst/models.csv`, `inst/nli-models.csv`) give `size_mb` in decimal
+  megabytes (96.4), as the help does; they said 92.0, the size in MiB. Two Spanish messages
+  about the model file of your own, which no longer exists, are removed from the catalogue.
 
 ## Coverage of the definitions
 
