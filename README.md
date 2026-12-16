@@ -331,10 +331,10 @@ Ho3) I can think of many ways to reach my current goals.
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
 of Scale Items* (Version 1.3.1) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634
+https://doi.org/10.5281/zenodo.25280663
 
-The version DOI of 1.3.1 is pending, so the reference above uses the DOI of the badge,
-[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), the one of all the
+The reference above uses the DOI of version 1.3.1. The DOI of the badge,
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
 example 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
 1.2.0 [10.5281/zenodo.25200919](https://doi.org/10.5281/zenodo.25200919),
@@ -406,8 +406,8 @@ y se abre con **Módulos (+) > Sideload**.
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
 Semantic Similarity of Scale Items* (Versión 1.3.1) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634 (DOI de todas las versiones; el DOI propio de la
-1.3.1 está pendiente). La 1.3.0 tiene el DOI
+https://doi.org/10.5281/zenodo.25280663. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.3.0 tiene el DOI
 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
 
 Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).

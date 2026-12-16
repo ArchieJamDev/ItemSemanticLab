@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.3.1 (released 2026-12-16, version DOI pending)
+# ItemSemanticLab 1.3.1 (released 2026-12-16, DOI 10.5281/zenodo.25280663)
 
 1.3.1 is the version for the jamovi Library. It has everything in 1.3.0 plus the changes
 below, which arrived after the v1.3.0 release was tagged, so that the archived release, the
@@ -24,8 +24,8 @@ citation and the submitted commit are the same code. The analysis computes the s
   changes after jamovi's review of 1.0.5, a table of the versions and the Spanish summary.
   The front page of the help panel (`jamovi/docs/index.md`) names the construct definitions,
   the membership judgement, both included models and the guides.
-* **Citation**: `CITATION.cff` and README cite 1.3.1 with the DOI of all the versions until
-  the version DOI of 1.3.1 exists; 1.3.0 is cited with its own DOI, 10.5281/zenodo.25278823.
+* **Citation**: `CITATION.cff` and README cite 1.3.1 with its DOI, 10.5281/zenodo.25280663;
+  1.3.0 keeps its own DOI, 10.5281/zenodo.25278823.
 
 # ItemSemanticLab 1.3.0 (released 2026-12-16, DOI 10.5281/zenodo.25278823)
 
