@@ -23,7 +23,9 @@ differential item functioning (DIF).
 > by natural language inference (NLI), with a second model included, that reads each item
 > against each facet of the definitions; both models are single GGUF files of 96.4 MB; the
 > model file of your own and the second model are gone; optional teaching guides, off by
-> default, each headed *Guide: ...*; and the fixes asked for in jamovi's review of 1.0.5. See
+> default, each headed *Guide: ...*; and the fixes asked for in jamovi's review of 1.0.5. **1.3.1** is the version sent to the
+> jamovi Library: the same analysis as 1.3.0, with both included models named in the module
+> description and the analysis under the *Similarity* heading of the menu. See
 > [Versions](#versions), [`NEWS.md`](NEWS.md) for every change and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
@@ -173,7 +175,7 @@ secondary use of the same similarity.
 
 | Version | Released | Main changes |
 |---|---|---|
-| 1.3.1 | 2026-12-16 | Version for the jamovi Library: 1.3.0 plus both included models named in the module description, catalogue sizes in decimal MB, updated README and help front page |
+| 1.3.1 | 2026-12-16 | Version for the jamovi Library: 1.3.0 plus both included models named in the module description, menu entry under the *Similarity* heading, catalogue sizes in decimal MB, updated README and help front page |
 | 1.3.0 | 2026-12-16 | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
 | 1.2.0 | 2026-12-14 | Coverage of the definitions by facets, discrimination between definitions, checks of length and language |
 | 1.1.0 | 2026-12-14 | Construct definitions as anchors, item-definition similarity, semantic confusion matrix, candidates for misassignment; key findings, interpretation and Method paragraph back in the report; ribbon icon redrawn on jamovi's grid |
@@ -211,7 +213,7 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4 to 1.3.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4 to 1.3.1 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -299,7 +301,7 @@ Ho3) I can think of many ways to reach my current goals.
 ### Try it
 
 1. Open *BFI responses (2800 respondents)* from the Data Library, then choose
-   **Analyses > Item Semantic Lab > Semantic Similarity**.
+   **Analyses > Item Semantic Lab > Semantic Similarity** (under the *Similarity* heading).
 2. In the box *Factors and Items*, make five factors and drag the variables to them: `A1`-`A5`,
    `C1`-`C5`, `E1`-`E5`, `N1`-`N5` and `O1`-`O5`.
 3. In the editor of the item texts, write one line for each item as `A1: text`, or open
@@ -331,10 +333,10 @@ Ho3) I can think of many ways to reach my current goals.
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
 of Scale Items* (Version 1.3.1) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634
+https://doi.org/10.5281/zenodo.25280663
 
-The version DOI of 1.3.1 is pending, so the reference above uses the DOI of the badge,
-[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), the one of all the
+The reference above uses the DOI of version 1.3.1. The DOI of the badge,
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
 example 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
 1.2.0 [10.5281/zenodo.25200919](https://doi.org/10.5281/zenodo.25200919),
@@ -392,22 +394,26 @@ cabecera `R/semsim.h.R` es exactamente la que genera el compilador de jamovi.
 
 **Versiones.** 1.0.3 (última para jamovi 2.7), 1.0.5 (modelo incluido, nada se descarga),
 1.1.0 (definiciones como anclas, icono de la cinta redibujado), 1.2.0 (cobertura,
-discriminación y comprobaciones de las definiciones) y 1.3.0 (juicio NLI, modelos de 96,4 MB,
-solo el modelo incluido, guías opcionales y cambios de la revisión; publicada el 16-12-2026) y 1.3.1 (la que se envía a la biblioteca de jamovi: 1.3.0 con la descripción del módulo y la documentación al día). El
+discriminación y comprobaciones de las definiciones), 1.3.0 (juicio NLI, modelos de 96,4 MB,
+solo el modelo incluido, guías opcionales y cambios de la revisión; 16-12-2026) y 1.3.1
+(16-12-2026, la versión enviada a la biblioteca de jamovi: el mismo análisis que la 1.3.0, con
+los dos modelos incluidos nombrados en la descripción del módulo, el análisis bajo el apartado
+*Similitud* del menú y la documentación al día). El
 detalle está en la tabla [Versions](#versions) y en [`NEWS.md`](NEWS.md).
 
 **Instalación.** Las versiones 1.0.5 a 1.3.1 necesitan **jamovi 28.14 o posterior**. La
 biblioteca de jamovi revisó la 1.0.5 y pidió cambios, que están en la 1.3.0 y la 1.3.1 (la versión enviada); el módulo se
 instalará desde la biblioteca cuando el equipo de jamovi lo publique. Por ahora se compila
-desde el código fuente.
+desde el código fuente. El análisis está en **Análisis > Item Semantic Lab > Similitud semántica**,
+bajo el apartado *Similitud* (*Similarity* con jamovi en inglés).
 Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
 Semantic Similarity of Scale Items* (Versión 1.3.1) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.24652634 (DOI de todas las versiones; el DOI propio de la
-1.3.1 está pendiente). La 1.3.0 tiene el DOI
+https://doi.org/10.5281/zenodo.25280663. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.3.0 tiene el DOI
 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
 
 Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).
