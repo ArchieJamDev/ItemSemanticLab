@@ -16,20 +16,22 @@ residual correlations of a confirmatory factor analysis (local dependence) and t
 differential item functioning (DIF).
 
 > **Version 1.3.0.** Semantic similarity of the items of a scale with an embedding model
-> included in the module (nothing is downloaded), an optional semantic factor analysis, and the link with the answers (residual correlations of
-> a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
-> the similarity of each item with the definitions, a semantic confusion matrix and the
-> candidates for misassignment. New in 1.2.0: the coverage of each definition by the items
-> (facets without an item), the discrimination between definitions (pairs that are too close)
-> and checks of their length and language. New in 1.3.0: an optional membership judgement by
-> natural language inference (NLI), with a second model included, that reads each item against
-> each facet of the definitions. See [`NEWS.md`](NEWS.md) for the changes and
+> included in the module (nothing is downloaded), an optional semantic factor analysis, and the
+> link with the answers (residual correlations of a factor model and DIF). Since 1.1.0 the
+> construct definitions are anchors on the networks and are compared with the items; 1.2.0 adds
+> their coverage, discrimination and checks. **New in 1.3.0:** an optional membership judgement
+> by natural language inference (NLI), with a second model included, that reads each item
+> against each facet of the definitions; both models are single GGUF files of 96.4 MB; the
+> model file of your own and the second model are gone; optional teaching guides, off by
+> default, each headed *Guide: ...*; and the fixes asked for in jamovi's review of 1.0.5. See
+> [Versions](#versions), [`NEWS.md`](NEWS.md) for every change and
 > [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
 
 ## Contents
 
 - [Why ItemSemanticLab?](#why-itemsemanticlab)
 - [What it does](#what-it-does)
+- [Versions](#versions)
 - [Install](#install)
 - [Local models](#local-models)
 - [Example datasets](#example-datasets)
@@ -105,7 +107,8 @@ secondary use of the same similarity.
 
 - An optional second reading of the construct definitions, off by default: a natural language
   inference model, included in the module and run locally like the embedding model
-  (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI, MIT licence), reads each
+  (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI, MIT licence, one GGUF
+  file of 96.4 MB plus its classification head), reads each
   item with a hypothesis built from a definition and gives the probabilities that the item
   implies it, contradicts it or neither.
 - One row per item: the probabilities with its own definition, the most probable other
@@ -116,8 +119,11 @@ secondary use of the same similarity.
   semicolons) is a hypothesis of its own, and the facet that the item implies most stands
   for the definition: an item usually speaks of one facet, and a long definition that joins
   several ideas lowers every entailment.
+- **Facets per definition** (2 by default) keeps, for each item, the facets closest to it in
+  the embeddings, and a **Facet** column names the facet of its own definition that it implies
+  most; a contradiction with any facet judged is flagged.
 - Each item is judged against its own definition and the closest other ones in the
-  embeddings; the pairs go through the model in batches, with a progress bar, after the
+  embeddings (two by default, 0 judges all); the pairs go through the model in batches, with a progress bar, after the
   button, and the result is saved with the file.
 - It is evidence about the text, not about validity. Short notes under the table warn when the
   run gives a reason (marked items, shared words, another language, low entailments), and the
@@ -125,15 +131,56 @@ secondary use of the same similarity.
 
 ### Report and help
 
-The report shows the text written from the results of the run, each part with its own check
-box under Report content: key findings, applied interpretation and a Method paragraph. Reading
-notes under the tables (the footnotes that are the same with any data) are off by default.
-The generic "How to read" of every table and plot is in jamovi's help panel (jamovi 29),
-[`jamovi/docs/semsim.md`](jamovi/docs/semsim.md). Every result comes with its references and an
-optional reproducibility record with the equivalent R code, in the language of jamovi's
-interface (English and Spanish). The help texts that were part of the results until 1.0.4 are
-kept in [`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
-[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
+- **Written from the run, on by default**, each with its own check box under *Report
+  Content*: key findings, applied interpretation, the Method paragraph and the reproducibility
+  record with the equivalent R code. Table notes that name items, values or factors, warnings
+  that appear only when the data call for them, and the keys of codes are always shown.
+- **Teaching guides, optional and off by default** (new in 1.3.0): *How to read each table*
+  adds a short guide before each table and plot (what it shows, how it works, what values to
+  expect and the most common misreading), 16 in all, and *What this analysis does* at the
+  top; *About your choices* explains each decision as it is set now (model, prefix, cutoff,
+  link of the texts, factors, seed) and when another one would fit better. Every guide starts
+  with its own title, *Guide: ...* (*Guía: ...* in Spanish), and has a grey bar on its left,
+  so it is clearly apart from the results; whether the guides go into the report is the
+  user's choice. jamovi accepted this layout on 2026-12-16 until its help panel is available.
+- **Help panel** (jamovi 29): [`jamovi/docs/semsim.md`](jamovi/docs/semsim.md) has the
+  options, the "How to read" of every table and plot, the facts of the models and the fixed
+  cautions. The fixed reading notes under the tables and the table of information about the
+  model were moved there in 1.3.0.
+- Every result comes with its references, in the language of jamovi's interface (English and
+  Spanish; the Spanish texts address the reader as *usted*). The help texts that were part of
+  the results until 1.0.4 are kept in [`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
+  [`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
+
+### Changes after jamovi's review of 1.0.5 (in 1.3.0)
+
+- The heat map redraws when *Order the heat map by clusters* or the factors change, and the
+  plot of similarity and residual correlation follows *Cutoff* and *Cutoff value*; the saved
+  similarity matrices live with the *Model status* table, so reordering a plot no longer asks
+  for "Activate calculations".
+- The *Equivalent R code* names the model files as `path/to/<file>`, with a comment on where
+  the file comes from and how to check its SHA-256, instead of a folder of your computer.
+- `R/semsim.h.R` is exactly what the jamovi compiler writes, `DESCRIPTION` asks for
+  `jmvcore (>= 28.3)`, and the continuous integration fails if the committed header differs
+  from the generated one.
+- *Model status* lists only the models used, the size of each file (decimal MB, three
+  decimals) and whether it is ready; there is no folder column.
+- Old values of the **Model** option (your own model, the models removed in 1.0.5) are no
+  longer rewritten inside jmvcore: such an analysis stops with jmvcore's message; choose the
+  included model and press "Activate calculations".
+
+## Versions
+
+| Version | Released | Main changes |
+|---|---|---|
+| 1.3.0 | not yet | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
+| 1.2.0 | 2026-12-14 | Coverage of the definitions by facets, discrimination between definitions, checks of length and language |
+| 1.1.0 | 2026-12-14 | Construct definitions as anchors, item-definition similarity, semantic confusion matrix, candidates for misassignment; key findings, interpretation and Method paragraph back in the report; ribbon icon redrawn on jamovi's grid |
+| 1.0.5 | 2026-12-11 | Model included in the module (nothing downloaded), full-width editor, help texts out of the results, optional highlight colour |
+| 1.0.4 | not released | Changes for the first jamovi Library review (vendored editor, native file option) |
+| 1.0.3 | 2026-11-29 | Last version for jamovi 2.7 (`.jmo` for Windows) |
+
+The DOI of each released version is in [`NEWS.md`](NEWS.md) and under [How to cite](#how-to-cite).
 
 ## Install
 
@@ -149,8 +196,8 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 | 1.0.5 | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
 
-- **From the jamovi Library (recommended).** Version 1.0.5 has been submitted to the jamovi
-  Library. When it appears there, open **Modules (+) > jamovi library**, search for
+- **From the jamovi Library (recommended).** The jamovi Library reviewed 1.0.5 and asked for
+  changes, which are in 1.3.0. When the module appears there, open **Modules (+) > jamovi library**, search for
   *ItemSemanticLab* and press *Install*. jamovi builds the module from this repository for every
   system.
 - **From source.** With jamovi 28.14 or later and R installed, build and install it with
@@ -171,18 +218,26 @@ builds it for those systems.
 
 Embeddings are computed with [edgemodelr](https://cran.r-project.org/package=edgemodelr)
 on your computer. **Nothing is downloaded:** the module includes the GGUF model
-multilingual-e5-small (one GGUF file of 96 MB, MIT licence, layers in Q8_0 and token table
+multilingual-e5-small (one GGUF file of 96.4 MB, MIT licence, layers in Q8_0 and token table
 in Q5_0; the module checks its SHA-256 before the first use; see
 [`docs/MODEL.md`](docs/MODEL.md) and [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
 API key. Calculation time depends on the model and your computer. It was chosen mainly for its
 size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
 Spanish).
 
-| Model | Size | Licence |
-|---|---|---|
-| multilingual-e5-small (included) | 96 MB | MIT |
+| Model | Used for | Size | Licence |
+|---|---|---|---|
+| multilingual-e5-small (included) | embeddings: every analysis | 96.4 MB | MIT |
+| multilingual MiniLMv2-L12 mnli-xnli (included) | membership judgement (NLI), optional | 96.4 MB, plus a head of 0.3 MB | MIT |
 
-The included model is the only one. Versions up to 1.2.0 also accepted a model file of your
+Each model is one GGUF file under 100 MB, the limit of the jamovi Library: the twelve
+transformer layers in Q8_0 and only the token table (250,037 tokens × 384 dimensions) in Q5_0.
+Against the Q8_0 files of earlier versions, the cosines between items correlate at least 0.999,
+and the NLI probabilities move by 0.012 on average with the same label for 98.4 % of the test
+pairs ([`docs/MODEL.md`](docs/MODEL.md)). The classification head of the NLI model is applied
+in R from `inst/models/multilingual-MiniLMv2-L12-mnli-xnli-head.rds`.
+
+The embedding model is the only one for the analysis. Versions up to 1.2.0 also accepted a model file of your
 own ("Your own model (.gguf file)") and a second model to compare with; both were removed at
 the request of the jamovi Library, because a file chosen by the user is saved inside the
 `.omv` and loaded in native code. An analysis saved with your own model stops with a
@@ -300,7 +355,7 @@ los ítems de una escala** con un modelo de incrustación de oraciones que corre
 su propia computadora, y la relaciona con las correlaciones residuales de un
 análisis factorial confirmatorio (dependencia local) y con el funcionamiento
 diferencial de los ítems. Desde la 1.0.5 **no se descarga nada**: el módulo incluye
-el modelo multilingual-e5-small (un solo archivo GGUF de 96 MB, con las capas en Q8_0 y
+el modelo multilingual-e5-small (un solo archivo GGUF de 96,4 MB, con las capas en Q8_0 y
 la tabla de fichas en Q5_0; ver [`docs/MODEL.md`](docs/MODEL.md)) y funciona sin conexión; ningún texto sale
 de su equipo. Es el único modelo: la opción «Tu propio modelo» (archivo `.gguf`) y la
 comparación con un segundo modelo se quitaron después de la 1.2.0 a petición de la
@@ -318,13 +373,29 @@ la evidencia de las respuestas; las definiciones muy cortas o muy largas distors
 comparación; el idioma de las definiciones debe coincidir con el de los ítems).
 La 1.3.0 añade un **juicio de pertenencia por inferencia en lenguaje natural
 (NLI)**, apagado por defecto: un segundo modelo incluido (MiniLMv2 multilingüe de 12 capas,
-licencia MIT) lee cada ítem junto a cada faceta de una definición, como hipótesis, y da la
-probabilidad de que la implique, la contradiga o ninguna de las dos. Es evidencia sobre el
-texto, no sobre la validez.
+licencia MIT, también un solo archivo GGUF de 96,4 MB) lee cada ítem junto a cada faceta de una
+definición, como hipótesis, y da la probabilidad de que la implique, la contradiga o ninguna de
+las dos. Es evidencia sobre el texto, no sobre la validez. La 1.3.0 trae además **guías
+pedagógicas opcionales**, apagadas por defecto en *Contenido del Informe*: «Cómo leer cada tabla»
+(una guía breve antes de cada tabla y gráfico) y «Acerca de sus elecciones»; cada una empieza con su
+título, «Guía: …», y lleva una barra gris a la izquierda, y usted decide si van a su informe.
+Las notas de lectura fijas y la tabla de información del modelo pasaron al panel de ayuda.
+También incorpora los cambios pedidos en la revisión de la 1.0.5 por la biblioteca de jamovi: el
+mapa de calor y el gráfico de similitud y residuos se redibujan al cambiar sus opciones, el
+código R equivalente ya no muestra carpetas de su equipo (usa `path/to/<archivo>` y su
+SHA-256), la tabla de estado del modelo solo lista los modelos usados con su tamaño, y la
+cabecera `R/semsim.h.R` es exactamente la que genera el compilador de jamovi.
 
-**Instalación.** Las versiones 1.0.5, 1.1.0, 1.2.0 y 1.3.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
-se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
-enviada); la 1.1.0, la 1.2.0 y la 1.3.0, por ahora, se compilan desde el código fuente.
+**Versiones.** 1.0.3 (última para jamovi 2.7), 1.0.5 (modelo incluido, nada se descarga),
+1.1.0 (definiciones como anclas, icono de la cinta redibujado), 1.2.0 (cobertura,
+discriminación y comprobaciones de las definiciones) y 1.3.0 (juicio NLI, modelos de 96,4 MB,
+solo el modelo incluido, guías opcionales y cambios de la revisión; aún sin publicar). El
+detalle está en la tabla [Versions](#versions) y en [`NEWS.md`](NEWS.md).
+
+**Instalación.** Las versiones 1.0.5, 1.1.0, 1.2.0 y 1.3.0 necesitan **jamovi 28.14 o posterior**. La
+biblioteca de jamovi revisó la 1.0.5 y pidió cambios, que están en la 1.3.0; el módulo se
+instalará desde la biblioteca cuando el equipo de jamovi lo publique. Por ahora se compila
+desde el código fuente.
 Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
 [release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
 y se abre con **Módulos (+) > Sideload**.
