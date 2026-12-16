@@ -22,11 +22,24 @@
 # If not, see https://www.gnu.org/licenses/.
 # -----------------------------------------------------------------------------
 ---
-name:  semsim
+name: semsim
 title: Semantic Similarity
 menuGroup: Item Semantic Lab
-version: '1.3.0'
+menuSubgroup: Similarity
+menuTitle: Semantic Similarity
+version: '1.3.1'
 jas: '1.2'
+
+description:
+    main: >
+      Cosine similarity between the items of a scale computed with a local
+      sentence-embedding model: matrix, heat map, most similar pairs, groups of
+      connected items and dendrogram; similarity of the items with the
+      construct definitions and an optional membership judgement by natural
+      language inference; link with the
+      residual correlations of a factor model and with differential item
+      functioning; network and diagrams; and an optional semantic factor
+      analysis.
 
 # The `data` option is needed since the psychometric link reads the answers and
 # the grouping variable: without it jmvcore does not check the variables against the
@@ -46,12 +59,14 @@ options:
     # module (inst/models, nothing is downloaded). jamovi asked for a single included model:
     # a model file chosen by the user would be saved in the .omv and loaded in native code
     # (until 1.2.0 there were "Your own model (.gguf file)" and a second model to compare).
-    # The list keeps its name, so that a saved analysis opens; a value that is no longer in
-    # the list is replaced by the included model (.is_migrate_options()).
+    # Values removed from the list (minilm, labse, bgem3, custom) were only in pre-releases
+    # that were never in the jamovi library; they are not migrated (NEWS, 1.3.0).
     # ES: El modelo que calcula la similitud: solo el modelo incluido en el módulo
     # (inst/models, no se descarga nada). jamovi pidió un único modelo incluido: un archivo
     # de modelo elegido por el usuario se guardaría en el .omv y se cargaría en código
     # nativo (hasta la 1.2.0 existían «Tu propio modelo» y un segundo modelo para comparar).
+    # Los valores quitados de la lista solo estaban en versiones previas que nunca llegaron
+    # a la biblioteca de jamovi; no se migran.
     - name: model
       title: Model
       type: List
@@ -544,18 +559,34 @@ options:
 
     # Report content. The interpretation that depends on the data (key findings,
     # applied interpretation, Method paragraph) is in the report, short, and each
-    # block can be turned off, as in MokkenLab and PLSsemLab. The text that does not
-    # change with the data ("How to read", foundations) is in jamovi's help panel
-    # (jamovi/docs/semsim.md), not in the results.
+    # block can be turned off, as in MokkenLab and PLSsemLab. The teaching texts that
+    # do not change with the data ("About your choices", "How to read each table")
+    # can be shown in the results too, off by default, each one headed "Guide: ..."
+    # (jamovi accepted on 2026-12-16 that guidance stays in the results, clearly
+    # separated, until its help panel is available); the user decides whether they go
+    # into the report. jamovi/docs/semsim.md holds the same content.
     # ES: Contenido del informe. La interpretación que depende de los datos (hallazgos
     # clave, interpretación aplicada, párrafo de Método) está en el informe, breve, y
-    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. El texto que no
-    # cambia con los datos («Cómo leer», fundamentos) está en el panel de ayuda de
-    # jamovi (jamovi/docs/semsim.md), no en los resultados.
+    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. Los textos
+    # didácticos que no cambian con los datos («Acerca de sus elecciones», «Cómo leer
+    # cada tabla») también pueden mostrarse en los resultados, apagados por defecto,
+    # cada uno con el título «Guía: ...» (jamovi lo aceptó el 2026-12-16 hasta que
+    # exista su panel de ayuda); el usuario decide si van a su informe.
+    # jamovi/docs/semsim.md tiene el mismo contenido.
     - name: showKeySummary
       title: Key findings
       type: Bool
       default: true
+
+    - name: showChoicesGuide
+      title: About your choices
+      type: Bool
+      default: false
+
+    - name: showGuides
+      title: How to read each table
+      type: Bool
+      default: false
 
     - name: showInterpretation
       title: Applied interpretation

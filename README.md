@@ -7,29 +7,28 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.3.0-E6AC40" alt="Version 1.3.0">
+  <img src="https://img.shields.io/badge/version-1.3.1-E6AC40" alt="Version 1.3.1">
 </p>
 
-A jamovi module that computes the **semantic similarity of the items of a scale**
-with sentence-embedding models that run on your own computer, and relates it to
-residual correlations of a confirmatory factor analysis (local dependence) and to
-differential item functioning (DIF).
+A jamovi module that measures the **semantic similarity of the items of a scale** with a
+sentence-embedding model that runs on your own computer, compares the items with the
+**definitions of the constructs** they should measure, and sets all of it next to the
+psychometrics of the scale: the residual correlations of a confirmatory factor analysis
+(local dependence) and differential item functioning (DIF).
 
-> **Version 1.3.0.** Semantic similarity of the items of a scale with an embedding model
-> included in the module (nothing is downloaded), an optional semantic factor analysis, and the link with the answers (residual correlations of
-> a factor model and DIF). New in 1.1.0: construct definitions as anchors on the networks,
-> the similarity of each item with the definitions, a semantic confusion matrix and the
-> candidates for misassignment. New in 1.2.0: the coverage of each definition by the items
-> (facets without an item), the discrimination between definitions (pairs that are too close)
-> and checks of their length and language. New in 1.3.0: an optional membership judgement by
-> natural language inference (NLI), with a second model included, that reads each item against
-> each facet of the definitions. See [`NEWS.md`](NEWS.md) for the changes and
-> [`docs/DESIGN.md`](docs/DESIGN.md) for the design.
+> **Version 1.3.1**, the version submitted to the jamovi Library. Two language models are part
+> of the module and run offline, so nothing is downloaded and no text leaves your computer:
+> **multilingual-e5-small** for the embeddings of every analysis and **multilingual MiniLMv2
+> mnli-xnli** for the optional membership judgement by natural language inference (NLI). Every
+> change, version by version, is in [`NEWS.md`](NEWS.md); the design is in
+> [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Contents
 
 - [Why ItemSemanticLab?](#why-itemsemanticlab)
 - [What it does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Versions](#versions)
 - [Install](#install)
 - [Local models](#local-models)
 - [Example datasets](#example-datasets)
@@ -42,98 +41,173 @@ differential item functioning (DIF).
 
 Items of the same scale that say almost the same thing tend to share variance
 that the factor model does not explain, and a similar wording can make an item
-behave differently across groups. ItemSemanticLab measures how much the items of
-one scale resemble each other and puts that next to the psychometric numbers: the
-similarity of every pair of items next to the residual correlations of the CFA
-(local dependence), and the DIF of every item next to how much it resembles the
-other items of the scale. Comparing two language versions of a scale is a
-secondary use of the same similarity.
+behave differently across groups. An item can also read closer to another construct
+than to its own, and a facet of a construct can end up with no item at all.
+ItemSemanticLab measures how much the items of one scale resemble each other and
+the definitions of their constructs, and puts that next to the psychometric numbers:
+the similarity of every pair of items next to the residual correlations of the CFA,
+and the DIF of every item next to how much it resembles the rest of the scale.
+Comparing two language versions of a scale is a secondary use of the same similarity.
 
 ## What it does
 
-- **Similarity of the wording (the main analysis):** cosine matrix between the items,
-  heat map, most similar pairs with their shared words, summary and atypical items,
-  groups of items connected at a cutoff you set, and a dendrogram.
-- **Dimensional structure:** similarity within and between factors, with a permutation test.
-- **Link with the answers:** residual correlations of a lavaan factor model against the
-  similarity (Mantel-type permutation test), candidates for local dependence, and DIF by group.
-- **Semantic factor analysis (optional):** an exploratory factor analysis of the cosine
-  matrix with psych, compared with the factors you defined.
-- **Graphics:** network of the items, diagram of the fitted factor model with residuals
-  coloured by similarity, and a scatter plot of the similarity against the residual
-  correlations, all customisable in Plot Options.
-- **Between language versions (secondary):** the same similarity between two versions of
-  the same items.
+The module has one analysis, **Semantic Similarity**, in **Analyses > Item Semantic Lab**,
+under the *Similarity* heading of the menu. Only the results you ask for are computed; the
+optional parts are marked below with their default.
 
-### Construct definitions (new in 1.1.0)
+### Item texts and their link to the variables
 
-- **Construct definitions editor:** under the item texts, one line per factor, written as
-  `factor name: definition`, apart from the items. The definitions are embedded with the same
-  model, but they never enter the analysis as items: the similarity matrix, the pairs, the
-  groups, the networks and the factor analyses use the items only.
-- **Anchors on the networks** (Plot Options, on by default): each definition is a box labelled
-  with the factor name, placed near its most similar items, with dotted lines to the items of
-  its factor.
+- An editor for the **item texts**, one line per item, linked to the variables of the factor
+  boxes by name (`A1: text`) or by position. With no variables the analysis runs on the texts
+  alone. The **link table** shows how each text was linked, and the module reports names that
+  match no item, items with two texts or none, and texts left over; it never guesses.
+  See [How to write the item texts](#how-to-write-the-item-texts).
+
+### Similarity of the wording (the main analysis)
+
+- **Cosine matrix** between the items (the table is cut at 30 items, adjustable; every other
+  result uses all of them) and a **heat map**, ordered by clusters if you want.
+- **Most similar pairs** with the words they share, and the **items compared with the rest of
+  the scale** (mean similarity, closest item, atypical items).
+- **Groups of items connected at a cutoff** you set (a cosine value or the top percent of the
+  pairs) and a **dendrogram** (hierarchical clustering).
+- **Similarity within and between factors**, with a permutation test.
+
+### Construct definitions
+
+Optional: one line per factor in a second editor, written as `factor name: definition`. The
+definitions are embedded with the same model, but they never enter the analysis as items: the
+similarity matrix, the pairs, the groups, the networks and the factor analyses use the items
+only. Each table below has its own check box and is on by default once there are definitions.
+
+- **Construct anchors:** each definition is drawn on the networks as a labelled box near its
+  most similar items, with dotted lines to the items of its factor (Plot Options, on by default).
 - **Item-definition similarity:** for each item, the cosine with the definition of its own
-  factor and with the others, and the margin between its own definition and the closest other.
-- **Semantic confusion matrix** (assigned factor by closest definition) and **candidates for
-  misassignment** (items closer to another definition than to their own, largest gap first).
-- **Checks of the definitions:** a notice when a name matches no factor, a factor has two
-  definitions, a definition is empty, some factors have no definition, or the definitions seem
-  to be in another language than the items.
-- The reproducibility code includes the definitions and these results.
+  factor and with the closest other one, and the margin between them.
+- **Semantic confusion matrix:** the factor of each item against the factor of its closest
+  definition.
+- **Candidates for misassignment:** items closer to another definition than to their own,
+  largest gap first.
+- **Coverage of the facets:** each definition is cut into facets (its sentences, or the parts
+  you separate with semicolons). A facet is *uncovered* when no item of its factor is closer to
+  it than the items of the other defined factors, and *covered narrowly* when the margin is
+  under 0.01.
+- **Discrimination between the definitions:** the cosine of every pair of definitions; a pair
+  at or above an adjustable cut (0.90 by default, calibrated with multilingual-e5-small) is
+  marked as very close, because those constructs already overlap on paper.
+- **Checks of the definitions:** notices when a name matches no factor, a factor has two
+  definitions, a definition is empty or missing, a definition is very short (under 8 words) or
+  very long (over 80), the lengths are very unequal (3 to 1 or more), or a definition seems to be
+  in another language than the items.
 
-### Coverage, discrimination and checks of the definitions (new in 1.2.0)
+### Membership judgement by NLI (optional, off by default)
 
-- **Coverage of the definitions:** each definition is cut into facets (its sentences, or the
-  parts you separate with semicolons). For each facet, the closest item of its own factor and
-  the closest item of the other factors; a facet is marked when no item of its factor is closer
-  to it than the rest of the scale (a facet of the construct without representation).
-- **Discrimination between the definitions:** the cosine of every pair of definitions; a pair at
-  or above an adjustable cut (0.90 by default, calibrated with multilingual-e5-small) is marked
-  as very close: those factors overlap in their definitions before any data are collected.
-- **Checks of each definition** in the table of definitions and its notes: very short (under 8
-  words), very long (over 80), very unequal lengths, and a definition that seems to be in
-  another language than the items. The key findings list the uncovered facets and the very
-  close pairs, and the points of uncertainty repeat the checks that apply.
-- **Cautions** in the help panel: semantic closeness does not replace expert judgement or the
-  evidence from the answers; very short or very long definitions distort the comparison; the
-  definitions must be in the language of the items.
-- The reproducibility code adds the facets, the coverage and the cosines between definitions.
+- A second reading of the definitions by a **natural language inference model** included in the
+  module (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI). It reads each item
+  as the premise and a hypothesis built from a definition, and gives the probabilities that the
+  item **implies** it, **contradicts** it or neither.
+- The hypothesis is, by default, **each facet of the definition** (the facet the item implies
+  most stands for the definition); it can also be the whole definition or the sentence
+  *"This item measures {factor}."*. Each item is judged against its own definition and the
+  closest other definitions in the embeddings (two by default, 0 judges all), with the closest
+  facets of each (two by default).
+- One row per item: the probabilities with its own definition, the facet it implies most, the
+  most probable other definition and the margin, with marks for a **high contradiction**
+  (reversed wording or misassignment; from 0.50 by default), **another definition that is more
+  probable**, and **words shared with the hypothesis** (a small model can take them for
+  implication).
+- It runs after the button, in batches with a progress bar, and the result is saved with the
+  file. It is evidence about the text, not about validity.
 
-### Membership judgement by NLI (new in 1.3.0)
+### Link with the answers (optional, off by default)
 
-- An optional second reading of the construct definitions, off by default: a natural language
-  inference model, included in the module and run locally like the embedding model
-  (multilingual MiniLMv2, 12 layers, fine-tuned on MultiNLI and XNLI, MIT licence), reads each
-  item with a hypothesis built from a definition and gives the probabilities that the item
-  implies it, contradicts it or neither.
-- One row per item: the probabilities with its own definition, the most probable other
-  definition and the margin, with marks for a contradiction (reversed wording or
-  misassignment), another definition that is more probable, and words shared with the
-  hypothesis (the model can take them for implication).
-- By default each facet of a definition (its sentences, or its parts separated by
-  semicolons) is a hypothesis of its own, and the facet that the item implies most stands
-  for the definition: an item usually speaks of one facet, and a long definition that joins
-  several ideas lowers every entailment.
-- Each item is judged against its own definition and the closest other ones in the
-  embeddings; the pairs go through the model in batches, with a progress bar, after the
-  button, and the result is saved with the file.
-- It is evidence about the text, not about validity. Short notes under the table warn when the
-  run gives a reason (marked items, shared words, another language, low entailments), and the
-  help panel lists the fixed cautions.
+- **Residual correlations of a lavaan factor model** (ordered categories with WLSMV, or continuous
+  with MLR) against the similarity of the pairs, with a Mantel-type permutation test, the fit of
+  the model and the pairs that are candidates for local dependence.
+- **Differential item functioning by group** by ordinal logistic regression (uniform and
+  non-uniform DIF, change in Nagelkerke R², Holm-adjusted p values), next to the mean similarity
+  of each item.
+- **Semantic factor analysis** (optional): an exploratory factor analysis of the cosine matrix
+  with psych, nobody's answers involved, compared with your factors by Tucker's congruence.
 
-### Report and help
+### Graphics
 
-The report shows the text written from the results of the run, each part with its own check
-box under Report content: key findings, applied interpretation and a Method paragraph. Reading
-notes under the tables (the footnotes that are the same with any data) are off by default.
-The generic "How to read" of every table and plot is in jamovi's help panel (jamovi 29),
-[`jamovi/docs/semsim.md`](jamovi/docs/semsim.md). Every result comes with its references and an
-optional reproducibility record with the equivalent R code, in the language of jamovi's
-interface (English and Spanish). The help texts that were part of the results until 1.0.4 are
-kept in [`docs/ayuda/ayuda-en.md`](docs/ayuda/ayuda-en.md) and
-[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md).
+- Heat map, dendrogram, **network of the items** (one network, one per factor or both; by meaning,
+  spring or circle layouts), **diagram of the fitted factor model** with the residuals coloured
+  by similarity (optional second-order factor), and a **scatter plot of the similarity against the
+  residual correlations**. Sizes, labels, lines, legend and an optional highlight colour are in
+  Plot Options.
+
+### Integrated warnings
+
+- Warnings appear only when the run gives a reason. The notes under each table point out the
+  items, facets or pairs that need a look; the **key findings** list the uncovered facets and the
+  very close definitions; and the **points of uncertainty** name what weakens this run: a cutoff
+  that keeps almost every pair or none, a factor model with warnings or a limited fit, fewer than
+  10 items, definitions that are too short, too long, unequal or in another language, and items
+  that share many words with their NLI hypothesis. The NLI table adds short notes for marked
+  items, shared words, a language that differs or low entailments (**Cautions under the table**,
+  on by default).
+- The fixed cautions, the same for every run (semantic closeness does not replace expert
+  judgement or the evidence from the answers; very short or very long definitions distort the
+  comparison; the definitions must be in the language of the items; NLI judges the text, not
+  validity), are in the help panel, together with the options and the "How to read" of every
+  table and plot: [`jamovi/docs/semsim.md`](jamovi/docs/semsim.md).
+
+### Report and reproducibility
+
+- Under *Report Content*, each with its own check box and on by default: **key findings**,
+  **applied interpretation** and the **Method paragraph**, all written from the data of the run.
+- **Teaching guides, optional and off by default:** *How to read each table* (a short guide
+  before each table and plot, plus *What this analysis does* at the top) and *About your choices*
+  (each decision as it is set now and when another would fit better). Every guide starts with its
+  own title, *Guide: ...* (*Guía: ...* in Spanish), and has a grey bar on its left, so it is
+  clearly apart from the results.
+- **Reproducibility record** (on by default): the versions, the date and the seed, plus the
+  **equivalent R code** of the run, with the item texts, the definitions and the model files
+  named as `path/to/<file>` with their SHA-256.
+- Every result comes with its references, in the language of jamovi's interface (English and
+  Spanish; the Spanish texts address the reader as *usted*).
+
+What the module does not do: it never says that an item should be deleted, moved or merged;
+every mark is a reason to read the texts again with the evidence from the answers. Since 1.3.0
+there is no option for a model file of your own and no comparison of two embedding models (both
+were removed at the request of the jamovi Library).
+
+## Screenshots
+
+ItemSemanticLab 1.3.1 in jamovi 28.19 (Spanish interface), with the 25 items of the BFI-25
+bundled with the module (`itemsemanticlab_bfi.csv` and `itemsemanticlab_bfi_items.csv`, public
+IPIP items, with the 2800 answers of the same file for the factor model and the DIF by gender) and five short construct definitions written for this example.
+
+| | |
+|---|---|
+| ![Options, model status and link between the variables and the texts](docs/screenshots/01-options-model-status.png) | ![NLI membership options and key findings](docs/screenshots/02-nli-options-key-findings.png) |
+| Factors and items, item texts, model status and link between the variables and the texts | NLI membership judgement and semantic model options, with the key findings |
+| ![Semantic confusion matrix and candidates for misassignment](docs/screenshots/03-confusion-matrix-candidates.png) | ![Heat map of the similarity](docs/screenshots/04-heat-map.png) |
+| Semantic confusion matrix, candidates for misassignment and coverage of the definitions | Heat map of the similarity, ordered by clusters |
+| ![Hierarchical clustering of the items](docs/screenshots/05-dendrogram.png) | ![Network of the items](docs/screenshots/06-item-network.png) |
+| Hierarchical clustering of the items | Network of the items with the definitions as anchors |
+| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Diagram of the factor model with residuals and similarity](docs/screenshots/09-factor-model-diagram.png) |
+| Network of each factor, with its legend | Diagram of the factor model (CFA, WLSMV) with the residual correlations and the similarity of the pairs |
+| ![Similarity against the residual correlation](docs/screenshots/10-similarity-vs-residual.png) | ![Differential item functioning by group](docs/screenshots/11-dif-by-group.png) |
+| Similarity of the wording against the residual correlation of every pair | Differential item functioning by gender, next to the mean similarity of each item |
+| ![Semantic factor analysis](docs/screenshots/12-semantic-factor-analysis.png) | ![Applied interpretation and Method paragraph](docs/screenshots/08-interpretation-method.png) |
+| Semantic factor analysis of the texts (centred on the mean item) | Applied interpretation and Method paragraph |
+
+## Versions
+
+| Version | Released | Main changes |
+|---|---|---|
+| 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
+| 1.3.0 | 2026-12-16 | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
+| 1.2.0 | 2026-12-14 | Coverage of the definitions by facets, discrimination between definitions, checks of length and language |
+| 1.1.0 | 2026-12-14 | Construct definitions as anchors, item-definition similarity, semantic confusion matrix, candidates for misassignment; key findings, interpretation and Method paragraph back in the report; ribbon icon redrawn on jamovi's grid |
+| 1.0.5 | 2026-12-11 | Model included in the module (nothing downloaded), full-width editor, help texts out of the results, optional highlight colour |
+| 1.0.4 | not released | Changes for the first jamovi Library review (vendored editor, native file option) |
+| 1.0.3 | 2026-11-29 | Last version for jamovi 2.7 (`.jmo` for Windows) |
+
+The DOI of each released version is in [`NEWS.md`](NEWS.md) and under [How to cite](#how-to-cite).
 
 ## Install
 
@@ -143,14 +217,15 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
-| 1.3.0 (current) | 28.14 or later | Build from source |
+| 1.3.1 (current) | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
+| 1.3.0 | 28.14 or later | Build from source |
 | 1.2.0 | 28.14 or later | Build from source |
 | 1.1.0 | 28.14 or later | Build from source |
 | 1.0.5 | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.0.3 | 2.7.x | `ItemSemanticLab_1.0.3_windows.jmo` from the [v1.0.3 release](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) |
 
-- **From the jamovi Library (recommended).** Version 1.0.5 has been submitted to the jamovi
-  Library. When it appears there, open **Modules (+) > jamovi library**, search for
+- **From the jamovi Library (recommended).** The jamovi Library reviewed 1.0.5 and asked for
+  changes, which are in 1.3.0 and 1.3.1 (the version submitted). When the module appears there, open **Modules (+) > jamovi library**, search for
   *ItemSemanticLab* and press *Install*. jamovi builds the module from this repository for every
   system.
 - **From source.** With jamovi 28.14 or later and R installed, build and install it with
@@ -158,11 +233,11 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
   `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
   [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
-- **jamovi 2.7.x.** Versions 1.0.5, 1.1.0, 1.2.0 and 1.3.0 do not install there. Use 1.0.3: download its `.jmo` and
+- **jamovi 2.7.x.** Versions 1.0.5 to 1.3.1 do not install there. Use 1.0.3: download its `.jmo` and
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4, 1.0.5, 1.1.0, 1.2.0 and 1.3.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4 to 1.3.1 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -170,23 +245,33 @@ builds it for those systems.
 ## Local models
 
 Embeddings are computed with [edgemodelr](https://cran.r-project.org/package=edgemodelr)
-on your computer. **Nothing is downloaded:** the module includes the GGUF model
-multilingual-e5-small (one GGUF file of 96 MB, MIT licence, layers in Q8_0 and token table
-in Q5_0; the module checks its SHA-256 before the first use; see
+on your computer. **Nothing is downloaded:** the module includes two GGUF models, the embedding
+model multilingual-e5-small and, for the optional membership judgement, the NLI model
+multilingual MiniLMv2-L12 mnli-xnli (each one GGUF file of 96.4 MB, MIT licence, layers in Q8_0
+and token table in Q5_0; the module checks the SHA-256 of each file before its first use; see
 [`docs/MODEL.md`](docs/MODEL.md) and [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)). No text leaves your computer and there is no
-API key. Calculation time depends on the model and your computer. It was chosen mainly for its
-size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
+API key. Calculation time depends on your computer. The embedding model was chosen mainly for
+its size; [`docs/MODEL.md`](docs/MODEL.md) explains why this model and not another (in English and
 Spanish).
 
-| Model | Size | Licence |
-|---|---|---|
-| multilingual-e5-small (included) | 96 MB | MIT |
+| Model | Used for | Size | Licence |
+|---|---|---|---|
+| multilingual-e5-small (included) | embeddings: every analysis | 96.4 MB | MIT |
+| multilingual MiniLMv2-L12 mnli-xnli (included) | membership judgement (NLI), optional | 96.4 MB, plus a head of 0.3 MB | MIT |
 
-The included model is the only one. Versions up to 1.2.0 also accepted a model file of your
+Each model is one GGUF file under 100 MB, the limit of the jamovi Library: the twelve
+transformer layers in Q8_0 and only the token table (250,037 tokens × 384 dimensions) in Q5_0.
+Against the Q8_0 files of earlier versions, the cosines between items correlate at least 0.999,
+and the NLI probabilities move by 0.012 on average with the same label for 98.4 % of the test
+pairs ([`docs/MODEL.md`](docs/MODEL.md)). The classification head of the NLI model is applied
+in R from `inst/models/multilingual-MiniLMv2-L12-mnli-xnli-head.rds`.
+
+The embedding model is the only one for the analysis. Versions up to 1.2.0 also accepted a model file of your
 own ("Your own model (.gguf file)") and a second model to compare with; both were removed at
 the request of the jamovi Library, because a file chosen by the user is saved inside the
-`.omv` and loaded in native code. An analysis saved with your own model opens with the
-included model and a notice says so.
+`.omv` and loaded in native code. An analysis saved with your own model stops with a
+message about the **Model** option: choose the included model and press "Activate
+calculations".
 
 ## Example datasets
 
@@ -241,7 +326,7 @@ Ho3) I can think of many ways to reach my current goals.
 ### Try it
 
 1. Open *BFI responses (2800 respondents)* from the Data Library, then choose
-   **Analyses > Item Semantic Lab > Semantic Similarity**.
+   **Analyses > Item Semantic Lab > Semantic Similarity** (under the *Similarity* heading).
 2. In the box *Factors and Items*, make five factors and drag the variables to them: `A1`-`A5`,
    `C1`-`C5`, `E1`-`E5`, `N1`-`N5` and `O1`-`O5`.
 3. In the editor of the item texts, write one line for each item as `A1: text`, or open
@@ -249,6 +334,11 @@ Ho3) I can think of many ways to reach my current goals.
 4. Wait for the status to say *Ready* and press *Activate calculations*.
 5. To see the residual correlations, tick *Residual correlations of the factor model* in *Psychometric Link*; to see
    the DIF, also put `gender` in the *Grouping Variable* box and tick *Differential item functioning by group*.
+6. To compare the items with the constructs, write one definition per factor in *Construct
+   Definitions* (`E: ...`, with its facets as sentences or separated by semicolons); the anchors,
+   the item-definition similarity, the confusion matrix, the candidates for misassignment, the
+   coverage and the discrimination appear. For the membership judgement, open *Membership
+   Judgement (NLI)* and tick it.
 
 ## For developers
 
@@ -272,13 +362,15 @@ Ho3) I can think of many ways to reach my current goals.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
-of Scale Items* (Version 1.2.0) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.25200919
+of Scale Items* (Version 1.3.1) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25280663
 
-The reference above uses the DOI of version 1.2.0. The DOI of the badge,
+The reference above uses the DOI of version 1.3.1. The DOI of the badge,
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
-example 1.1.0 [10.5281/zenodo.25187489](https://doi.org/10.5281/zenodo.25187489),
+example 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
+1.2.0 [10.5281/zenodo.25200919](https://doi.org/10.5281/zenodo.25200919),
+1.1.0 [10.5281/zenodo.25187489](https://doi.org/10.5281/zenodo.25187489),
 1.0.5 [10.5281/zenodo.25081987](https://doi.org/10.5281/zenodo.25081987) and 1.0.3
 [10.5281/zenodo.24662379](https://doi.org/10.5281/zenodo.24662379); see [`NEWS.md`](NEWS.md).
 Cite also the embedding models and the methods that you use, as listed in
@@ -294,43 +386,77 @@ Andrés Bello (UCAB), Caracas, Venezuela.
 
 ## Resumen en español
 
-ItemSemanticLab es un módulo de jamovi que calcula la **similitud semántica de
-los ítems de una escala** con un modelo de incrustación de oraciones que corre en
-su propia computadora, y la relaciona con las correlaciones residuales de un
-análisis factorial confirmatorio (dependencia local) y con el funcionamiento
-diferencial de los ítems. Desde la 1.0.5 **no se descarga nada**: el módulo incluye
-el modelo multilingual-e5-small (un solo archivo GGUF de 96 MB, con las capas en Q8_0 y
-la tabla de fichas en Q5_0; ver [`docs/MODEL.md`](docs/MODEL.md)) y funciona sin conexión; ningún texto sale
-de su equipo. Es el único modelo: la opción «Tu propio modelo» (archivo `.gguf`) y la
-comparación con un segundo modelo se quitaron después de la 1.2.0 a petición de la
-biblioteca de jamovi. Ofrece también un análisis factorial semántico opcional. Los textos de ayuda que antes aparecían en los resultados están en
-[`docs/ayuda/ayuda-es.md`](docs/ayuda/ayuda-es.md). La 1.1.0 añade las definiciones de los
-constructos como anclas en las redes, la similitud de cada ítem con las definiciones, una
-matriz de confusión semántica y los candidatos a mala asignación, con avisos cuando las
-definiciones no coinciden con los factores o parecen estar en otro idioma. La 1.2.0 añade la **cobertura** (cada definición se divide en facetas, sus
-oraciones o las partes separadas por punto y coma, y se marcan las facetas sin un ítem de su
-factor más cercano que el resto de la escala), la **discriminación** (coseno entre cada par de
-definiciones, con aviso desde 0,90, ajustable) y **comprobaciones de cada definición**
-(muy corta, muy larga, longitudes muy desiguales, otro idioma), con las advertencias
-generales en el panel de ayuda (la cercanía semántica no sustituye el juicio experto ni
-la evidencia de las respuestas; las definiciones muy cortas o muy largas distorsionan la
-comparación; el idioma de las definiciones debe coincidir con el de los ítems).
-La 1.3.0 añade un **juicio de pertenencia por inferencia en lenguaje natural
-(NLI)**, apagado por defecto: un segundo modelo incluido (MiniLMv2 multilingüe de 12 capas,
-licencia MIT) lee cada ítem junto a cada faceta de una definición, como hipótesis, y da la
-probabilidad de que la implique, la contradiga o ninguna de las dos. Es evidencia sobre el
-texto, no sobre la validez.
+ItemSemanticLab es un módulo de jamovi que mide la **similitud semántica de los ítems de una
+escala** con un modelo de incrustación de oraciones que corre en su propia computadora, compara
+los ítems con las **definiciones de los constructos** que deben medir y lo pone junto a la
+psicometría de la escala: las correlaciones residuales de un análisis factorial confirmatorio
+(dependencia local) y el funcionamiento diferencial de los ítems (DIF). Su único análisis,
+**Similitud semántica**, está en **Análisis > Item Semantic Lab**, bajo el apartado *Similitud*
+del menú.
 
-**Instalación.** Las versiones 1.0.5, 1.1.0, 1.2.0 y 1.3.0 necesitan **jamovi 28.14 o posterior**. La 1.0.5
-se instalará desde la biblioteca de jamovi cuando el equipo de jamovi la publique (ya fue
-enviada); la 1.1.0, la 1.2.0 y la 1.3.0, por ahora, se compilan desde el código fuente.
-Con jamovi 2.7 se puede usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
-[release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3)
-y se abre con **Módulos (+) > Sideload**.
+**Modelos incluidos.** Dos modelos forman parte del módulo y funcionan sin conexión, de modo que
+no se descarga nada y ningún texto sale de su equipo: **multilingual-e5-small** para las
+incrustaciones de todo el análisis y **MiniLMv2 multilingüe mnli-xnli** para el juicio de
+pertenencia por NLI; cada uno es un solo archivo GGUF de 96,4 MB (ver
+[`docs/MODEL.md`](docs/MODEL.md)). Desde la 1.3.0 no hay opción de «Tu propio modelo» ni
+comparación entre dos modelos de incrustación: se quitaron a petición de la biblioteca de jamovi.
+
+**Qué hace.**
+
+- **Textos de los ítems:** un editor con una línea por ítem, vinculada a las variables por nombre
+  (`A1: texto`) o por posición; la tabla de vínculo muestra cómo quedó cada texto. Sin variables,
+  el análisis trabaja solo con los textos.
+- **Similitud de la redacción:** matriz de cosenos, mapa de calor, pares más parecidos con sus
+  palabras compartidas, ítems comparados con el resto de la escala (ítems atípicos), grupos de
+  ítems conectados a un punto de corte, dendrograma y similitud dentro y entre factores con una
+  prueba de permutación.
+- **Definiciones de los constructos** (opcionales, una línea por factor): **anclas de constructo**
+  en las redes, **similitud ítem-definición**, **matriz de confusión semántica**, **candidatos a
+  mala asignación** (ítems más cercanos a otra definición que a la suya), **cobertura de facetas**
+  (facetas sin un ítem de su factor más cercano que los demás, o cubiertas por poco),
+  **discriminación** entre definiciones (aviso desde un coseno de 0,90, ajustable) y
+  **comprobaciones** (definición muy corta o muy larga, longitudes muy desiguales, otro idioma,
+  nombres que no coinciden con un factor).
+- **Juicio de pertenencia por NLI** (opcional, **apagado por defecto**): el segundo modelo lee cada
+  ítem con una hipótesis hecha con cada faceta de una definición (o la definición entera) y da la
+  probabilidad de que la implique, la contradiga o ninguna de las dos, con marcas para una
+  contradicción alta, otra definición más probable y palabras compartidas con la hipótesis. Es
+  evidencia sobre el texto, no sobre la validez.
+- **Vínculo con las respuestas** (opcional): correlaciones residuales de un modelo factorial de
+  lavaan (WLSMV o MLR) frente a la similitud, con una prueba de permutación tipo Mantel, y DIF por
+  regresión logística ordinal; además, un **análisis factorial semántico** opcional de la matriz de
+  cosenos.
+- **Gráficos:** red de los ítems, diagrama del modelo factorial con los residuos coloreados por
+  similitud y dispersión de la similitud frente a las correlaciones residuales, configurables en
+  Opciones de gráficos.
+- **Advertencias integradas:** aparecen solo cuando la ejecución da un motivo, en las notas de las
+  tablas, en los hallazgos clave y en los puntos de incertidumbre. Las advertencias fijas (la
+  cercanía semántica no sustituye el juicio experto ni la evidencia de las respuestas; las
+  definiciones muy cortas o muy largas distorsionan la comparación; el idioma de las definiciones
+  debe coincidir con el de los ítems; el NLI juzga el texto, no la validez) están en el panel de
+  ayuda.
+- **Informe y reproducibilidad:** hallazgos clave, interpretación aplicada y párrafo de Método,
+  escritos a partir de los datos y activados por defecto, cada uno con su casilla en *Contenido del
+  Informe*; **guías opcionales «Guía: …»**, apagadas por defecto («Cómo leer cada tabla» y «Acerca
+  de sus elecciones»), con una barra gris a la izquierda; y el **registro de reproducibilidad** con
+  el código R equivalente, que incluye los textos, las definiciones y el SHA-256 de los modelos.
+  Los textos en español tratan al lector de usted.
+
+El módulo nunca dice que un ítem deba eliminarse: cada marca es un motivo para releer los textos
+con la evidencia de las respuestas.
+
+**Instalación.** Las versiones 1.0.5 a 1.3.1 necesitan **jamovi 28.14 o posterior**. La 1.3.1 es
+la versión enviada a la biblioteca de jamovi; el módulo se instalará desde la biblioteca cuando el
+equipo de jamovi lo publique. Por ahora se compila desde el código fuente. Con jamovi 2.7 se puede
+usar la versión 1.0.3, cuyo `.jmo` para Windows está en la
+[release v1.0.3](https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.0.3) y se abre
+con **Módulos (+) > Sideload**. Las versiones están en la tabla [Versions](#versions) y cada
+cambio en [`NEWS.md`](NEWS.md).
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
-Semantic Similarity of Scale Items* (Versión 1.2.0) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.25200919. El DOI de todas las versiones es
-[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634).
+Semantic Similarity of Scale Items* (Versión 1.3.1) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25280663. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.3.0 tiene el DOI
+[10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
 
-Las novedades están en [`NEWS.md`](NEWS.md) y el diseño en [`docs/DESIGN.md`](docs/DESIGN.md).
+El diseño está en [`docs/DESIGN.md`](docs/DESIGN.md).

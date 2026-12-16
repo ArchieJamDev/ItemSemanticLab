@@ -48,11 +48,13 @@ test_that("the module offers only the included model: no file of the user, no se
     expect_null(tryCatch(opts$option("compareModel"), error = function(e) NULL))
 })
 
-test_that("the fixed texts are in the help panel: no option turns them on in the results", {
-    # jamovi accepts in the results only notes written from the data, the Method paragraph
-    # and keys of codes; the explanation that is the same with any data is in the help panel.
-    # ES: jamovi solo acepta en los resultados notas escritas con los datos, el párrafo de
-    # Método y claves de códigos; la explicación igual con cualquier dato está en la ayuda.
+test_that("the old reading notes and models table are gone, and the help page keeps the explanations", {
+    # The teaching texts are back in the results as separate guides (see the next test);
+    # the reading notes inside the tables and the table of the models are not, and the help
+    # page (jamovi/docs/semsim.md) keeps the same explanations for jamovi's help panel.
+    # ES: Los textos didácticos volvieron a los resultados como guías separadas; las notas
+    # de lectura dentro de las tablas y la tabla de modelos no, y la página de ayuda
+    # conserva las mismas explicaciones para el panel de ayuda de jamovi.
     opts <- ItemSemanticLab:::semsimOptions$new()
     expect_null(tryCatch(opts$option("showReadingNotes"), error = function(e) NULL))
     expect_null(tryCatch(opts$option("showModelsInfo"), error = function(e) NULL))
@@ -68,6 +70,78 @@ test_that("the fixed texts are in the help panel: no option turns them on in the
         expect_match(text, moved, fixed = TRUE, info = moved)
 })
 
+test_that("the teaching guides are off by default, headed as guides, and can be turned on", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    tr <- function(x) x
+    # Every guide has a title and three to five points, and a result of its own.
+    # ES: Cada guía tiene título y de tres a cinco puntos, y un resultado propio.
+    opts <- ns$semsimOptions$new()
+    res <- ns$semsimResults$new(options = opts)
+    for (key in c("intro", ns$.IS_GUIDES)) {
+        g <- ns$.is_guide_text(key, tr)
+        expect_true(nzchar(g$title), info = key)
+        expect_true(length(g$items) >= 3 && length(g$items) <= 5, info = key)
+    }
+    for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
+        expect_false(is.null(tryCatch(res[[name]], error = function(e) NULL)), info = name)
+    expect_false(opts$showGuides)
+    expect_false(opts$showChoicesGuide)
+    # Turned on, the introduction, the guides and "About your choices" are filled
+    # in, each headed "Guide: ...", with a grey bar on its left.
+    # ES: Activadas, se llenan la introducción, las guías y «Acerca de sus
+    # elecciones», cada una con el título «Guía: ...» y una barra gris a la izquierda.
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
+                                 showGuides = TRUE, showChoicesGuide = TRUE)
+    intro <- r$intro$content
+    expect_match(intro, "Guide: What this analysis does", fixed = TRUE)
+    expect_match(intro, "border-left: 3px solid", fixed = TRUE)
+    expect_match(r$guidePairs$content, "Guide: How to read the pairs", fixed = TRUE)
+    expect_true(r$guidePairs$visible)
+    choices <- r$choicesGuide$content
+    expect_match(choices, "Guide: About your choices", fixed = TRUE)
+    expect_false(grepl("not part of", paste(intro, choices), fixed = TRUE))
+    expect_match(choices, "Model: multilingual-e5-small.", fixed = TRUE)
+    expect_match(choices, "Cutoff: none set.", fixed = TRUE)
+    expect_match(choices, "no variables (texts only)", fixed = TRUE)
+    # The guides of tables that are off, and of the definitions and NLI without
+    # definitions, are not shown.
+    # ES: No se muestran las guías de tablas apagadas, ni las de definiciones y NLI sin
+    # definiciones.
+    expect_false(r$guideResiduals$visible)
+    expect_false(r$guideAnchors$visible)
+    expect_false(r$guideNli$visible)
+    # With the defaults (off), nothing of them is shown.
+    # ES: Con los valores por defecto (apagadas), no se muestra nada de ellas.
+    r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
+    for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
+        expect_false(r0[[name]]$visible, info = name)
+})
+
+test_that("the text of a guide is escaped", {
+    html <- ItemSemanticLab:::.is_guide_html("A <b> & \"c\"", items = c("x < y", "z"))
+    expect_match(html, "Guide: A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
+    expect_match(html, "<li style=\"margin: 0.15em 0;\">x &lt; y</li>", fixed = TRUE)
+})
+
+test_that("every text of the guides has its Spanish translation, in usted", {
+    po_file <- testthat::test_path("..", "..", "jamovi", "i18n", "es.po")
+    src <- testthat::test_path("..", "..", "R", "texts.R")
+    skip_if_not(file.exists(po_file) && file.exists(src), "the catalog is only in the source tree")
+    po <- paste(readLines(po_file, encoding = "UTF-8"), collapse = "\n")
+    code <- paste(readLines(src, encoding = "UTF-8"), collapse = "\n")
+    code <- substring(code, regexpr(".is_guide_text <- function", code, fixed = TRUE))
+    ids <- regmatches(code, gregexpr('\\.\\("([^"\\\\]|\\\\.)*"\\)', code))[[1]]
+    ids <- unique(substring(ids, 4, nchar(ids) - 2))
+    expect_gt(length(ids), 100)
+    for (id in ids)
+        expect_true(grepl(paste0("msgid \"", id, "\""), po, fixed = TRUE), info = id)
+    # No voseo and no tuteo in the new translations.
+    # ES: Sin voseo ni tuteo en las traducciones nuevas.
+    tail_po <- substring(po, regexpr("msgid \"What this analysis does\"", po, fixed = TRUE))
+    expect_false(grepl("\\b(tus|tú|vos|elegí|fijaste|elegiste|revisá|mirá)\\b", tail_po, perl = TRUE))
+})
+
 test_that("the included model is in the module as one GGUF file under 100 MB", {
     models <- ItemSemanticLab:::.is_models_table()
     dir <- ItemSemanticLab:::.is_bundled_dir()
@@ -79,34 +153,30 @@ test_that("the included model is in the module as one GGUF file under 100 MB", {
     }
 })
 
-test_that("an analysis saved with a model that left the list opens with the included model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+test_that("a saved model value that left the list is not rewritten: jmvcore rejects it", {
+    # The values removed from the list (minilm, labse, bgem3 in 1.0.5, custom after 1.2.0) were
+    # never in the jamovi library, so they are not migrated through jmvcore's private fields.
     ns <- asNamespace("ItemSemanticLab")
-    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
-    # jamovi hands over the saved values as they are (1.0.4 offered minilm, labse and bgem3)
-    saved_model <- options$option("model"); saved_model$value <- "labse"
-    analysis <- ns$semsimClass$new(options = options, data = data.frame())
-    expect_error(analysis$init(), NA)
-    analysis$run()
-    expect_equal(analysis$options$model, "e5small")
-    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
-    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
-    expect_true(any(vapply(notices, function(n) grepl("(labse)", n$content, fixed = TRUE), logical(1))))
+    expect_false(exists(".is_migrate_options", envir = ns, inherits = FALSE))
+    for (old in c("labse", "custom")) {
+        options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
+        saved_model <- options$option("model"); saved_model$value <- old
+        analysis <- ns$semsimClass$new(options = options, data = data.frame())
+        expect_error(analysis$run(), "must be one of")
+    }
 })
 
-test_that("an analysis saved with the model file of the user opens with the included model", {
-    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
-    ns <- asNamespace("ItemSemanticLab")
-    options <- ns$semsimOptions$new(itemsText = items, run = FALSE)
-    # an .omv of 1.2.0 or earlier, saved with "Your own model (.gguf file)"
-    saved_model <- options$option("model"); saved_model$value <- "custom"
-    analysis <- ns$semsimClass$new(options = options, data = data.frame())
-    expect_error(analysis$init(), NA)
-    analysis$run()
-    expect_equal(analysis$options$model, "e5small")
-    expect_equal(as.data.frame(analysis$results$status)$model, "multilingual-e5-small")
-    notices <- Filter(function(x) inherits(x, "Notice"), analysis$results$items)
-    expect_true(any(vapply(notices, function(n) grepl("model file of your own", n$content, fixed = TRUE), logical(1))))
+test_that("every plot is cleared by the options its state and its drawing come from", {
+    skip_if_not_installed("yaml")
+    file <- testthat::test_path("..", "..", "jamovi", "semsim.r.yaml")
+    skip_if_not(file.exists(file), "the results definition is only in the source tree")
+    lines <- readLines(file, encoding = "UTF-8")
+    r <- yaml::yaml.load(paste(lines[-seq_len(match("---", lines))], collapse = "\n"))
+    items_r <- stats::setNames(r$items, vapply(r$items, `[[`, "", "name"))
+    expect_true(all(c("orderByClusters", "factors") %in% unlist(items_r$heatmap$clearWith)))
+    expect_true(all(c("cutoffType", "cutoffValue") %in% unlist(items_r$simResidualPlot$clearWith)))
+    # The cache of the matrices lives in a result that no display option clears.
+    expect_setequal(unlist(items_r$status$clearWith), c("model", "prefix"))
 })
 
 test_that("each table gets a short note, and the notes about the result appear only when they apply", {

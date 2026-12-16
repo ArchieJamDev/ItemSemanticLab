@@ -64,6 +64,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             legendPosition = "right",
             legendTitle = "",
             showKeySummary = TRUE,
+            showChoicesGuide = FALSE,
+            showGuides = FALSE,
             showInterpretation = TRUE,
             showMethod = TRUE,
             showNetwork = FALSE,
@@ -332,20 +334,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "highlight",
                 highlight,
                 default=FALSE)
-            # Color options need jmvcore 28.14; an older jmvcore, as in a plain R session,
-            # gets a text option with the same default instead.
-            # ES: Las opciones Color necesitan jmvcore 28.14; con uno anterior, como en una
-            # sesión de R sin jamovi, se usa una opción de texto con el mismo valor.
-            private$..highlightColor <- if (exists("OptionColor", envir=asNamespace("jmvcore"), inherits=FALSE))
-                jmvcore::OptionColor$new(
-                    "highlightColor",
-                    highlightColor,
-                    default="#3e6da9")
-            else
-                jmvcore::OptionString$new(
-                    "highlightColor",
-                    highlightColor,
-                    default="#3e6da9")
+            private$..highlightColor <- jmvcore::OptionColor$new(
+                "highlightColor",
+                highlightColor,
+                default="#3e6da9")
             private$..edgeMin <- jmvcore::OptionNumber$new(
                 "edgeMin",
                 edgeMin,
@@ -403,6 +395,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
+            private$..showChoicesGuide <- jmvcore::OptionBool$new(
+                "showChoicesGuide",
+                showChoicesGuide,
+                default=FALSE)
+            private$..showGuides <- jmvcore::OptionBool$new(
+                "showGuides",
+                showGuides,
+                default=FALSE)
             private$..showInterpretation <- jmvcore::OptionBool$new(
                 "showInterpretation",
                 showInterpretation,
@@ -488,6 +488,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..legendPosition)
             self$.addOption(private$..legendTitle)
             self$.addOption(private$..showKeySummary)
+            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showGuides)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
             self$.addOption(private$..showNetwork)
@@ -553,6 +555,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         legendPosition = function() private$..legendPosition$value,
         legendTitle = function() private$..legendTitle$value,
         showKeySummary = function() private$..showKeySummary$value,
+        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showGuides = function() private$..showGuides$value,
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
         showNetwork = function() private$..showNetwork$value,
@@ -617,6 +621,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..legendPosition = NA,
         ..legendTitle = NA,
         ..showKeySummary = NA,
+        ..showChoicesGuide = NA,
+        ..showGuides = NA,
         ..showInterpretation = NA,
         ..showMethod = NA,
         ..showNetwork = NA,
@@ -629,34 +635,52 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "semsimResults",
     inherit = jmvcore::Group,
     active = list(
+        intro = function() private$.items[["intro"]],
         status = function() private$.items[["status"]],
+        guideLink = function() private$.items[["guideLink"]],
         link = function() private$.items[["link"]],
         keySummary = function() private$.items[["keySummary"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
+        guideSim = function() private$.items[["guideSim"]],
         sim = function() private$.items[["sim"]],
+        guideSummary = function() private$.items[["guideSummary"]],
         summary = function() private$.items[["summary"]],
+        guidePairs = function() private$.items[["guidePairs"]],
         pairs = function() private$.items[["pairs"]],
+        guideWithin = function() private$.items[["guideWithin"]],
         withinBetween = function() private$.items[["withinBetween"]],
+        guideAnchors = function() private$.items[["guideAnchors"]],
         anchors = function() private$.items[["anchors"]],
         defSim = function() private$.items[["defSim"]],
         confusion = function() private$.items[["confusion"]],
         misassigned = function() private$.items[["misassigned"]],
         coverage = function() private$.items[["coverage"]],
         defPairs = function() private$.items[["defPairs"]],
+        guideNli = function() private$.items[["guideNli"]],
         nliProgress = function() private$.items[["nliProgress"]],
         nliTable = function() private$.items[["nliTable"]],
+        guideResiduals = function() private$.items[["guideResiduals"]],
         residualFit = function() private$.items[["residualFit"]],
         residualLink = function() private$.items[["residualLink"]],
         residualPairs = function() private$.items[["residualPairs"]],
+        guideFitted = function() private$.items[["guideFitted"]],
         cfaDiagram = function() private$.items[["cfaDiagram"]],
+        guideScatter = function() private$.items[["guideScatter"]],
         simResidualPlot = function() private$.items[["simResidualPlot"]],
+        guideDif = function() private$.items[["guideDif"]],
         dif = function() private$.items[["dif"]],
+        guideGroups = function() private$.items[["guideGroups"]],
         groups = function() private$.items[["groups"]],
+        guideSfa = function() private$.items[["guideSfa"]],
         sfaFit = function() private$.items[["sfaFit"]],
         sfaEigen = function() private$.items[["sfaEigen"]],
         sfaLoadings = function() private$.items[["sfaLoadings"]],
         sfaCongruence = function() private$.items[["sfaCongruence"]],
+        guideHeat = function() private$.items[["guideHeat"]],
         heatmap = function() private$.items[["heatmap"]],
+        guideDendro = function() private$.items[["guideDendro"]],
         dendrogram = function() private$.items[["dendrogram"]],
+        guideNetwork = function() private$.items[["guideNetwork"]],
         semNetwork = function() private$.items[["semNetwork"]],
         semNetworkFactors = function() private$.items[["semNetworkFactors"]],
         interpretation = function() private$.items[["interpretation"]],
@@ -670,6 +694,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="",
                 title="Semantic Similarity")
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="intro",
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="status",
@@ -694,6 +723,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="state", 
                         `title`="Status", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideLink",
+                title="How to read the link between variables and texts",
+                visible="(showGuides && showLink)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="link",
@@ -720,11 +754,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="text", 
                         `title`="Text", 
                         `type`="text"))))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="choicesGuide",
+                title="About your choices",
+                visible="(showChoicesGuide)"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideSim",
+                title="How to read the similarity matrix",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sim",
@@ -745,6 +789,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="item", 
                         `title`="", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideSummary",
+                title="How to read the item summary",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
@@ -790,6 +839,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="atypical", 
                         `title`="Atypical", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guidePairs",
+                title="How to read the pairs",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="pairs",
@@ -837,6 +891,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="shared", 
                         `title`="Shared words", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideWithin",
+                title="How to read the comparison within and between factors",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="withinBetween",
@@ -877,6 +936,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="nBetween", 
                         `title`="Pairs between factors", 
                         `type`="integer"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideAnchors",
+                title="How to read the comparison with the construct definitions",
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="anchors",
@@ -1109,6 +1173,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideNli",
+                title="How to read the membership judgement (NLI)",
+                visible=FALSE))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="nliProgress",
                 title="Membership judgement (NLI)",
                 visible=FALSE))
@@ -1182,6 +1251,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="flag", 
                         `title`="Check", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideResiduals",
+                title="How to read the residual correlations",
+                visible="(showGuides && showResiduals)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="residualFit",
@@ -1300,6 +1374,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="candidate", 
                         `title`="Candidate for local dependence", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideFitted",
+                title="How to read the diagram of the factor model",
+                visible="(showGuides && showFittedDiagram)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="cfaDiagram",
@@ -1336,6 +1415,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "legendTitle",
                     "pointSize",
                     "showTrend")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideScatter",
+                title="How to read the plot of similarity and residuals",
+                visible="(showGuides && showSimResidual)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="simResidualPlot",
@@ -1351,6 +1435,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemScale",
                     "residualCut",
+                    "cutoffType",
+                    "cutoffValue",
                     "seed",
                     "plotTitle",
                     "networkLayout",
@@ -1372,6 +1458,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "legendTitle",
                     "pointSize",
                     "showTrend")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideDif",
+                title="How to read the differential item functioning",
+                visible="(showGuides && showDif)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="dif",
@@ -1424,6 +1515,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="size", 
                         `title`="Size of the effect", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideGroups",
+                title="How to read the groups of items connected at the cutoff",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
@@ -1469,6 +1565,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="candidate", 
                         `title`="Candidate for redundancy", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideSfa",
+                title="How to read the semantic factor analysis",
+                visible="(showGuides && showSfa)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sfaFit",
@@ -1594,6 +1695,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="matched", 
                         `title`="Matched semantic factor", 
                         `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideHeat",
+                title="How to read the heat map",
+                visible="(showGuides)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="heatmap",
@@ -1604,7 +1710,14 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "itemsText")))
+                    "itemsText",
+                    "factors",
+                    "orderByClusters")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideDendro",
+                title="How to read the dendrogram",
+                visible="(showGuides)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="dendrogram",
@@ -1619,6 +1732,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "itemsText",
                     "factors")))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideNetwork",
+                title="How to read the network of the items",
+                visible="(showGuides && showNetwork)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="semNetwork",
@@ -1697,21 +1815,17 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     width=560,
                     height=460,
                     renderFun=".semnetwork")))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="interpretation",
                 title="Applied interpretation",
                 visible="(showInterpretation)"))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="method",
                 title="Method paragraph",
                 visible="(showMethod)"))
-            # Text results need jmvcore 28.12; an older jmvcore, as in a plain R session,
-            # gets an Html result with the same content instead.
-            # ES: Los resultados Text necesitan jmvcore 28.12; con uno anterior, como en una
-            # sesión de R sin jamovi, se usa un resultado Html con el mismo contenido.
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",
@@ -1730,7 +1844,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,3,0),
+                version = c(1,3,1),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -1745,6 +1859,13 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
 #' Semantic Similarity
 #'
+#' Cosine similarity between the items of a scale computed with a local 
+#' sentence-embedding model: matrix, heat map, most similar pairs, groups of 
+#' connected items and dendrogram; similarity of the items with the construct 
+#' definitions and an optional membership judgement by natural language 
+#' inference; link with the residual correlations of a factor model and with 
+#' differential item functioning; network and diagrams; and an optional 
+#' semantic factor analysis.
 #' 
 #' @param data .
 #' @param model .
@@ -1804,6 +1925,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param legendPosition .
 #' @param legendTitle .
 #' @param showKeySummary .
+#' @param showChoicesGuide .
+#' @param showGuides .
 #' @param showInterpretation .
 #' @param showMethod .
 #' @param showNetwork .
@@ -1812,34 +1935,52 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param run .
 #' @return A results object containing:
 #' \tabular{llllll}{
+#'   \code{results$intro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$status} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideLink} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$guideSim} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideSummary} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guidePairs} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$pairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideWithin} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$withinBetween} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideAnchors} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$anchors} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defSim} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$confusion} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideNli} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliProgress} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideFitted} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$cfaDiagram} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideScatter} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$simResidualPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideDif} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dif} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideGroups} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideSfa} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sfaFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaEigen} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaLoadings} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaCongruence} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideHeat} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideDendro} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$dendrogram} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$guideNetwork} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$semNetwork} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$semNetworkFactors} \tab \tab \tab \tab \tab an array of images \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a text \cr
@@ -1915,6 +2056,8 @@ semsim <- function(
     legendPosition = "right",
     legendTitle = "",
     showKeySummary = TRUE,
+    showChoicesGuide = FALSE,
+    showGuides = FALSE,
     showInterpretation = TRUE,
     showMethod = TRUE,
     showNetwork = FALSE,
@@ -1991,6 +2134,8 @@ semsim <- function(
         legendPosition = legendPosition,
         legendTitle = legendTitle,
         showKeySummary = showKeySummary,
+        showChoicesGuide = showChoicesGuide,
+        showGuides = showGuides,
         showInterpretation = showInterpretation,
         showMethod = showMethod,
         showNetwork = showNetwork,

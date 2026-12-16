@@ -110,32 +110,17 @@ draw("diagram with a second-order factor", an2$.__enclos_env__$private$.cfadiagr
 options <- ns$semsimOptions$new(factors = factors, itemsText = texts, model = "e5small", run = FALSE,
                                 cutoffType = "cosine", cutoffValue = 0.88, showResiduals = TRUE, groupVar = "sex")
 again <- ns$semsimClass$new(options = options, data = responses)
-# jamovi gives a new run the states of the results it keeps; here the state of the heat map
+# jamovi gives a new run the states of the results it keeps; here the state of the model status table
 # (the similarity matrices) is handed over the same way.
 # ES: jamovi entrega a una ejecución nueva los estados de los resultados que conserva; aquí se
-# pasa del mismo modo el estado del mapa de calor (las matrices de similitud).
+# pasa del mismo modo el estado de la tabla de estado del modelo (las matrices de similitud).
 again$init()
-again$results$heatmap$setState(an$results$heatmap$state)
+again$results$status$setState(an$results$status$state)
 again$run()
 # .init() lays out the 12 rows anyway, so the check is on the values.
 # ES: .init() crea las 12 filas de todos modos, así que se comprueban los valores.
 check("results come back from memory without pressing the button",
       nrow(as.data.frame(again$results$sim)) == 12 && !anyNA(as.data.frame(again$results$sim)$c1))
-
-# An analysis saved by 1.2.0 or earlier with "Your own model (.gguf file)" opens with the
-# included model and gives the same matrix.
-# ES: Un análisis guardado con «Tu propio modelo» por la 1.2.0 o anterior se abre con el
-# modelo incluido y da la misma matriz.
-old_options <- ns$semsimOptions$new(factors = factors, itemsText = texts, run = TRUE)
-old_model <- old_options$option("model"); old_model$value <- "custom"
-old <- ns$semsimClass$new(options = old_options, data = responses)
-old$init()
-old$run()
-S_old <- as.matrix(as.data.frame(old$results$sim)[, -1])
-S_cat <- as.matrix(as.data.frame(an$results$sim)[, -1])
-check("an analysis saved with an own model opens with the included model",
-      identical(old$options$model, "e5small") &&
-          isTRUE(all.equal(unname(S_old), unname(S_cat), tolerance = 1e-6)))
 
 if (length(failures) > 0) {
     cat("\nFailed checks:\n"); cat(paste0(" - ", failures), sep = "\n")

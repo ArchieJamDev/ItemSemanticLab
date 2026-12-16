@@ -1,18 +1,20 @@
 Package: ItemSemanticLab
 Title: Semantic Similarity of Scale Items and Its Psychometric Link
-Version: 1.3.0
+Version: 1.3.1
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A jamovi module that computes the semantic similarity of the items
     of a scale with sentence-embedding models that run locally (edgemodelr with
-    the GGUF model multilingual-e5-small included in the package, or a model
-    file of the user; nothing is downloaded), and relates it to residual correlations of a confirmatory factor
+    the GGUF model multilingual-e5-small included in the package; nothing is
+    downloaded), and relates it to residual correlations of a confirmatory factor
     analysis (local dependence) and to differential item functioning, with an
-    optional semantic factor analysis.
+    optional semantic factor analysis and an optional membership judgement of the
+    items against construct definitions by natural language inference (the GGUF
+    model multilingual MiniLMv2 mnli-xnli, also included).
 License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)
 Imports:
-    jmvcore,
+    jmvcore (>= 28.3),
     R6,
     edgemodelr (>= 0.7.0),
     lavaan,
@@ -25,5 +27,6 @@ Imports:
     utils
 Suggests:
     testthat (>= 3.2.0),
-    withr
+    withr,
+    yaml
 Encoding: UTF-8

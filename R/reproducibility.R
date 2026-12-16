@@ -43,11 +43,33 @@
     paste0("c(", paste(q, collapse = ", "), ")")
 }
 
+# The path of a model file in the code: path/to/<file>, never the folder of this
+# computer (it would show the account name and work nowhere else).
+# ES: La ruta de un archivo de modelo en el código: path/to/<archivo>, nunca la carpeta
+# de este equipo (mostraría el nombre de la cuenta y no serviría en otro equipo).
+.is_code_path <- function(path) {
+    if (is.null(path) || !nzchar(path))
+        return(path)
+    paste0("path/to/", basename(path))
+}
+
+# A comment that says where the file of a model comes from and how to check it.
+# ES: Un comentario que dice de dónde sale el archivo de un modelo y cómo comprobarlo.
+.is_repro_file_note <- function(m) {
+    if (is.null(m$sha256) || !nzchar(m$sha256))
+        return(NULL)
+    c(paste0("# ", basename(m$path), " comes with ItemSemanticLab (folder inst/models of its"),
+      "# source, https://github.com/ArchieJamDev/ItemSemanticLab). Check your copy: this gives TRUE",
+      paste0("# digest::digest(file = ", encodeString(m$path, quote = "\""), ", algo = \"sha256\") == ",
+             encodeString(m$sha256, quote = "\"")))
+}
+
 # -----------------------------------------------------------------------------
 # .is_repro_code()
 #
 # Input: labels, texts, factor (factor of each item, NA = none), prefix, models
-#   (a list with one list(path, prefix): the included model),
+#   (a list with one list(path, prefix, sha256): the included model, its path
+#   written as path/to/<file>),
 #   cutoff (NA = none), seed, opt (the options of the run: itemScale, residualCut,
 #   showResiduals, showDif, groupVar); defs (optional) the construct definitions,
 #   a data frame (factor, text).
@@ -71,6 +93,7 @@
         "    E <- E / sqrt(rowSums(E^2))",
         "    E %*% t(E)",
         "}",
+        .is_repro_file_note(models[[1]]),
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")
@@ -130,6 +153,8 @@
                       "# edgemodelr (CLS vector of \"premise</s></s>hypothesis\") and its classification",
                       "# head, saved as an .rds file, is applied in R.",
                       paste0("hypotheses <- ", .is_r_chr(nli$hyps, defs$factor)),
+                      .is_repro_file_note(list(path = nli$path, sha256 = nli$sha256)),
+                      .is_repro_file_note(list(path = nli$head, sha256 = nli$head_sha256)),
                       paste0("head <- readRDS(", encodeString(nli$head, quote = "\""), ")"),
                       paste0("nli_ctx <- edge_load_model(", encodeString(nli$path, quote = "\""),
                              ", n_ctx = 2048L, embeddings = TRUE)"),

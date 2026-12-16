@@ -12,24 +12,29 @@ authors:
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/ItemSemanticLab"
 license: "GPL-3.0-or-later"
-version: "1.2.0"
-date-released: "2026-12-14"
-# The DOI of this version (1.2.0); the DOI of all the versions is listed below.
-doi: "10.5281/zenodo.25200919"
+version: "1.3.1"
+date-released: "2026-12-16"
+# The DOI of this version (1.3.1); the DOI of all the versions is listed below.
+doi: "10.5281/zenodo.25280663"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25200919"
-    description: "Version 1.2.0."
+    value: "10.5281/zenodo.25280663"
+    description: "Version 1.3.1."
   - type: doi
     value: "10.5281/zenodo.24652634"
     description: "All versions: the DOI that always points to the latest one."
 abstract: >
   ItemSemanticLab is an open-source jamovi module that computes the semantic
-  similarity of scale items with sentence-embedding models that run locally,
-  and relates it to residual correlations of a confirmatory factor analysis
-  and to differential item functioning, pairing every result with
-  plain-language interpretation and educational support in English and
-  Spanish.
+  similarity of scale items with an embedding model included in the module
+  and run locally (multilingual-e5-small), compares the items with the
+  definitions of their constructs (anchors, item-definition similarity,
+  semantic confusion matrix, candidates for misassignment, coverage of
+  facets and discrimination between definitions), offers an optional
+  membership judgement by natural language inference with a second included
+  model (multilingual MiniLMv2 mnli-xnli), and relates the similarity to
+  residual correlations of a confirmatory factor analysis and to
+  differential item functioning, with warnings drawn from each run, optional
+  teaching guides and a reproducibility record, in English and Spanish.
 keywords:
   - jamovi
   - Semantic Similarity

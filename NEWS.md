@@ -27,7 +27,65 @@
   columns (the same result, about six times faster: 1000 items in about 10 s instead of 60 s),
   and the network skips the separation of the nodes above 200 items (from about 150 s to 2 s).
 
-# ItemSemanticLab 1.3.0 (not released yet)
+## Documentation
+
+* **README rewritten around what the module does now**, not version by version: one embedding
+  model included (multilingual-e5-small) and the NLI model included, the construct anchors,
+  item-definition similarity, semantic confusion matrix, candidates for misassignment, coverage of
+  facets, discrimination, integrated warnings, the membership judgement (off by default), the
+  optional *Guide: ...* texts (off by default) and the reproducibility record; the history moves to
+  the table of versions and this file. The Spanish summary follows the same order. The abstract
+  of `CITATION.cff` and the description in `.zenodo.json` name both included models and the
+  comparison with the definitions. The analysis does not change.
+
+# ItemSemanticLab 1.3.1 (released 2026-12-16, DOI 10.5281/zenodo.25280663)
+
+1.3.1 is the version for the jamovi Library. It has everything in 1.3.0 plus the changes
+below, which arrived after the v1.3.0 release was tagged, so that the archived release, the
+citation and the submitted commit are the same code. The analysis computes the same results as 1.3.0.
+
+## Module description and catalogues
+
+* **The module's description names both included models**: the description of the module and
+  of the analysis (`jamovi/0000.yaml`) and of the package (`DESCRIPTION`) now say that the
+  membership judgement uses a natural language inference model included in the module. The
+  model catalogues (`inst/models.csv`, `inst/nli-models.csv`) give `size_mb` in decimal
+  megabytes (96.4), as the help does; they said 92.0, the size in MiB. Two Spanish messages
+  about the model file of your own, which no longer exists, are removed from the catalogue.
+
+* **Menu entry as in the other modules of the suite**: `jamovi/semsim.a.yaml` declares
+  `menuSubgroup` (*Similarity*), `menuTitle` and `description`, so the compiled module keeps
+  the subgroup and the description of the analysis; `R/semsim.h.R` is regenerated to match.
+
+## Documentation
+
+* **README** brought up to date with 1.3.0 and 1.3.1: the teaching guides (optional, off by default,
+  headed *Guide: ...*), the NLI model in the table of models (96.4 MB plus its head), the
+  changes after jamovi's review of 1.0.5, a table of the versions and the Spanish summary.
+  The front page of the help panel (`jamovi/docs/index.md`) names the construct definitions,
+  the membership judgement, both included models and the guides. README and help front page
+  give the menu path with the *Similarity* heading and present 1.3.1 as the version sent to
+  the jamovi Library.
+* **Citation**: `CITATION.cff` and README cite 1.3.1 with its DOI, 10.5281/zenodo.25280663;
+  1.3.0 keeps its own DOI, 10.5281/zenodo.25278823.
+
+# ItemSemanticLab 1.3.0 (released 2026-12-16, DOI 10.5281/zenodo.25278823)
+
+## Teaching guides back in the results, optional
+
+* **How to read each table** (off by default, in *Report Content*): a short guide before each
+  table and plot (what it shows, how it works, what values to expect and the most common
+  misreading), 16 of them, including new ones for the construct definitions and the membership
+  judgement, and *What this analysis does* at the top. jamovi accepted on 2026-12-16 that the
+  guidance stays in the results while it is clearly separated from the reportable output, until
+  its help panel is available.
+* **About your choices** (off by default): each decision as it is set now (model, prefix, cutoff,
+  link of the texts, factors, seed) and when another choice would fit better.
+* **Separated by their title:** every teaching block starts with its own title, *Guide: ...*
+  (*Guía: ...* in Spanish), and has a grey bar on its left. Whether the guides go into the
+  report is the user's choice: both options are off by default and can be ticked.
+* Spanish translations of all the guides, addressing the reader as *usted* like the other
+  modules of the suite.
 
 ## Membership judgement by natural language inference
 
@@ -118,8 +176,7 @@ to read the output goes in the help panel, not even as an option that is off.
   Q8_0 file of earlier versions with llama.cpp's `llama-quantize --token-embedding-type q5_0`.
 * **Nothing is joined or copied.** The module checks the SHA-256 of the file before its first use
   in each session and loads it where the module is installed; the copy of 126 MB that earlier
-  versions joined into the cache folder is deleted. The status table says *Ready (verified now)*
-  and shows the folder of the module.
+  versions joined into the cache folder is deleted. The status table says *Ready (verified now)*.
 * **Results move in the third decimal.** Against the Q8_0 file, on 144 public item texts in
   English, Spanish and German, the cosines between items correlate at least 0.999 and none
   changes by more than 0.004; the closest item or factor changed only where two values were
@@ -145,13 +202,35 @@ to read the output goes in the help panel, not even as an option that is off.
   `.omv` grows by the size of the file) and the point of uncertainty about it are gone.
 * **One prefix, one model.** **Text prefix** now applies only to the included model (empty
   uses its own prefix, `query: `); it was shared by the main model and the user's model.
-* **Saved analyses still open.** An analysis saved with "Your own model" opens with the
-  included model and a notice says so; the choice of a second model is ignored. Press
-  "Activate calculations" to run the included model.
+* **Model values that are no longer offered are not migrated.** "Your own model" (`custom`,
+  until 1.2.0) and the models removed in 1.0.5 (`minilm`, `labse`, `bgem3`) were only in
+  versions published in this repository, never in the jamovi Library. The code that rewrote
+  those saved values inside jmvcore's private fields, and its notice, are removed (the review
+  of 1.0.5 asked for it): such an analysis now stops with jmvcore's message about the **Model**
+  option; choose the included model and press "Activate calculations". The choice of a second
+  model is ignored.
 * Help panel, README, `docs/MODEL.md`, `docs/DESIGN.md`, the Spanish catalogue and the
   end-to-end check (which no longer downloads a second model) follow the change.
 
 ## Fixes
+
+* **Two plots now redraw when their options change.** jamovi only draws a plot again when an
+  option of its `clearWith` changes. *Order the heat map by clusters* and the factor boxes are
+  now in the `clearWith` of the heat map, so ticking the box reorders it at once; *Cutoff* and
+  *Cutoff value* are in that of *Similarity and residual correlation of the pairs*, so the
+  candidate pairs it names and highlights are always those of the table. The similarity
+  matrices, kept with the file so that results come back without the button, moved from the
+  state of the heat map to that of the *Model status* table, which is cleared only by the model
+  and the prefix: changing the order of the heat map no longer asks for "Activate calculations".
+  Every other plot was checked against its state and its drawing function.
+* **No folder of the computer in the results.** The *Equivalent R code* names the model files
+  as `path/to/<file>` (also the NLI model and its head), with a comment that says where the file
+  comes from and how to check it with its SHA-256; the full path showed the user's account name
+  and only worked on that computer.
+* **`R/semsim.h.R` is exactly what the jamovi compiler writes.** The hand-written fallbacks for
+  an older jmvcore (Color option, Text result) are gone; `DESCRIPTION` asks for
+  `jmvcore (>= 28.3)` instead, and the continuous integration installs jmvcore from jamovi's
+  repository and fails if the committed header differs from the generated one.
 
 * **Coverage of the definitions**: only the factors that have a definition are the reference.
   Items of a factor without a definition (for instance a variable that groups every item, or
@@ -164,7 +243,6 @@ to read the output goes in the help panel, not even as an option that is off.
   the folder column is gone. Sizes are in decimal megabytes with three decimals (96.439 MB), the same unit as the
   help and the option lists, and *Included model* shows the size of the installed file under
   *File size* instead of *Download size*, since nothing is downloaded.
-
 ## Coverage of the definitions
 
 * **Covered narrowly**: a covered facet whose margin is under 0.01 is marked *Covered narrowly*

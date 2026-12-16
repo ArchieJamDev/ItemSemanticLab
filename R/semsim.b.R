@@ -42,15 +42,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     "semsimClass",
     inherit = semsimBase,
     public = list(
-        # A model saved with an earlier version that is no longer in the list is replaced
-        # before jmvcore checks the options (see .is_migrate_options()).
-        # ES: Un modelo guardado con una versión anterior que ya no está en la lista se
-        # reemplaza antes de que jmvcore compruebe las opciones.
-        init = function(noThrow = FALSE) {
-            private$.migrated <- .is_migrate_options(self$options)
-            super$init(noThrow)
-        },
-
         # With no variable required (the texts-only mode) jmvcore fails to read a
         # data set without columns, so an empty data frame is returned instead.
         # ES: Sin ninguna variable requerida (modo solo textos) jmvcore falla al leer
@@ -69,9 +60,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # tabla de pares y la interpretación los señalan.
         .copies = list(),
         # The dimension of the embeddings behind each matrix, by the key of the matrix; it is
-        # saved next to the matrices in the state of the heat map.
+        # saved next to the matrices in the state of the model status table.
         # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
-        # guarda junto a las matrices en el estado del mapa de calor.
+        # guarda junto a las matrices en el estado de la tabla de estado del modelo.
         .dims = list(),
         # How long this run took to embed the texts with each model (or that it reused the
         # saved similarities), and when the run started; they go in the reproducibility record.
@@ -79,9 +70,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # reutilizó las similitudes guardadas), y cuándo empezó; van al registro de reproducibilidad.
         .timing = list(),
         .t0 = NA_real_,
-        # Model values of a saved analysis replaced by .is_migrate_options().
-        # ES: Valores de modelo de un análisis guardado reemplazados por .is_migrate_options().
-        .migrated = list(),
 
         # A message of the run that the user should see (joining the model, repeated
         # identifiers): a note of the status table.
@@ -126,6 +114,40 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     how = unname(how[items$how[i]]), text = items$text[i]))
         },
 
+        # The teaching blocks, which only depend on the options: the introduction, the
+        # "How to read ..." before each table and "About your choices" (R/texts.R). Their
+        # visibility is in jamovi/semsim.r.yaml, except for the guides of the definitions
+        # and of NLI, which follow their tables (.prepareAnchors(), .prepareNli()).
+        # ES: Los bloques didácticos, que solo dependen de las opciones: la introducción,
+        # el «Cómo leer ...» antes de cada tabla y «Acerca de sus elecciones». Su
+        # visibilidad está en jamovi/semsim.r.yaml, salvo las guías de las definiciones y
+        # de NLI, que siguen a sus tablas.
+        .setGuides = function(vars, linked, .) {
+            res <- self$results
+            o <- self$options
+            label <- .("Guide: %s")
+            if (isTRUE(o$showGuides)) {
+                g <- .is_guide_text("intro", .)
+                res$intro$setContent(.is_guide_html(g$title, g$items, label = label))
+                for (name in names(.IS_GUIDES)) {
+                    g <- .is_guide_text(.IS_GUIDES[[name]], .)
+                    res[[name]]$setContent(.is_guide_html(g$title, g$items, label = label))
+                }
+            }
+            if (!isTRUE(o$showChoicesGuide))
+                return(invisible(NULL))
+            how <- if (is.null(linked) || is.null(linked$items)) character() else linked$items$how
+            model <- tryCatch(.is_model(o$model), error = function(e) NULL)
+            if (is.null(model))
+                return(invisible(NULL))
+            n_factors <- sum(vapply(o$factors, function(f) length(f$vars) > 0, logical(1)))
+            has_cutoff <- !is.null(o$cutoffValue) && !is.na(o$cutoffValue) && o$cutoffValue > 0
+            ch <- .is_choices_text(o, vars, length(how), sum(how == "name"), n_factors, model,
+                                   has_cutoff, .)
+            res$choicesGuide$setContent(.is_guide_html(ch$title, paragraphs = ch$intro,
+                                                       pairs = ch$pairs, label = label))
+        },
+
         # The structure of the results that only depends on the options: the link table,
         # the rows and columns of the matrix, the items of the summary and of the agreement
         # between models, and one network for each factor. The labels come from the factor
@@ -142,6 +164,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             vars <- .is_factor_variables(self$options$factors)
             linked <- tryCatch(.is_link_items(self$options$itemsText, vars, .("Item %d")),
                                error = function(e) NULL)
+            private$.setGuides(vars, linked, .)
             if (is.null(linked))
                 return()
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
@@ -207,6 +230,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             o <- self$options
             n_factors <- length(unique(stats::na.omit(factor)))
             self$results$anchors$setVisible(k > 0)
+            self$results$guideAnchors$setVisible(k > 0 && isTRUE(o$showGuides))
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
             self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
             self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
@@ -503,6 +527,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             show <- isTRUE(self$options$nli) && nrow(defs) > 0
             tbl <- self$results$nliTable
             tbl$setVisible(show)
+            self$results$guideNli$setVisible(show && isTRUE(self$options$showGuides))
             if (!show)
                 return(invisible(NULL))
             tbl$deleteRows()
@@ -664,10 +689,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                          "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
                 self$results[[nm]]$deleteRows()
 
-            if (length(private$.migrated) > 0)
-                .is_insert_notices(self$results, self$options,
-                                   .is_migrated_text(private$.migrated, .),
-                                   tag = "islMigrated")
             model <- .is_model(self$options$model)
 
             # 0. Link between the variables of the "Items" box and the texts of the
@@ -823,10 +844,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # solo cambiaron opciones que no llaman a un modelo y recalcular es instantáneo. Si
         # no, un aviso pide el botón y la ejecución se detiene.
         .readyWithoutButton = function(model, linked, problem, .) {
-            # Matrices saved with the file (state of the heat map): they let a reopened
+            # Matrices saved with the file (state of the model status table): they let a reopened
             # file show its results without pressing the button. They hold numbers only,
             # never the texts.
-            # ES: Matrices guardadas con el archivo (estado del mapa de calor): permiten
+            # ES: Matrices guardadas con el archivo (estado de la tabla de estado del modelo): permiten
             # que un archivo reabierto muestre sus resultados sin pulsar el botón. Solo
             # contienen números, nunca los textos.
             saved <- private$.savedMatrices()
@@ -877,8 +898,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: La caché guarda la matriz completa de los textos incrustados (ítems y
             # definiciones), con la clave de esos textos.
             mats <- stats::setNames(list(S_all), .is_sim_key(texts, model, prefix))
-            self$results$heatmap$setState(list(S = S, labels = labels, order = order, mats = mats,
-                                               dims = private$.dims[intersect(names(mats), names(private$.dims))]))
+            self$results$status$setState(list(mats = mats,
+                                              dims = private$.dims[intersect(names(mats), names(private$.dims))]))
+            self$results$heatmap$setState(list(S = S, labels = labels, order = order))
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
             anchors <- isTRUE(self$options$showAnchors) && !is.null(D) && length(defs) > 0
@@ -932,21 +954,26 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             .is_cosine(emb$E)
         },
 
-        # The similarity matrices kept in the state of the heat map (by texts, model and
-        # prefix): jamovi keeps that state while none of the options of its clearWith change
-        # and saves it with the file, so it is the only cache of the matrices.
-        # ES: Las matrices de similitud guardadas en el estado del mapa de calor (por textos,
-        # modelo y prefijo): jamovi conserva ese estado mientras no cambie ninguna opción de su
-        # clearWith y lo guarda con el archivo, así que es la única caché de las matrices.
+        # The similarity matrices kept in the state of the model status table (by texts,
+        # model and prefix): jamovi keeps that state while none of the options of its
+        # clearWith (model, prefix) change and saves it with the file, so it is the only
+        # cache of the matrices. It is not kept in a plot: a plot is cleared by its display
+        # options (the heat map by its order), and the button would be needed again.
+        # ES: Las matrices de similitud guardadas en el estado de la tabla de estado del
+        # modelo (por textos, modelo y prefijo): jamovi conserva ese estado mientras no
+        # cambie ninguna opción de su clearWith (modelo, prefijo) y lo guarda con el archivo,
+        # así que es la única caché de las matrices. No se guarda en un gráfico: un gráfico
+        # se borra con sus opciones de presentación (el mapa de calor, con su orden), y
+        # haría falta el botón otra vez.
         .savedMatrices = function() {
-            saved <- tryCatch(self$results$heatmap$state$mats, error = function(e) NULL)
+            saved <- tryCatch(self$results$status$state$mats, error = function(e) NULL)
             if (is.list(saved)) saved else list()
         },
 
         # The dimensions saved next to the matrices (by the same key).
         # ES: Las dimensiones guardadas junto a las matrices (con la misma clave).
         .savedDims = function() {
-            saved <- tryCatch(self$results$heatmap$state$dims, error = function(e) NULL)
+            saved <- tryCatch(self$results$status$state$dims, error = function(e) NULL)
             if (is.list(saved)) saved else list()
         },
 
@@ -956,9 +983,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               nli = NULL, nli_model = NULL, nli_path = NULL) {
             . <- lang$tr
             opt <- self$options
-            models <- list(list(path = ensured$path, prefix = prefix))
+            # The code names the files as path/to/<file>: the folder of this computer holds
+            # the account name and only works here.
+            # ES: El código nombra los archivos como path/to/<archivo>: la carpeta de este
+            # equipo lleva el nombre de la cuenta y solo sirve aquí.
+            models <- list(list(path = .is_code_path(ensured$path), prefix = prefix, sha256 = model$sha256))
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs,
-                                   nli = if (!is.null(nli)) list(path = nli_path, head = file.path(.is_bundled_dir(), nli_model$head), hyps = nli$hyps, units = nli$units))
+                                   nli = if (!is.null(nli)) list(path = .is_code_path(nli_path), head = .is_code_path(nli_model$head),
+                                                                 sha256 = nli_model$sha256, head_sha256 = nli_model$head_sha256,
+                                                                 hyps = nli$hyps, units = nli$units))
             seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
                        .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0,
                                        nli = if (!is.null(nli) && isTRUE(is.finite(nli$seconds)))
