@@ -1,12 +1,33 @@
-# ItemSemanticLab 1.3.0 (not released yet)
+# ItemSemanticLab 1.3.1 (released 2026-12-16, version DOI pending)
+
+1.3.1 is the version for the jamovi Library. It has everything in 1.3.0 plus the changes
+below, which arrived after the v1.3.0 release was tagged, so that the archived release, the
+citation and the submitted commit are the same code. The analysis computes the same results as 1.3.0.
+
+## Module description and catalogues
+
+* **The module's description names both included models**: the description of the module and
+  of the analysis (`jamovi/0000.yaml`) and of the package (`DESCRIPTION`) now say that the
+  membership judgement uses a natural language inference model included in the module. The
+  model catalogues (`inst/models.csv`, `inst/nli-models.csv`) give `size_mb` in decimal
+  megabytes (96.4), as the help does; they said 92.0, the size in MiB. Two Spanish messages
+  about the model file of your own, which no longer exists, are removed from the catalogue.
+
+* **Menu entry as in the other modules of the suite**: `jamovi/semsim.a.yaml` declares
+  `menuSubgroup` (*Similarity*), `menuTitle` and `description`, so the compiled module keeps
+  the subgroup and the description of the analysis; `R/semsim.h.R` is regenerated to match.
 
 ## Documentation
 
-* **README** brought up to date with 1.3.0: the teaching guides (optional, off by default,
+* **README** brought up to date with 1.3.0 and 1.3.1: the teaching guides (optional, off by default,
   headed *Guide: ...*), the NLI model in the table of models (96.4 MB plus its head), the
   changes after jamovi's review of 1.0.5, a table of the versions and the Spanish summary.
   The front page of the help panel (`jamovi/docs/index.md`) names the construct definitions,
   the membership judgement, both included models and the guides.
+* **Citation**: `CITATION.cff` and README cite 1.3.1 with the DOI of all the versions until
+  the version DOI of 1.3.1 exists; 1.3.0 is cited with its own DOI, 10.5281/zenodo.25278823.
+
+# ItemSemanticLab 1.3.0 (released 2026-12-16, DOI 10.5281/zenodo.25278823)
 
 ## Teaching guides back in the results, optional
 
@@ -180,13 +201,6 @@ to read the output goes in the help panel, not even as an option that is off.
   the folder column is gone. Sizes are in decimal megabytes with three decimals (96.439 MB), the same unit as the
   help and the option lists, and *Included model* shows the size of the installed file under
   *File size* instead of *Download size*, since nothing is downloaded.
-* **The module's description names both included models**: the description of the module and
-  of the analysis (`jamovi/0000.yaml`) and of the package (`DESCRIPTION`) now say that the
-  membership judgement uses a natural language inference model included in the module. The
-  model catalogues (`inst/models.csv`, `inst/nli-models.csv`) give `size_mb` in decimal
-  megabytes (96.4), as the help does; they said 92.0, the size in MiB. Two Spanish messages
-  about the model file of your own, which no longer exists, are removed from the catalogue.
-
 ## Coverage of the definitions
 
 * **Covered narrowly**: a covered facet whose margin is under 0.01 is marked *Covered narrowly*
