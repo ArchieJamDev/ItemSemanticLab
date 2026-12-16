@@ -119,6 +119,23 @@ only. Each table below has its own check box and is on by default once there are
 - It runs after the button, in batches with a progress bar, and the result is saved with the
   file. It is evidence about the text, not about validity.
 
+### Negatively worded items (optional, from 1.4.0)
+
+- A box under the factors to declare which items are **worded in the negative** (reversed). None
+  by default; the module never guesses it and no score is recoded: the declaration only changes
+  how the results are read, never a cosine.
+- A pair of an item and a reversed item is **similar in topic, opposite in direction**: it is
+  marked in a *Direction* column and is never a candidate for redundancy, nor is a group that
+  joins both directions.
+- The confusion matrix counts positively worded and reversed items apart, reversed candidates
+  for misassignment are marked (a negation moves an item away from its definition), and a facet
+  **covered only by reversed items** is marked.
+- In NLI a reversed item that **contradicts** its definition is what is expected and is not
+  flagged; one that **implies** its definition is the real alarm. Reversed items are left out of
+  the agreement, since neither probability chooses a definition for a negative item.
+- The declared items (or *none*) are always stated under the item summary and in the
+  reproducibility record.
+
 ### Link with the answers (optional, off by default)
 
 - **Residual correlations of a lavaan factor model** (ordered categories with WLSMV, or continuous
@@ -199,6 +216,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
+| 1.4.0 | in development | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
 | 1.3.0 | 2026-12-16 | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
 | 1.2.0 | 2026-12-14 | Coverage of the definitions by facets, discrimination between definitions, checks of length and language |
@@ -422,6 +440,12 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   probabilidad de que la implique, la contradiga o ninguna de las dos, con marcas para una
   contradicción alta, otra definición más probable y palabras compartidas con la hipótesis. Es
   evidencia sobre el texto, no sobre la validez.
+- **Ítems redactados en negativo** (opcional, desde la 1.4.0): una caja para declarar los ítems
+  inversos. El módulo no los deduce ni recodifica puntajes: un par de un ítem y un ítem inverso es
+  «similar en tema, opuesto en sentido» y no cuenta como redundante; los recuentos frente a las
+  definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
+  la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su
+  definición es la verdadera alarma.
 - **Vínculo con las respuestas** (opcional): correlaciones residuales de un modelo factorial de
   lavaan (WLSMV o MLR) frente a la similitud, con una prueba de permutación tipo Mantel, y DIF por
   regresión logística ordinal; además, un **análisis factorial semántico** opcional de la matriz de

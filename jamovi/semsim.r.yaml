@@ -87,6 +87,7 @@ items:
       clearWith:
         - factors
         - itemsText
+        - negItems
       columns:
         - name: variable
           title: Variable
@@ -94,6 +95,10 @@ items:
         - name: factor
           title: Factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: how
           title: Linked
           type: text
@@ -153,6 +158,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - negItems
       columns:
         - name: item
           title: Item
@@ -160,6 +166,10 @@ items:
         - name: factor
           title: Factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: mean
           title: Mean similarity
           type: number
@@ -201,6 +211,7 @@ items:
         - topN
         - cutoffType
         - cutoffValue
+        - negItems
       columns:
         - name: rank
           title: "#"
@@ -217,6 +228,10 @@ items:
         - name: relation
           title: Factors
           type: text
+        - name: direction
+          title: Direction
+          type: text
+          visible: false
         - name: overlap
           title: Word overlap
           type: number
@@ -315,6 +330,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - negItems
       columns:
         - name: item
           title: Item
@@ -322,6 +338,10 @@ items:
         - name: factor
           title: Factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: own
           title: Own definition
           type: number
@@ -348,6 +368,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - negItems
       columns:
         - name: factor
           title: Assigned factor
@@ -373,6 +394,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - negItems
       columns:
         - name: item
           title: Item
@@ -380,6 +402,10 @@ items:
         - name: factor
           title: Factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: own
           title: Own definition
           type: number
@@ -416,6 +442,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - negItems
       columns:
         - name: factor
           title: Factor
@@ -522,6 +549,10 @@ items:
         - name: factor
           title: Factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: ent
           title: Entailment
           type: number
@@ -813,6 +844,7 @@ items:
         - itemsText
         - cutoffType
         - cutoffValue
+        - negItems
       columns:
         - name: group
           title: Group
@@ -856,6 +888,7 @@ items:
         - itemsText
         - sfaFactors
         - sfaCenter
+        - negItems
       columns:
         - name: nfactors
           title: Semantic factors
@@ -911,6 +944,7 @@ items:
         - itemsText
         - sfaFactors
         - sfaCenter
+        - negItems
       columns:
         - name: item
           title: Item
@@ -918,6 +952,10 @@ items:
         - name: factor
           title: Your factor
           type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
         - name: assigned
           title: Highest semantic factor
           type: text

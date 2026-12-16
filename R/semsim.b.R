@@ -87,7 +87,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Fill the link table, or explain what is wrong with the link.
         # ES: Llenar la tabla de vínculo, o explicar qué falla en el vínculo.
-        .fillLink = function(linked, problem, .) {
+        .fillLink = function(linked, problem, ., rev = NULL) {
             tbl <- self$results$link
             if (nzchar(problem)) {
                 # The note of a table with no rows is not shown: the explanation
@@ -106,7 +106,31 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (i in seq_len(nrow(items)))
                 tbl$addRow(rowKey = i, values = list(
                     variable = items$variable[i], factor = factor[i],
+                    rev = if (isTRUE(rev[i])) .("Yes") else "",
                     how = unname(how[items$how[i]]), text = items$text[i]))
+        },
+
+        # The items declared worded in the negative (R/polarity.R): only the variables of
+        # the factor boxes count. Without variables (texts only) nothing can be declared.
+        # ES: Los ítems declarados redactados en negativo: solo cuentan las variables de
+        # las cajas de factores. Sin variables (solo textos) no se puede declarar nada.
+        .polarity = function(items, vars) {
+            neg <- self$options$negItems
+            if (length(vars) == 0 || is.null(items))
+                return(list(rev = rep(FALSE, if (is.null(items)) 0L else nrow(items)),
+                            declared = character(), ignored = character()))
+            .is_reversed(items$variable, neg)
+        },
+
+        # The columns that say which items are reversed, shown only when some item was
+        # declared.
+        # ES: Las columnas que dicen qué ítems son inversos, visibles solo si se declaró
+        # alguno.
+        .showRevColumns = function(show) {
+            cols <- list(link = "rev", summary = "rev", pairs = "direction", defSim = "rev",
+                         misassigned = "rev", sfaLoadings = "rev", nliTable = "rev")
+            for (t in names(cols))
+                self$results[[t]]$getColumn(cols[[t]])$setVisible(isTRUE(show))
         },
 
         # The teaching blocks, which only depend on the options: the introduction, the
@@ -163,7 +187,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.null(linked))
                 return()
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
-            private$.fillLink(linked, problem, .)
+            pol <- private$.polarity(linked$items, vars)
+            private$.showRevColumns(any(pol$rev))
+            private$.fillLink(linked, problem, ., rev = pol$rev)
             items <- linked$items
             if (nzchar(problem) || is.null(items) || nrow(items) < 2)
                 return()
@@ -178,7 +204,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
-                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
+                    item = labels[i], factor = if (is.na(factor[i])) "" else factor[i],
+                    rev = if (isTRUE(pol$rev[i])) .("Yes") else ""))
             levels_f <- unique(stats::na.omit(factor))
             if (length(levels_f) >= 2) {
                 arr <- self$results$semNetworkFactors
@@ -341,13 +368,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # for misassignment. Returns the result of .is_anchor_fit() for the interpretation.
         # ES: La similitud ítem-definición, la matriz de confusión semántica y los
         # candidatos a mala asignación.
-        .fillAnchors = function(D, defs, labels, factor, texts, ., Fc = NULL, DD = NULL) {
+        .fillAnchors = function(D, defs, labels, factor, texts, ., Fc = NULL, DD = NULL, rev = NULL) {
             k <- nrow(defs)
+            if (is.null(rev))
+                rev <- rep(FALSE, length(labels))
             private$.prepareAnchors(defs, labels, factor, ., texts = texts)
             fit <- .is_anchor_fit(D, factor, defs$factor)
             fit$checks <- .is_def_checks(defs, .is_guess_lang(texts))
+            fit$rev <- rev
             private$.noteDefChecks(fit$checks, .)
-            fit$coverage <- if (!is.null(Fc)) private$.fillCoverage(Fc, defs, labels, factor, .)
+            fit$coverage <- if (!is.null(Fc)) private$.fillCoverage(Fc, defs, labels, factor, ., rev = rev)
             fit$pairs <- if (!is.null(DD) && k >= 2) private$.fillDefPairs(DD, defs, .)
             tb <- fit$table
             ds <- self$results$defSim
@@ -356,7 +386,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           list(own = tb$own[i],
                                other = if (k >= 2 && !is.na(tb$other[i])) tb$other[i] else "",
                                otherSim = if (k >= 2) tb$other_sim[i] else NA_real_,
-                               margin = tb$margin[i]))
+                               margin = tb$margin[i], rev = if (isTRUE(rev[i])) .("Yes") else ""))
                 ds$setRow(rowKey = i, values = vals)
             }
             if (k < 2)
@@ -374,14 +404,33 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 cf$setNote("total", sprintf(.("%d of %d items (%s) are closest to the definition of their own factor."),
                                             as.integer(round(fit$agree * sum(conf))), as.integer(sum(conf)),
                                             sprintf("%.0f %%", 100 * fit$agree)), init = FALSE)
+            # With reversed items, the same count apart for each direction: a negation can
+            # move an item away from its definition in the embeddings.
+            # ES: Con ítems inversos, el mismo recuento por sentido: una negación puede alejar
+            # un ítem de su definición en las incrustaciones.
+            if (any(rev) && is.finite(fit$agree)) {
+                byd <- .is_agree_by_direction(fit, factor, rev)
+                fit$by_direction <- byd
+                cf$setNote("direction", sprintf(.("Positively worded items: %d of %d closest to their own definition; items declared reversed: %d of %d. A negation can move an item away from its definition in the embeddings, which compare the topic and not the direction."),
+                                                byd$pos, byd$n_pos, byd$rev, byd$n_rev), init = FALSE)
+            }
             mt <- self$results$misassigned
             mt$deleteRows()
             for (i in fit$candidates)
                 mt$addRow(rowKey = i, values = list(
-                    item = labels[i], factor = factor[i], own = tb$own[i], other = tb$other[i],
+                    item = labels[i], factor = factor[i], rev = if (isTRUE(rev[i])) .("Yes") else "",
+                    own = tb$own[i], other = tb$other[i],
                     otherSim = tb$other_sim[i], margin = tb$margin[i], text = texts[i]))
             if (length(fit$candidates) == 0)
                 mt$setNote("none", .("No item is closer to the definition of another factor than to the definition of its own."), init = FALSE)
+            # Reversed candidates stay in the table, marked: the negative wording can
+            # explain their distance from the own definition.
+            # ES: Los candidatos inversos siguen en la tabla, marcados: la redacción negativa
+            # puede explicar su distancia de la definición propia.
+            rc <- fit$candidates[rev[fit$candidates]]
+            if (length(rc) > 0)
+                mt$setNote("rev", sprintf(.("Candidates declared reversed (%s): the negative wording can move an item away from the definition of its factor, so their distance may come from the wording and not from the content. Read them, or check them with the membership judgement (NLI), before moving them to another factor."),
+                                          paste(labels[rc], collapse = ", ")), init = FALSE)
             fit
         },
 
@@ -414,7 +463,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Cobertura: cada faceta de cada definición con su ítem más cercano del propio
         # factor y de los demás factores. Necesita ítems de dos o más factores, porque los
         # ítems de los demás factores son la referencia.
-        .fillCoverage = function(Fc, defs, labels, factor, .) {
+        .fillCoverage = function(Fc, defs, labels, factor, ., rev = NULL) {
             # Two factors with a definition and items: items of a factor without a
             # definition are not a reference (.is_coverage()).
             # ES: Dos factores con definición e ítems: los ítems de un factor sin
@@ -422,15 +471,23 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (length(intersect(stats::na.omit(factor), defs$factor)) < 2)
                 return(NULL)
             facets <- .is_definition_facets(defs)
-            cov <- .is_coverage(Fc, facets, factor, labels)
+            cov <- .is_coverage(Fc, facets, factor, labels, rev = if (any(rev)) rev)
             cv <- self$results$coverage
+            # A reversed closest item is marked "(R)"; a facet that only reversed items
+            # cover says so in its status.
+            # ES: Un ítem más cercano inverso se marca «(R)»; una faceta que solo cubren
+            # ítems inversos lo dice en su estado.
             for (r in seq_len(nrow(cov)))
                 cv$setRow(rowKey = r, values = list(
-                    ownItem = if (is.na(cov$own_item[r])) "" else cov$own_item[r], ownSim = cov$own_sim[r],
+                    ownItem = if (is.na(cov$own_item[r])) ""
+                              else if (isTRUE(cov$own_rev[r])) paste(cov$own_item[r], "(R)") else cov$own_item[r],
+                    ownSim = cov$own_sim[r],
                     otherItem = if (is.na(cov$other_item[r])) "" else cov$other_item[r], otherSim = cov$other_sim[r],
                     margin = cov$margin[r],
-                    status = if (isTRUE(cov$uncovered[r])) .("No close item of its factor")
-                             else if (isTRUE(cov$narrow[r])) .("Covered narrowly") else ""))
+                    status = paste(c(if (isTRUE(cov$uncovered[r])) .("No close item of its factor"),
+                                     if (isTRUE(cov$narrow[r])) .("Covered narrowly"),
+                                     if (isTRUE(cov$only_rev[r])) .("Covered only by reversed items")),
+                                   collapse = "; ")))
             n_unc <- sum(cov$uncovered, na.rm = TRUE)
             cv$setNote("total", if (n_unc > 0)
                 sprintf(.("%d of %d facets have no item of their factor closer to them than the closest item of another factor: candidates for facets without representation."),
@@ -440,6 +497,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             cv$setNote("narrow", if (length(nar) > 0)
                 sprintf(.("Facets covered narrowly (margin under %.2f, their closest items of the factor and of the other factors nearly tie): %s."),
                         .is_coverage_narrow, .is_narrow_list(cov[nar, , drop = FALSE], .))
+                else NULL, init = FALSE)
+            only <- which(cov$only_rev %in% TRUE)
+            cv$setNote("rev", if (length(only) > 0)
+                sprintf(.("Facets covered only by items declared reversed (R): %s. They are represented by items that deny them, not by items that affirm them: consider adding a positively worded item."),
+                        paste(sprintf("%s: \"%s\"", cov$factor[only], .is_shorten(cov$text[only], 60)), collapse = "; "))
                 else NULL, init = FALSE)
             single <- setdiff(defs$factor, facets$factor[facets$facet > 1])
             if (length(single) > 0)
@@ -501,8 +563,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # salvo que ya se hayan juzgado: el resultado se guarda en el estado de la tabla
         # (solo números, nunca los textos). Mientras se juzgan se muestra una barra de
         # progreso y el checkpoint de jamovi corre entre llamadas al modelo.
-        .fillNli = function(D, defs, labels, factor, texts, nli_model, ensured, ., Fc = NULL) {
+        .fillNli = function(D, defs, labels, factor, texts, nli_model, ensured, ., Fc = NULL, rev = NULL) {
             o <- self$options
+            if (is.null(rev))
+                rev <- rep(FALSE, length(labels))
             tbl <- self$results$nliTable
             private$.prepareNli(defs, labels, factor)
             if (!isTRUE(o$nli) || nrow(defs) == 0)
@@ -556,17 +620,31 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
 
             col <- .is_nli_collapse(pairs, units, ex, P)
-            fit <- .is_nli_fit(col$pairs, col$P, factor, defs$factor, texts, hyps, o$nliContradiction)
+            fit <- .is_nli_fit(col$pairs, col$P, factor, defs$factor, texts, hyps, o$nliContradiction, rev = rev)
             fit$n_judged <- nrow(ex)
             tb <- fit$table
             for (i in seq_along(labels)) {
-                flags <- c(if (isTRUE(tb$contradicts[i]))
-                               if (facet_mode && !is.na(tb$con_facet[i]) && sum(units$def == match(factor[i], defs$factor)) > 1) sprintf(.("Contradicts facet %d of its own definition"), tb$con_facet[i])
+                many <- facet_mode && sum(units$def == match(factor[i], defs$factor)) > 1
+                # A declared reversed item is read with its polarity (.is_nli_reading()):
+                # contradicting its definition is what is expected, implying it is the alarm.
+                # ES: Un ítem declarado inverso se lee con su polaridad: contradecir su
+                # definición es lo esperado, implicarla es la alarma.
+                reading <- tb$reading[i]
+                flags <- c(if (isTRUE(rev[i])) (if (!is.na(reading)) switch(reading,
+                               expected = .("Reversed: contradicts its definition, as expected"),
+                               implies = .("Declared reversed, but implies its own definition"),
+                               both = if (many && !is.na(tb$facet[i]) && !is.na(tb$con_facet[i]))
+                                          sprintf(.("Declared reversed: implies facet %d and contradicts facet %d of its definition"), tb$facet[i], tb$con_facet[i])
+                                      else .("Declared reversed: implies and contradicts its definition"),
+                               NULL))
+                           else if (isTRUE(tb$contradicts[i]))
+                               if (many && !is.na(tb$con_facet[i])) sprintf(.("Contradicts facet %d of its own definition"), tb$con_facet[i])
                                else .("Contradicts its own definition"),
-                           if (isTRUE(tb$margin[i] < 0)) .("Another definition is more probable"),
+                           if (!isTRUE(rev[i]) && isTRUE(tb$margin[i] < 0)) .("Another definition is more probable"),
                            if (i %in% fit$overlap) sprintf(.("Shares words with the hypothesis (%s)"), tb$shared[i]),
                            if (is.na(tb$ent[i])) .("No own definition"))
                 tbl$setRow(rowKey = i, values = list(
+                    rev = if (isTRUE(rev[i])) .("Yes") else "",
                     ent = tb$ent[i], neu = tb$neu[i], con = tb$con[i], facet = tb$facet[i],
                     other = if (is.na(tb$other[i])) "" else tb$other[i],
                     otherEnt = tb$other_ent[i], margin = tb$margin[i],
@@ -594,7 +672,30 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # fijas están en el panel de ayuda): ítems marcados, palabras compartidas, idioma
             # de las hipótesis e implicaciones bajas, que señalan la redacción de las hipótesis.
             show <- isTRUE(o$nliCautions)
-            flagged <- which(tb$contradicts %in% TRUE | tb$margin < 0 | seq_along(labels) %in% fit$overlap)
+            flagged <- which((tb$contradicts %in% TRUE & !rev) | (tb$margin < 0 & !rev) |
+                             seq_along(labels) %in% c(fit$overlap, fit$rev_implies, fit$rev_both))
+            # How the items declared reversed were read: always shown when there are some,
+            # since it says what the table means for them.
+            # ES: Cómo se leyeron los ítems declarados inversos: siempre que los haya, porque
+            # dice qué significa la tabla para ellos.
+            tbl$setNote("rev", if (fit$n_rev > 0)
+                paste(c(sprintf(.("Items declared reversed: %d. %d contradict their own definition, as expected for a negatively worded item. They are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several definitions at once, so neither probability chooses a definition for them."),
+                                as.integer(fit$n_rev), length(fit$rev_expected)),
+                        if (length(fit$rev_implies) > 0)
+                            sprintf(.("Declared reversed but implying their own definition: %s. Check whether they are really worded in the negative, or whether they were declared by mistake."),
+                                    paste(labels[fit$rev_implies], collapse = ", ")),
+                        if (length(fit$rev_both) > 0)
+                            sprintf(.("Declared reversed, implying one part of their definition and contradicting another: %s. Read them: the item may mix two ideas."),
+                                    paste(labels[fit$rev_both], collapse = ", "))),
+                      collapse = " ")
+                else NULL, init = FALSE)
+            # Items not declared reversed that contradict their definition: the declaration
+            # is the user's, so the module only points to it.
+            # ES: Ítems no declarados inversos que contradicen su definición: la declaración
+            # es del usuario, así que el módulo solo la señala.
+            tbl$setNote("undeclared", if (show && any(rev) && length(fit$contradict) > 0)
+                sprintf(.("Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor."),
+                        paste(labels[fit$contradict], collapse = ", ")), init = FALSE)
             tbl$setNote("review", if (show && length(flagged) > 0)
                 sprintf(.("Read the %d marked items before deciding anything about them: this is evidence about their content, not a certification of their validity."),
                         length(flagged)), init = FALSE)
@@ -611,7 +712,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             tbl$setNote("wording", if (show && is.finite(med) && med < 0.5)
                 sprintf(.("Most items get a low entailment with their own definition (median %.2f): the result depends on how the hypotheses are worded, so compare it with shorter, concrete hypotheses before drawing conclusions."),
                         med), init = FALSE)
-            fit$agree_emb <- .is_nli_agree_embeddings(col$pairs, col$P, D, factor, defs$factor)
+            fit$agree_emb <- .is_nli_agree_embeddings(col$pairs, col$P, D, factor, defs$factor, rev = rev)
             fit$hyps <- hyps
             fit$units <- units
             fit$seconds <- seconds
@@ -651,7 +752,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             vars    <- .is_factor_variables(self$options$factors)
             linked  <- .is_link_items(self$options$itemsText, vars, .("Item %d"))
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
-            private$.fillLink(linked, problem, .)
+            pol     <- private$.polarity(linked$items, vars)
+            private$.showRevColumns(any(pol$rev))
+            private$.fillLink(linked, problem, ., rev = pol$rev)
+            # Declared reversed items that are not items of the factor boxes are ignored,
+            # with a notice; without variables nothing can be declared.
+            # ES: Los ítems declarados inversos que no son ítems de las cajas de factores se
+            # ignoran, con un aviso; sin variables no se puede declarar nada.
+            if (length(pol$ignored) > 0)
+                .is_insert_notices(self$results, self$options,
+                                   sprintf(.("These variables were declared as negatively worded items but are not items of the factor boxes, so they were ignored: %s."),
+                                           paste(pol$ignored, collapse = ", ")), tag = "islRev")
 
             # 1. Check the included model (its SHA-256, before its first use).
             # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).
@@ -723,29 +834,37 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             cutoff <- .is_cutoff_value(S, self$options$cutoffType, self$options$cutoffValue)
             hc <- .is_cluster(S)
 
-            private$.fillSummary(S, labels, factor, texts, .)
-            private$.fillPairs(S, labels, factor_cmp, texts, cutoff, .)
+            # The polarity declared by the user (R/polarity.R): it changes how some results
+            # are read, never the cosines. With nothing declared every result is as before.
+            # ES: La polaridad declarada por el usuario: cambia la lectura de algunos
+            # resultados, nunca los cosenos. Sin nada declarado todo queda como antes.
+            rev <- pol$rev
+            if (length(rev) != length(labels))
+                rev <- rep(FALSE, length(labels))
+            private$.fillSummary(S, labels, factor, texts, ., rev = rev, declared = pol$declared)
+            private$.fillPairs(S, labels, factor_cmp, texts, cutoff, ., rev = rev)
             wb <- private$.fillWithinBetween(S, factor_cmp, .)
-            private$.fillGroups(S, labels, cutoff, .)
-            sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, .)
+            private$.fillGroups(S, labels, cutoff, ., rev = rev)
+            sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, ., rev = rev)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
-            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD)
-            nli <- private$.fillNli(D, defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc)
+            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD, rev = rev)
+            nli <- private$.fillNli(D, defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc, rev = rev)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
                                    S_all = S_all, D = D, defs = defs$factor)
             # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
             # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
-            checks <- .is_check_texts(texts, labels, .)
+            checks <- .is_check_texts(texts, labels, ., rev = rev)
             for (k in seq_along(checks))
                 self$results$summary$setNote(paste0("check", k), checks[k], init = FALSE)
 
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs,
-                                   nli = nli, nli_model = checked$nli_model, nli_path = checked$ensured_nli$path)
+                                   nli = nli, nli_model = checked$nli_model, nli_path = checked$ensured_nli$path,
+                                   declared = pol$declared)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
-                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli)
+                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev)
 
         },
 
@@ -925,7 +1044,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL,
-                              nli = NULL, nli_model = NULL, nli_path = NULL) {
+                              nli = NULL, nli_model = NULL, nli_path = NULL, declared = character()) {
             . <- lang$tr
             opt <- self$options
             # The code names the files as path/to/<file>: the folder of this computer holds
@@ -936,8 +1055,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             code <- .is_repro_code(labels, texts, factor, models, cutoff, as.integer(opt$seed), opt, defs,
                                    nli = if (!is.null(nli)) list(path = .is_code_path(nli_path), head = .is_code_path(nli_model$head),
                                                                  sha256 = nli_model$sha256, head_sha256 = nli_model$head_sha256,
-                                                                 hyps = nli$hyps, units = nli$units))
-            seeds <- c(sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
+                                                                 hyps = nli$hyps, units = nli$units),
+                                   declared = declared)
+            seeds <- c(sprintf(.("Items declared negatively worded (reversed): %s."), .is_reversed_list(declared, .)),
+                       sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
                        .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0,
                                        nli = if (!is.null(nli) && isTRUE(is.finite(nli$seconds)))
                                            list(name = nli_model$name, n = nli$n_judged, seconds = nli$seconds, reused = nli$reused)))
@@ -946,7 +1067,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 n = length(labels), model = model$name, dim = if (!is.na(model$dim)) model$dim
                       else { d <- private$.dims[[.is_sim_key(c(texts, defs$text), model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
-                seed = opt$seed, wb = wb,
+                seed = opt$seed, wb = wb, reversed = declared,
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
@@ -962,7 +1083,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
-        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL) {
+        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL, rev = NULL) {
+            if (is.null(rev))
+                rev <- rep(FALSE, length(labels))
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
             sm <- .is_item_summary(S, labels, factor, texts)
@@ -970,7 +1093,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       pair = function(k) c(labels[idx[k, 2]], labels[idx[k, 1]]),
                       hi = which.max(sims), lo = which.min(sims),
                       atypical = sm$item[sm$atypical],
-                      groups = if (!is.na(cutoff)) .is_redundant_groups(S, labels, cutoff) else list(),
+                      groups = if (!is.na(cutoff)) .is_redundant_groups(S, labels, cutoff, rev = rev) else list(),
+                      reversed = labels[rev],
+                      opposite = {
+                          # The pairs of opposite direction that reach the cutoff (or the most
+                          # similar pair, when it is one): similar in topic, not duplicates.
+                          # ES: Los pares de sentido opuesto que alcanzan el umbral.
+                          if (any(rev) && !is.na(cutoff)) {
+                              k <- which(sims >= cutoff & rev[idx[, 1]] != rev[idx[, 2]])
+                              vapply(k, function(x) paste(labels[idx[x, 2]], labels[idx[x, 1]], sep = " \u2013 "), "")
+                          } else character()
+                      },
+                      top_opposite = any(rev) && rev[idx[which.max(sims), 1]] != rev[idx[which.max(sims), 2]],
                       cutoff = cutoff, cutoff_type = self$options$cutoffType,
                       cutoff_value = self$options$cutoffValue,
                       wb = wb, sfa = sfa, psy = psy,
@@ -979,12 +1113,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           candidates = vapply(anchors$candidates, function(i)
                               sprintf("%s (%s)", labels[i], anchors$table$other[i]), character(1)),
                           coverage = anchors$coverage, pairs = anchors$pairs,
-                          cut = self$options$defPairCut, checks = anchors$checks),
+                          cut = self$options$defPairCut, checks = anchors$checks,
+                          by_direction = anchors$by_direction,
+                          rev_candidates = labels[intersect(anchors$candidates, which(rev))]),
                       nli = if (!is.null(nli)) list(
                           agree = nli$agree, n_agree = nli$n_agree, agree_emb = nli$agree_emb,
                           contradict = labels[nli$contradict], other_first = vapply(nli$other_first, function(i)
                               sprintf("%s (%s)", labels[i], nli$table$other[i]), character(1)),
-                          overlap = labels[nli$overlap], cut = self$options$nliContradiction))
+                          overlap = labels[nli$overlap], cut = self$options$nliContradiction,
+                          n_rev = nli$n_rev, rev_expected = labels[nli$rev_expected],
+                          rev_implies = labels[nli$rev_implies], rev_both = labels[nli$rev_both]),
+                      sfa_wording = if (!is.null(sfa)) sfa$wording)
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))
@@ -1170,13 +1309,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Items compared with the rest of the scale.
         # ES: Ítems comparados con el resto de la escala.
-        .fillSummary = function(S, labels, factor, texts, .) {
+        .fillSummary = function(S, labels, factor, texts, ., rev = NULL, declared = character()) {
             tbl <- self$results$summary
             sm <- .is_item_summary(S, labels, factor, texts)
             yes_no <- c(`TRUE` = .("Yes"), `FALSE` = .("No"))
+            # Always one line that says which items were declared reversed, or none.
+            # ES: Siempre una línea que dice qué ítems se declararon inversos, o ninguno.
+            tbl$setNote("rev", sprintf(.("Items declared negatively worded (reversed): %s. The polarity only changes how the results are read; no score is recoded."),
+                                       .is_reversed_list(declared, .)), init = FALSE)
             for (i in seq_len(nrow(sm)))
                 tbl$addRow(rowKey = i, values = list(
                     item = sm$item[i], factor = if (is.na(sm$factor[i])) "" else sm$factor[i],
+                    rev = if (isTRUE(rev[i])) .("Yes") else "",
                     mean = sm$mean[i], max = sm$max[i], partner = sm$partner[i],
                     z = sm$z[i], words = sm$words[i],
                     atypical = if (nrow(sm) >= 10) unname(yes_no[as.character(sm$atypical[i])]) else "-"))
@@ -1195,16 +1339,25 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # The most similar pairs, or the pairs at or above the user's cutoff.
         # ES: Los pares más similares, o los iguales o por encima del umbral.
-        .fillPairs = function(S, labels, factor, texts, cutoff, .) {
+        .fillPairs = function(S, labels, factor, texts, cutoff, ., rev = NULL) {
             tbl <- self$results$pairs
-            pairs <- .is_pair_table(S, labels, factor, texts, self$options$topN, cutoff)
+            pairs <- .is_pair_table(S, labels, factor, texts, self$options$topN, cutoff, rev = rev)
             relation <- c(within = .("Within"), between = .("Between"))
+            direction <- c(same = .("Same"), opposite = .("Opposite"))
             for (i in seq_len(nrow(pairs)))
                 tbl$addRow(rowKey = i, values = list(
                     rank = i, item1 = pairs$item1[i], item2 = pairs$item2[i],
                     similarity = pairs$similarity[i],
                     relation = if (is.na(pairs$relation[i])) "" else unname(relation[pairs$relation[i]]),
+                    direction = if (is.na(pairs$direction[i])) "" else unname(direction[pairs$direction[i]]),
                     overlap = pairs$overlap[i], shared = pairs$shared[i]))
+            # Pairs of an item and a reversed item: similar in topic, opposite in direction.
+            # ES: Pares de un ítem y un ítem inverso: similares en tema, opuestos en sentido.
+            opp <- which(pairs$direction %in% "opposite")
+            tbl$setNote("direction", if (length(opp) > 0)
+                sprintf(.("Pairs of opposite direction (one item declared reversed and the other not): %s. They are similar in topic and opposite in direction, so they are not candidates for redundancy."),
+                        paste(sprintf("%s \u2013 %s", pairs$item1[opp], pairs$item2[opp]), collapse = "; ")),
+                init = FALSE)
             if (is.na(cutoff)) {
                 tbl$setNote("cutoff", .("No cutoff is set: the most similar pairs are listed. Set a cutoff in the options to flag pairs."))
             } else {
@@ -1214,7 +1367,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
             # Result: the most similar pair, when its items come from different factors.
             # ES: Resultado: el par más parecido, cuando sus ítems son de factores distintos.
-            if (nrow(pairs) > 0 && identical(pairs$relation[1], "between"))
+            if (nrow(pairs) > 0 && identical(pairs$relation[1], "between") && !identical(pairs$direction[1], "opposite"))
                 tbl$setNote("top", sprintf(.("The most similar pair, %s (%.3f), joins items of different factors: it can weaken discriminant validity."),
                                            paste(pairs$item1[1], pairs$item2[1], sep = " \u2013 "), pairs$similarity[1]), init = FALSE)
         },
@@ -1246,7 +1399,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Semantic factor analysis: exploratory factor analysis of the cosine matrix.
         # ES: Análisis factorial semántico: análisis factorial exploratorio de la matriz de cosenos.
-        .fillSfa = function(S, labels, factor, .) {
+        .fillSfa = function(S, labels, factor, ., rev = NULL) {
             fit <- self$results$sfaFit
             n_user <- length(unique(stats::na.omit(factor)))
             k <- if (self$options$sfaFactors > 0) self$options$sfaFactors else n_user
@@ -1306,9 +1459,19 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 vals <- as.list(sfa$loadings[i, ]); names(vals) <- paste0("s", seq_len(sfa$nfactors))
                 lo$addRow(rowKey = i, values = c(list(
                     item = labels[i], factor = if (is.na(factor[i])) "-" else factor[i],
+                    rev = if (isTRUE(rev[i])) .("Yes") else "",
                     assigned = sfa$assigned[i], top = sfa$top[i],
                     matches = if (is.na(expected[i])) "-" else if (identical(sfa$assigned[i], expected[i])) .("Yes") else .("No")), vals))
             }
+
+            # A semantic factor made mostly of reversed items of different factors may come
+            # from the negative wording, as a method factor does with the answers.
+            # ES: Un factor semántico formado sobre todo por ítems inversos de factores
+            # distintos puede venir de la redacción negativa, como un factor de método.
+            sfa$wording <- .is_sfa_wording(sfa$assigned, factor, rev, labels)
+            if (length(sfa$wording) > 0)
+                lo$setNote("wording", sprintf(.("Semantic factors made mostly of items declared reversed from different factors: %s. They may gather the negative wording rather than a shared content."),
+                                              paste(sfa$wording, collapse = "; ")), init = FALSE)
 
             cg <- self$results$sfaCongruence
             if (!is.null(sfa$congruence)) {
@@ -1333,14 +1496,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Groups of near-redundant items at the user's cutoff.
         # ES: Grupos de ítems casi redundantes con el umbral del usuario.
-        .fillGroups = function(S, labels, cutoff, .) {
+        .fillGroups = function(S, labels, cutoff, ., rev = NULL) {
             tbl <- self$results$groups
             if (is.na(cutoff)) {
                 tbl$addRow(rowKey = 1, values = list(
                     members = .("Set a cutoff in the options to find groups of connected items.")))
                 return(invisible(NULL))
             }
-            groups <- .is_redundant_groups(S, labels, cutoff)
+            groups <- .is_redundant_groups(S, labels, cutoff, rev = rev)
             all_pass <- mean(S[lower.tri(S)] >= cutoff) >= 0.9
             if (all_pass)
                 tbl$setNote("cut", .("The cutoff keeps almost every pair, so these groups cannot be read as redundancy: raise the cutoff."), init = FALSE)
@@ -1349,7 +1512,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     group = g, size = groups[[g]]$size,
                     members = paste(groups[[g]]$items, collapse = ", "),
                     mean = groups[[g]]$mean, minSim = groups[[g]]$min, density = groups[[g]]$density,
-                    candidate = if (all_pass) "-" else if (groups[[g]]$complete) .("Yes") else .("No")))
+                    candidate = if (all_pass) "-" else if (isTRUE(groups[[g]]$mixed)) .("No: opposite directions")
+                                else if (groups[[g]]$complete) .("Yes") else .("No")))
+            mixed <- which(vapply(groups, function(x) isTRUE(x$mixed), logical(1)))
+            if (length(mixed) > 0 && !all_pass)
+                tbl$setNote("mixed", sprintf(.("Groups that join items of opposite direction (%s): they share a topic, but an item and a reversed item are not duplicates, so these groups are not candidates for redundancy."),
+                                             paste(vapply(groups[mixed], function(x) paste(x$items, collapse = " + "), ""), collapse = "; ")), init = FALSE)
             if (length(groups) == 0)
                 tbl$addRow(rowKey = 1, values = list(
                     members = .("No items are linked at this cutoff.")))

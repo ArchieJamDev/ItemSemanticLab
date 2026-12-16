@@ -70,7 +70,12 @@
     findings <- c(
         sprintf(.("%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f."),
                 r$n, r$model$name, mean(sims), min(sims), max(sims)),
-        sprintf(.("The most similar pair is %s and %s (cosine %.2f)."), top[1], top[2], sims[r$hi]))
+        sprintf(.("The most similar pair is %s and %s (cosine %.2f)."), top[1], top[2], sims[r$hi]),
+        if (isTRUE(r$top_opposite))
+            .("That pair joins an item and an item declared reversed: similar in topic, opposite in direction."))
+    if (length(r$reversed) > 0)
+        findings <- c(findings, sprintf(.("Items declared negatively worded (reversed), which change how the results are read but not the similarities: %s."),
+                                        paste(r$reversed, collapse = ", ")))
     if (!is.null(wb))
         findings <- c(findings, sprintf(
             if (within_yes) .("Items of the same factor are somewhat closer in meaning than items of different factors (%.2f against %.2f, permutation p %s).")
@@ -96,7 +101,10 @@
             sprintf(.("Groups of items connected at the cutoff you set (%d): %s."),
                     length(groups), paste(group_text(groups), collapse = "; "))
             else .("No items are linked at the cutoff you set."))
-        complete <- Filter(function(g) isTRUE(g$complete), groups)
+        complete <- Filter(function(g) isTRUE(g$complete) && !isTRUE(g$mixed), groups)
+        if (length(r$opposite) > 0)
+            findings <- c(findings, sprintf(.("Pairs of opposite direction that reach the cutoff, similar in topic but not candidates for redundancy (%d): %s."),
+                                            length(r$opposite), paste(r$opposite, collapse = "; ")))
         # With a cutoff that keeps almost every pair the groups say nothing about redundancy.
         # ES: Con un umbral que conserva casi todos los pares los grupos no dicen nada de redundancia.
         if (length(complete) > 0 && n_pass < 0.9 * n_pairs)
@@ -110,7 +118,13 @@
             if (length(an$candidates) > 0)
                 sprintf(.("Items closer to the definition of another factor than to their own, candidates for misassignment (%d): %s."),
                         length(an$candidates), paste(an$candidates, collapse = ", "))
-            else .("No item is closer to the definition of another factor than to the definition of its own."))
+            else .("No item is closer to the definition of another factor than to the definition of its own."),
+            if (!is.null(an$by_direction))
+                sprintf(.("Closest to their own definition: %d of %d positively worded items and %d of %d items declared reversed."),
+                        an$by_direction$pos, an$by_direction$n_pos, an$by_direction$rev, an$by_direction$n_rev),
+            if (length(an$rev_candidates) > 0)
+                sprintf(.("Of those candidates, %s are declared reversed: the negative wording can explain their distance from the own definition."),
+                        paste(an$rev_candidates, collapse = ", ")))
     if (!is.null(an$coverage) && nrow(an$coverage) > 0) {
         unc <- an$coverage[an$coverage$uncovered %in% TRUE, , drop = FALSE]
         findings <- c(findings, if (nrow(unc) > 0)
@@ -118,6 +132,10 @@
                     nrow(unc), nrow(an$coverage),
                     paste(sprintf("%s: \"%s\"", unc$factor, .is_shorten(unc$text, 60)), collapse = "; "))
             else .("Every facet of the definitions has an item of its factor closer to it than any item of the other factors."))
+        onl <- if (!is.null(an$coverage$only_rev)) an$coverage[an$coverage$only_rev %in% TRUE, , drop = FALSE]
+        if (!is.null(onl) && nrow(onl) > 0)
+            findings <- c(findings, sprintf(.("Facets covered only by items declared reversed, represented by items that deny them (%d): %s."),
+                                            nrow(onl), paste(sprintf("%s: \"%s\"", onl$factor, .is_shorten(onl$text, 60)), collapse = "; ")))
         nar <- an$coverage[an$coverage$narrow %in% TRUE, , drop = FALSE]
         if (nrow(nar) > 0)
             findings <- c(findings, sprintf(.("Facets covered narrowly (margin under %.2f), which a change in one item or another model can uncover (%d of %d): %s."),
@@ -134,24 +152,46 @@
     # ES: El juicio de pertenencia por NLI, solo si se calculó.
     nli <- r$nli
     if (!is.null(nli)) {
+        has_rev <- isTRUE(nli$n_rev > 0)
         if (is.finite(nli$agree))
-            findings <- c(findings, sprintf(.("Membership judgement (NLI): for %s of %d items the most probable definition is their own."),
-                                            sprintf("%.0f %%", 100 * nli$agree), as.integer(nli$n_agree)))
+            findings <- c(findings, if (has_rev)
+                sprintf(.("Membership judgement (NLI): for %s of %d positively worded items the most probable definition is their own (the %d items declared reversed are left out)."),
+                        sprintf("%.0f %%", 100 * nli$agree), as.integer(nli$n_agree), as.integer(nli$n_rev))
+            else sprintf(.("Membership judgement (NLI): for %s of %d items the most probable definition is their own."),
+                         sprintf("%.0f %%", 100 * nli$agree), as.integer(nli$n_agree)))
+        if (has_rev)
+            findings <- c(findings,
+                sprintf(.("Items declared reversed that contradict their own definition, as expected: %d of %d."),
+                        length(nli$rev_expected), as.integer(nli$n_rev)),
+                if (length(nli$rev_implies) > 0)
+                    sprintf(.("Items declared reversed that imply their own definition, a sign of wording that is not negative or of a mistaken declaration (%d): %s."),
+                            length(nli$rev_implies), paste(nli$rev_implies, collapse = ", ")),
+                if (length(nli$rev_both) > 0)
+                    sprintf(.("Items declared reversed that imply one part of their definition and contradict another (%d): %s."),
+                            length(nli$rev_both), paste(nli$rev_both, collapse = ", ")))
         findings <- c(findings,
             if (length(nli$contradict) > 0)
-                sprintf(.("Items that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."),
-                        nli$cut, length(nli$contradict), paste(nli$contradict, collapse = ", "))
+                (if (has_rev)
+                    sprintf(.("Items not declared reversed that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."),
+                            nli$cut, length(nli$contradict), paste(nli$contradict, collapse = ", "))
+                else sprintf(.("Items that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."),
+                             nli$cut, length(nli$contradict), paste(nli$contradict, collapse = ", ")))
+            else if (has_rev) sprintf(.("No item that is not declared reversed contradicts its own definition with a probability of %.2f or more."), nli$cut)
             else sprintf(.("No item contradicts its own definition with a probability of %.2f or more."), nli$cut),
             if (length(nli$other_first) > 0)
                 sprintf(.("Items for which NLI finds another definition more probable than their own (%d): %s."),
                         length(nli$other_first), paste(nli$other_first, collapse = ", ")),
             if (is.finite(nli$agree_emb))
-                sprintf(.("NLI and the embeddings choose the same closest definition for %s of the items."),
+                sprintf(if (has_rev) .("NLI and the embeddings choose the same closest definition for %s of the positively worded items.")
+                        else .("NLI and the embeddings choose the same closest definition for %s of the items."),
                         sprintf("%.0f %%", 100 * nli$agree_emb)))
     }
     if (!is.null(sfa) && !is.null(sfa$loadings) && is.finite(sfa$agree))
         findings <- c(findings, sprintf(.("A semantic factor analysis with %d factors puts %s of the items on the semantic factor that matches their own factor. It describes what the wording alone reproduces and depends on the model."),
                                         as.integer(sfa$nfactors), sprintf("%.0f %%", 100 * sfa$agree)))
+    if (length(r$sfa_wording) > 0)
+        findings <- c(findings, sprintf(.("Semantic factors made mostly of items declared reversed from different factors, which may gather the negative wording rather than a shared content: %s."),
+                                        paste(r$sfa_wording, collapse = "; ")))
     if (!is.null(psy$link)) {
         findings <- c(findings, sprintf(
             if (isTRUE(psy$link$rho > 0) && isTRUE(psy$link$p < 0.05))
@@ -233,7 +273,16 @@
         parts <- c(parts, sprintf(.("The groups of items connected at the cutoff (%s) are sets of items linked through pairs that reach it, not necessarily interchangeable items; a group in which every pair reaches the cutoff is a candidate for redundancy, which can inflate the internal consistency without adding information about the trait (Clark & Watson, 1995; see references). Decide with the content of the items."),
                                   paste(group_text(r$groups), collapse = "; ")))
     if (!is.null(r$nli) && length(r$nli$contradict) > 0)
-        parts <- c(parts, sprintf(.("The NLI model reads %s as contradicting their own definition. A reversed item is expected to do so; for an item that was not written reversed, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."),
-                                  paste(r$nli$contradict, collapse = ", ")))
+        parts <- c(parts, if (isTRUE(r$nli$n_rev > 0))
+            sprintf(.("The NLI model reads %s, which are not declared reversed, as contradicting their own definition. If they are worded in the negative, declare them; if not, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."),
+                    paste(r$nli$contradict, collapse = ", "))
+        else sprintf(.("The NLI model reads %s as contradicting their own definition. A reversed item is expected to do so; for an item that was not written reversed, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."),
+                     paste(r$nli$contradict, collapse = ", ")))
+    if (!is.null(r$nli) && length(r$nli$rev_implies) > 0)
+        parts <- c(parts, sprintf(.("%s were declared reversed, but the NLI model reads them as implying their own definition. A reversed item should deny its construct: check whether its wording is really negative and whether it was declared by mistake, since a wrong declaration also changes how the answers are scored."),
+                                  paste(r$nli$rev_implies, collapse = ", ")))
+    if (length(r$opposite) > 0)
+        parts <- c(parts, sprintf(.("Some pairs that reach the cutoff join an item and an item declared reversed (%s): they speak of the same topic in opposite directions, which is how reversed items are built, so they are not redundant."),
+                                  paste(r$opposite, collapse = "; ")))
     paste(.is_md_escape(parts), collapse = "\n\n")
 }

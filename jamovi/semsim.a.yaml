@@ -27,7 +27,7 @@ title: Semantic Similarity
 menuGroup: Item Semantic Lab
 menuSubgroup: Similarity
 menuTitle: Semantic Similarity
-version: '1.3.1'
+version: '1.4.0'
 jas: '1.2'
 
 description:
@@ -109,6 +109,29 @@ options:
             permitted:
               - numeric
               - factor
+
+    # Items worded in the negative (reversed), declared by the user: optional, none by
+    # default (then every result is read as before). Only the variables that are also in
+    # the factor boxes count; the others are ignored with a notice. No score is recoded:
+    # the polarity only changes how some results are read (redundancy, the comparison
+    # with the definitions, coverage, the semantic factor analysis and NLI). The module
+    # never guesses the polarity of an item.
+    # ES: Ítems redactados en negativo (inversos), declarados por el usuario: opcional,
+    # ninguno por defecto (entonces todo se lee como antes). Solo cuentan las variables
+    # que también están en las cajas de factores; las demás se ignoran con un aviso. No
+    # se recodifica ningún puntaje: la polaridad solo cambia la lectura de algunos
+    # resultados. El módulo nunca deduce la polaridad de un ítem.
+    - name: negItems
+      title: Negatively worded items (reversed)
+      type: Variables
+      default: []
+      suggested:
+        - continuous
+        - ordinal
+        - nominal
+      permitted:
+        - numeric
+        - factor
 
     # The item texts, one per line as "name: text" (a line without a name is
     # linked by position, or gets "Item n" when there are no variables).
