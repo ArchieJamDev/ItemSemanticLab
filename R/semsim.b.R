@@ -63,6 +63,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
     ),
     private = list(
         .noteN = 0L,
+        # The groups of items whose texts are copies of each other in this run
+        # (.is_copies()); the pairs table and the interpretation mark them.
+        # ES: Los grupos de ítems cuyos textos son copias entre sí en esta ejecución; la
+        # tabla de pares y la interpretación los señalan.
+        .copies = list(),
         # The dimension of the embeddings behind each matrix, by the key of the matrix; it is
         # saved next to the matrices in the state of the heat map.
         # ES: La dimensión de las incrustaciones de cada matriz, por la clave de la matriz; se
@@ -276,6 +281,33 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # (problemas, factores sin ítems, idioma) e informadas como avisos. Devuelve las
         # definiciones vinculadas (ninguna si hay un problema, para que los ítems se
         # analicen igual).
+        .textNotices = function(copies, with_factors, texts, labels, .) {
+            notes <- character()
+            # The model reads at most 512 tokens of a text (about 300 words); the rest
+            # is silently left out, so a text pasted with a whole paragraph is shown.
+            # ES: El modelo lee como máximo 512 tokens de un texto (unas 300 palabras);
+            # el resto se omite sin aviso, así que se señala un texto pegado con un
+            # párrafo entero.
+            too_long <- labels[.is_word_count(texts) > .is_max_words]
+            if (length(too_long) > 0)
+                notes <- c(notes, sprintf(.("These items are longer than the model can read (more than %d words): %s. The model reads only about the first 512 tokens of a text and leaves out the rest. Check that a whole paragraph was not pasted as one item."),
+                                          .is_max_words, paste(utils::head(too_long, 20), collapse = ", ")))
+            if (length(copies) > 0)
+                notes <- c(notes, sprintf(.("These items have the same text (apart from capitals, spaces or punctuation), probably pasted twice: %s. Their cosine of 1 is the copy, not a finding: correct the text of one of them or remove it."),
+                                          paste(vapply(copies, paste, character(1), collapse = " = "), collapse = "; ")))
+            if (with_factors) {
+                lp <- .is_factor_label_problems(self$options$factors)
+                if (length(lp$repeated) > 0)
+                    notes <- c(notes, sprintf(.("More than one factor box has the name %s, so their items are taken as one factor. Give each factor a name of its own."),
+                                              paste(lp$repeated, collapse = ", ")))
+                if (length(lp$empty) > 0)
+                    notes <- c(notes, sprintf(.("Some factor boxes have no name and are called by their position: %s. Give each factor its name."),
+                                              paste(lp$empty, collapse = ", ")))
+            }
+            if (length(notes) > 0)
+                .is_insert_notices(self$results, self$options, notes, tag = "islTexts")
+        },
+
         .definitions = function(texts, .) {
             x <- self$options$definitionsText
             empty <- data.frame(factor = character(), text = character(), how = character(),
@@ -289,7 +321,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                    tag = "islDefs")
                 return(empty)
             }
-            linked <- .is_link_definitions(x, labels_f)
+            linked <- .is_link_definitions(x, labels_f,
+                                           .is_factor_labels(self$options$factors, with_items = FALSE))
+            if (!is.null(linked$notes$no_items))
+                .is_insert_notices(self$results, self$options,
+                                   sprintf(.("These factors have a definition but no items, so their definitions are left out: %s. Put items in the factor or delete its definition."),
+                                           paste(linked$notes$no_items, collapse = ", ")),
+                                   tag = "islDefsEmpty")
             if (length(linked$problems) > 0) {
                 .is_insert_notices(self$results, self$options,
                                    paste(.is_definitions_message(linked$problems, .),
@@ -303,6 +341,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (length(missing) > 0)
                 notes <- c(notes, sprintf(.("These factors have no definition, so their items have no own definition to compare with: %s."),
                                           paste(missing, collapse = ", ")))
+            # Two factors with the same definition (a definition pasted under the wrong
+            # name) cannot be told apart: their cosine of 1 is the copy, not a finding.
+            # ES: Dos factores con la misma definición (una definición pegada bajo el
+            # nombre equivocado) no se pueden distinguir: su coseno de 1 es la copia, no
+            # un hallazgo.
+            copies <- .is_copies(defs$text, defs$factor)
+            if (length(copies) > 0)
+                notes <- c(notes, sprintf(.("These factors have the same definition (apart from capitals, spaces or punctuation): %s. Their items cannot be told apart by the definitions and the cosine of 1 between them is the copy, not a finding: write a definition of its own for each factor."),
+                                          paste(vapply(copies, paste, character(1), collapse = " = "), collapse = "; ")))
             lang_items <- .is_guess_lang(texts)
             lang_defs <- .is_guess_lang(defs$text)
             if (!is.na(lang_items) && !is.na(lang_defs) && lang_items != lang_defs)
@@ -659,6 +706,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             prefix <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
             if (anyDuplicated(items$variable) > 0)
                 private$.note(.("Repeated identifiers were made unique."))
+            # Texts pasted twice under two names, and factor boxes with the same name or
+            # none: the analysis goes on, but the user is told before reading anything,
+            # because a copy gives a cosine of 1 that looks like a finding.
+            # ES: Textos pegados dos veces con dos nombres, y cajas de factor con el mismo
+            # nombre o sin nombre: el análisis sigue, pero se avisa antes de leer nada,
+            # porque una copia da un coseno de 1 que parece un hallazgo.
+            private$.copies <- .is_copies(texts, labels)
+            private$.textNotices(private$.copies, length(vars) > 0, texts, labels, .)
 
             # 3b. Construct definitions (anchors): embedded with the items in the same call
             #     of the model, but kept apart: S is the matrix of the items only, and D the
@@ -933,7 +988,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             idx <- which(lower.tri(S), arr.ind = TRUE)
             sims <- S[idx]
             sm <- .is_item_summary(S, labels, factor, texts)
-            r <- list(n = length(labels), model = model, sims = sims,
+            r <- list(n = length(labels), model = model, sims = sims, copies = private$.copies,
                       pair = function(k) c(labels[idx[k, 2]], labels[idx[k, 1]]),
                       hi = which.max(sims), lo = which.min(sims),
                       atypical = sm$item[sm$atypical],
@@ -1172,6 +1227,13 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     similarity = pairs$similarity[i],
                     relation = if (is.na(pairs$relation[i])) "" else unname(relation[pairs$relation[i]]),
                     overlap = pairs$overlap[i], shared = pairs$shared[i]))
+            # A pair of copies (the same text pasted twice) is marked in its row.
+            # ES: Un par de copias (el mismo texto pegado dos veces) se marca en su fila.
+            copy_of <- .is_copy_pairs(private$.copies)
+            for (i in seq_len(nrow(pairs)))
+                if (paste(pairs$item1[i], pairs$item2[i], sep = "\r") %in% copy_of)
+                    tbl$addFootnote(col = "similarity", rowKey = i,
+                                    note = .("Same text: the cosine of 1 is the copy, not a finding."))
             if (is.na(cutoff)) {
                 tbl$setNote("cutoff", .("No cutoff is set: the most similar pairs are listed. Set a cutoff in the options to flag pairs."))
             } else {

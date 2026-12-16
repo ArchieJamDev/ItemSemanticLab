@@ -572,10 +572,119 @@
 }
 
 .is_lines <- function(x) {
-    if (is.null(x) || length(x) != 1 || is.na(x) || !nzchar(trimws(x)))
+    x <- .is_clean_text(x)
+    if (!nzchar(trimws(x)))
         return(character())
-    lines <- trimws(strsplit(gsub("\r", "", x, fixed = TRUE), "\n", fixed = TRUE)[[1]])
+    lines <- trimws(strsplit(x, "\n", fixed = TRUE)[[1]])
     lines[nzchar(lines)]
+}
+
+# -----------------------------------------------------------------------------
+# .is_clean_text()
+#
+# Input: x - the text of an editor (items or definitions), as jamovi gives it.
+# Output: one string, valid UTF-8, where every line break is "\n" and the invisible
+#   characters that copying from a word processor, a PDF, a spreadsheet or a web page
+#   leaves behind are gone, so that a name at the start of a line is found and two
+#   copies of one text are equal.
+#
+# What it does, in order:
+#   - an editor that is empty, NULL or NA gives "";
+#   - text that is not valid UTF-8 (pasted in Windows-1252 or Latin-1) is read as
+#     Windows-1252 instead of failing in the regular expressions;
+#   - every kind of line break is one "\n": Windows (CR LF), old Mac (CR alone),
+#     and the Unicode line and paragraph separators and NEL (U+2028, U+2029, U+0085);
+#   - the byte-order mark and the zero-width characters (U+FEFF, U+200B to U+200D,
+#     U+2060, and the soft hyphen U+00AD) are removed: they are invisible, but "a1"
+#     with one of them glued to it is not the name "a1";
+#   - the no-break and other Unicode spaces (U+00A0, U+2000 to U+200A, U+202F,
+#     U+205F, U+3000) become plain spaces, so that trimws() and the separators see
+#     them; a tab stays, because it separates a name from its text;
+#   - any other control character becomes a space.
+#
+# ES: Salida: una cadena UTF-8 válida en la que todo salto de línea es "\n" y sin los
+# caracteres invisibles que deja copiar desde un procesador de texto, un PDF, una hoja
+# de cálculo o una página web, para que el nombre al inicio de una línea se encuentre
+# y dos copias de un texto sean iguales. Un texto que no es UTF-8 válido se lee como
+# Windows-1252; todo salto (CR LF, CR solo, U+2028, U+2029, U+0085) pasa a "\n"; la
+# marca de orden de bytes y los caracteres de ancho cero se quitan; los espacios de no
+# separación y demás espacios Unicode pasan a espacio normal (el tabulador se
+# conserva, porque separa un nombre de su texto); otro carácter de control pasa a
+# espacio.
+# -----------------------------------------------------------------------------
+.is_clean_text <- function(x) {
+    if (is.null(x) || length(x) == 0)
+        return("")
+    x <- as.character(x)[1]
+    if (is.na(x))
+        return("")
+    if (!validUTF8(x)) {
+        y <- iconv(x, from = "windows-1252", to = "UTF-8", sub = "?")
+        x <- if (is.na(y)) iconv(x, from = "UTF-8", to = "UTF-8", sub = "?") else y
+        if (is.na(x))
+            return("")
+    }
+    # Valid UTF-8 is marked as such, so that the patterns below work in any locale.
+    # ES: Un UTF-8 válido se marca como tal, para que los patrones funcionen en
+    # cualquier configuración regional.
+    Encoding(x) <- "UTF-8"
+    x <- gsub("\r\n?", "\n", x)
+    x <- gsub("[\u2028\u2029\u0085]", "\n", x)
+    x <- gsub("[\ufeff\u200b\u200c\u200d\u2060\u00ad]", "", x)
+    x <- gsub("[\u00a0\u2000-\u200a\u202f\u205f\u3000]", " ", x)
+    gsub("[\001-\010\013\014\016-\037\177]", " ", x)
+}
+
+# The number of words of each text, and the longest text, in words, that the model
+# reads whole: multilingual-e5-small reads 512 tokens, and a word of a European
+# language takes about one and a half tokens, so 300 words is the safe limit.
+# ES: El número de palabras de cada texto, y el texto más largo, en palabras, que el
+# modelo lee entero: multilingual-e5-small lee 512 tokens y una palabra de una lengua
+# europea ocupa cerca de un token y medio, así que 300 palabras es el límite seguro.
+.is_word_count <- function(texts)
+    vapply(strsplit(trimws(as.character(texts)), "[[:space:]]+"), function(w) sum(nzchar(w)), integer(1))
+.is_max_words <- 300L
+
+# -----------------------------------------------------------------------------
+# .is_norm_text()
+# The form of a text used to find copies: lower case, the punctuation removed and
+# the spaces collapsed, so that two texts that differ only in capitals, spaces,
+# line breaks or punctuation count as the same text (the usual trace of cutting
+# and pasting).
+# ES: La forma de un texto con que se buscan copias: minúsculas, sin puntuación y
+# con los espacios colapsados, para que dos textos que solo difieren en
+# mayúsculas, espacios, saltos de línea o puntuación cuenten como el mismo texto
+# (la huella habitual de cortar y pegar).
+# -----------------------------------------------------------------------------
+.is_norm_text <- function(x) {
+    x <- vapply(as.character(x), .is_clean_text, character(1), USE.NAMES = FALSE)
+    trimws(gsub("[[:space:]]+", " ", tolower(gsub("[[:punct:]]", " ", x))))
+}
+
+# -----------------------------------------------------------------------------
+# .is_copies()
+# The groups of entries whose texts are copies of each other (.is_norm_text()).
+# Input: texts and the labels that name them. Output: a list with one character
+# vector of labels per group of two or more; an empty text is never a copy.
+# ES: Los grupos de entradas cuyos textos son copias entre sí. Salida: una lista
+# con un vector de etiquetas por grupo de dos o más; un texto vacío nunca es copia.
+# -----------------------------------------------------------------------------
+.is_copies <- function(texts, labels) {
+    norm <- .is_norm_text(texts)
+    keys <- unique(norm[nzchar(norm) & duplicated(norm)])
+    lapply(keys, function(k) as.character(labels[norm == k]))
+}
+
+# The pairs inside the groups of copies, as "item1\ritem2" in both orders, to mark
+# them in a table of pairs.
+# ES: Los pares dentro de los grupos de copias, como "ítem1\rítem2" en ambos órdenes,
+# para marcarlos en una tabla de pares.
+.is_copy_pairs <- function(copies) {
+    unlist(lapply(copies, function(g) {
+        pr <- expand.grid(a = g, b = g, stringsAsFactors = FALSE)
+        pr <- pr[pr$a != pr$b, , drop = FALSE]
+        paste(pr$a, pr$b, sep = "\r")
+    }), use.names = FALSE)
 }
 
 # -----------------------------------------------------------------------------
@@ -615,38 +724,79 @@
     }
 
     lines <- .is_lines(x)
-    matched <- rep(NA_character_, length(lines))
+    matched <- rep(NA_character_, length(lines))   # the variable linked by name
+    bare <- rep(NA_character_, length(lines))      # a variable named with no text
     body <- lines
     longest_first <- vars[order(nchar(vars), decreasing = TRUE)]
+    # A name is also found when only its capitals differ (a1 for A1), as long as no
+    # other variable has the same name apart from capitals.
+    # ES: Un nombre también se encuentra si solo difieren las mayúsculas (a1 por A1),
+    # siempre que ninguna otra variable tenga el mismo nombre salvo mayúsculas.
+    low <- tolower(vars)
+    loose_ok <- !low %in% low[duplicated(low)]
+    names(loose_ok) <- vars
+    low_first <- tolower(longest_first)
+    loose_first <- loose_ok[longest_first]
     for (i in seq_along(lines)) {
-        for (v in longest_first) {
-            if (startsWith(lines[i], v)) {
-                rest <- substring(lines[i], nchar(v) + 1)
-                k <- .is_sep_length(rest)
-                if (k > 0) {
-                    matched[i] <- v
-                    body[i] <- substring(rest, k + 1)
-                    break
-                }
+        # The candidates are found for all the variables at once (fast with thousands
+        # of items); only those are checked one by one, longest name first.
+        # ES: Los candidatos se buscan para todas las variables a la vez (rápido con
+        # miles de ítems); solo esos se revisan uno por uno, el nombre más largo primero.
+        hit <- startsWith(lines[i], longest_first) |
+            (loose_first & startsWith(tolower(lines[i]), low_first))
+        for (v in longest_first[hit]) {
+            rest <- substring(lines[i], nchar(v) + 1)
+            k <- .is_sep_length(rest)
+            if (k > 0) {
+                matched[i] <- v
+                body[i] <- substring(rest, k + 1)
+                break
+            }
+            if (grepl("^[[:space:]]*[:.;)-]?[[:space:]]*$", rest)) {
+                bare[i] <- v
+                break
             }
         }
     }
 
     problems <- list()
-    other <- which(is.na(matched))
+    if (any(!is.na(bare)))
+        problems$empty <- unique(bare[!is.na(bare)])
+    other <- which(is.na(matched) & is.na(bare))
     split <- .is_split_line(lines[other])
     looks_named <- !is.na(split$name)
+    # One word and a colon with nothing after it is a name without a text too.
+    # ES: Una palabra y dos puntos sin nada después también es un nombre sin texto.
+    alone <- !looks_named & grepl("^[^[:space:]:]+[[:space:]]*:$", lines[other])
+    split$name[alone] <- sub("[[:space:]]*:$", "", lines[other][alone])
+    looks_named <- looks_named | alone
     unknown <- split$name[looks_named]
-    if (length(unknown) > 0)
+    if (length(unknown) > 0) {
         problems$unknown <- unique(unknown)
+        # A numbered list (1. text, 2. text) looks like names that are numbers.
+        # ES: Una lista numerada (1. texto, 2. texto) parece nombres que son números.
+        if (all(grepl("^[0-9]+$", unknown)))
+            problems$numbered <- TRUE
+    }
     named_ok <- matched[!is.na(matched)]
-    if (anyDuplicated(named_ok) > 0)
-        problems$repeated <- unique(named_ok[duplicated(named_ok)])
+    for (v in unique(named_ok[duplicated(named_ok)])) {
+        # The same name twice with the same text is a line pasted twice; with two
+        # different texts the user has to choose.
+        # ES: El mismo nombre dos veces con el mismo texto es una línea pegada dos veces;
+        # con dos textos distintos, el usuario debe elegir.
+        same <- length(unique(.is_norm_text(body[which(matched == v)]))) == 1
+        if (same) problems$copies <- c(problems$copies, v)
+        else problems$repeated <- c(problems$repeated, v)
+    }
 
     positional <- other[!looks_named]
-    free <- vars[!vars %in% named_ok]
-    if (length(positional) > length(free))
+    free <- vars[!vars %in% c(named_ok, bare)]
+    if (length(positional) > length(free)) {
         problems$extra <- length(positional) - length(free)
+        n_copies <- sum(duplicated(.is_norm_text(lines[positional])))
+        if (n_copies > 0)
+            problems$extra_copies <- n_copies
+    }
     if (length(positional) < length(free))
         problems$missing <- free[(length(positional) + 1):length(free)]
 
@@ -667,20 +817,39 @@
 
 # -----------------------------------------------------------------------------
 # .is_link_message()
-# The translated message that describes the problems of .is_link_items().
-# ES: El mensaje traducido que describe los problemas de .is_link_items().
+# The translated message that describes the problems of .is_link_items(). Every
+# sentence names the items or lines concerned and says what to do, so that a
+# mistake in the editor never reaches the model and never ends in an error of R.
+# ES: El mensaje traducido que describe los problemas de .is_link_items(). Cada
+# oración nombra los ítems o líneas afectados y dice qué hacer, para que un error en
+# el editor nunca llegue al modelo ni termine en un error de R.
 # -----------------------------------------------------------------------------
 .is_link_message <- function(problems, .) {
     msg <- character()
-    if (!is.null(problems$unknown))
+    if (!is.null(problems$unknown)) {
         msg <- c(msg, sprintf(.("These names in the editor are not among the items of the factors: %s."),
                               paste(problems$unknown, collapse = ", ")))
+        if (isTRUE(problems$numbered))
+            msg <- c(msg, .("Lines that start with a number and a period (1. text) are read as names. Write the name of the variable instead of the number (A06: text), or delete the numbers so that the texts are linked by position."))
+    }
+    if (!is.null(problems$empty))
+        msg <- c(msg, sprintf(.("These items have a name in the editor but no text after it: %s. Write the text after the name (A06: text)."),
+                              paste(problems$empty, collapse = ", ")))
+    if (!is.null(problems$copies))
+        msg <- c(msg, sprintf(.("These items are written twice with the same text, probably pasted twice: %s. Delete one of the copies."),
+                              paste(problems$copies, collapse = ", ")))
     if (!is.null(problems$repeated))
         msg <- c(msg, sprintf(.("These items have more than one text: %s."),
                               paste(problems$repeated, collapse = ", ")))
-    if (!is.null(problems$extra))
-        msg <- c(msg, sprintf(.("There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name."),
-                              problems$extra))
+    if (!is.null(problems$extra)) {
+        msg <- c(msg, if (problems$extra == 1)
+                .("There is 1 text without a name and no item left for it. Add the item to the factors or give the text a name.")
+            else sprintf(.("There are %d texts without a name and no item left for them. Add the items to the factors or give each text a name."),
+                         problems$extra))
+        if (!is.null(problems$extra_copies))
+            msg <- c(msg, sprintf(.("%d of the lines without a name repeat a text written above: check that no block of text was pasted twice."),
+                                  problems$extra_copies))
+    }
     if (!is.null(problems$missing))
         msg <- c(msg, sprintf(.("These items have no text: %s."),
                               paste(problems$missing, collapse = ", ")))
@@ -712,11 +881,46 @@
 .is_factor_of <- function(vars, factors, none) {
     out <- rep(none, length(vars))
     names(out) <- vars
-    for (f in factors)
-        for (v in f$vars)
+    labels <- .is_box_labels(factors)
+    for (j in seq_along(factors))
+        for (v in as.character(factors[[j]]$vars))
             if (v %in% vars && identical(out[[v]], none))
-                out[[v]] <- as.character(f$label)
+                out[[v]] <- labels[j]
     unname(out)
+}
+
+# -----------------------------------------------------------------------------
+# .is_box_labels()
+# The name of every factor box, trimmed; a box whose name was deleted takes the
+# name jamovi gives a new box ("Factor 1", "Factor 2"... by its position), so that
+# its items still form a factor of their own and a definition can name it.
+# ES: El nombre de cada caja de factor, sin espacios en los extremos; una caja cuyo
+# nombre se borró toma el nombre que jamovi da a una caja nueva («Factor 1»,
+# «Factor 2»... por su posición), para que sus ítems sigan formando un factor
+# propio y una definición pueda nombrarla.
+# -----------------------------------------------------------------------------
+.is_box_labels <- function(factors) {
+    vapply(seq_along(factors), function(j) {
+        lab <- .is_lines(paste(as.character(factors[[j]]$label), collapse = " "))
+        if (length(lab) == 0) sprintf("Factor %d", j) else paste(lab, collapse = " ")
+    }, character(1))
+}
+
+# -----------------------------------------------------------------------------
+# .is_factor_label_problems()
+# The names of the factor boxes that hold items and are shared by more than one box
+# (their items are then taken as one factor) and the boxes whose name was empty.
+# ES: Los nombres de las cajas de factor con ítems que comparten más de una caja (sus
+# ítems se toman entonces como un solo factor) y las cajas cuyo nombre estaba vacío.
+# -----------------------------------------------------------------------------
+.is_factor_label_problems <- function(factors) {
+    labels <- .is_box_labels(factors)
+    used <- vapply(factors, function(f) any(nzchar(as.character(f$vars))), logical(1))
+    raw_empty <- vapply(factors, function(f)
+        length(.is_lines(paste(as.character(f$label), collapse = " "))) == 0, logical(1))
+    l <- tolower(labels[used])
+    list(repeated = unique(labels[used][l %in% l[duplicated(l)]]),
+         empty = labels[used & raw_empty])
 }
 
 # -----------------------------------------------------------------------------

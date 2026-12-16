@@ -1,3 +1,32 @@
+# ItemSemanticLab (development version)
+
+## Mistakes in the item texts and the definitions
+
+* **Stress tests of the two editors** (`tests/testthat/test-text-stress.R`, documented in
+  `docs/STRESS_TESTS.md`): more than 40 mistakes a user can make when typing or pasting the
+  item texts and the construct definitions. Every one ends either in results or in a message
+  that names what is wrong; none ends in an error of R.
+* **Pasted text is cleaned first:** old Mac line breaks (CR alone) and the Unicode line
+  separators now separate lines (before, the whole editor became one line); the byte-order
+  mark, zero-width characters and no-break spaces copied from Word, PDF files or web pages no
+  longer hide a name; text that is not valid UTF-8 is read as Windows-1252.
+* **Names in other capitals** (`a06` for `A06`) are linked, as long as no two variables differ
+  only in capitals.
+* **Copies (cut and paste):** a line or a definition pasted twice, a block pasted twice and two
+  items or two factors with the same text (apart from capitals, spaces or punctuation) are
+  named in a message. A pair of items with the same text is marked "Same text" in the table of
+  pairs, and the findings and the interpretation say first that its cosine of 1 is the copy,
+  not a finding.
+* **Clearer messages:** a name with no text (`a06:`) is reported instead of becoming the text of
+  another item; a numbered list (`1. text`) gets a hint about the numbers; an item longer than
+  the model reads (more than 300 words) is named; a definition written for a factor box
+  without items is left out with its own note instead of dropping every definition; factor
+  boxes with the same name, or with no name (now called by their position, `Factor 2`), are
+  reported.
+* **Large scales:** the permutation test within and between factors adds the cosines by
+  columns (the same result, about six times faster: 1000 items in about 10 s instead of 60 s),
+  and the network skips the separation of the nodes above 200 items (from about 150 s to 2 s).
+
 # ItemSemanticLab 1.3.0 (not released yet)
 
 ## Membership judgement by natural language inference

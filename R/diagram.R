@@ -281,10 +281,17 @@
 # ES: Separa los nodos que están más cerca que `min_dist`, para que ninguna etiqueta
 # tape a otra. Las posiciones se mueven lo menos posible y el resultado es siempre el
 # mismo para la misma entrada. Los nodos que coinciden se mueven según ángulos fijos.
+#
+# With more than `max_n` nodes it does nothing: a square of side 2 holds only about
+# 200 circles of diameter 0.13, so the nodes cannot be separated anyway, and the
+# loop over all the pairs would take minutes with a thousand items.
+# ES: Con más de `max_n` nodos no hace nada: un cuadrado de lado 2 solo contiene unos
+# 200 círculos de diámetro 0.13, así que los nodos no se pueden separar de todos
+# modos, y el ciclo sobre todos los pares tardaría minutos con mil ítems.
 # -----------------------------------------------------------------------------
-.is_separate <- function(xy, min_dist = 0.13, iter = 120) {
+.is_separate <- function(xy, min_dist = 0.13, iter = 120, max_n = 200L) {
     n <- nrow(xy)
-    if (n < 2)
+    if (n < 2 || n > max_n)
         return(xy)
     for (it in seq_len(iter)) {
         moved <- FALSE
