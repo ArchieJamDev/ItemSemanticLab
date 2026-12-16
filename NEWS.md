@@ -1,5 +1,13 @@
 # ItemSemanticLab 1.3.0 (not released yet)
 
+## Documentation
+
+* **README** brought up to date with 1.3.0: the teaching guides (optional, off by default,
+  headed *Guide: ...*), the NLI model in the table of models (96.4 MB plus its head), the
+  changes after jamovi's review of 1.0.5, a table of the versions and the Spanish summary.
+  The front page of the help panel (`jamovi/docs/index.md`) names the construct definitions,
+  the membership judgement, both included models and the guides.
+
 ## Teaching guides back in the results, optional
 
 * **How to read each table** (off by default, in *Report Content*): a short guide before each
