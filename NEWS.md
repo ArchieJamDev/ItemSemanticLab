@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.3.0 (not released yet)
+# ItemSemanticLab 1.3.0 (released 2026-12-16, DOI 10.5281/zenodo.25278823)
 
 ## Documentation
 
