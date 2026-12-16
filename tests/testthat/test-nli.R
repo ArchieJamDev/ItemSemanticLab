@@ -246,6 +246,16 @@ test_that("the analysis judges the pairs after the button and reads a negation a
     notes <- vapply(quiet$nliTable$notes, function(n) n$note, character(1))
     expect_false(any(grepl("marked items", notes, fixed = TRUE)))
     expect_true(any(grepl("pairs judged", notes, fixed = TRUE)))
+    expect_false(after$nliReversed$visible)
+    # Declared reversed, a2 gets a table of its own with a reading in words.
+    rev <- do.call(ItemSemanticLab::semsim, c(args, negItems = list(list("a2")), run = TRUE))
+    expect_true(rev$nliReversed$visible)
+    rt <- rev$nliReversed$asDF
+    expect_equal(rt$item, "a2")
+    expect_equal(rt$con, tb$con[2])
+    expect_match(rt$reading, "as expected", fixed = TRUE)
+    notes <- vapply(rev$nliReversed$notes, function(n) n$note, character(1))
+    expect_true(any(grepl("High entailment from", notes, fixed = TRUE)))
 })
 
 test_that("the record of times includes the membership judgement", {

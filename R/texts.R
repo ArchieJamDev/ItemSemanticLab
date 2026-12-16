@@ -93,7 +93,8 @@
             .("What it shows: the most similar pairs or, with a cutoff, the pairs at or above it. Factors says whether the two items share a factor (within) or not (between); word overlap is the share of words they have in common, and shared words lists them."),
             .("Why it helps: very similar pairs are candidates for local dependence and redundancy (Yen, 1993; Chen & Thissen, 1997). A very similar pair from different factors is a candidate for a cross-loading or a correlated error between factors."),
             .("Lexical closeness is a known source of inflated correlations (Gefen & Larsen, 2017): a high similarity with high word overlap points to repeated words, and with little overlap to a paraphrase."),
-            .("The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. Without a cutoff the list is only a ranking, and a ranking always has a first pair, even in a good scale."),
+            paste(.("The cutoff is yours to set: there is no universal value, because the scale of the cosine depends on the model. Without a cutoff the list is only a ranking, and a ranking always has a first pair, even in a good scale."),
+                  .("If you declared the negatively worded items, Direction says whether the two items go the same way or in opposite ways. A pair of opposite direction is similar in topic, as a reversed item is built to be, so it is never a candidate for redundancy.")),
             .("Common misreading: a similar pair is not proof that the answers correlate. Check it against your data, for example with the residual correlations of the factor model."))),
         within = list(title = .("How to read the comparison within and between factors"), items = c(
             .("What it shows: the mean similarity of the pairs of items in the same factor and of the pairs from different factors, their difference, a permutation p value and the number of pairs."),
@@ -104,18 +105,21 @@
             .("What the tables show: the definitions linked to each factor; the cosine of every item with the definition of its own factor and with the closest other definition (the margin is own minus other); a confusion matrix that counts the items closest to their own definition; the facets of each definition with their closest items; and the cosine between every pair of definitions."),
             .("How to read the margin: below zero, the wording of the item is closer to another construct than to the one it was written for. Compare the margins with each other rather than with a fixed value (definitional correspondence and distinctiveness; Colquitt et al., 2019)."),
             .("The confusion matrix is the semantic analogue of an item-sort task (Anderson & Gerbing, 1991). A facet marked as having no close item of its factor may have no item, or its items may say it in other words; underrepresenting a construct is a classic threat to validity (Clark & Watson, 1995)."),
-            .("Definitions work best when they are full sentences in the language of the items and of similar length: labels of one or two words look alike to a model, and a very long definition seems close to every item."),
+            paste(.("Definitions work best when they are full sentences in the language of the items and of similar length: labels of one or two words look alike to a model, and a very long definition seems close to every item."),
+                  .("Items declared negatively worded can lie farther from their own definition, because the negation moves the embedding even when the topic is the same. They stay in the tables, marked, with the counts apart for each direction; a facet that only reversed items cover is marked as covered only by reversed items.")),
             .("Common misreading: a flag here is a reason to read the texts again, not to move, remove or merge anything. Whether an item belongs to a construct is decided by people who know the construct and by how people answer."))),
         nli = list(title = .("How to read the membership judgement (NLI)"), items = c(
             .("What it shows: for each item, the probabilities that its text implies (entailment), leaves open (neutral) or contradicts the hypothesis of its own definition; the most probable other definition and the margin, own entailment minus that one."),
             .("How to read it: a margin below zero means that the model reads the item as implying another construct more than its own. A contradiction is expected for a reversed item; otherwise it points to wording that says the opposite of the construct, or to an item in the wrong factor."),
-            .("Neutral is common and not a failure: an item is often an example of a behaviour, and the model only says entailment when the item makes the hypothesis true. Compare the probabilities between definitions rather than reading them as absolute values."),
+            paste(.("Neutral is common and not a failure: an item is often an example of a behaviour, and the model only says entailment when the item makes the hypothesis true. Compare the probabilities between definitions rather than reading them as absolute values."),
+                  .("If you declared the negatively worded items, a contradiction with the own definition is what a reversed item should give, so it is not flagged; a reversed item that implies its own definition is flagged, because its wording or its declaration may be wrong. Reversed items are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several at once. Their own table says in words how each one was read.")),
             .("The result depends on the wording of the hypothesis: short, concrete hypotheses in the language of the items work best, and a result that changes with the wording is not firm. Small models can confuse shared words with entailment, which is why shared words are marked."),
             .("Common misreading: it judges textual membership, not validity. When it agrees with the embeddings the evidence about an item is stronger; when they disagree, read the item."))),
         groups = list(title = .("How to read the groups of items connected at the cutoff"), items = c(
             .("What it shows: two items are linked when their similarity reaches the cutoff, and a group is a set of items connected through such links. The table gives the lowest similarity inside the group and the share of its pairs that reach the cutoff."),
             .("A group is a connected set, not a set of interchangeable items: A may be linked to B and B to C without A and C being alike. Only a group in which every pair reaches the cutoff (share 1) is a candidate for redundancy, which can inflate the internal consistency without adding information (Clark & Watson, 1995)."),
             .("The result depends on the cutoff: with a low cutoff the links chain into one large group, so raise it or look at the dendrogram. The table stays empty until you set a cutoff."),
+            .("If you declared the negatively worded items, a group that joins items of opposite direction is a group of one topic, not of duplicates, so it is not a candidate for redundancy."),
             .("Common misreading: a group describes the wording; it is not a recommendation to delete items."))),
         residuals = list(title = .("How to read the residual correlations"), items = c(
             .("What the tables show: a confirmatory factor model is fitted to the answers, one factor per box; the residual correlation of a pair is what the model leaves unexplained of their association (Rosseel, 2012). The tables give the fit of the model, the Spearman correlation between similarity and residual correlation over all the pairs, and the pairs with the largest residuals."),
@@ -140,7 +144,8 @@
             .("What it shows: an exploratory factor analysis of the cosine matrix, with nobody's answers (minimum residual, oblimin; Revelle, psych). It asks which groups of items the wording itself separates."),
             .("The number of factors is yours to choose; by default it is the number of factors you defined. No retention rule is applied, because the rules designed for responses are not reliable with embedding matrices; the eigenvalues are only an orientation."),
             .("Most of the variance is usually in one general factor, because all the items speak about the same topic. Removing what all the texts share (centring on the mean item) takes that part out so that the differences between groups of items show."),
-            .("Tucker's congruence compares each of your factors with the semantic factor it resembles most: near 1 means the same pattern, about .85 to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006)."),
+            paste(.("Tucker's congruence compares each of your factors with the semantic factor it resembles most: near 1 means the same pattern, about .85 to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006)."),
+                  .("If you declared the negatively worded items, a semantic factor made mostly of reversed items of several factors is marked: it may gather the negative wording, as a method factor does with the answers, rather than a shared content.")),
             .("Common misreading: a semantic factor is not a psychological factor, and a low match does not show that your model is wrong. Items of opposite poles are close in meaning and can fall together."))),
         heat = list(title = .("How to read the heat map"), items = c(
             .("What it shows: the similarity matrix as colours; the darker the cell, the closer in meaning the two items."),
@@ -220,6 +225,13 @@
         out[[length(out) + 1]] <- c(sprintf(.("Factors: %s."), .("one")),
             .("With a single factor there is no comparison within and between factors. Put the items of each factor in its own box if the scale has several."))
     }
+    n_rev <- length(.is_split_names(o$negItems))
+    out[[length(out) + 1]] <- if (n_rev > 0)
+            c(sprintf(.("Negatively worded items: %s."), sprintf("%d", as.integer(n_rev))),
+              .("The items you declared are read with their direction: a pair or a group of opposite direction is not a candidate for redundancy, a reversed item is expected to contradict its definition in NLI, and a facet covered only by reversed items is marked. No score is recoded and the similarities do not change; the module never decides by itself which items are reversed."))
+        else
+            c(sprintf(.("Negatively worded items: %s."), .("none declared")),
+              .("Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."))
     list(title = .("About your choices"),
          intro = .("Each decision is explained for the option set now, with when another choice would fit better."),
          pairs = out)

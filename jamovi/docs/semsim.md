@@ -130,6 +130,39 @@ lines. A line without a name is linked by position, the first to the first
 variable of the factor boxes, and so on. With no variables, each line is an
 item and its name is only a label. **Link table** shows the result.
 
+### Negatively Worded Items (Reversed)
+
+The lists under the item texts. Optional; none by default, and then every result
+is read as before. The list **Items** fills itself with the names of the items:
+the variables of the factor boxes, or, without variables, the names that start
+the lines of the item texts (`E1` for `E1: Don't talk a lot.`). Move the items
+that are worded in the negative (for example "Don't talk a lot" in an
+extraversion scale) to **Negatively worded items (reversed)**. The list is
+updated when you leave the editor; an item that disappears from the texts also
+leaves the box. Without variables, a line without a name is not offered (it would
+be called *Item n*, a name that changes with the language of jamovi): when some
+lines have a name and others not, a notice gives the lines to fix, written as
+`name: text`. The module never decides by itself which items are reversed, and no
+score is recoded: the declaration only changes how some results are read, never
+a cosine. The cosine of two texts measures closeness of topic, not direction
+("I enjoy parties" and "I avoid parties" speak of the same thing), so:
+
+- a pair of an item and a reversed item is marked **Opposite** in *Direction*:
+  similar in topic, opposite in direction, never a candidate for redundancy, and
+  a group that joins both directions is not a candidate either;
+- a negation can move an item away from the definition of its factor, so the
+  confusion matrix counts positively worded and reversed items apart, and a
+  reversed candidate for misassignment is marked;
+- a facet whose only close items of the factor are reversed is marked **Covered
+  only by reversed items**: it is represented by items that deny it;
+- in the membership judgement, a reversed item is expected to contradict its own
+  definition, which is not flagged; a reversed item that implies its own
+  definition is flagged, and reversed items are left out of the agreement;
+- a semantic factor made mostly of reversed items of several factors is marked.
+
+The items declared always appear in a note under the item summary, in the
+reproducibility record and in its R code (or *none*).
+
 ### Construct Definitions
 
 Optional. One line per factor with the definition of the construct, apart from
@@ -367,6 +400,13 @@ with little overlap to a paraphrase. Shared words are a clue about the wording,
 not an explanation of what the model did. A similar pair is not proof that the
 answers correlate; check it against the residual correlations.
 
+With items declared reversed, **Direction** says whether the two items go the
+same way or in opposite ways. A pair of opposite direction is close in topic
+because that is how a reversed item is built, so it is listed but its note says
+that it is not a candidate for redundancy (with the public BFI-25 and
+multilingual-e5-small, *Do things according to a plan* and *Do things in a
+half-way manner* are among the ten most similar pairs).
+
 ### Similarity Within and Between Factors
 
 The mean similarity of pairs within the same factor and between factors, their
@@ -404,6 +444,15 @@ the items with a negative margin, from the largest to the smallest. They need
 two or more definitions. A candidate is an item to read again with the
 definitions in view, not an item to move or remove.
 
+With items declared reversed, a note gives the count of items closest to their
+own definition apart for each direction, and the candidates that are reversed
+are marked. They stay in the table: the embeddings compare the topic, and a
+negation often moves an item away from the definition of its factor (with the
+BFI-25 in English, 2 of 7 reversed items were closest to their own definition,
+against 14 of 18 positively worded items), so their distance may come from the
+wording and not from the content. Read them, or check them with NLI, before
+moving them.
+
 ### Coverage of the Definitions
 
 Each facet of each definition (see *Facets* above) with the item of its own
@@ -419,6 +468,13 @@ or more factors. Broad facets (the first sentence that summarises the whole
 construct) are often marked, since no single item covers them: read them in
 that light. Underrepresenting a construct is a classic threat to validity
 (Clark & Watson, 1995).
+
+With items declared reversed, a reversed closest item is marked **(R)**, and a
+covered facet is marked **Covered only by reversed items** when no positively
+worded item of the factor would cover it (there is none, or it is farther than
+the closest item of another factor). A facet represented only by negations is
+represented differently from one with items that affirm it: consider adding a
+positively worded item.
 
 ### Discrimination Between the Definitions
 
@@ -456,6 +512,31 @@ written, as in the coverage). A contradiction is checked against every facet
 judged: **Check** then names the facet that the item contradicts, which may be
 another than the one it implies.
 
+With items declared reversed, each of them is read with its polarity. A
+contradiction with the own definition (and no entailment from **High entailment
+from**, 0.50 by default) is what
+a reversed item should give: **Check** says *Reversed: contradicts its definition,
+as expected* and the item is not counted among the items to review. A reversed
+item that implies its own definition (entailment from that value without a high
+contradiction) is the real alarm: its wording may not be negative, or it was
+declared by mistake. One that implies one facet and contradicts another is
+flagged too. Reversed items are left out of *Another definition is more
+probable*, of the share of items whose most probable definition is their own
+and of the agreement with the embeddings: a negative item implies no
+definition, and a negative statement contradicts several definitions at once,
+so neither probability chooses a definition for it. Items not declared reversed
+that contradict their own definition are named under the table, with the hint
+to declare them if they are worded in the negative.
+
+**Negatively worded items in the judgement (NLI)**, under the table, has one row
+for each item declared reversed: its entailment, neutral and contradiction with
+its own definition, the other definition it contradicts most with that
+probability, and a **Reading** in words: it contradicts its definition as
+expected, it implies it (check the wording or the declaration), it implies one
+part and contradicts another (it may mix two ideas), or neither (the model did
+not read the negation). When another definition is contradicted at least as much,
+the reading says that the contradiction does not point to the own definition.
+
 ### Groups of Items Connected at the Cutoff
 
 Two items are linked when their similarity reaches the cutoff, and a group is a
@@ -465,6 +546,10 @@ alike. Only a group in which every pair reaches the cutoff (share 1) is a
 candidate for redundancy, which can inflate internal consistency without adding
 information (Clark & Watson, 1995). With a low cutoff the links chain into one
 large group: raise it.
+
+With items declared reversed, a group that joins items of opposite direction is
+marked **No: opposite directions**: it is a group of one topic, not of
+duplicates.
 
 ### Fit of the Factor Model, and Its Link With the Similarity
 
@@ -513,6 +598,13 @@ to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006). A semantic factor is
 not a psychological factor, and a low match does not show that your model is
 wrong.
 
+With items declared reversed, the loadings table marks them, and a semantic
+factor is noted when at least three items fall on it, at least three quarters of
+them are reversed and they come from two or more of your factors: it may gather
+the negative wording, as a method factor does with the answers, rather than a
+shared content. Cosines are positive for both directions, so a reversed item
+never loads negatively here as it would with the answers.
+
 ### Plots
 
 - **Diagram of the factor model**: ellipses are factors, rectangles items,
@@ -555,9 +647,10 @@ A paragraph for the Method section of a report, written from what the run did
 
 ### Reproducibility
 
-The versions, the seed, the times of the run (how many texts the model
-embedded, with how many dimensions and in how long, or that the saved
-similarities were reused) and the equivalent R code.
+The items declared negatively worded (or *none*), the versions, the seed, the
+times of the run (how many texts the model embedded, with how many dimensions
+and in how long, or that the saved similarities were reused) and the equivalent
+R code, which lists the reversed items.
 
 ## Example
 

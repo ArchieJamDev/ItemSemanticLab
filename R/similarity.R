@@ -155,13 +155,24 @@
 # umbral, los pares iguales o por encima de él. Cada par indica si sus ítems
 # son del mismo factor (dentro) o de factores distintos (entre) y las palabras
 # que comparten.
+#
+# `rev` (optional) says which items the user declared worded in the negative; then
+# `direction` says whether the two items of the pair go the same way ("same") or
+# opposite ways ("opposite"): a pair of an item and a reversed item can be close in
+# topic while its answers go in opposite directions, so it is not a duplicate. NA
+# when nothing was declared.
+# ES: `rev` (opcional) dice qué ítems declaró el usuario redactados en negativo;
+# entonces `direction` dice si los dos ítems del par van en el mismo sentido
+# ("same") o en sentidos opuestos ("opposite"): un ítem y un ítem inverso pueden
+# estar cerca en tema aunque sus respuestas vayan al revés, así que no son un
+# duplicado. NA si no se declaró nada.
 # -----------------------------------------------------------------------------
-.is_pair_table <- function(S, labels, factor, texts, top, cutoff = NA_real_) {
+.is_pair_table <- function(S, labels, factor, texts, top, cutoff = NA_real_, rev = NULL) {
     idx <- which(lower.tri(S), arr.ind = TRUE)
     empty <- data.frame(item1 = character(), item2 = character(),
                         similarity = numeric(), relation = character(),
                         overlap = numeric(), shared = character(),
-                        stringsAsFactors = FALSE)
+                        direction = character(), stringsAsFactors = FALSE)
     if (nrow(idx) == 0)
         return(empty)
     sims <- S[idx]
@@ -179,6 +190,7 @@
                relation = relation,
                overlap = vapply(shared, function(s) s$overlap, numeric(1)),
                shared = vapply(shared, function(s) paste(s$words, collapse = ", "), character(1)),
+               direction = .is_direction(rev, i, j),
                stringsAsFactors = FALSE)
 }
 
@@ -243,8 +255,15 @@
 # aristas son los pares iguales o por encima del umbral (así los ítems que se
 # parecen a los mismos otros quedan juntos, no solo pares sueltos). Necesita un
 # umbral.
+#
+# With `rev` (the items declared reversed), `mixed` says that the group joins items
+# of both directions: it is a group of the same topic, not of duplicates, so it is
+# never a candidate for redundancy (.fillGroups()).
+# ES: Con `rev` (los ítems declarados inversos), `mixed` dice que el grupo une ítems
+# de ambos sentidos: es un grupo del mismo tema, no de duplicados, así que nunca es
+# candidato a redundancia.
 # -----------------------------------------------------------------------------
-.is_redundant_groups <- function(S, labels, cutoff) {
+.is_redundant_groups <- function(S, labels, cutoff, rev = NULL) {
     if (is.na(cutoff))
         return(NULL)
     n <- nrow(S)
@@ -272,7 +291,8 @@
         pairs <- sub[lower.tri(sub)]
         list(items = labels[members], size = length(members),
              mean = mean(pairs), min = min(pairs), density = mean(pairs >= cutoff),
-             complete = all(pairs >= cutoff))
+             complete = all(pairs >= cutoff),
+             mixed = !is.null(rev) && length(unique(rev[members])) > 1)
     })
 }
 
@@ -343,7 +363,7 @@
 # (un posible ítem invertido, cuya similitud con su gemelo sin negación es alta aunque
 # las respuestas vayan al revés). Devuelve una frase por cada problema hallado.
 # -----------------------------------------------------------------------------
-.is_check_texts <- function(texts, labels, .) {
+.is_check_texts <- function(texts, labels, ., rev = NULL) {
     out <- character()
     norm <- tolower(gsub("[[:space:]]+", " ", gsub("[[:punct:]]", "", trimws(texts))))
     dup <- unique(labels[duplicated(norm) | duplicated(norm, fromLast = TRUE)])
@@ -358,9 +378,20 @@
     odd <- labels[grepl("[[:cntrl:]]", texts) | grepl(intToUtf8(65533), texts, fixed = TRUE)]
     if (length(odd) > 0)
         out <- c(out, sprintf(.("Items with strange characters: %s. The text may have been damaged when it was copied."), paste(odd, collapse = ", ")))
-    neg <- labels[grepl("\\b(not|no|never|neither|without|nobody|nothing|nunca|jam\u00e1s|nada|nadie|sin|nicht|kein|keine|nie)\\b|n't\\b",
-                        tolower(texts), perl = TRUE)]
-    if (length(neg) > 0)
-        out <- c(out, sprintf(.("Items with a negation, possible reversed items: %s. An item and its negation are very close in meaning, so check them before comparing the similarity with correlations."), paste(neg, collapse = ", ")))
+    has_neg <- grepl("\\b(not|no|never|neither|without|nobody|nothing|nunca|jam\u00e1s|nada|nadie|sin|nicht|kein|keine|nie)\\b|n't\\b",
+                     tolower(texts), perl = TRUE)
+    # With items declared reversed, only the negations that were not declared are named,
+    # and the note points to the declaration (the module never declares them itself).
+    # ES: Con ítems declarados inversos, solo se nombran las negaciones no declaradas, y
+    # la nota remite a la declaración (el módulo nunca las declara por su cuenta).
+    if (!is.null(rev) && any(rev)) {
+        neg <- labels[has_neg & !rev]
+        if (length(neg) > 0)
+            out <- c(out, sprintf(.("Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items."), paste(neg, collapse = ", ")))
+    } else {
+        neg <- labels[has_neg]
+        if (length(neg) > 0)
+            out <- c(out, sprintf(.("Items with a negation, possible reversed items: %s. An item and its negation are very close in meaning, so check them before comparing the similarity with correlations."), paste(neg, collapse = ", ")))
+    }
     out
 }

@@ -1,4 +1,44 @@
-# ItemSemanticLab (development version)
+# ItemSemanticLab 1.4.0 (development version)
+
+## Negatively worded items (reversed), declared by the user
+
+* **New lists under the item texts:** *Items* fills itself with the names of the items (the
+  variables of the factors or, without variables, the names that start the lines of the editor),
+  and the reversed ones are moved to *Negatively worded items (reversed)* (option `negItems`,
+  native jamovi lists as in the model terms of jmv's ANCOVA). None by default, and then every
+  result is as in 1.3.1. Without variables, when some lines have a name and others not, a notice
+  gives the lines without a name; a chosen item that is no longer an item is ignored with a
+  notice. The
+  module never decides by itself which items are reversed, and no score is recoded: the
+  declaration changes how some results are read, never a cosine.
+* **Pairs and groups:** a *Direction* column says whether the two items of a pair go the same way
+  or in opposite ways; a pair of opposite direction is similar in topic, not a candidate for
+  redundancy, and a group that joins both directions is marked *No: opposite directions*.
+* **Definitions:** the confusion matrix counts positively worded and reversed items apart, and the
+  reversed candidates for misassignment are marked (a negation moves an item away from its
+  definition in the embeddings). A facet whose only close items are reversed is marked *Covered
+  only by reversed items*, and a reversed closest item shows *(R)*.
+* **Membership judgement (NLI):** a reversed item that contradicts its own definition is read as
+  expected and not flagged; one that implies its own definition is flagged as the real alarm, and
+  one that implies a facet and contradicts another is flagged too. The new option *High
+  entailment from* (0.50 by default) sets when an item implies its definition; it also sets the
+  mark for words shared with the hypothesis, which used a fixed 0.50. Reversed items are left out of
+  *Another definition is more probable*, of the share of items whose own definition is the most
+  probable and of the agreement with the embeddings, since neither probability chooses a
+  definition for a negative item. Items not declared reversed that contradict their own definition
+  are named, with the hint to declare them. A new table, *Negatively worded items in the
+  judgement (NLI)*, gives for each reversed item its probabilities with its own definition, the
+  other definition it contradicts most and a reading in words.
+* **Semantic factor analysis:** a semantic factor made mostly of reversed items of several factors
+  is noted (it may gather the negative wording).
+* **Report:** a note under the item summary always says which items were declared (or *none*); the
+  key findings, the applied interpretation, the Method paragraph, the reproducibility record and its
+  R code say it too. The negation check of the texts names only the negations not declared.
+  New *Reversed* columns appear in the link, item summary, item-definition, misassignment,
+  loadings and NLI tables only when something is declared. Guides, *About your choices*, the help
+  (`jamovi/docs/semsim.md`) and `docs/MODEL.md` explain the rules and the test with the public
+  BFI-25 that decided them. Spanish translations in *usted*.
+
 
 ## Documentation
 

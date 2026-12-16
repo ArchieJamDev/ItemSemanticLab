@@ -340,9 +340,13 @@
 #   agree        share of the items with their own definition whose own definition
 #                has the highest entailment.
 #   contradict   items whose own contradiction reaches the cut (reversed wording or
-#                misassignment).
+#                misassignment), except the items declared reversed (`rev`), for which
+#                it is expected; those are in rev_expected, rev_implies (they imply
+#                their definition: the alarm), rev_both and rev_neutral
+#                (.is_nli_reading()).
 #   other_first  items whose most probable definition is another one.
-#   overlap      items with a high own entailment that share two or more content
+#   overlap      items with a high own entailment (from `entailment`, 0.5 by default,
+#                the option "High entailment from") that share two or more content
 #                words with the hypothesis: the model can mistake shared words for
 #                implication.
 #
@@ -350,13 +354,15 @@
 # ajena más probable, el margen, la definición más probable, si contradice la propia
 # y las palabras que comparte con su hipótesis; más los resúmenes para los hallazgos.
 # -----------------------------------------------------------------------------
-.is_nli_fit <- function(pairs, P, factor, defs, texts, hyps, contradiction = 0.5) {
+.is_nli_fit <- function(pairs, P, factor, defs, texts, hyps, contradiction = 0.5, rev = NULL,
+                        entailment = 0.5) {
     n <- length(texts)
     na <- rep(NA_real_, n)
     tb <- data.frame(ent = na, neu = na, con = na, other = rep(NA_character_, n),
                      other_ent = na, margin = na, top = rep(NA_character_, n),
                      contradicts = rep(FALSE, n), facet = rep(NA_integer_, n),
                      con_facet = rep(NA_integer_, n), shared = rep("", n), n_shared = rep(0L, n),
+                     other_con_def = rep(NA_character_, n), other_con = na,
                      stringsAsFactors = FALSE)
     for (i in seq_len(n)) {
         k <- which(pairs$item == i)
@@ -388,29 +394,57 @@
             b <- rest[which.max(P[rest, "entailment"])]
             tb$other[i] <- defs[pairs$def[b]]
             tb$other_ent[i] <- P[b, "entailment"]
+            # The other definition that the item contradicts most: for a negatively worded
+            # item it shows whether its contradiction is specific to its own definition.
+            # ES: La otra definición que el ítem más contradice: en un ítem redactado en
+            # negativo muestra si su contradicción es propia de su definición.
+            bc <- rest[which.max(P[rest, "contradiction"])]
+            tb$other_con_def[i] <- defs[pairs$def[bc]]
+            tb$other_con[i] <- P[bc, "contradiction"]
         }
     }
     tb$margin <- tb$ent - tb$other_ent
+    # The items declared reversed (R/polarity.R): their contradiction with the own
+    # definition is expected, so it is not flagged, and the entailment does not choose
+    # a definition for them (a negative item implies none) while the contradiction does
+    # not either (a negative statement contradicts several definitions at once): they
+    # are left out of the agreement and of "another definition is more probable".
+    # ES: Los ítems declarados inversos: su contradicción con la definición propia es lo
+    # esperado, así que no se marca, y la implicación no elige una definición para ellos
+    # (un ítem negativo no implica ninguna) ni tampoco la contradicción (una afirmación
+    # negativa contradice varias definiciones a la vez): quedan fuera del acuerdo y de
+    # «otra definición es más probable».
+    if (is.null(rev))
+        rev <- rep(FALSE, n)
+    tb$reading <- .is_nli_reading(tb, rev, entailment)
     has <- !is.na(tb$ent)
-    with_other <- has & !is.na(tb$other_ent)
+    with_other <- has & !is.na(tb$other_ent) & !rev
     list(table = tb,
          agree = if (any(with_other)) mean(tb$top[with_other] == factor[with_other]) else NA_real_,
          n_agree = sum(with_other),
-         contradict = which(has & tb$contradicts),
+         contradict = which(has & tb$contradicts & !rev),
          other_first = which(with_other & tb$margin < 0),
-         overlap = which(has & tb$ent >= 0.5 & tb$n_shared >= 2),
+         overlap = which(has & tb$ent >= entailment & tb$n_shared >= 2),
+         rev_expected = which(tb$reading %in% "expected"),
+         rev_implies = which(tb$reading %in% "implies"),
+         rev_both = which(tb$reading %in% "both"),
+         rev_neutral = which(tb$reading %in% "neutral"),
+         n_rev = sum(has & rev),
          n_pairs = nrow(pairs))
 }
 
 # The share of the items (with their own definition and with another to compare) for
 # which NLI and the embeddings choose the same closest definition among those judged.
+# The items declared reversed are left out (`rev`): the entailment does not choose a
+# definition for them.
 # ES: La proporción de ítems en que NLI y las incrustaciones eligen la misma
-# definición más cercana entre las juzgadas.
-.is_nli_agree_embeddings <- function(pairs, P, D, factor, defs) {
+# definición más cercana entre las juzgadas. Los ítems declarados inversos quedan
+# fuera: la implicación no elige una definición para ellos.
+.is_nli_agree_embeddings <- function(pairs, P, D, factor, defs, rev = NULL) {
     same <- c()
     for (i in unique(pairs$item)) {
         k <- which(pairs$item == i)
-        if (length(k) < 2 || !any(pairs$own[k]))
+        if (length(k) < 2 || !any(pairs$own[k]) || isTRUE(rev[i]))
             next
         js <- pairs$def[k]
         same <- c(same, js[which.max(P[k, "entailment"])] == js[which.max(D[i, js])])

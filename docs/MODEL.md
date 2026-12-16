@@ -291,6 +291,42 @@ BFI items with five definitions (75 pairs) took 19 seconds. Facets are shorter t
 pair is faster: the 25 items with 2 facets of 3 definitions (150 pairs) took 11 to 16 seconds,
 9 to 13 pairs per second, and with all 4 facets (300 pairs) 22 to 36 seconds (repeated runs).
 
+**Items worded in the negative (1.4.0).** The rules for the items declared reversed were
+chosen with the public BFI-25 (its seven reversed items A1, C4, C5, E1, E2, O2 and O5, as keyed in
+`data/itemsemanticlab_bfi_items.csv`, with the neuroticism items keyed positive), in English and in
+the Spanish translation used above, definitions of four facets written for the test, and both
+included models. A second run named the fifth factor *Emotional Stability*, so that its five items
+were reversed too.
+
+- *Embeddings.* Reversed items lay farther from their own definition (mean cosine 0.79 against 0.84
+  in English, 0.84 against 0.87 in Spanish) and were closest to it for 2 of 7 (English) and 3 of 7
+  (Spanish), against 14 and 15 of 18 positively worded items; 5 of the 9 English candidates for
+  misassignment were reversed. A negation moves an item away from its definition while the topic
+  stays, so reversed candidates are kept and marked, and the counts are given apart.
+- *Pairs.* Of the 15 pairs in the top 5 %, 1 (English) and 5 (Spanish) joined items of opposite
+  direction, among them C3 and C4 (*Do things according to a plan*, *Do things in a half-way
+  manner*, cosine 0.90); with *Emotional Stability*, 5 and 8. Every group of the Spanish run held
+  items of both directions.
+- *Coverage.* With *Emotional Stability*, 3 of its 4 facets were covered only by reversed items in
+  both languages; with neuroticism, the extraversion facet "being talkative and expressive" was
+  covered only by E1 (*Don't talk a lot*).
+- *NLI, every facet and every definition judged.* 6 of 7 reversed items contradicted their own
+  definition in English and 5 in Spanish (11 and 10 of 12 with *Emotional Stability*); no
+  positively worded item did in English. The definition a reversed item contradicts most was its
+  own for only 1 of 7 (English) and 3 of 7 (Spanish): a negative statement contradicts several
+  definitions at once (O2, *Avoid difficult reading material*, had contradictions of 0.54 to 0.72
+  with four definitions), and its entailment is near zero with all of them. Neither probability
+  chooses a definition for a reversed item, so reversed items are left out of the agreement and
+  of "another definition is more probable". With the defaults of the module (the two closest other
+  definitions, two facets each), leaving them out moved the share of items whose most probable
+  definition is their own from 60 % of 25 to 72 % of 18 in English (48 % to 61 % in Spanish), and
+  the items marked for review from 15 to 8 (18 to 13). No reversed item implied its own definition
+  in English; in Spanish C4 (*Hago las cosas a medias*) and E2 (*Me cuesta acercarme a los
+  demás*) did, reading errors of the small model with this translation. That is why the alarm
+  asks the user to read the item and the declaration rather than concluding anything.
+- *Semantic factor analysis* (centred, five factors). No semantic factor gathered reversed items of
+  several factors; the note is there for scales where one does.
+
 ## Español
 
 El juicio de pertenencia usa un segundo modelo, también incluido en el módulo:
@@ -357,3 +393,30 @@ filtro previo pesa más: 50 ítems con 11 definiciones son 550 pares (unos 100 s
 si cada ítem se juzga con su definición y las dos ajenas más cercanas (unos 30 segundos).
 Las facetas son textos más cortos, así que cada par es más rápido: los 25 ítems con 2 facetas de
 3 definiciones (150 pares) tardaron de 11 a 16 segundos, de 9 a 13 pares por segundo.
+
+**Ítems redactados en negativo (1.4.0).** Las reglas para los ítems declarados inversos se
+eligieron con el BFI-25 público (sus siete ítems inversos A1, C4, C5, E1, E2, O2 y O5, según
+`data/itemsemanticlab_bfi_items.csv`, con los ítems de neuroticismo en positivo), en inglés y en la
+traducción al español usada arriba, definiciones de cuatro facetas escritas para la prueba y los
+dos modelos incluidos. En una segunda ejecución el quinto factor fue *Estabilidad emocional*, de
+modo que sus cinco ítems también eran inversos.
+
+- *Incrustaciones.* Los ítems inversos quedaron más lejos de su definición (coseno medio 0,79
+  frente a 0,84 en inglés y 0,84 frente a 0,87 en español) y fueron los más cercanos a ella en 2 de
+  7 (inglés) y 3 de 7 (español), frente a 14 y 15 de 18 ítems en positivo; 5 de los 9 candidatos a
+  mala asignación en inglés eran inversos. Por eso los candidatos inversos se conservan y se
+  marcan, y los recuentos se dan por separado.
+- *Pares.* De los 15 pares del 5 % superior, 1 (inglés) y 5 (español) unían ítems de sentido
+  opuesto, entre ellos C3 y C4 (coseno 0,90); con *Estabilidad emocional*, 5 y 8.
+- *Cobertura.* Con *Estabilidad emocional*, 3 de sus 4 facetas quedaron cubiertas solo por ítems
+  inversos en ambos idiomas.
+- *NLI, todas las facetas y definiciones.* 6 de 7 ítems inversos contradijeron su definición en
+  inglés y 5 en español; ningún ítem en positivo lo hizo en inglés. La definición que un ítem
+  inverso más contradice fue la propia solo en 1 de 7 (inglés) y 3 de 7 (español): una afirmación
+  negativa contradice varias definiciones a la vez y su implicación es casi nula con todas, así
+  que ninguna probabilidad elige una definición para él y los inversos quedan fuera del acuerdo.
+  Con los valores por defecto, la proporción de ítems cuya definición más probable es la propia
+  pasó de 60 % de 25 a 72 % de 18 en inglés (de 48 % a 61 % en español), y los ítems marcados para
+  revisar de 15 a 8 (de 18 a 13). En español C4 y E2 aparecieron como inversos que implican su
+  definición, errores de lectura del modelo pequeño con esta traducción: por eso la alarma pide
+  leer el ítem y la declaración, no concluir.
