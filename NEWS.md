@@ -13,6 +13,10 @@ citation and the submitted commit are the same code. The analysis computes the s
   megabytes (96.4), as the help does; they said 92.0, the size in MiB. Two Spanish messages
   about the model file of your own, which no longer exists, are removed from the catalogue.
 
+* **Menu entry as in the other modules of the suite**: `jamovi/semsim.a.yaml` declares
+  `menuSubgroup` (*Similarity*), `menuTitle` and `description`, so the compiled module keeps
+  the subgroup and the description of the analysis; `R/semsim.h.R` is regenerated to match.
+
 ## Documentation
 
 * **README** brought up to date with 1.3.0 and 1.3.1: the teaching guides (optional, off by default,

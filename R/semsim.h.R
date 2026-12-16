@@ -1844,7 +1844,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,3,0),
+                version = c(1,3,1),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -1859,6 +1859,13 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
 #' Semantic Similarity
 #'
+#' Cosine similarity between the items of a scale computed with a local 
+#' sentence-embedding model: matrix, heat map, most similar pairs, groups of 
+#' connected items and dendrogram; similarity of the items with the construct 
+#' definitions and an optional membership judgement by natural language 
+#' inference; link with the residual correlations of a factor model and with 
+#' differential item functioning; network and diagrams; and an optional 
+#' semantic factor analysis.
 #' 
 #' @param data .
 #' @param model .
