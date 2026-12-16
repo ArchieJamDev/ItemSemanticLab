@@ -34,6 +34,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev libgmp3-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev
 
+      # jmvcore with the Color option and the Text result (jamovi 28.14) is not on CRAN, so it
+      # is installed from jamovi's own repository before the dependencies (DESCRIPTION asks
+      # for jmvcore >= 28.3). R/semsim.h.R is used exactly as the compiler writes it.
+      # ES: El jmvcore con la opción Color y el resultado Text (jamovi 28.14) no está en CRAN,
+      # así que se instala desde el repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+
       - name: Install tools and check the jamovi module
         run: |
           Rscript -e "install.packages(c('remotes', 'rcmdcheck'), repos = 'https://cloud.r-project.org')"
@@ -44,12 +57,13 @@ jobs:
       # The jamovi Library builds the module from a fresh clone with jmvtools. This step
       # compiles the options panel (YAML and JavaScript, bundled with browserify) with the
       # compiler that jmvtools ships, so a missing JavaScript dependency or a control the
-      # compiler does not know fails here. It also shows how the generated R header differs
-      # from the committed one.
+      # compiler does not know fails here. It also checks that the committed R header is exactly
+      # the one the compiler generates (it must never be edited by hand).
       # ES: La biblioteca de jamovi construye el módulo desde un clon nuevo con jmvtools.
       # Este paso compila el panel de opciones con el compilador que trae jmvtools, así que
       # una dependencia de JavaScript que falte o un control que el compilador no conozca
-      # fallan aquí. También muestra en qué difiere el encabezado de R generado del guardado.
+      # fallan aquí. También comprueba que el encabezado de R guardado es
+      # exactamente el que genera el compilador (nunca se edita a mano).
       - name: Compile the options panel with the jamovi compiler of jmvtools
         run: |
           JT=$(Rscript -e "cat(system.file(package = 'jmvtools'))")
@@ -63,7 +77,10 @@ jobs:
           echo "Compiler: $JC"
           grep '"version"' "$JC/package.json" || true
           node .github/scripts/compile-ui.js "$JC" "$PWD" "$RUNNER_TEMP/isl-build"
-          diff "$RUNNER_TEMP/isl-build/R/semsim.h.R" R/semsim.h.R || true
+          if ! diff "$RUNNER_TEMP/isl-build/R/semsim.h.R" R/semsim.h.R; then
+            echo "::error title=R/semsim.h.R is not what the compiler writes::Run jmvtools::prepare() and commit R/semsim.h.R without editing it."
+            exit 1
+          fi
 
       # jmvtools::check() never runs tests/, so this step installs ItemSemanticLab
       # as a plain R package and runs the edge-case suite explicitly. A green
@@ -135,6 +152,19 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
+
+      # jmvcore with the Color option and the Text result (jamovi 28.14) is not on CRAN, so it
+      # is installed from jamovi's own repository before the dependencies (DESCRIPTION asks
+      # for jmvcore >= 28.3). R/semsim.h.R is used exactly as the compiler writes it.
+      # ES: El jmvcore con la opción Color y el resultado Text (jamovi 28.14) no está en CRAN,
+      # así que se instala desde el repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
 
       - name: Install dependencies
         run: |

@@ -365,47 +365,6 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_migrate_options()
-#
-# An analysis saved with an earlier version can hold a model that is no longer
-# in the list (minilm, labse, bgem3 until 1.0.4; "custom", the model file of the
-# user, until 1.2.0). jamovi hands the saved value to R as it is, and jmvcore
-# rejects a List value that is not among its options before the analysis starts
-# ("Argument 'model' must be one of ..."). So before that check, a value that is
-# not in the list is replaced by the included model. The second model (option
-# compareModel) was removed with the model file of the user: jmvcore keeps the
-# saved value of an option that no longer exists apart, unused. Returns the replaced values,
-# by option name, so that a notice can say so.
-#
-# ES: Un análisis guardado con una versión anterior puede tener un modelo que ya
-# no está en la lista (minilm, labse, bgem3 hasta la 1.0.4; "custom", el archivo de
-# modelo del usuario, hasta la 1.2.0). jamovi pasa a R el valor guardado tal cual,
-# y jmvcore rechaza un valor de List que no está entre sus opciones antes de que
-# empiece el análisis. Por eso, antes de esa comprobación, un valor que no está en
-# la lista se reemplaza por el modelo incluido. El segundo modelo (compareModel) se
-# quitó junto con el archivo de modelo del usuario.
-# -----------------------------------------------------------------------------
-.is_migrate_options <- function(options) {
-    replaced <- list()
-    for (name in "model") {
-        option <- tryCatch(options$option(name), error = function(e) NULL)
-        if (is.null(option))
-            next
-        allowed <- tryCatch(option$.__enclos_env__$private$.options, error = function(e) NULL)
-        value <- option$value
-        if (is.null(allowed) || length(value) != 1 || is.na(value) || value %in% allowed)
-            next
-        fallback <- "e5small"
-        option$value <- fallback
-        env <- tryCatch(options$.__enclos_env__$private$.env, error = function(e) NULL)
-        if (is.environment(env))
-            env[[name]] <- fallback
-        replaced[[name]] <- as.character(value)
-    }
-    replaced
-}
-
-# -----------------------------------------------------------------------------
 # .is_bundled_dir()
 #
 # The included model is part of the module: its GGUF file is stored in

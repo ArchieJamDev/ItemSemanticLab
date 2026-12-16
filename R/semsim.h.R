@@ -332,20 +332,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "highlight",
                 highlight,
                 default=FALSE)
-            # Color options need jmvcore 28.14; an older jmvcore, as in a plain R session,
-            # gets a text option with the same default instead.
-            # ES: Las opciones Color necesitan jmvcore 28.14; con uno anterior, como en una
-            # sesión de R sin jamovi, se usa una opción de texto con el mismo valor.
-            private$..highlightColor <- if (exists("OptionColor", envir=asNamespace("jmvcore"), inherits=FALSE))
-                jmvcore::OptionColor$new(
-                    "highlightColor",
-                    highlightColor,
-                    default="#3e6da9")
-            else
-                jmvcore::OptionString$new(
-                    "highlightColor",
-                    highlightColor,
-                    default="#3e6da9")
+            private$..highlightColor <- jmvcore::OptionColor$new(
+                "highlightColor",
+                highlightColor,
+                default="#3e6da9")
             private$..edgeMin <- jmvcore::OptionNumber$new(
                 "edgeMin",
                 edgeMin,
@@ -720,7 +710,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="text", 
                         `title`="Text", 
                         `type`="text"))))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
@@ -1351,6 +1341,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemScale",
                     "residualCut",
+                    "cutoffType",
+                    "cutoffValue",
                     "seed",
                     "plotTitle",
                     "networkLayout",
@@ -1604,7 +1596,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "model",
                     "prefix",
-                    "itemsText")))
+                    "itemsText",
+                    "factors",
+                    "orderByClusters")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="dendrogram",
@@ -1697,21 +1691,17 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     width=560,
                     height=460,
                     renderFun=".semnetwork")))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="interpretation",
                 title="Applied interpretation",
                 visible="(showInterpretation)"))
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="method",
                 title="Method paragraph",
                 visible="(showMethod)"))
-            # Text results need jmvcore 28.12; an older jmvcore, as in a plain R session,
-            # gets an Html result with the same content instead.
-            # ES: Los resultados Text necesitan jmvcore 28.12; con uno anterior, como en una
-            # sesión de R sin jamovi, se usa un resultado Html con el mismo contenido.
-            self$add((if (exists("Text", envir=asNamespace("jmvcore"), inherits=FALSE)) jmvcore::Text else jmvcore::Html)$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",

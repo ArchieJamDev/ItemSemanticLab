@@ -84,6 +84,29 @@ after pressing "Activate calculations" again, because the saved matrices belong 
 file that computed them. The variants tried (Q4_1 or Q4_0 for the table, Q5_0 or Q4_0 for
 the layers) were smaller but changed the results more.
 
+### Where the file is, and what the results say about it
+
+**No copy, no cache folder.** The module reads the GGUF file where jamovi installed the
+module (its `models` folder; from R, `system.file("models", package = "ItemSemanticLab")`).
+Nothing is joined or copied, so there is no extra disk use and no first-run delay beyond the
+SHA-256 check (a few seconds, once per session). Versions 1.0.5 to 1.2.0 shipped the model as
+three `.part` files that were joined into a 126 MB copy in R's user cache folder (on Windows,
+`%LOCALAPPDATA%/R/cache/R/ItemSemanticLab`); 1.3.0 deletes that copy the first time it runs.
+
+**No path of the computer in the results.** The *Model status* table shows the model, the
+size of its file and whether it is ready. The *Equivalent R code* names the file as
+`path/to/multilingual-e5-small-Q8_0-tokens-Q5_0.gguf` (and the NLI files the same way), with
+a comment that gives its origin and the line that checks its SHA-256: replace `path/to/` with
+the folder where the file is on your computer. The full path held the account name of the
+user and only worked on the computer that ran the analysis.
+
+**The similarity matrices travel with the analysis.** After "Activate calculations" the
+matrices are kept in the state of the *Model status* table and saved inside the `.omv`
+(numbers only, never the texts), under a key made of the texts, the SHA-256 of the model and
+the prefix. A reopened file, or a change of a display option (cutoff, order of the heat map,
+plots), shows the results again without the button; a change of the model, the prefix or the
+texts needs it.
+
 ## Español
 
 Desde la 1.0.5 ItemSemanticLab incluye un solo modelo de incrustación, para que el
@@ -151,6 +174,30 @@ el factor más cercano en 2 de 144, siempre en casi empates. Los resultados de v
 anteriores difieren de la 1.3.0 en la tercera cifra decimal; un análisis guardado con una
 versión anterior muestra sus resultados al pulsar de nuevo «Activar cálculos», porque las
 matrices guardadas pertenecen al archivo que las calculó.
+
+### Dónde está el archivo y qué dicen de él los resultados
+
+**Sin copia ni carpeta de caché.** El módulo lee el archivo GGUF donde jamovi instaló el
+módulo (su carpeta `models`; desde R, `system.file("models", package = "ItemSemanticLab")`).
+No se une ni se copia nada, así que no ocupa más disco ni demora el primer uso más allá de la
+comprobación del SHA-256 (unos segundos, una vez por sesión). Las versiones 1.0.5 a 1.2.0
+traían el modelo en tres archivos `.part` que se unían en una copia de 126 MB en la carpeta de
+caché de R del usuario (en Windows, `%LOCALAPPDATA%/R/cache/R/ItemSemanticLab`); la 1.3.0
+borra esa copia la primera vez que se ejecuta.
+
+**Ninguna ruta del equipo en los resultados.** La tabla *Estado del modelo* muestra el
+modelo, el tamaño de su archivo y si está listo. El *Código R equivalente* nombra el archivo
+como `path/to/multilingual-e5-small-Q8_0-tokens-Q5_0.gguf` (y los archivos del NLI igual), con
+un comentario que indica su origen y la línea que comprueba su SHA-256: reemplace `path/to/`
+por la carpeta donde está el archivo en su equipo. La ruta completa llevaba el nombre de la
+cuenta del usuario y solo servía en el equipo que hizo el análisis.
+
+**Las matrices de similitud viajan con el análisis.** Tras «Activar cálculos» las matrices
+se guardan en el estado de la tabla *Estado del modelo* y dentro del `.omv` (solo números,
+nunca los textos), con una clave hecha de los textos, el SHA-256 del modelo y el prefijo. Un
+archivo reabierto, o un cambio de una opción de presentación (punto de corte, orden del mapa
+de calor, gráficos), vuelve a mostrar los resultados sin el botón; un cambio del modelo, del
+prefijo o de los textos lo necesita.
 
 ---
 

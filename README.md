@@ -185,8 +185,9 @@ Spanish).
 The included model is the only one. Versions up to 1.2.0 also accepted a model file of your
 own ("Your own model (.gguf file)") and a second model to compare with; both were removed at
 the request of the jamovi Library, because a file chosen by the user is saved inside the
-`.omv` and loaded in native code. An analysis saved with your own model opens with the
-included model and a notice says so.
+`.omv` and loaded in native code. An analysis saved with your own model stops with a
+message about the **Model** option: choose the included model and press "Activate
+calculations".
 
 ## Example datasets
 

@@ -47,14 +47,3 @@
         code)
 }
 
-# The notice of an analysis saved with a model that the module no longer offers
-# (.is_migrate_options()): the included model is used instead.
-# ES: El aviso de un análisis guardado con un modelo que el módulo ya no ofrece: se usa
-# el modelo incluido.
-.is_migrated_text <- function(migrated, .) {
-    values <- unique(unlist(migrated))
-    if (identical(values, "custom"))
-        return(.("This analysis was saved with a model file of your own, which the module no longer accepts: it now uses the included model, multilingual-e5-small."))
-    sprintf(.("This analysis was saved with a model that is no longer included in the module (%s): it now uses the included model, multilingual-e5-small."),
-            paste(values, collapse = ", "))
-}
