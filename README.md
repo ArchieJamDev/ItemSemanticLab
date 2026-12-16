@@ -27,6 +27,7 @@ psychometrics of the scale: the residual correlations of a confirmatory factor a
 
 - [Why ItemSemanticLab?](#why-itemsemanticlab)
 - [What it does](#what-it-does)
+- [Screenshots](#screenshots)
 - [Versions](#versions)
 - [Install](#install)
 - [Local models](#local-models)
@@ -172,6 +173,27 @@ What the module does not do: it never says that an item should be deleted, moved
 every mark is a reason to read the texts again with the evidence from the answers. Since 1.3.0
 there is no option for a model file of your own and no comparison of two embedding models (both
 were removed at the request of the jamovi Library).
+
+## Screenshots
+
+ItemSemanticLab 1.3.1 in jamovi 28.19 (Spanish interface), with the 25 items of the BFI-25
+bundled with the module (`itemsemanticlab_bfi.csv` and `itemsemanticlab_bfi_items.csv`, public
+IPIP items, with the 2800 answers of the same file for the factor model and the DIF by gender) and five short construct definitions written for this example.
+
+| | |
+|---|---|
+| ![Options, model status and link between the variables and the texts](docs/screenshots/01-options-model-status.png) | ![NLI membership options and key findings](docs/screenshots/02-nli-options-key-findings.png) |
+| Factors and items, item texts, model status and link between the variables and the texts | NLI membership judgement and semantic model options, with the key findings |
+| ![Semantic confusion matrix and candidates for misassignment](docs/screenshots/03-confusion-matrix-candidates.png) | ![Heat map of the similarity](docs/screenshots/04-heat-map.png) |
+| Semantic confusion matrix, candidates for misassignment and coverage of the definitions | Heat map of the similarity, ordered by clusters |
+| ![Hierarchical clustering of the items](docs/screenshots/05-dendrogram.png) | ![Network of the items](docs/screenshots/06-item-network.png) |
+| Hierarchical clustering of the items | Network of the items with the definitions as anchors |
+| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Diagram of the factor model with residuals and similarity](docs/screenshots/09-factor-model-diagram.png) |
+| Network of each factor, with its legend | Diagram of the factor model (CFA, WLSMV) with the residual correlations and the similarity of the pairs |
+| ![Similarity against the residual correlation](docs/screenshots/10-similarity-vs-residual.png) | ![Differential item functioning by group](docs/screenshots/11-dif-by-group.png) |
+| Similarity of the wording against the residual correlation of every pair | Differential item functioning by gender, next to the mean similarity of each item |
+| ![Semantic factor analysis](docs/screenshots/12-semantic-factor-analysis.png) | ![Applied interpretation and Method paragraph](docs/screenshots/08-interpretation-method.png) |
+| Semantic factor analysis of the texts (centred on the mean item) | Applied interpretation and Method paragraph |
 
 ## Versions
 
