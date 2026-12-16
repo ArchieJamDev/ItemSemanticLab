@@ -23,7 +23,9 @@ citation and the submitted commit are the same code. The analysis computes the s
   headed *Guide: ...*), the NLI model in the table of models (96.4 MB plus its head), the
   changes after jamovi's review of 1.0.5, a table of the versions and the Spanish summary.
   The front page of the help panel (`jamovi/docs/index.md`) names the construct definitions,
-  the membership judgement, both included models and the guides.
+  the membership judgement, both included models and the guides. README and help front page
+  give the menu path with the *Similarity* heading and present 1.3.1 as the version sent to
+  the jamovi Library.
 * **Citation**: `CITATION.cff` and README cite 1.3.1 with its DOI, 10.5281/zenodo.25280663;
   1.3.0 keeps its own DOI, 10.5281/zenodo.25278823.
 

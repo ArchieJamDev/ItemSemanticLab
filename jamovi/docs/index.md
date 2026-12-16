@@ -1,7 +1,7 @@
 # Item Semantic Lab
 
 Item Semantic Lab has one analysis, **Semantic Similarity**, under Item
-Semantic Lab in the Analyses ribbon. It shows how much the items of a scale
+Semantic Lab in the Analyses ribbon, in the *Similarity* group of its menu. It shows how much the items of a scale
 resemble each other in meaning, from their wording alone, and sets that next to
 the psychometrics of the scale: the residual correlations of a factor model and
 differential item functioning.
