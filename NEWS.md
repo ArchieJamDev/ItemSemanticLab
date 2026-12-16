@@ -1,5 +1,22 @@
 # ItemSemanticLab 1.3.0 (not released yet)
 
+## Teaching guides back in the results
+
+* **How to read each table** (on by default, in *Report Content*): a short guide before each
+  table and plot (what it shows, how it works, what values to expect and the most common
+  misreading), 16 of them, including new ones for the construct definitions and the membership
+  judgement, and *What this analysis does* at the top. jamovi accepted on 2026-12-16 that the
+  guidance stays in the results while it is clearly separated from the reportable output, until
+  its help panel is available.
+* **About your choices** (on by default): each decision as it is set now (model, prefix, cutoff,
+  link of the texts, factors, seed) and when another choice would fit better.
+* **Clearly apart from the results:** every teaching block has its heading inside, a grey bar on
+  its left and grey text, the same style for the whole suite; the key findings, the applied
+  interpretation, the Method paragraph and the reproducibility record keep the normal style.
+  Untick both options for a report with results only.
+* Spanish translations of all the guides, addressing the reader as *usted* like the other
+  modules of the suite.
+
 ## Membership judgement by natural language inference
 
 * **Membership judgement (NLI)**, a new optional section under the construct

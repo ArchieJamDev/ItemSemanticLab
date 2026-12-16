@@ -48,11 +48,13 @@ test_that("the module offers only the included model: no file of the user, no se
     expect_null(tryCatch(opts$option("compareModel"), error = function(e) NULL))
 })
 
-test_that("the fixed texts are in the help panel: no option turns them on in the results", {
-    # jamovi accepts in the results only notes written from the data, the Method paragraph
-    # and keys of codes; the explanation that is the same with any data is in the help panel.
-    # ES: jamovi solo acepta en los resultados notas escritas con los datos, el párrafo de
-    # Método y claves de códigos; la explicación igual con cualquier dato está en la ayuda.
+test_that("the old reading notes and models table are gone, and the help page keeps the explanations", {
+    # The teaching texts are back in the results as separate guides (see the next test);
+    # the reading notes inside the tables and the table of the models are not, and the help
+    # page (jamovi/docs/semsim.md) keeps the same explanations for jamovi's help panel.
+    # ES: Los textos didácticos volvieron a los resultados como guías separadas; las notas
+    # de lectura dentro de las tablas y la tabla de modelos no, y la página de ayuda
+    # conserva las mismas explicaciones para el panel de ayuda de jamovi.
     opts <- ItemSemanticLab:::semsimOptions$new()
     expect_null(tryCatch(opts$option("showReadingNotes"), error = function(e) NULL))
     expect_null(tryCatch(opts$option("showModelsInfo"), error = function(e) NULL))
@@ -66,6 +68,77 @@ test_that("the fixed texts are in the help panel: no option turns them on in the
                     "numbered in the order of the analysis", "a branch that mixes factors",
                     "a clue about the wording", "suggests local dependence", "512 tokens"))
         expect_match(text, moved, fixed = TRUE, info = moved)
+})
+
+test_that("the teaching guides are on by default, apart from the results, and can be turned off", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    ns <- asNamespace("ItemSemanticLab")
+    tr <- function(x) x
+    # Every guide has a title and three to five points, and a result of its own.
+    # ES: Cada guía tiene título y de tres a cinco puntos, y un resultado propio.
+    opts <- ns$semsimOptions$new()
+    res <- ns$semsimResults$new(options = opts)
+    for (key in c("intro", ns$.IS_GUIDES)) {
+        g <- ns$.is_guide_text(key, tr)
+        expect_true(nzchar(g$title), info = key)
+        expect_true(length(g$items) >= 3 && length(g$items) <= 5, info = key)
+    }
+    for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
+        expect_false(is.null(tryCatch(res[[name]], error = function(e) NULL)), info = name)
+    expect_true(opts$showGuides)
+    expect_true(opts$showChoicesGuide)
+    # With the defaults, the introduction, the guides and "About your choices" are filled
+    # in, with their heading inside and the grey style that sets them apart.
+    # ES: Con los valores por defecto se llenan la introducción, las guías y «Acerca de sus
+    # elecciones», con su encabezado dentro y el estilo gris que las separa.
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
+    intro <- r$intro$content
+    expect_match(intro, "What this analysis does", fixed = TRUE)
+    expect_match(intro, "border-left: 3px solid", fixed = TRUE)
+    expect_match(r$guidePairs$content, "How to read the pairs", fixed = TRUE)
+    expect_true(r$guidePairs$visible)
+    choices <- r$choicesGuide$content
+    expect_match(choices, "About your choices", fixed = TRUE)
+    expect_match(choices, "Model: multilingual-e5-small.", fixed = TRUE)
+    expect_match(choices, "Cutoff: none set.", fixed = TRUE)
+    expect_match(choices, "no variables (texts only)", fixed = TRUE)
+    # The guides of tables that are off, and of the definitions and NLI without
+    # definitions, are not shown.
+    # ES: No se muestran las guías de tablas apagadas, ni las de definiciones y NLI sin
+    # definiciones.
+    expect_false(r$guideResiduals$visible)
+    expect_false(r$guideAnchors$visible)
+    expect_false(r$guideNli$visible)
+    # Turned off, nothing of them is shown.
+    # ES: Apagadas, no se muestra nada de ellas.
+    r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
+                                  showGuides = FALSE, showChoicesGuide = FALSE)
+    for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
+        expect_false(r0[[name]]$visible, info = name)
+})
+
+test_that("the text of a guide is escaped", {
+    html <- ItemSemanticLab:::.is_guide_html("A <b> & \"c\"", items = c("x < y", "z"))
+    expect_match(html, "A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
+    expect_match(html, "<li style=\"margin: 0.15em 0;\">x &lt; y</li>", fixed = TRUE)
+})
+
+test_that("every text of the guides has its Spanish translation, in usted", {
+    po_file <- testthat::test_path("..", "..", "jamovi", "i18n", "es.po")
+    src <- testthat::test_path("..", "..", "R", "texts.R")
+    skip_if_not(file.exists(po_file) && file.exists(src), "the catalog is only in the source tree")
+    po <- paste(readLines(po_file, encoding = "UTF-8"), collapse = "\n")
+    code <- paste(readLines(src, encoding = "UTF-8"), collapse = "\n")
+    code <- substring(code, regexpr(".is_guide_text <- function", code, fixed = TRUE))
+    ids <- regmatches(code, gregexpr('\\.\\("([^"\\\\]|\\\\.)*"\\)', code))[[1]]
+    ids <- unique(substring(ids, 4, nchar(ids) - 2))
+    expect_gt(length(ids), 100)
+    for (id in ids)
+        expect_true(grepl(paste0("msgid \"", id, "\""), po, fixed = TRUE), info = id)
+    # No voseo and no tuteo in the new translations.
+    # ES: Sin voseo ni tuteo en las traducciones nuevas.
+    tail_po <- substring(po, regexpr("msgid \"What this analysis does\"", po, fixed = TRUE))
+    expect_false(grepl("\\b(tus|tú|vos|elegí|fijaste|elegiste|revisá|mirá)\\b", tail_po, perl = TRUE))
 })
 
 test_that("the included model is in the module as one GGUF file under 100 MB", {
