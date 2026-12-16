@@ -225,15 +225,13 @@
         out[[length(out) + 1]] <- c(sprintf(.("Factors: %s."), .("one")),
             .("With a single factor there is no comparison within and between factors. Put the items of each factor in its own box if the scale has several."))
     }
-    neg <- unique(as.character(unlist(o$negItems)))
-    n_rev <- sum(neg %in% vars)
-    if (length(vars) > 0)
-        out[[length(out) + 1]] <- if (n_rev > 0)
+    n_rev <- length(.is_split_names(o$negItems))
+    out[[length(out) + 1]] <- if (n_rev > 0)
             c(sprintf(.("Negatively worded items: %s."), sprintf("%d", as.integer(n_rev))),
               .("The items you declared are read with their direction: a pair or a group of opposite direction is not a candidate for redundancy, a reversed item is expected to contradict its definition in NLI, and a facet covered only by reversed items is marked. No score is recoded and the similarities do not change; the module never decides by itself which items are reversed."))
         else
             c(sprintf(.("Negatively worded items: %s."), .("none declared")),
-              .("Every item is read as positively worded. If the scale has items worded in the negative, declare them in their box: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."))
+              .("Every item is read as positively worded. If the scale has items worded in the negative, write their names under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."))
     list(title = .("About your choices"),
          intro = .("Each decision is explained for the option set now, with when another choice would fit better."),
          pairs = out)

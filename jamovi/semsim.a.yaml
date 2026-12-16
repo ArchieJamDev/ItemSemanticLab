@@ -110,28 +110,22 @@ options:
               - numeric
               - factor
 
-    # Items worded in the negative (reversed), declared by the user: optional, none by
-    # default (then every result is read as before). Only the variables that are also in
-    # the factor boxes count; the others are ignored with a notice. No score is recoded:
-    # the polarity only changes how some results are read (redundancy, the comparison
-    # with the definitions, coverage, the semantic factor analysis and NLI). The module
-    # never guesses the polarity of an item.
-    # ES: Ítems redactados en negativo (inversos), declarados por el usuario: opcional,
-    # ninguno por defecto (entonces todo se lee como antes). Solo cuentan las variables
-    # que también están en las cajas de factores; las demás se ignoran con un aviso. No
-    # se recodifica ningún puntaje: la polaridad solo cambia la lectura de algunos
-    # resultados. El módulo nunca deduce la polaridad de un ítem.
+    # Items worded in the negative (reversed), declared by the user: their names as they
+    # start the lines of the item texts (A1: text), separated by commas. Optional, none by
+    # default (then every result is read as before). One box for both modes, since every
+    # item has a text (and a name) even without variables. A name that is not an item of the
+    # editor is left out with a notice. No score is recoded: the polarity only changes how
+    # some results are read. The module never guesses the polarity of an item.
+    # ES: Ítems redactados en negativo (inversos), declarados por el usuario: sus nombres
+    # tal como empiezan las líneas de los textos (A1: texto), separados por comas.
+    # Opcional, ninguno por defecto. Una sola caja para ambos modos, porque todo ítem tiene
+    # un texto (y un nombre) aunque no haya variables. Un nombre que no es un ítem del
+    # editor se deja fuera con un aviso. No se recodifica ningún puntaje. El módulo nunca
+    # deduce la polaridad de un ítem.
     - name: negItems
-      title: Negatively worded items (reversed)
-      type: Variables
-      default: []
-      suggested:
-        - continuous
-        - ordinal
-        - nominal
-      permitted:
-        - numeric
-        - factor
+      title: 'Negatively worded items (reversed): their names, separated by commas'
+      type: String
+      default: ""
 
     # The item texts, one per line as "name: text" (a line without a name is
     # linked by position, or gets "Item n" when there are no variables).
@@ -263,6 +257,20 @@ options:
 
     - name: nliContradiction
       title: High contradiction from
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+
+    # The entailment from which an item implies its own definition: a reversed item that
+    # reaches it (without a high contradiction) is flagged, and an item that reaches it while
+    # sharing words with its hypothesis is marked. 0.50 by default: at least as probable as
+    # the other two labels together.
+    # ES: La implicación desde la cual un ítem implica su definición: un ítem inverso que la
+    # alcanza (sin contradicción alta) se marca, y un ítem que la alcanza y comparte palabras
+    # con su hipótesis también. 0,50 por defecto.
+    - name: nliEntailment
+      title: High entailment from
       type: Number
       min: 0
       max: 1

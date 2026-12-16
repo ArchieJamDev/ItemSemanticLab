@@ -121,13 +121,25 @@ pairs as within or between factors; they do not change the similarity. With a
 single factor no comparison within and between factors is possible. The
 **Grouping variable** (optional) is used for differential item functioning.
 
+### Item Texts
+
+One line per item. Start the line with the name of the variable and a colon
+(`A06: text`), or a period, a closing parenthesis, a tab or a hyphen between
+spaces: the text is then linked to that variable, whatever the order of the
+lines. A line without a name is linked by position, the first to the first
+variable of the factor boxes, and so on. With no variables, each line is an
+item and its name is only a label. **Link table** shows the result.
+
 ### Negatively Worded Items (Reversed)
 
-Optional; none by default, and then every result is read as before. Drag here
-the items that are worded in the negative (for example "Don't talk a lot" in an
-extraversion scale). Only variables that are also in the factor boxes count; any
-other is ignored with a notice, and without variables (texts only) nothing can be
-declared. The module never decides by itself which items are reversed, and no
+The box under the item texts. Optional; none by default, and then every result is read as before. Write the
+names of the items that are worded in the negative (for example "Don't talk a
+lot" in an extraversion scale), separated by commas, as they start their lines in
+the item texts: `E1, E2` for `E1: Don't talk a lot.` The same box works with and
+without variables, since every item has a text and a name (a line without a name
+is called *Item n*, a name that changes with the language of jamovi, so give your
+lines their own names). A name may differ in case; a name that is not an item is
+ignored with a notice that lists the names of the items. The module never decides by itself which items are reversed, and no
 score is recoded: the declaration only changes how some results are read, never
 a cosine. The cosine of two texts measures closeness of topic, not direction
 ("I enjoy parties" and "I avoid parties" speak of the same thing), so:
@@ -147,15 +159,6 @@ a cosine. The cosine of two texts measures closeness of topic, not direction
 
 The items declared always appear in a note under the item summary, in the
 reproducibility record and in its R code (or *none*).
-
-### Item Texts
-
-One line per item. Start the line with the name of the variable and a colon
-(`A06: text`), or a period, a closing parenthesis, a tab or a hyphen between
-spaces: the text is then linked to that variable, whatever the order of the
-lines. A line without a name is linked by position, the first to the first
-variable of the factor boxes, and so on. With no variables, each line is an
-item and its name is only a label. **Link table** shows the result.
 
 ### Construct Definitions
 
@@ -507,10 +510,11 @@ judged: **Check** then names the facet that the item contradicts, which may be
 another than the one it implies.
 
 With items declared reversed, each of them is read with its polarity. A
-contradiction with the own definition (and no entailment of 0.50 or more) is what
+contradiction with the own definition (and no entailment from **High entailment
+from**, 0.50 by default) is what
 a reversed item should give: **Check** says *Reversed: contradicts its definition,
 as expected* and the item is not counted among the items to review. A reversed
-item that implies its own definition (entailment of 0.50 or more without a high
+item that implies its own definition (entailment from that value without a high
 contradiction) is the real alarm: its wording may not be negative, or it was
 declared by mistake. One that implies one facet and contradicts another is
 flagged too. Reversed items are left out of *Another definition is more

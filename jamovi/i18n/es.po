@@ -2569,18 +2569,6 @@ msgstr "Cómo leer cada tabla"
 msgid "Guide: %s"
 msgstr "Guía: %s"
 
-#: semsim/options/negItems.title
-msgid "Negatively worded items (reversed)"
-msgstr "Ítems redactados en negativo (inversos)"
-
-#: semsim/ui[0][1].label
-msgid "Negatively Worded Items (reversed, optional)"
-msgstr "Ítems redactados en negativo (inversos, opcional)"
-
-#: semsim/ui[0][1]/negItems.ghostText
-msgid "drag the reversed items here"
-msgstr "arrastre aquí los ítems inversos"
-
 #: semsim/results/summary/rev.title
 msgid "Reversed"
 msgstr "Inverso"
@@ -2710,10 +2698,6 @@ msgid "Items not declared reversed that contradict their own definition: %s. If 
 msgstr "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
 
 #: R/semsim.b.R
-msgid "These variables were declared as negatively worded items but are not items of the factor boxes, so they were ignored: %s."
-msgstr "Estas variables se declararon como ítems redactados en negativo pero no son ítems de las cajas de factores, así que se ignoraron: %s."
-
-#: R/semsim.b.R
 msgid "Items declared negatively worded (reversed): %s."
 msgstr "Ítems declarados redactados en negativo (inversos): %s."
 
@@ -2781,6 +2765,18 @@ msgstr "Los ítems que declaró se leen con su sentido: un par o un grupo de sen
 msgid "none declared"
 msgstr "ninguno declarado"
 
+#: semsim/options/negItems.title
+msgid "Negatively worded items (reversed): their names, separated by commas"
+msgstr "Ítems redactados en negativo (inversos): sus nombres, separados por comas"
+
+#: semsim/options/nliEntailment.title
+msgid "High entailment from"
+msgstr "Implicación alta desde"
+
+#: R/semsim.b.R
+msgid "These names were declared as negatively worded items but are not items of the item texts, so they were ignored: %s. Write each name as it starts its line in the item texts (for example A1 for \"A1: text\"), separated by commas; the items are: %s."
+msgstr "Estos nombres se declararon como ítems redactados en negativo pero no son ítems de los textos, así que se ignoraron: %s. Escriba cada nombre tal como empieza su línea en los textos de los ítems (por ejemplo A1 para «A1: texto»), separados por comas; los ítems son: %s."
+
 #: R/texts.R
-msgid "Every item is read as positively worded. If the scale has items worded in the negative, declare them in their box: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."
-msgstr "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, declárelos en su caja: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
+msgid "Every item is read as positively worded. If the scale has items worded in the negative, write their names under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."
+msgstr "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, escriba sus nombres debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."

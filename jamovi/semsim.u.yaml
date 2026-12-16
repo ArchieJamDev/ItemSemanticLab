@@ -66,16 +66,6 @@ children:
                   isTarget: true
                   height: auto
                   ghostText: drag variables here
-      # Items worded in the negative, declared by the user (optional): MokkenLab's box.
-      # ES: Ítems redactados en negativo, declarados por el usuario (opcional).
-      - type: TargetLayoutBox
-        label: Negatively Worded Items (reversed, optional)
-        children:
-          - type: VariablesListBox
-            name: negItems
-            isTarget: true
-            height: small
-            ghostText: drag the reversed items here
       - type: TargetLayoutBox
         label: Grouping Variable (optional)
         children:
@@ -95,6 +85,12 @@ children:
           creating: ./items-editor::creating
       - type: CheckBox
         name: showLink
+      # The items worded in the negative, by their names in the editor above.
+      # ES: Los ítems redactados en negativo, por sus nombres en el editor de arriba.
+      - type: TextBox
+        name: negItems
+        format: string
+        stretchFactor: 1
   # The definitions of the factors (construct anchors), apart from the items: they are
   # compared with the items but never enter the analysis as items.
   # ES: Las definiciones de los factores (anclas de constructo), aparte de los ítems: se
@@ -138,6 +134,10 @@ children:
             enable: (nli && nliHypothesis:facet)
           - type: TextBox
             name: nliContradiction
+            format: number
+            enable: (nli)
+          - type: TextBox
+            name: nliEntailment
             format: number
             enable: (nli)
           - type: CheckBox

@@ -2,9 +2,11 @@
 
 ## Negatively worded items (reversed), declared by the user
 
-* **New box, *Negatively Worded Items (reversed, optional)*,** under the factors (option
-  `negItems`, as in MokkenLab). None by default, and then every result is as in 1.3.1. Only
-  variables that are also in the factor boxes count; any other is ignored with a notice. The
+* **New box under the item texts, *Negatively worded items (reversed)*:** the names of the
+  reversed items, separated by commas, as they start their lines in the editor (option
+  `negItems`). It works with and without variables, since every item has a text and a name.
+  None by default, and then every result is as in 1.3.1. A name that is not an item is ignored
+  with a notice that lists the names of the items. The
   module never decides by itself which items are reversed, and no score is recoded: the
   declaration changes how some results are read, never a cosine.
 * **Pairs and groups:** a *Direction* column says whether the two items of a pair go the same way
@@ -16,7 +18,9 @@
   only by reversed items*, and a reversed closest item shows *(R)*.
 * **Membership judgement (NLI):** a reversed item that contradicts its own definition is read as
   expected and not flagged; one that implies its own definition is flagged as the real alarm, and
-  one that implies a facet and contradicts another is flagged too. Reversed items are left out of
+  one that implies a facet and contradicts another is flagged too. The new option *High
+  entailment from* (0.50 by default) sets when an item implies its definition; it also sets the
+  mark for words shared with the hypothesis, which used a fixed 0.50. Reversed items are left out of
   *Another definition is more probable*, of the share of items whose own definition is the most
   probable and of the agreement with the embeddings, since neither probability chooses a
   definition for a negative item. Items not declared reversed that contradict their own definition

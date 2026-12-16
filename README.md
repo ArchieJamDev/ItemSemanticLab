@@ -121,7 +121,8 @@ only. Each table below has its own check box and is on by default once there are
 
 ### Negatively worded items (optional, from 1.4.0)
 
-- A box under the factors to declare which items are **worded in the negative** (reversed). None
+- A box under the item texts to declare, by their names, which items are **worded in the negative**
+  (reversed), with or without variables. None
   by default; the module never guesses it and no score is recoded: the declaration only changes
   how the results are read, never a cosine.
 - A pair of an item and a reversed item is **similar in topic, opposite in direction**: it is
@@ -440,8 +441,8 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   probabilidad de que la implique, la contradiga o ninguna de las dos, con marcas para una
   contradicción alta, otra definición más probable y palabras compartidas con la hipótesis. Es
   evidencia sobre el texto, no sobre la validez.
-- **Ítems redactados en negativo** (opcional, desde la 1.4.0): una caja para declarar los ítems
-  inversos. El módulo no los deduce ni recodifica puntajes: un par de un ítem y un ítem inverso es
+- **Ítems redactados en negativo** (opcional, desde la 1.4.0): una caja bajo los textos para
+  declarar los ítems inversos por su nombre, con o sin variables. El módulo no los deduce ni recodifica puntajes: un par de un ítem y un ítem inverso es
   «similar en tema, opuesto en sentido» y no cuenta como redundante; los recuentos frente a las
   definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
   la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su

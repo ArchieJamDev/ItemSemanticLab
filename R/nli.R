@@ -345,7 +345,8 @@
 #                their definition: the alarm), rev_both and rev_neutral
 #                (.is_nli_reading()).
 #   other_first  items whose most probable definition is another one.
-#   overlap      items with a high own entailment that share two or more content
+#   overlap      items with a high own entailment (from `entailment`, 0.5 by default,
+#                the option "High entailment from") that share two or more content
 #                words with the hypothesis: the model can mistake shared words for
 #                implication.
 #
@@ -353,7 +354,8 @@
 # ajena más probable, el margen, la definición más probable, si contradice la propia
 # y las palabras que comparte con su hipótesis; más los resúmenes para los hallazgos.
 # -----------------------------------------------------------------------------
-.is_nli_fit <- function(pairs, P, factor, defs, texts, hyps, contradiction = 0.5, rev = NULL) {
+.is_nli_fit <- function(pairs, P, factor, defs, texts, hyps, contradiction = 0.5, rev = NULL,
+                        entailment = 0.5) {
     n <- length(texts)
     na <- rep(NA_real_, n)
     tb <- data.frame(ent = na, neu = na, con = na, other = rep(NA_character_, n),
@@ -406,7 +408,7 @@
     # «otra definición es más probable».
     if (is.null(rev))
         rev <- rep(FALSE, n)
-    tb$reading <- .is_nli_reading(tb, rev)
+    tb$reading <- .is_nli_reading(tb, rev, entailment)
     has <- !is.na(tb$ent)
     with_other <- has & !is.na(tb$other_ent) & !rev
     list(table = tb,
@@ -414,7 +416,7 @@
          n_agree = sum(with_other),
          contradict = which(has & tb$contradicts & !rev),
          other_first = which(with_other & tb$margin < 0),
-         overlap = which(has & tb$ent >= 0.5 & tb$n_shared >= 2),
+         overlap = which(has & tb$ent >= entailment & tb$n_shared >= 2),
          rev_expected = which(tb$reading %in% "expected"),
          rev_implies = which(tb$reading %in% "implies"),
          rev_both = which(tb$reading %in% "both"),

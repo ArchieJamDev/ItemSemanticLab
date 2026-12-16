@@ -110,16 +110,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     how = unname(how[items$how[i]]), text = items$text[i]))
         },
 
-        # The items declared worded in the negative (R/polarity.R): only the variables of
-        # the factor boxes count. Without variables (texts only) nothing can be declared.
-        # ES: Los ítems declarados redactados en negativo: solo cuentan las variables de
-        # las cajas de factores. Sin variables (solo textos) no se puede declarar nada.
-        .polarity = function(items, vars) {
-            neg <- self$options$negItems
-            if (length(vars) == 0 || is.null(items))
-                return(list(rev = rep(FALSE, if (is.null(items)) 0L else nrow(items)),
-                            declared = character(), ignored = character()))
-            .is_reversed(items$variable, neg)
+        # The items declared worded in the negative (R/polarity.R), by their names in the
+        # item texts: the variables, or the names of the lines without variables.
+        # ES: Los ítems declarados redactados en negativo, por sus nombres en los textos: las
+        # variables, o los nombres de las líneas sin variables.
+        .polarity = function(items) {
+            if (is.null(items) || nrow(items) == 0)
+                return(list(rev = logical(), declared = character(), ignored = character()))
+            .is_reversed(items$variable, self$options$negItems)
         },
 
         # The columns that say which items are reversed, shown only when some item was
@@ -187,7 +185,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (is.null(linked))
                 return()
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
-            pol <- private$.polarity(linked$items, vars)
+            pol <- private$.polarity(linked$items)
             private$.showRevColumns(any(pol$rev))
             private$.fillLink(linked, problem, ., rev = pol$rev)
             items <- linked$items
@@ -620,7 +618,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             }
 
             col <- .is_nli_collapse(pairs, units, ex, P)
-            fit <- .is_nli_fit(col$pairs, col$P, factor, defs$factor, texts, hyps, o$nliContradiction, rev = rev)
+            fit <- .is_nli_fit(col$pairs, col$P, factor, defs$factor, texts, hyps, o$nliContradiction, rev = rev,
+                               entailment = o$nliEntailment)
             fit$n_judged <- nrow(ex)
             tb <- fit$table
             for (i in seq_along(labels)) {
@@ -752,17 +751,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             vars    <- .is_factor_variables(self$options$factors)
             linked  <- .is_link_items(self$options$itemsText, vars, .("Item %d"))
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
-            pol     <- private$.polarity(linked$items, vars)
+            pol     <- private$.polarity(linked$items)
             private$.showRevColumns(any(pol$rev))
             private$.fillLink(linked, problem, ., rev = pol$rev)
-            # Declared reversed items that are not items of the factor boxes are ignored,
-            # with a notice; without variables nothing can be declared.
-            # ES: Los ítems declarados inversos que no son ítems de las cajas de factores se
-            # ignoran, con un aviso; sin variables no se puede declarar nada.
-            if (length(pol$ignored) > 0)
+            # Declared names that are not items are ignored, with a notice that says how to
+            # write them (only when the link of the texts has no problem of its own).
+            # ES: Los nombres declarados que no son ítems se ignoran, con un aviso que dice
+            # cómo escribirlos (solo si el vínculo de los textos no tiene un problema propio).
+            if (length(pol$ignored) > 0 && !nzchar(problem))
                 .is_insert_notices(self$results, self$options,
-                                   sprintf(.("These variables were declared as negatively worded items but are not items of the factor boxes, so they were ignored: %s."),
-                                           paste(pol$ignored, collapse = ", ")), tag = "islRev")
+                                   sprintf(.("These names were declared as negatively worded items but are not items of the item texts, so they were ignored: %s. Write each name as it starts its line in the item texts (for example A1 for \"A1: text\"), separated by commas; the items are: %s."),
+                                           paste(pol$ignored, collapse = ", "),
+                                           paste(utils::head(linked$items$variable, 30), collapse = ", ")), tag = "islRev")
 
             # 1. Check the included model (its SHA-256, before its first use).
             # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).

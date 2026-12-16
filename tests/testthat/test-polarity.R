@@ -42,14 +42,16 @@ pol_items <- paste(c("a1: I energetically pursue my goals.", "a2: I do not pursu
 pol_defs <- "Agency: energy to pursue and meet goals.\nPathways: thinking of ways around a problem."
 pol_data <- data.frame(a1 = 1:5, a2 = c(5, 4, 2, 3, 1), p1 = c(1, 3, 2, 5, 4), p2 = c(2, 3, 1, 5, 4), x = 1:5)
 
-test_that("only the declared variables that are items count, and the rest are ignored", {
-    r <- ItemSemanticLab:::.is_reversed(c("a1", "a2", "p1"), c("a2", "x", "a2", NA, ""))
-    expect_equal(r$rev, c(FALSE, TRUE, FALSE))
-    expect_equal(r$declared, "a2")
+test_that("the names of the box are matched with the items, and the rest are ignored", {
+    r <- ItemSemanticLab:::.is_reversed(c("a1", "a2", "P1"), "a2, x;  a2 p1")
+    expect_equal(r$rev, c(FALSE, TRUE, TRUE))                 # p1 matches P1 without regard to case
+    expect_equal(r$declared, c("a2", "P1"))
     expect_equal(r$ignored, "x")
-    none <- ItemSemanticLab:::.is_reversed(c("a1", "a2"), NULL)
+    none <- ItemSemanticLab:::.is_reversed(c("a1", "a2"), "")
     expect_false(any(none$rev))
     expect_length(none$declared, 0)
+    expect_length(none$ignored, 0)
+    expect_equal(ItemSemanticLab:::.is_split_names(" A1 ,A2;; A3 "), c("A1", "A2", "A3"))
     expect_equal(ItemSemanticLab:::.is_reversed_list(character(), function(x) x), "none")
     expect_equal(ItemSemanticLab:::.is_reversed_list(c("a", "b"), function(x) x), "a, b")
 })
@@ -92,6 +94,8 @@ test_that("NLI reads a reversed item with its polarity", {
     rev <- c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE)
     expect_equal(ItemSemanticLab:::.is_nli_reading(tb, rev),
                  c("expected", "implies", "both", "neutral", NA, NA))
+    # A higher cut for the entailment ("High entailment from") turns item 3 into "expected".
+    expect_equal(ItemSemanticLab:::.is_nli_reading(tb, rev, 0.75)[2:3], c("implies", "expected"))
     expect_true(all(is.na(ItemSemanticLab:::.is_nli_reading(tb, NULL))))
     # In the fit, the reversed items leave the agreement and the contradictions to review.
     pairs <- data.frame(item = c(1, 1, 2, 2), def = c(1, 2, 1, 2), own = c(TRUE, FALSE, TRUE, FALSE))
@@ -128,8 +132,8 @@ test_that("the analysis reads the declared items without changing the similariti
     run <- function(neg) do.call(ItemSemanticLab::semsim, list(
         data = pol_data, factors = pol_factors, itemsText = pol_items, definitionsText = pol_defs,
         negItems = neg, model = "e5small", cutoffType = "cosine", cutoffValue = 0.01, run = TRUE))
-    r0 <- run(NULL)
-    r1 <- run(c("a2", "x"))
+    r0 <- run("")
+    r1 <- run("a2, x")
     expect_equal(as.data.frame(r1$sim), as.data.frame(r0$sim))
     expect_equal(as.data.frame(r1$defSim)$own, as.data.frame(r0$defSim)$own)
     # The columns of the polarity only appear when something is declared.
@@ -144,6 +148,9 @@ test_that("the analysis reads the declared items without changing the similariti
     g <- as.data.frame(r1$groups)
     expect_true(all(g$candidate[grepl("a2", g$members)] == "No: opposite directions"))
     # Always one line with the declared items; the ignored variable gets a notice.
+    notice <- tryCatch(r1$get(".islRev1")$content, error = function(e) NULL)
+    expect_match(notice, "ignored: x.", fixed = TRUE)
+    expect_match(notice, "the items are: a1, a2, p1, p2", fixed = TRUE)
     note0 <- r0$summary$notes$rev$note
     expect_match(note0, "(reversed): none.", fixed = TRUE)
     expect_match(r1$summary$notes$rev$note, "(reversed): a2.", fixed = TRUE)
@@ -155,11 +162,16 @@ test_that("the analysis reads the declared items without changing the similariti
     expect_false(grepl("declared negatively worded", r0$method$content, fixed = TRUE))
 })
 
-test_that("without variables (texts only) nothing can be declared", {
+test_that("without variables (texts only) the items are declared by the names of their lines", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     local_mocked_bindings(.is_embed = pol_embed, .package = "ItemSemanticLab")
-    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = "one item about goals\nanother item about problems\nthird text",
+    texts <- "g1: I pursue my goals with energy.\ng2: I do not pursue my goals.\ng3: I find ways around problems."
+    r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, negItems = "g2",
                                  model = "e5small", run = TRUE)
-    expect_false(r$summary$getColumn("rev")$visible)
-    expect_match(r$summary$notes$rev$note, "none", fixed = TRUE)
+    expect_true(r$summary$getColumn("rev")$visible)
+    expect_equal(as.data.frame(r$summary)$rev %in% "Yes", c(FALSE, TRUE, FALSE))
+    expect_match(r$summary$notes$rev$note, "(reversed): g2.", fixed = TRUE)
+    r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = texts, model = "e5small", run = TRUE)
+    expect_false(r0$summary$getColumn("rev")$visible)
+    expect_match(r0$summary$notes$rev$note, "none", fixed = TRUE)
 })

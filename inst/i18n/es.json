@@ -1658,15 +1658,6 @@
             "Guide: %s": [
                 "Guía: %s"
             ],
-            "Negatively worded items (reversed)": [
-                "Ítems redactados en negativo (inversos)"
-            ],
-            "Negatively Worded Items (reversed, optional)": [
-                "Ítems redactados en negativo (inversos, opcional)"
-            ],
-            "drag the reversed items here": [
-                "arrastre aquí los ítems inversos"
-            ],
             "Reversed": [
                 "Inverso"
             ],
@@ -1763,9 +1754,6 @@
             "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor.": [
                 "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
             ],
-            "These variables were declared as negatively worded items but are not items of the factor boxes, so they were ignored: %s.": [
-                "Estas variables se declararon como ítems redactados en negativo pero no son ítems de las cajas de factores, así que se ignoraron: %s."
-            ],
             "Items declared negatively worded (reversed): %s.": [
                 "Ítems declarados redactados en negativo (inversos): %s."
             ],
@@ -1817,8 +1805,17 @@
             "none declared": [
                 "ninguno declarado"
             ],
-            "Every item is read as positively worded. If the scale has items worded in the negative, declare them in their box: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
-                "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, declárelos en su caja: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
+            "Negatively worded items (reversed): their names, separated by commas": [
+                "Ítems redactados en negativo (inversos): sus nombres, separados por comas"
+            ],
+            "High entailment from": [
+                "Implicación alta desde"
+            ],
+            "These names were declared as negatively worded items but are not items of the item texts, so they were ignored: %s. Write each name as it starts its line in the item texts (for example A1 for \"A1: text\"), separated by commas; the items are: %s.": [
+                "Estos nombres se declararon como ítems redactados en negativo pero no son ítems de los textos, así que se ignoraron: %s. Escriba cada nombre tal como empieza su línea en los textos de los ítems (por ejemplo A1 para «A1: texto»), separados por comas; los ítems son: %s."
+            ],
+            "Every item is read as positively worded. If the scale has items worded in the negative, write their names under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
+                "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, escriba sus nombres debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
             ]
         }
     }

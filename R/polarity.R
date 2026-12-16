@@ -25,7 +25,8 @@
 # Items worded in the negative (reversed), declared by the user.
 # ES: Ítems redactados en negativo (inversos), declarados por el usuario.
 #
-# The user may declare which items are worded in the negative (option negItems). The
+# The user may declare which items are worded in the negative (option negItems, the names
+# of the items under the item texts). The
 # module never guesses it, and no score is recoded: the polarity only changes how some
 # results are read. The cosine of two texts does not know their direction ("I enjoy
 # parties" and "I avoid parties" speak of the same thing), so:
@@ -58,22 +59,34 @@
 # -----------------------------------------------------------------------------
 # .is_reversed()
 #
-# Input: items - the variables of the items, in the order of the analysis; neg - the
-#   variables of the negItems option.
-# Output: list(rev, declared, ignored): `rev` is TRUE for the items declared
-#   reversed; `declared` are those variables, in the order of the items; `ignored`
-#   are the declared variables that are not items of the factor boxes (they are left
-#   out with a notice). Without variables (texts only) nothing can be declared.
-# ES: Salida: `rev` es TRUE para los ítems declarados inversos; `declared` son esas
-# variables, en el orden de los ítems; `ignored` son las variables declaradas que no
-# son ítems de las cajas de factores (se dejan fuera con un aviso).
+# Input: items - the names of the items, in the order of the analysis (the variables, or
+#   the names of the lines of the editor in the texts-only mode); neg - the text of the
+#   negItems option: names separated by commas, semicolons or spaces, as they start the
+#   lines of the item texts (A1: text). A name matches its item exactly or, failing
+#   that, without regard to case.
+# Output: list(rev, declared, ignored): `rev` is TRUE for the items declared reversed;
+#   `declared` are their names, in the order of the items; `ignored` are the declared
+#   names that are not items (they are left out with a notice).
+# ES: Entrada: los nombres de los ítems (las variables, o los nombres de las líneas del
+# editor sin variables) y el texto de la opción negItems: nombres separados por comas,
+# punto y coma o espacios, tal como empiezan las líneas de los textos. Un nombre coincide
+# con su ítem exactamente o, si no, sin distinguir mayúsculas. Salida: `rev`, `declared`
+# y `ignored` (los nombres declarados que no son ítems, que se dejan fuera con un aviso).
 # -----------------------------------------------------------------------------
+.is_split_names <- function(x) {
+    x <- paste(as.character(unlist(x)), collapse = ",")
+    w <- trimws(strsplit(x, "[,;[:space:]]+")[[1]])
+    unique(w[!is.na(w) & nzchar(w)])
+}
+
 .is_reversed <- function(items, neg) {
-    neg <- unique(as.character(unlist(neg)))
-    neg <- neg[!is.na(neg) & nzchar(neg)]
+    neg <- .is_split_names(neg)
     items <- as.character(items)
-    rev <- items %in% neg
-    list(rev = rev, declared = unique(items[rev]), ignored = setdiff(neg, items))
+    hit <- match(neg, items)
+    loose <- is.na(hit)
+    hit[loose] <- match(tolower(neg[loose]), tolower(items))
+    rev <- seq_along(items) %in% hit[!is.na(hit)]
+    list(rev = rev, declared = items[rev], ignored = neg[is.na(hit)])
 }
 
 # The direction of the pairs of items i and j: "same" or "opposite"; NA when nothing
@@ -144,7 +157,8 @@
 # Input: tb - the table of .is_nli_fit() (ent: the highest entailment with the own
 #   definition, among its facets; contradicts: the highest contradiction reached the
 #   cut); rev - the items declared reversed; cut - the entailment from which an item
-#   implies its definition (0.5, the most probable of the three labels at the least).
+#   implies its definition (the option "High entailment from", 0.5 by default: at least as
+#   probable as the other two labels together).
 # Output: one value per item:
 #   "expected"  reversed and contradicts its own definition without implying it: what
 #               a reversed item should do, so it is not flagged;

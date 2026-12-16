@@ -10,7 +10,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             factors = list(
                 list(label="Factor 1", vars=list())),
-            negItems = list(),
+            negItems = "",
             itemsText = "",
             definitionsText = "",
             showDefSim = TRUE,
@@ -24,6 +24,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             nliOthers = 2,
             nliFacets = 2,
             nliContradiction = 0.5,
+            nliEntailment = 0.5,
             nliCautions = TRUE,
             showLink = TRUE,
             topN = 10,
@@ -112,17 +113,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             permitted=list(
                                 "numeric",
                                 "factor")))))
-            private$..negItems <- jmvcore::OptionVariables$new(
+            private$..negItems <- jmvcore::OptionString$new(
                 "negItems",
                 negItems,
-                default=list(),
-                suggested=list(
-                    "continuous",
-                    "ordinal",
-                    "nominal"),
-                permitted=list(
-                    "numeric",
-                    "factor"))
+                default="")
             private$..itemsText <- jmvcore::OptionString$new(
                 "itemsText",
                 itemsText,
@@ -188,6 +182,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..nliContradiction <- jmvcore::OptionNumber$new(
                 "nliContradiction",
                 nliContradiction,
+                min=0,
+                max=1,
+                default=0.5)
+            private$..nliEntailment <- jmvcore::OptionNumber$new(
+                "nliEntailment",
+                nliEntailment,
                 min=0,
                 max=1,
                 default=0.5)
@@ -460,6 +460,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..nliOthers)
             self$.addOption(private$..nliFacets)
             self$.addOption(private$..nliContradiction)
+            self$.addOption(private$..nliEntailment)
             self$.addOption(private$..nliCautions)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
@@ -528,6 +529,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         nliOthers = function() private$..nliOthers$value,
         nliFacets = function() private$..nliFacets$value,
         nliContradiction = function() private$..nliContradiction$value,
+        nliEntailment = function() private$..nliEntailment$value,
         nliCautions = function() private$..nliCautions$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
@@ -595,6 +597,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..nliOthers = NA,
         ..nliFacets = NA,
         ..nliContradiction = NA,
+        ..nliEntailment = NA,
         ..nliCautions = NA,
         ..showLink = NA,
         ..topN = NA,
@@ -1945,6 +1948,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param nliOthers .
 #' @param nliFacets .
 #' @param nliContradiction .
+#' @param nliEntailment .
 #' @param nliCautions .
 #' @param showLink .
 #' @param topN .
@@ -2063,7 +2067,7 @@ semsim <- function(
     prefix = "",
     factors = list(
                 list(label="Factor 1", vars=list())),
-    negItems = list(),
+    negItems = "",
     itemsText = "",
     definitionsText = "",
     showDefSim = TRUE,
@@ -2077,6 +2081,7 @@ semsim <- function(
     nliOthers = 2,
     nliFacets = 2,
     nliContradiction = 0.5,
+    nliEntailment = 0.5,
     nliCautions = TRUE,
     showLink = TRUE,
     topN = 10,
@@ -2130,12 +2135,10 @@ semsim <- function(
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("semsim requires jmvcore to be installed (restart may be required)")
 
-    if ( ! missing(negItems)) negItems <- jmvcore::resolveQuo(jmvcore::enquo(negItems))
     if ( ! missing(groupVar)) groupVar <- jmvcore::resolveQuo(jmvcore::enquo(groupVar))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
-            `if`( ! missing(negItems), negItems, NULL),
             `if`( ! missing(groupVar), groupVar, NULL))
 
     for (v in groupVar) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
@@ -2158,6 +2161,7 @@ semsim <- function(
         nliOthers = nliOthers,
         nliFacets = nliFacets,
         nliContradiction = nliContradiction,
+        nliEntailment = nliEntailment,
         nliCautions = nliCautions,
         showLink = showLink,
         topN = topN,
