@@ -217,11 +217,30 @@
     f <- factor[keep]
     pairs <- which(lower.tri(S), arr.ind = TRUE)
     sims <- S[pairs]
+    # The difference is computed by sums of whole columns, not pair by pair: G =
+    # rowsum(S0, f) adds the cosines of each column by factor (S0 is S with a zero
+    # diagonal), and the sum within factors is the sum of G[factor of j, j] over the
+    # items j, divided by 2. It gives the same value as averaging the pairs, but the
+    # 2000 permutations of a scale of a thousand items take seconds instead of minutes.
+    # ES: La diferencia se calcula con sumas de columnas enteras, no par por par: G =
+    # rowsum(S0, f) suma los cosenos de cada columna por factor (S0 es S con la
+    # diagonal en cero), y la suma dentro de los factores es la suma de
+    # G[factor de j, j] sobre los ítems j, dividida entre 2. Da el mismo valor que
+    # promediar los pares, pero las 2000 permutaciones de una escala de mil ítems
+    # tardan segundos y no minutos.
+    S0 <- S
+    diag(S0) <- 0
+    n <- length(f)
+    n_pairs <- n * (n - 1) / 2
+    total <- sum(S0) / 2
     difference <- function(f) {
-        same <- f[pairs[, 1]] == f[pairs[, 2]]
-        if (!any(same) || all(same))
+        size <- tabulate(match(f, unique(f)))
+        n_within <- sum(size * (size - 1) / 2)
+        if (n_within == 0 || n_within == n_pairs)
             return(NA_real_)
-        mean(sims[same]) - mean(sims[!same])
+        G <- rowsum(S0, f, reorder = FALSE)
+        within <- sum(G[cbind(match(f, rownames(G)), seq_len(n))]) / 2
+        within / n_within - (total - within) / (n_pairs - n_within)
     }
     observed <- difference(f)
     if (is.na(observed))

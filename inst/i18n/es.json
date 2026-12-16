@@ -1846,6 +1846,54 @@
             ],
             "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\").": [
                 "Las líneas %s de los textos de los ítems no tienen nombre, así que no aparecen en la lista de ítems redactados en negativo. Escriba cada línea como «nombre: texto» (por ejemplo «A1: Soy el alma de la fiesta.»)."
+            ],
+            "%d of the definitions without a name repeat a text written above: check that no block of text was pasted twice.": [
+                "%d de las definiciones sin nombre repiten un texto escrito más arriba: revisa que no se haya pegado dos veces un bloque de texto."
+            ],
+            "%d of the lines without a name repeat a text written above: check that no block of text was pasted twice.": [
+                "%d de las líneas sin nombre repiten un texto escrito más arriba: revisa que no se haya pegado dos veces un bloque de texto."
+            ],
+            "Lines that start with a number and a period (1. text) are read as names. Write the name of the variable instead of the number (A06: text), or delete the numbers so that the texts are linked by position.": [
+                "Las líneas que empiezan con un número y un punto (1. texto) se leen como nombres. Escribe el nombre de la variable en lugar del número (A06: texto), o borra los números para que los textos se vinculen por posición."
+            ],
+            "More than one factor box has the name %s, so their items are taken as one factor. Give each factor a name of its own.": [
+                "Más de una caja de factor tiene el nombre %s, así que sus ítems se toman como un solo factor. Da a cada factor un nombre propio."
+            ],
+            "Same text: the cosine of 1 is the copy, not a finding.": [
+                "Mismo texto: el coseno de 1 es la copia, no un hallazgo."
+            ],
+            "Some factor boxes have no name and are called by their position: %s. Give each factor its name.": [
+                "Algunas cajas de factor no tienen nombre y se llaman por su posición: %s. Da a cada factor su nombre."
+            ],
+            "Some items have the same text (%s): their cosine of 1 comes from the copy and is not a finding. Correct the copy before reading the most similar pairs.": [
+                "Algunos ítems tienen el mismo texto (%s): su coseno de 1 viene de la copia y no es un hallazgo. Corrige la copia antes de leer los pares más parecidos."
+            ],
+            "There is 1 definition without a name and no factor left for it.": [
+                "Hay 1 definición sin nombre y no queda ningún factor para ella."
+            ],
+            "There is 1 text without a name and no item left for it. Add the item to the factors or give the text a name.": [
+                "Hay 1 texto sin nombre y no queda ningún ítem para él. Añade el ítem a los factores o dale un nombre al texto."
+            ],
+            "These factors have a definition but no items, so their definitions are left out: %s. Put items in the factor or delete its definition.": [
+                "Estos factores tienen definición pero no tienen ítems, así que sus definiciones se dejan fuera: %s. Pon ítems en el factor o borra su definición."
+            ],
+            "These factors have the same definition (apart from capitals, spaces or punctuation): %s. Their items cannot be told apart by the definitions and the cosine of 1 between them is the copy, not a finding: write a definition of its own for each factor.": [
+                "Estos factores tienen la misma definición (salvo mayúsculas, espacios o puntuación): %s. Las definiciones no pueden distinguir sus ítems y el coseno de 1 entre ellas es la copia, no un hallazgo: escribe una definición propia para cada factor."
+            ],
+            "These factors have their definition written twice with the same text, probably pasted twice: %s. Delete one of the copies.": [
+                "Estos factores tienen su definición escrita dos veces con el mismo texto, probablemente pegada dos veces: %s. Borra una de las copias."
+            ],
+            "These items are longer than the model can read (more than %d words): %s. The model reads only about the first 512 tokens of a text and leaves out the rest. Check that a whole paragraph was not pasted as one item.": [
+                "Estos ítems son más largos de lo que el modelo puede leer (más de %d palabras): %s. El modelo lee solo unos primeros 512 tokens de un texto y deja fuera el resto. Revisa que no se haya pegado un párrafo entero como un solo ítem."
+            ],
+            "These items are written twice with the same text, probably pasted twice: %s. Delete one of the copies.": [
+                "Estos ítems están escritos dos veces con el mismo texto, probablemente pegados dos veces: %s. Borra una de las copias."
+            ],
+            "These items have a name in the editor but no text after it: %s. Write the text after the name (A06: text).": [
+                "Estos ítems tienen un nombre en el editor pero ningún texto después: %s. Escribe el texto después del nombre (A06: texto)."
+            ],
+            "These items have the same text (apart from capitals, spaces or punctuation), probably pasted twice: %s. Their cosine of 1 is the copy, not a finding: correct the text of one of them or remove it.": [
+                "Estos ítems tienen el mismo texto (salvo mayúsculas, espacios o puntuación), probablemente pegado dos veces: %s. Su coseno de 1 es la copia, no un hallazgo: corrige el texto de uno de ellos o quítalo."
             ]
         }
     }

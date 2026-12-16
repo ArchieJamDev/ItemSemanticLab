@@ -40,11 +40,14 @@
 # .is_link_definitions()
 #
 # Input: x - the text of the definitions editor; factors - the names of the factor
-#   boxes, in order.
-# Output: list(defs, problems). `defs` has one row per definition that was linked
-#   (factor, text, how = "name" or "position"), in the order of the boxes; the
+#   boxes that hold items, in order; empty_factors - the names of the boxes that are
+#   still empty.
+# Output: list(defs, problems, notes). `defs` has one row per definition that was
+#   linked (factor, text, how = "name" or "position"), in the order of the boxes; the
 #   factors without a definition are not in it. `problems` is a list (unknown,
-#   repeated, extra, empty) that is empty when every line found its factor.
+#   copies, repeated, extra, extra_copies, empty) that is empty when every line found
+#   its factor. `notes` holds what does not stop the definitions: no_items, the
+#   definitions written for a box without items, which are left out.
 #
 # Rules, the same as for the items: a line "factor name: definition" whose name is
 # the name of a factor box (spaces allowed, case ignored) is linked by name; a line
@@ -59,13 +62,13 @@
 # nada: se informan nombres que no son factores, factores con dos definiciones,
 # líneas que sobran y nombres sin texto.
 # -----------------------------------------------------------------------------
-.is_link_definitions <- function(x, factors) {
+.is_link_definitions <- function(x, factors, empty_factors = character()) {
     factors <- unique(as.character(factors[nzchar(trimws(factors))]))
     empty <- data.frame(factor = character(), text = character(), how = character(),
                         stringsAsFactors = FALSE)
     lines <- .is_lines(x)
     if (length(lines) == 0 || length(factors) == 0)
-        return(list(defs = empty, problems = list()))
+        return(list(defs = empty, problems = list(), notes = list()))
 
     matched <- rep(NA_character_, length(lines))
     body <- lines
@@ -97,22 +100,40 @@
     head <- sub("^([^:]{1,60}):[[:space:]]*\\S.*$", "\\1", lines[other])
     looks_named <- head != lines[other] & lengths(strsplit(trimws(head), "[[:space:]]+")) <= 5
     looks_named <- looks_named & !trimws(lines[other]) %in% blank
+    # A definition written for a factor box that has no items yet is left out, with a
+    # note of its own: it is not a mistake in the definitions.
+    # ES: Una definición escrita para una caja de factor que aún no tiene ítems se deja
+    # fuera, con una nota propia: no es un error en las definiciones.
+    no_items <- looks_named & tolower(trimws(head)) %in% tolower(empty_factors)
+    notes <- list()
+    if (any(no_items))
+        notes$no_items <- unique(trimws(head[no_items]))
+    looks_named <- looks_named & !no_items
     if (any(looks_named))
         problems$unknown <- unique(trimws(head[looks_named]))
     is_blank <- trimws(sub("[:.;)-]?[[:space:]]*$", "", lines[other])) %in% blank
     if (any(is_blank))
         problems$empty <- unique(trimws(sub("[:.;)-]?[[:space:]]*$", "", lines[other][is_blank])))
     named_ok <- matched[!is.na(matched)]
-    if (anyDuplicated(named_ok) > 0)
-        problems$repeated <- unique(named_ok[duplicated(named_ok)])
+    for (f in unique(named_ok[duplicated(named_ok)])) {
+        # The same factor twice with the same text is a line pasted twice.
+        # ES: El mismo factor dos veces con el mismo texto es una línea pegada dos veces.
+        same <- length(unique(.is_norm_text(body[which(matched == f)]))) == 1
+        if (same) problems$copies <- c(problems$copies, f)
+        else problems$repeated <- c(problems$repeated, f)
+    }
 
-    positional <- other[!looks_named & !is_blank]
+    positional <- other[!looks_named & !is_blank & !no_items]
     free <- factors[!factors %in% named_ok]
-    if (length(positional) > length(free))
+    if (length(positional) > length(free)) {
         problems$extra <- length(positional) - length(free)
+        n_copies <- sum(duplicated(.is_norm_text(lines[positional])))
+        if (n_copies > 0)
+            problems$extra_copies <- n_copies
+    }
 
     if (length(problems) > 0)
-        return(list(defs = empty, problems = problems))
+        return(list(defs = empty, problems = problems, notes = notes))
 
     text <- rep(NA_character_, length(factors)); how <- rep(NA_character_, length(factors))
     for (i in which(!is.na(matched))) {
@@ -124,7 +145,7 @@
     keep <- !is.na(text) & nzchar(trimws(text))
     list(defs = data.frame(factor = factors[keep], text = text[keep], how = how[keep],
                            stringsAsFactors = FALSE),
-         problems = list())
+         problems = list(), notes = notes)
 }
 
 # The translated message that describes the problems of .is_link_definitions().
@@ -137,12 +158,21 @@
     if (!is.null(problems$empty))
         msg <- c(msg, sprintf(.("These factors have a name in the definitions but no text: %s."),
                               paste(problems$empty, collapse = ", ")))
+    if (!is.null(problems$copies))
+        msg <- c(msg, sprintf(.("These factors have their definition written twice with the same text, probably pasted twice: %s. Delete one of the copies."),
+                              paste(problems$copies, collapse = ", ")))
     if (!is.null(problems$repeated))
         msg <- c(msg, sprintf(.("These factors have more than one definition: %s."),
                               paste(problems$repeated, collapse = ", ")))
-    if (!is.null(problems$extra))
-        msg <- c(msg, sprintf(.("There are %d definitions without a name and no factor left for them."),
-                              problems$extra))
+    if (!is.null(problems$extra)) {
+        msg <- c(msg, if (problems$extra == 1)
+                .("There is 1 definition without a name and no factor left for it.")
+            else sprintf(.("There are %d definitions without a name and no factor left for them."),
+                         problems$extra))
+        if (!is.null(problems$extra_copies))
+            msg <- c(msg, sprintf(.("%d of the definitions without a name repeat a text written above: check that no block of text was pasted twice."),
+                                  problems$extra_copies))
+    }
     paste(msg, collapse = " ")
 }
 
@@ -266,18 +296,18 @@
 }
 
 # The names of the factor boxes that hold items, in order and once each: the factors that
-# a definition can be linked to.
+# a definition can be linked to. With with_items = FALSE, the names of the boxes that are
+# still empty, so that a definition written for one of them gets its own message.
 # ES: Los nombres de las cajas de factores que tienen ítems, en orden y una vez cada uno:
-# los factores a los que se puede vincular una definición.
-.is_factor_labels <- function(factors) {
-    out <- character()
-    for (f in factors) {
-        vars <- as.character(f$vars)
-        lab <- trimws(as.character(f$label))
-        if (length(lab) == 1 && nzchar(lab) && length(vars[nzchar(vars)]) > 0)
-            out <- c(out, lab)
-    }
-    unique(out)
+# los factores a los que se puede vincular una definición. Con with_items = FALSE, los
+# nombres de las cajas aún vacías, para que una definición escrita para una de ellas
+# reciba su propio mensaje.
+.is_factor_labels <- function(factors, with_items = TRUE) {
+    if (length(factors) == 0)
+        return(character())
+    labels <- .is_box_labels(factors)
+    used <- vapply(factors, function(f) any(nzchar(as.character(f$vars))), logical(1))
+    if (with_items) unique(labels[used]) else setdiff(unique(labels[!used]), labels[used])
 }
 
 # The translated name of a language code of .is_guess_lang().

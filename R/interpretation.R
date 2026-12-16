@@ -51,6 +51,19 @@
     paste0(.is_md_strong(heading), "\n\n", body)
 }
 
+# The sentence that comes first in the findings and in the interpretation when some
+# items have the same text: their cosine of 1 is a copy, so the most similar pair says
+# nothing until the copy is corrected. Empty when there is no copy.
+# ES: La oración que va primero en los hallazgos y en la interpretación cuando algunos
+# ítems tienen el mismo texto: su coseno de 1 es una copia, así que el par más parecido
+# no dice nada hasta corregirla. Vacía si no hay copias.
+.is_copies_sentence <- function(copies, .) {
+    if (length(copies) == 0)
+        return(character())
+    sprintf(.("Some items have the same text (%s): their cosine of 1 comes from the copy and is not a finding. Correct the copy before reading the most similar pairs."),
+            paste(vapply(copies, paste, character(1), collapse = " = "), collapse = "; "))
+}
+
 # -----------------------------------------------------------------------------
 # .is_key_findings()
 #
@@ -68,6 +81,7 @@
     within_yes <- !is.null(wb) && isTRUE(wb$difference > 0) && isTRUE(wb$p < 0.05)
 
     findings <- c(
+        .is_copies_sentence(r$copies, .),
         sprintf(.("%d items were compared with the model %s: the mean similarity between items is %.2f, from %.2f to %.2f."),
                 r$n, r$model$name, mean(sims), min(sims), max(sims)),
         sprintf(.("The most similar pair is %s and %s (cosine %.2f)."), top[1], top[2], sims[r$hi]),
@@ -258,8 +272,8 @@
     sims <- r$sims; wb <- r$wb
     group_text <- function(g) vapply(g, function(x) paste(x$items, collapse = " + "), "")
     hi <- r$pair(r$hi); lo <- r$pair(r$lo)
-    parts <- sprintf(.("What happened. %d items were compared with the model %s. The mean similarity between items is %.2f. The pair with the most similar wording is %s and %s (%.2f), and the pair with the least similar wording is %s and %s (%.2f)."),
-                     r$n, r$model$name, mean(sims), hi[1], hi[2], sims[r$hi], lo[1], lo[2], sims[r$lo])
+    parts <- c(.is_copies_sentence(r$copies, .), sprintf(.("What happened. %d items were compared with the model %s. The mean similarity between items is %.2f. The pair with the most similar wording is %s and %s (%.2f), and the pair with the least similar wording is %s and %s (%.2f)."),
+                     r$n, r$model$name, mean(sims), hi[1], hi[2], sims[r$hi], lo[1], lo[2], sims[r$lo]))
     if (!is.null(wb))
         parts <- c(parts, sprintf(
             if (isTRUE(wb$difference > 0) && isTRUE(wb$p < 0.05))

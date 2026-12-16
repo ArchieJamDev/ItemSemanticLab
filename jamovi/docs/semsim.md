@@ -130,6 +130,18 @@ lines. A line without a name is linked by position, the first to the first
 variable of the factor boxes, and so on. With no variables, each line is an
 item and its name is only a label. **Link table** shows the result.
 
+Text pasted from a word processor, a PDF, a spreadsheet or a web page is cleaned
+first: every kind of line break counts as one, blank lines are skipped, and
+invisible characters (byte-order marks, zero-width and no-break spaces) are
+removed. A name written in other capitals (`a06` for `A06`) is still found. A
+name with no text after it, a numbered list (`1. text`), a line pasted twice and
+a block pasted twice are reported by name, and the analysis waits until they are
+corrected. Two items with the same text (apart from capitals, spaces or
+punctuation) are named in a warning before the results, and their pair is marked
+in the table of pairs: their cosine of 1 is the copy, not a finding. An item
+longer than about 300 words is also named, because the model reads only the
+first 512 tokens of a text.
+
 ### Negatively Worded Items (Reversed)
 
 The lists under the item texts. Optional; none by default, and then every result
@@ -175,10 +187,14 @@ items, but they are never items: they do not enter the matrix, the pairs, the
 groups, the networks or the factor analyses of the items. They are only
 compared with the items, and drawn on the networks as anchors.
 
-A name that is not a factor, a factor with two definitions, a name with no text
-or lines left over are reported in a notice, and the items are then analysed
-without the definitions. A notice also says which factors have no definition,
+A name that is not a factor, a factor with two definitions (or the same one
+pasted twice), a name with no text or lines left over are reported in a notice,
+and the items are then analysed without the definitions. A notice also says
+which factors have no definition, which definitions were written for a factor
+box without items (they are left out), which factors have the same definition,
 and when the definitions seem to be written in another language than the items.
+A factor box whose name was deleted is called by its position (`Factor 2`), and
+two boxes with the same name are reported.
 
 **Facets.** For the coverage, each definition is cut into facets at every full
 stop that ends a sentence and at every semicolon (`Agency: the drive to start
