@@ -10,6 +10,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             prefix = "",
             factors = list(
                 list(label="Factor 1", vars=list())),
+            negItems = NULL,
             itemsText = "",
             definitionsText = "",
             showDefSim = TRUE,
@@ -23,6 +24,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             nliOthers = 2,
             nliFacets = 2,
             nliContradiction = 0.5,
+            nliEntailment = 0.5,
             nliCautions = TRUE,
             showLink = TRUE,
             topN = 10,
@@ -111,6 +113,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             permitted=list(
                                 "numeric",
                                 "factor")))))
+            private$..negItems <- jmvcore::OptionTerms$new(
+                "negItems",
+                negItems,
+                default=NULL)
             private$..itemsText <- jmvcore::OptionString$new(
                 "itemsText",
                 itemsText,
@@ -176,6 +182,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..nliContradiction <- jmvcore::OptionNumber$new(
                 "nliContradiction",
                 nliContradiction,
+                min=0,
+                max=1,
+                default=0.5)
+            private$..nliEntailment <- jmvcore::OptionNumber$new(
+                "nliEntailment",
+                nliEntailment,
                 min=0,
                 max=1,
                 default=0.5)
@@ -434,6 +446,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..model)
             self$.addOption(private$..prefix)
             self$.addOption(private$..factors)
+            self$.addOption(private$..negItems)
             self$.addOption(private$..itemsText)
             self$.addOption(private$..definitionsText)
             self$.addOption(private$..showDefSim)
@@ -447,6 +460,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..nliOthers)
             self$.addOption(private$..nliFacets)
             self$.addOption(private$..nliContradiction)
+            self$.addOption(private$..nliEntailment)
             self$.addOption(private$..nliCautions)
             self$.addOption(private$..showLink)
             self$.addOption(private$..topN)
@@ -501,6 +515,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         model = function() private$..model$value,
         prefix = function() private$..prefix$value,
         factors = function() private$..factors$value,
+        negItems = function() private$..negItems$value,
         itemsText = function() private$..itemsText$value,
         definitionsText = function() private$..definitionsText$value,
         showDefSim = function() private$..showDefSim$value,
@@ -514,6 +529,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         nliOthers = function() private$..nliOthers$value,
         nliFacets = function() private$..nliFacets$value,
         nliContradiction = function() private$..nliContradiction$value,
+        nliEntailment = function() private$..nliEntailment$value,
         nliCautions = function() private$..nliCautions$value,
         showLink = function() private$..showLink$value,
         topN = function() private$..topN$value,
@@ -567,6 +583,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..model = NA,
         ..prefix = NA,
         ..factors = NA,
+        ..negItems = NA,
         ..itemsText = NA,
         ..definitionsText = NA,
         ..showDefSim = NA,
@@ -580,6 +597,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..nliOthers = NA,
         ..nliFacets = NA,
         ..nliContradiction = NA,
+        ..nliEntailment = NA,
         ..nliCautions = NA,
         ..showLink = NA,
         ..topN = NA,
@@ -659,6 +677,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         guideNli = function() private$.items[["guideNli"]],
         nliProgress = function() private$.items[["nliProgress"]],
         nliTable = function() private$.items[["nliTable"]],
+        nliReversed = function() private$.items[["nliReversed"]],
         guideResiduals = function() private$.items[["guideResiduals"]],
         residualFit = function() private$.items[["residualFit"]],
         residualLink = function() private$.items[["residualLink"]],
@@ -736,7 +755,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showLink)",
                 clearWith=list(
                     "factors",
-                    "itemsText"),
+                    "itemsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="variable", 
@@ -746,6 +766,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="factor", 
                         `title`="Factor", 
                         `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="how", 
                         `title`="Linked", 
@@ -805,7 +830,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "factors",
-                    "itemsText"),
+                    "itemsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -815,6 +841,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="factor", 
                         `title`="Factor", 
                         `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="mean", 
                         `title`="Mean similarity", 
@@ -861,7 +892,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "topN",
                     "cutoffType",
-                    "cutoffValue"),
+                    "cutoffValue",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="rank", 
@@ -883,6 +915,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="relation", 
                         `title`="Factors", 
                         `type`="text"),
+                    list(
+                        `name`="direction", 
+                        `title`="Direction", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="overlap", 
                         `title`="Word overlap", 
@@ -990,7 +1027,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "definitionsText"),
+                    "definitionsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -1000,6 +1038,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="factor", 
                         `title`="Factor", 
                         `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="own", 
                         `title`="Own definition", 
@@ -1029,7 +1072,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "definitionsText"),
+                    "definitionsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="factor", 
@@ -1057,7 +1101,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "definitionsText"),
+                    "definitionsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -1067,6 +1112,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="factor", 
                         `title`="Factor", 
                         `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="own", 
                         `title`="Own definition", 
@@ -1101,7 +1151,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
-                    "definitionsText"),
+                    "definitionsText",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="factor", 
@@ -1215,6 +1266,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Factor", 
                         `type`="text"),
                     list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
+                    list(
                         `name`="ent", 
                         `title`="Entailment", 
                         `type`="number", 
@@ -1250,6 +1306,62 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="flag", 
                         `title`="Check", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="nliReversed",
+                title="Negatively worded items in the judgement (NLI)",
+                rows=0,
+                visible=FALSE,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "negItems",
+                    "nli",
+                    "nliModel",
+                    "nliHypothesis",
+                    "nliOthers",
+                    "nliFacets",
+                    "nliContradiction",
+                    "nliEntailment"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="ent", 
+                        `title`="Entailment", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="neu", 
+                        `title`="Neutral", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="con", 
+                        `title`="Contradiction", 
+                        `type`="number", 
+                        `superTitle`="Own definition"),
+                    list(
+                        `name`="otherCon", 
+                        `title`="Most contradicted other", 
+                        `type`="text"),
+                    list(
+                        `name`="otherConP", 
+                        `title`="Contradiction", 
+                        `type`="number"),
+                    list(
+                        `name`="reading", 
+                        `title`="Reading", 
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -1535,7 +1647,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "cutoffType",
-                    "cutoffValue"),
+                    "cutoffValue",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="group", 
@@ -1585,7 +1698,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "sfaFactors",
-                    "sfaCenter"),
+                    "sfaCenter",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="nfactors", 
@@ -1649,7 +1763,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "sfaFactors",
-                    "sfaCenter"),
+                    "sfaCenter",
+                    "negItems"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -1659,6 +1774,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="factor", 
                         `title`="Your factor", 
                         `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="assigned", 
                         `title`="Highest semantic factor", 
@@ -1844,7 +1964,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,3,1),
+                version = c(1,4,0),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -1871,6 +1991,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param model .
 #' @param prefix .
 #' @param factors .
+#' @param negItems .
 #' @param itemsText .
 #' @param definitionsText .
 #' @param showDefSim .
@@ -1884,6 +2005,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param nliOthers .
 #' @param nliFacets .
 #' @param nliContradiction .
+#' @param nliEntailment .
 #' @param nliCautions .
 #' @param showLink .
 #' @param topN .
@@ -1959,6 +2081,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$guideNli} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliProgress} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$nliReversed} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideResiduals} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$residualFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$residualLink} \tab \tab \tab \tab \tab a table \cr
@@ -2002,6 +2125,7 @@ semsim <- function(
     prefix = "",
     factors = list(
                 list(label="Factor 1", vars=list())),
+    negItems = NULL,
     itemsText = "",
     definitionsText = "",
     showDefSim = TRUE,
@@ -2015,6 +2139,7 @@ semsim <- function(
     nliOthers = 2,
     nliFacets = 2,
     nliContradiction = 0.5,
+    nliEntailment = 0.5,
     nliCautions = TRUE,
     showLink = TRUE,
     topN = 10,
@@ -2075,11 +2200,13 @@ semsim <- function(
             `if`( ! missing(groupVar), groupVar, NULL))
 
     for (v in groupVar) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
+    if (inherits(negItems, "formula")) negItems <- jmvcore::decomposeFormula(negItems)
 
     options <- semsimOptions$new(
         model = model,
         prefix = prefix,
         factors = factors,
+        negItems = negItems,
         itemsText = itemsText,
         definitionsText = definitionsText,
         showDefSim = showDefSim,
@@ -2093,6 +2220,7 @@ semsim <- function(
         nliOthers = nliOthers,
         nliFacets = nliFacets,
         nliContradiction = nliContradiction,
+        nliEntailment = nliEntailment,
         nliCautions = nliCautions,
         showLink = showLink,
         topN = topN,

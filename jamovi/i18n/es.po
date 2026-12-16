@@ -2569,6 +2569,246 @@ msgstr "Cómo leer cada tabla"
 msgid "Guide: %s"
 msgstr "Guía: %s"
 
+#: semsim/results/summary/rev.title
+msgid "Reversed"
+msgstr "Inverso"
+
+#: semsim/results/pairs/direction.title
+msgid "Direction"
+msgstr "Sentido"
+
+#: R/interpretation.R
+msgid "That pair joins an item and an item declared reversed: similar in topic, opposite in direction."
+msgstr "Ese par une un ítem y un ítem declarado inverso: similares en tema, opuestos en sentido."
+
+#: R/interpretation.R
+msgid "Items declared negatively worded (reversed), which change how the results are read but not the similarities: %s."
+msgstr "Ítems declarados redactados en negativo (inversos), que cambian la lectura de los resultados pero no las similitudes: %s."
+
+#: R/interpretation.R
+msgid "Pairs of opposite direction that reach the cutoff, similar in topic but not candidates for redundancy (%d): %s."
+msgstr "Pares de sentido opuesto que alcanzan el umbral, similares en tema pero no candidatos a redundancia (%d): %s."
+
+#: R/interpretation.R
+msgid "Closest to their own definition: %d of %d positively worded items and %d of %d items declared reversed."
+msgstr "Más cercanos a su propia definición: %d de %d ítems redactados en positivo y %d de %d ítems declarados inversos."
+
+#: R/interpretation.R
+msgid "Of those candidates, %s are declared reversed: the negative wording can explain their distance from the own definition."
+msgstr "De esos candidatos, %s están declarados inversos: la redacción negativa puede explicar su distancia de la definición propia."
+
+#: R/interpretation.R
+msgid "Facets covered only by items declared reversed, represented by items that deny them (%d): %s."
+msgstr "Facetas cubiertas solo por ítems declarados inversos, representadas por ítems que las niegan (%d): %s."
+
+#: R/interpretation.R
+msgid "Membership judgement (NLI): for %s of %d positively worded items the most probable definition is their own (the %d items declared reversed are left out)."
+msgstr "Juicio de pertenencia (NLI): para el %s de %d ítems redactados en positivo la definición más probable es la propia (los %d ítems declarados inversos quedan fuera)."
+
+#: R/interpretation.R
+msgid "Items declared reversed that contradict their own definition, as expected: %d of %d."
+msgstr "Ítems declarados inversos que contradicen su propia definición, como se espera: %d de %d."
+
+#: R/interpretation.R
+msgid "Items declared reversed that imply their own definition, a sign of wording that is not negative or of a mistaken declaration (%d): %s."
+msgstr "Ítems declarados inversos que implican su propia definición, señal de una redacción que no es negativa o de una declaración equivocada (%d): %s."
+
+#: R/interpretation.R
+msgid "Items declared reversed that imply one part of their definition and contradict another (%d): %s."
+msgstr "Ítems declarados inversos que implican una parte de su definición y contradicen otra (%d): %s."
+
+#: R/interpretation.R
+msgid "Items not declared reversed that contradict their own definition (contradiction of %.2f or more), candidates for reversed wording or misassignment (%d): %s."
+msgstr "Ítems no declarados inversos que contradicen su propia definición (contradicción de %.2f o más), candidatos a redacción inversa o a mala asignación (%d): %s."
+
+#: R/interpretation.R
+msgid "No item that is not declared reversed contradicts its own definition with a probability of %.2f or more."
+msgstr "Ningún ítem no declarado inverso contradice su propia definición con una probabilidad de %.2f o más."
+
+#: R/interpretation.R
+msgid "NLI and the embeddings choose the same closest definition for %s of the positively worded items."
+msgstr "NLI y las incrustaciones eligen la misma definición más cercana para el %s de los ítems redactados en positivo."
+
+#: R/interpretation.R
+msgid "Semantic factors made mostly of items declared reversed from different factors, which may gather the negative wording rather than a shared content: %s."
+msgstr "Factores semánticos formados sobre todo por ítems declarados inversos de factores distintos, que pueden reunir la redacción negativa más que un contenido común: %s."
+
+#: R/interpretation.R
+msgid "The NLI model reads %s, which are not declared reversed, as contradicting their own definition. If they are worded in the negative, declare them; if not, it points to wording that says the opposite of the construct or to an item assigned to the wrong factor. It is a judgement of the text by a model, so read the items before deciding."
+msgstr "El modelo NLI lee %s, que no están declarados inversos, como contrarios a su propia definición. Si están redactados en negativo, declárelos; si no, señala una redacción que dice lo contrario del constructo o un ítem asignado al factor equivocado. Es un juicio del texto hecho por un modelo, así que lea los ítems antes de decidir."
+
+#: R/interpretation.R
+msgid "%s were declared reversed, but the NLI model reads them as implying their own definition. A reversed item should deny its construct: check whether its wording is really negative and whether it was declared by mistake, since a wrong declaration also changes how the answers are scored."
+msgstr "%s se declararon inversos, pero el modelo NLI los lee como si implicaran su propia definición. Un ítem inverso debería negar su constructo: compruebe si su redacción es realmente negativa y si se declaró por error, ya que una declaración equivocada también cambia cómo se puntúan las respuestas."
+
+#: R/interpretation.R
+msgid "Some pairs that reach the cutoff join an item and an item declared reversed (%s): they speak of the same topic in opposite directions, which is how reversed items are built, so they are not redundant."
+msgstr "Algunos pares que alcanzan el umbral unen un ítem y un ítem declarado inverso (%s): hablan del mismo tema en sentidos opuestos, que es como se construyen los ítems inversos, así que no son redundantes."
+
+#: R/reproducibility.R
+msgid "The items %s were declared negatively worded (reversed); this declaration changed how the results were read (pairs and groups of opposite direction, comparison with the definitions, coverage and the membership judgement), not the similarities, and no score was recoded."
+msgstr "Los ítems %s se declararon redactados en negativo (inversos); esta declaración cambió la lectura de los resultados (pares y grupos de sentido opuesto, comparación con las definiciones, cobertura y juicio de pertenencia), no las similitudes, y no se recodificó ningún puntaje."
+
+#: R/semsim.b.R
+msgid "Positively worded items: %d of %d closest to their own definition; items declared reversed: %d of %d. A negation can move an item away from its definition in the embeddings, which compare the topic and not the direction."
+msgstr "Ítems redactados en positivo: %d de %d más cercanos a su propia definición; ítems declarados inversos: %d de %d. Una negación puede alejar un ítem de su definición en las incrustaciones, que comparan el tema y no el sentido."
+
+#: R/semsim.b.R
+msgid "Candidates declared reversed (%s): the negative wording can move an item away from the definition of its factor, so their distance may come from the wording and not from the content. Read them, or check them with the membership judgement (NLI), before moving them to another factor."
+msgstr "Candidatos declarados inversos (%s): la redacción negativa puede alejar un ítem de la definición de su factor, así que su distancia puede venir de la redacción y no del contenido. Léalos, o revíselos con el juicio de pertenencia (NLI), antes de moverlos a otro factor."
+
+#: R/semsim.b.R
+msgid "Covered only by reversed items"
+msgstr "Cubierta solo por ítems inversos"
+
+#: R/semsim.b.R
+msgid "Facets covered only by items declared reversed (R): %s. They are represented by items that deny them, not by items that affirm them: consider adding a positively worded item."
+msgstr "Facetas cubiertas solo por ítems declarados inversos (R): %s. Están representadas por ítems que las niegan, no por ítems que las afirman: considere añadir un ítem redactado en positivo."
+
+#: R/semsim.b.R
+msgid "Reversed: contradicts its definition, as expected"
+msgstr "Inverso: contradice su definición, como se espera"
+
+#: R/semsim.b.R
+msgid "Declared reversed, but implies its own definition"
+msgstr "Declarado inverso, pero implica su propia definición"
+
+#: R/semsim.b.R
+msgid "Declared reversed: implies facet %d and contradicts facet %d of its definition"
+msgstr "Declarado inverso: implica la faceta %d y contradice la faceta %d de su definición"
+
+#: R/semsim.b.R
+msgid "Declared reversed: implies and contradicts its definition"
+msgstr "Declarado inverso: implica y contradice su definición"
+
+#: R/semsim.b.R
+msgid "Items declared reversed: %d. %d contradict their own definition, as expected for a negatively worded item. They are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several definitions at once, so neither probability chooses a definition for them."
+msgstr "Ítems declarados inversos: %d. %d contradicen su propia definición, como se espera de un ítem redactado en negativo. Quedan fuera del acuerdo y de la comparación con las demás definiciones: un ítem negativo no implica ninguna definición, y una afirmación negativa contradice varias definiciones a la vez, así que ninguna de las dos probabilidades elige una definición para ellos."
+
+#: R/semsim.b.R
+msgid "Declared reversed but implying their own definition: %s. Check whether they are really worded in the negative, or whether they were declared by mistake."
+msgstr "Declarados inversos pero que implican su propia definición: %s. Compruebe si están realmente redactados en negativo, o si se declararon por error."
+
+#: R/semsim.b.R
+msgid "Declared reversed, implying one part of their definition and contradicting another: %s. Read them: the item may mix two ideas."
+msgstr "Declarados inversos, que implican una parte de su definición y contradicen otra: %s. Léalos: el ítem puede mezclar dos ideas."
+
+#: R/semsim.b.R
+msgid "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor."
+msgstr "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
+
+#: R/semsim.b.R
+msgid "Items declared negatively worded (reversed): %s."
+msgstr "Ítems declarados redactados en negativo (inversos): %s."
+
+#: R/semsim.b.R
+msgid "Items declared negatively worded (reversed): %s. The polarity only changes how the results are read; no score is recoded."
+msgstr "Ítems declarados redactados en negativo (inversos): %s. La polaridad solo cambia la lectura de los resultados; no se recodifica ningún puntaje."
+
+#: R/semsim.b.R
+msgid "Same"
+msgstr "Mismo"
+
+#: R/semsim.b.R
+msgid "Opposite"
+msgstr "Opuesto"
+
+#: R/semsim.b.R
+msgid "Pairs of opposite direction (one item declared reversed and the other not): %s. They are similar in topic and opposite in direction, so they are not candidates for redundancy."
+msgstr "Pares de sentido opuesto (un ítem declarado inverso y el otro no): %s. Son similares en tema y opuestos en sentido, así que no son candidatos a redundancia."
+
+#: R/semsim.b.R
+msgid "Semantic factors made mostly of items declared reversed from different factors: %s. They may gather the negative wording rather than a shared content."
+msgstr "Factores semánticos formados sobre todo por ítems declarados inversos de factores distintos: %s. Pueden reunir la redacción negativa más que un contenido común."
+
+#: R/semsim.b.R
+msgid "No: opposite directions"
+msgstr "No: sentidos opuestos"
+
+#: R/semsim.b.R
+msgid "Groups that join items of opposite direction (%s): they share a topic, but an item and a reversed item are not duplicates, so these groups are not candidates for redundancy."
+msgstr "Grupos que unen ítems de sentido opuesto (%s): comparten un tema, pero un ítem y un ítem inverso no son duplicados, así que estos grupos no son candidatos a redundancia."
+
+#: R/similarity.R
+msgid "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items."
+msgstr "Ítems con una negación que no están declarados inversos: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo."
+
+#: R/texts.R
+msgid "If you declared the negatively worded items, Direction says whether the two items go the same way or in opposite ways. A pair of opposite direction is similar in topic, as a reversed item is built to be, so it is never a candidate for redundancy."
+msgstr "Si declaró los ítems redactados en negativo, Sentido dice si los dos ítems van en el mismo sentido o en sentidos opuestos. Un par de sentido opuesto es similar en tema, como se construye un ítem inverso, así que nunca es candidato a redundancia."
+
+#: R/texts.R
+msgid "Items declared negatively worded can lie farther from their own definition, because the negation moves the embedding even when the topic is the same. They stay in the tables, marked, with the counts apart for each direction; a facet that only reversed items cover is marked as covered only by reversed items."
+msgstr "Los ítems declarados redactados en negativo pueden quedar más lejos de su propia definición, porque la negación mueve la incrustación aunque el tema sea el mismo. Siguen en las tablas, marcados, con los recuentos por separado para cada sentido; una faceta que solo cubren ítems inversos se marca como cubierta solo por ítems inversos."
+
+#: R/texts.R
+msgid "If you declared the negatively worded items, a contradiction with the own definition is what a reversed item should give, so it is not flagged; a reversed item that implies its own definition is flagged, because its wording or its declaration may be wrong. Reversed items are left out of the agreement and of the comparison with the other definitions: a negative item implies no definition, and a negative statement contradicts several at once. Their own table says in words how each one was read."
+msgstr "Si declaró los ítems redactados en negativo, una contradicción con la definición propia es lo que debe dar un ítem inverso, así que no se marca; un ítem inverso que implica su propia definición sí se marca, porque su redacción o su declaración pueden estar equivocadas. Los ítems inversos quedan fuera del acuerdo y de la comparación con las demás definiciones: un ítem negativo no implica ninguna definición, y una afirmación negativa contradice varias a la vez. Su propia tabla dice en palabras cómo se leyó cada uno."
+
+#: R/texts.R
+msgid "If you declared the negatively worded items, a group that joins items of opposite direction is a group of one topic, not of duplicates, so it is not a candidate for redundancy."
+msgstr "Si declaró los ítems redactados en negativo, un grupo que une ítems de sentido opuesto es un grupo de un mismo tema, no de duplicados, así que no es candidato a redundancia."
+
+#: R/texts.R
+msgid "If you declared the negatively worded items, a semantic factor made mostly of reversed items of several factors is marked: it may gather the negative wording, as a method factor does with the answers, rather than a shared content."
+msgstr "Si declaró los ítems redactados en negativo, se marca un factor semántico formado sobre todo por ítems inversos de varios factores: puede reunir la redacción negativa, como hace un factor de método con las respuestas, más que un contenido común."
+
+#: R/texts.R
+msgid "Negatively worded items: %s."
+msgstr "Ítems redactados en negativo: %s."
+
+#: R/texts.R
+msgid "The items you declared are read with their direction: a pair or a group of opposite direction is not a candidate for redundancy, a reversed item is expected to contradict its definition in NLI, and a facet covered only by reversed items is marked. No score is recoded and the similarities do not change; the module never decides by itself which items are reversed."
+msgstr "Los ítems que declaró se leen con su sentido: un par o un grupo de sentido opuesto no es candidato a redundancia, se espera que un ítem inverso contradiga su definición en NLI, y se marca una faceta cubierta solo por ítems inversos. No se recodifica ningún puntaje y las similitudes no cambian; el módulo nunca decide por su cuenta qué ítems son inversos."
+
+#: R/texts.R
+msgid "none declared"
+msgstr "ninguno declarado"
+
+#: semsim/options/nliEntailment.title
+msgid "High entailment from"
+msgstr "Implicación alta desde"
+
+#: R/texts.R
+msgid "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."
+msgstr "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, páselos a Ítems redactados en negativo, debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
+
+msgid "Negatively worded items (reversed)"
+msgstr "Ítems redactados en negativo (inversos)"
+
+msgid "Negatively worded items in the judgement (NLI)"
+msgstr "Ítems redactados en negativo en el juicio (NLI)"
+
+msgid "Most contradicted other"
+msgstr "Otra más contradicha"
+
+msgid "Reading"
+msgstr "Lectura"
+
+msgid "Contradicts its definition: the negative wording reverses it, as expected."
+msgstr "Contradice su definición: la redacción negativa la invierte, como se espera."
+
+msgid "Implies its definition: check whether it is really worded in the negative or was declared by mistake."
+msgstr "Implica su definición: compruebe si de verdad está redactado en negativo o se declaró por error."
+
+msgid "Implies one part of its definition and contradicts another: the item may mix two ideas."
+msgstr "Implica una parte de su definición y contradice otra: el ítem puede mezclar dos ideas."
+
+msgid "Neither implies nor contradicts its definition: the model did not read the negation; read the item."
+msgstr "Ni implica ni contradice su definición: el modelo no leyó la negación; lea el ítem."
+
+msgid "It contradicts %s at least as much, so the contradiction does not point to its own definition."
+msgstr "Contradice %s al menos igual, así que la contradicción no señala a su propia definición."
+
+msgid "Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded."
+msgstr "Implica: implicación desde %.2f (Implicación alta desde). Contradice: contradicción desde %.2f (Contradicción alta desde). Las probabilidades son las del ítem con su propia definición; los puntajes del ítem no se recodifican."
+
+msgid "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items."
+msgstr "Estos ítems se eligieron como redactados en negativo pero ya no son ítems del análisis, así que se ignoraron: %s. Quítelos de Ítems redactados en negativo."
+
+msgid "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\")."
+msgstr "Las líneas %s de los textos de los ítems no tienen nombre, así que no aparecen en la lista de ítems redactados en negativo. Escriba cada línea como «nombre: texto» (por ejemplo «A1: Soy el alma de la fiesta.»)."
+
 #: R/shared-helpers.R
 msgid "%d of the definitions without a name repeat a text written above: check that no block of text was pasted twice."
 msgstr "%d de las definiciones sin nombre repiten un texto escrito más arriba: revisa que no se haya pegado dos veces un bloque de texto."

@@ -77,7 +77,8 @@
 #
 # ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
 # -----------------------------------------------------------------------------
-.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL, nli = NULL) {
+.is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL, nli = NULL,
+                           declared = character()) {
     code <- c(
         "library(edgemodelr)",
         "",
@@ -97,6 +98,19 @@
         paste0("S <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
                encodeString(models[[1]]$prefix, quote = "\""), ")"),
         "dimnames(S) <- list(names(texts), names(texts))")
+    # The items declared worded in the negative: they change how the results are read,
+    # never the cosines (no score is recoded).
+    # ES: Los ítems declarados redactados en negativo: cambian la lectura, nunca los
+    # cosenos (no se recodifica ningún puntaje).
+    code <- c(code, "",
+              "# Items declared negatively worded (reversed): they change how the results are read;",
+              "# no score is recoded and the cosines do not change.",
+              paste0("reversed <- ", if (length(declared) > 0) .is_r_chr(declared) else "character(0)"))
+    if (length(declared) > 0)
+        code <- c(code,
+                  "# Pairs of opposite direction (one item reversed, the other not): similar in topic,",
+                  "# opposite in direction, never candidates for redundancy",
+                  "opposite <- outer(names(texts) %in% reversed, names(texts) %in% reversed, \"!=\")")
     if (!is.null(defs) && nrow(defs) > 0) {
         group <- ifelse(is.na(factor), "", factor)
         code <- c(code, "",
@@ -361,6 +375,9 @@
     if (!is.null(i$dif_group))
         parts <- c(parts, sprintf(.("Differential item functioning by %s was assessed with ordinal logistic regression on the rest score, with Holm-adjusted p values and the change in Nagelkerke R-squared as the effect size."),
                                   i$dif_group))
+    if (length(i$reversed) > 0)
+        parts <- c(parts, sprintf(.("The items %s were declared negatively worded (reversed); this declaration changed how the results were read (pairs and groups of opposite direction, comparison with the definitions, coverage and the membership judgement), not the similarities, and no score was recoded."),
+                                  paste(i$reversed, collapse = ", ")))
     if (!is.null(i$nli)) {
         hyp <- switch(i$nli$mode,
                       label = .("the sentence \"This item measures [factor].\""),

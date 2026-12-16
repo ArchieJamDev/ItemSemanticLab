@@ -412,17 +412,34 @@
 # una escala fija, así que un coseno fijo no puede decir «cerca». Los ítems de los
 # demás factores son la referencia que da la propia escala. Es la misma regla que la
 # de los candidatos a mala asignación, vista desde la definición.
+#
+# With `rev` (the items declared reversed), `own_rev` says that the closest item of
+# the factor is reversed and `only_rev` that the facet is covered but only thanks to
+# reversed items: no positively worded item of the factor is closer to it than the
+# closest item of another factor. A facet represented only by negations is
+# represented differently from one with items that affirm it.
+# ES: Con `rev` (los ítems declarados inversos), `own_rev` dice que el ítem más
+# cercano del factor es inverso y `only_rev` que la faceta está cubierta pero solo
+# gracias a ítems inversos. Una faceta representada solo por negaciones está
+# representada de otro modo que una con ítems que la afirman.
 # -----------------------------------------------------------------------------
-.is_coverage <- function(Fc, facets, factor, labels, narrow = .is_coverage_narrow) {
+.is_coverage <- function(Fc, facets, factor, labels, narrow = .is_coverage_narrow, rev = NULL) {
     n <- nrow(facets)
     own_item <- rep(NA_character_, n); own_sim <- rep(NA_real_, n)
     other_item <- rep(NA_character_, n); other_sim <- rep(NA_real_, n)
+    pos_sim <- rep(NA_real_, n); own_rev <- rep(FALSE, n)
     for (j in seq_len(n)) {
         own <- which(factor == facets$factor[j])
         rest <- which(factor %in% facets$factor & factor != facets$factor[j])
         if (length(own) > 0) {
             b <- own[which.max(Fc[j, own])]
             own_item[j] <- labels[b]; own_sim[j] <- Fc[j, b]
+            if (!is.null(rev)) {
+                own_rev[j] <- isTRUE(rev[b])
+                pos <- own[!rev[own]]
+                if (length(pos) > 0)
+                    pos_sim[j] <- max(Fc[j, pos])
+            }
         }
         if (length(rest) > 0) {
             b <- rest[which.max(Fc[j, rest])]
@@ -430,11 +447,20 @@
         }
     }
     margin <- own_sim - other_sim
+    # Covered only by reversed items: covered, but no positively worded item of the
+    # factor would cover it (there is none, or it is farther than the closest item of
+    # another factor).
+    # ES: Cubierta solo por ítems inversos: cubierta, pero ningún ítem del factor
+    # redactado en positivo la cubriría (no hay ninguno, o está más lejos que el ítem
+    # más cercano de otro factor).
+    only_rev <- if (is.null(rev)) rep(FALSE, n)
+                else !is.na(margin) & margin >= 0 & (is.na(pos_sim) | pos_sim < other_sim)
     data.frame(factor = facets$factor, facet = facets$facet, text = facets$text,
                own_item = own_item, own_sim = own_sim,
                other_item = other_item, other_sim = other_sim,
                margin = margin, uncovered = margin < 0,
                narrow = margin >= 0 & margin < narrow,
+               own_rev = own_rev, only_rev = only_rev,
                stringsAsFactors = FALSE)
 }
 
