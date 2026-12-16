@@ -109,40 +109,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     how = unname(how[items$how[i]]), text = items$text[i]))
         },
 
-        # The teaching blocks, which only depend on the options: the introduction, the
-        # "How to read ..." before each table and "About your choices" (R/texts.R). Their
-        # visibility is in jamovi/semsim.r.yaml, except for the guides of the definitions
-        # and of NLI, which follow their tables (.prepareAnchors(), .prepareNli()).
-        # ES: Los bloques didácticos, que solo dependen de las opciones: la introducción,
-        # el «Cómo leer ...» antes de cada tabla y «Acerca de sus elecciones». Su
-        # visibilidad está en jamovi/semsim.r.yaml, salvo las guías de las definiciones y
-        # de NLI, que siguen a sus tablas.
-        .setGuides = function(vars, linked, .) {
-            res <- self$results
-            o <- self$options
-            label <- .("Guide: %s")
-            if (isTRUE(o$showGuides)) {
-                g <- .is_guide_text("intro", .)
-                res$intro$setContent(.is_guide_html(g$title, g$items, label = label))
-                for (name in names(.IS_GUIDES)) {
-                    g <- .is_guide_text(.IS_GUIDES[[name]], .)
-                    res[[name]]$setContent(.is_guide_html(g$title, g$items, label = label))
-                }
-            }
-            if (!isTRUE(o$showChoicesGuide))
-                return(invisible(NULL))
-            how <- if (is.null(linked) || is.null(linked$items)) character() else linked$items$how
-            model <- tryCatch(.is_model(o$model), error = function(e) NULL)
-            if (is.null(model))
-                return(invisible(NULL))
-            n_factors <- sum(vapply(o$factors, function(f) length(f$vars) > 0, logical(1)))
-            has_cutoff <- !is.null(o$cutoffValue) && !is.na(o$cutoffValue) && o$cutoffValue > 0
-            ch <- .is_choices_text(o, vars, length(how), sum(how == "name"), n_factors, model,
-                                   has_cutoff, .)
-            res$choicesGuide$setContent(.is_guide_html(ch$title, paragraphs = ch$intro,
-                                                       pairs = ch$pairs, label = label))
-        },
-
         # The structure of the results that only depends on the options: the link table,
         # the rows and columns of the matrix, the items of the summary and of the agreement
         # between models, and one network for each factor. The labels come from the factor
@@ -159,7 +125,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             vars <- .is_factor_variables(self$options$factors)
             linked <- tryCatch(.is_link_items(self$options$itemsText, vars, .("Item %d")),
                                error = function(e) NULL)
-            private$.setGuides(vars, linked, .)
             if (is.null(linked))
                 return()
             problem <- if (length(linked$problems) > 0) .is_link_message(linked$problems, .) else ""
@@ -225,7 +190,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             o <- self$options
             n_factors <- length(unique(stats::na.omit(factor)))
             self$results$anchors$setVisible(k > 0)
-            self$results$guideAnchors$setVisible(k > 0 && isTRUE(o$showGuides))
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
             self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
             self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
@@ -480,7 +444,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             show <- isTRUE(self$options$nli) && nrow(defs) > 0
             tbl <- self$results$nliTable
             tbl$setVisible(show)
-            self$results$guideNli$setVisible(show && isTRUE(self$options$showGuides))
             if (!show)
                 return(invisible(NULL))
             tbl$deleteRows()
