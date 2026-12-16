@@ -1,3 +1,16 @@
+# ItemSemanticLab (development version)
+
+## Documentation
+
+* **README rewritten around what the module does now**, not version by version: one embedding
+  model included (multilingual-e5-small) and the NLI model included, the construct anchors,
+  item-definition similarity, semantic confusion matrix, candidates for misassignment, coverage of
+  facets, discrimination, integrated warnings, the membership judgement (off by default), the
+  optional *Guide: ...* texts (off by default) and the reproducibility record; the history moves to
+  the table of versions and this file. The Spanish summary follows the same order. The abstract
+  of `CITATION.cff` and the description in `.zenodo.json` name both included models and the
+  comparison with the definitions. The analysis does not change.
+
 # ItemSemanticLab 1.3.1 (released 2026-12-16, DOI 10.5281/zenodo.25280663)
 
 1.3.1 is the version for the jamovi Library. It has everything in 1.3.0 plus the changes
