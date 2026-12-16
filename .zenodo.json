@@ -7,7 +7,7 @@
       "affiliation": "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
     }
   ],
-  "description": "An open-source jamovi module that computes the semantic similarity of scale items with sentence-embedding models that run locally, and relates it to residual correlations of a confirmatory factor analysis and to differential item functioning, pairing every result with plain-language interpretation and educational support in English and Spanish.",
+  "description": "An open-source jamovi module that computes the semantic similarity of scale items with an embedding model included in the module and run locally (multilingual-e5-small), compares the items with the definitions of their constructs (anchors, item-definition similarity, semantic confusion matrix, candidates for misassignment, coverage of facets and discrimination between definitions), offers an optional membership judgement by natural language inference with a second included model (multilingual MiniLMv2 mnli-xnli), and relates the similarity to residual correlations of a confirmatory factor analysis and to differential item functioning, with warnings drawn from each run, optional teaching guides and a reproducibility record, in English and Spanish.",
   "keywords": ["jamovi", "Semantic Similarity", "Sentence Embeddings", "Psychometrics", "Local Dependence", "Differential Item Functioning", "Open Science"],
   "license": "gpl-3.0",
   "upload_type": "software",
