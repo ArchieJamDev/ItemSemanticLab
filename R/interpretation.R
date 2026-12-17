@@ -174,6 +174,28 @@
                     an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
             else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
     }
+    # Second-order definitions (R/hierarchy.R), only when a general construct with a
+    # definition was declared.
+    # ES: Definiciones de segundo orden, solo si se declaró un constructo general con
+    # definición.
+    gn <- r$generals
+    if (!is.null(gn$defs)) {
+        nc <- gn$defs$summary$general[gn$defs$summary$not_closer]
+        if (length(nc) > 0)
+            findings <- c(findings, sprintf(.("General definitions that are not closer, on average, to the definitions under them than to the others: %s."),
+                                            paste(nc, collapse = ", ")))
+        el <- gn$defs$table[gn$defs$table$elsewhere, , drop = FALSE]
+        if (nrow(el) > 0)
+            findings <- c(findings, sprintf(.("Definitions closer to another general definition than to the one they are under: %s."),
+                                            paste(sprintf("%s (%s)", el$definition, el$nearest), collapse = ", ")))
+    }
+    if (!is.null(gn$items) && any(!is.na(gn$items$own))) {
+        cl <- gn$labels[gn$items$item[gn$items$closer]]
+        findings <- c(findings, if (length(cl) > 0)
+            sprintf(.("Items closer to the definition of their general construct than to the definition of their own construct (%d): %s."),
+                    length(cl), paste(cl, collapse = ", "))
+            else .("Every item is closer to the definition of its own construct than to the definition of its general construct."))
+    }
     # The membership judgement by NLI, only when it was computed.
     # ES: El juicio de pertenencia por NLI, solo si se calculó.
     nli <- r$nli

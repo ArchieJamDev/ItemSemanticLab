@@ -1,4 +1,38 @@
-# ItemSemanticLab 1.6.0 (development version)
+# ItemSemanticLab 1.7.0 (development version)
+
+## Second-order definitions (general constructs)
+
+* **A general construct above some factors, in the editor of the definitions:** a line
+  `Stability > Agreeableness, Conscientiousness, Neuroticism: definition` declares a general
+  construct, the factors it groups (the names of the factor boxes, separated by commas or
+  semicolons) and, after the colon, its definition. Several general constructs can be declared,
+  and factors may stay outside all of them. Without factors, the names after `>` are the names
+  of the free definitions. The first-order definitions are read exactly as before.
+* **Nothing is guessed:** names that are not factors (or definitions), a general construct under
+  another one (only two levels are read), a general construct with the name of a factor, two
+  generals with the same name, a factor under two generals and a general with fewer than two
+  constructs are reported in a notice, and the second-order part is left out until it is fixed.
+* **Four tables of their own** (option *Second-order definitions*, on by default; shown only when
+  a general construct is declared): *Second-order definitions* (mean cosine with the definitions
+  under it and with the others, cosine with the centre of its definitions), *Cosine of each
+  general definition with the first-order definitions* (and, with two or more generals, the
+  closest general), *Items against their construct and their general construct* (items closer
+  to the general definition than to their own, or closer to another general), and *Coverage of
+  the general definitions* (each facet with its closest item inside and outside its constructs).
+  Every rule is relative, one cosine against another, never a fixed value.
+* **Network:** each general construct is a white box in italics among the anchors of its
+  constructs, joined to them by solid lines.
+* **Factor model of the answers:** with *Second-order factor in that diagram*, the declared
+  general constructs become the second-order factors (one per general, over its factors only;
+  the factors outside them stay correlated). Without declared generals the diagram keeps one
+  general factor over every factor, as before. A hierarchy that is not identified (a single
+  general with two factors) is said in a note and the diagram shows the model without it.
+* **Reversed items** keep their marks: items closer to the general are counted apart for each
+  direction. **Scenario mode** ignores the second-order lines, with a notice.
+* The texts speak of content: the similarity of the texts cannot show that the answers have a
+  hierarchical structure (second-order, bifactor or correlated factors).
+
+# ItemSemanticLab 1.6.0
 
 ## Scenario mode (situational judgement items)
 

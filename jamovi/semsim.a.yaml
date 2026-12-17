@@ -27,7 +27,7 @@ title: Semantic Similarity
 menuGroup: Item Semantic Lab
 menuSubgroup: Similarity
 menuTitle: Semantic Similarity
-version: '1.6.0'
+version: '1.7.0'
 jas: '1.2'
 
 description:
@@ -213,6 +213,17 @@ options:
       min: 0
       max: 1
       default: 0.9
+
+    # Second-order definitions (R/hierarchy.R): written in the editor of the definitions
+    # as "general > factor, factor: general definition". The tables are shown only when
+    # such a line is there.
+    # ES: Definiciones de segundo orden: se escriben en el editor de las definiciones como
+    # «general > factor, factor: definición general». Las tablas solo se muestran si hay
+    # una línea así.
+    - name: showGenerals
+      title: Second-order definitions
+      type: Bool
+      default: true
 
     # Membership judgement by natural language inference (R/nli.R), optional and
     # off by default: an NLI model, included in the module, reads each item with a

@@ -215,15 +215,22 @@
 # In scenario mode (single_free = FALSE) one factor box with scenarios keeps its link: the
 # other definitions are then names that are not factors and are reported as such.
 # ES: En modo escenario una sola caja con escenarios conserva su vínculo.
+# The lines that declare a general construct ("general > factor, factor: definition",
+# R/hierarchy.R) are taken out first and returned apart, in `hier`, so the first-order
+# definitions are read exactly as without them.
+# ES: Las líneas que declaran un constructo general se sacan primero y se devuelven
+# aparte, en `hier`, así las definiciones de primer orden se leen igual que sin ellas.
 .is_resolve_definitions <- function(x, factors, fmt = "Definition %d", single_free = TRUE) {
+    h <- .is_split_hierarchy(x)
+    x <- h$text
     labels_f <- .is_factor_labels(factors)
     n_lines <- length(.is_lines(x))
     free <- n_lines > 0 && (length(labels_f) == 0 ||
                             (single_free && length(labels_f) == 1 && n_lines >= 2))
     if (free)
-        return(c(.is_free_definitions(x, fmt), list(notes = list(), free = TRUE)))
+        return(c(.is_free_definitions(x, fmt), list(notes = list(), free = TRUE, hier = h$gens)))
     c(.is_link_definitions(x, labels_f, .is_factor_labels(factors, with_items = FALSE)),
-      list(free = FALSE))
+      list(free = FALSE, hier = h$gens))
 }
 
 # The translated message that describes the problems of .is_free_definitions().

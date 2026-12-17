@@ -2221,6 +2221,168 @@
             ],
             "Note": [
                 "Nota"
+            ],
+            "General definitions that are not closer, on average, to the definitions under them than to the others: %s.": [
+                "Definiciones generales que no están más cerca, en promedio, de las definiciones que agrupan que de las demás: %s."
+            ],
+            "Definitions closer to another general definition than to the one they are under: %s.": [
+                "Definiciones más cercanas a otra definición general que a aquella bajo la que están: %s."
+            ],
+            "Items closer to the definition of their general construct than to the definition of their own construct (%d): %s.": [
+                "Ítems más cercanos a la definición de su constructo general que a la definición de su propio constructo (%d): %s."
+            ],
+            "Every item is closer to the definition of its own construct than to the definition of its general construct.": [
+                "Todos los ítems están más cerca de la definición de su propio constructo que de la definición de su constructo general."
+            ],
+            "Its definitions": [
+                "Sus definiciones"
+            ],
+            "Its factors": [
+                "Sus factores"
+            ],
+            "These general constructs have no definition, so they are only used in the second-order factor model of the diagram: %s. Write \"general > factors: definition\" to compare them with the texts.": [
+                "Estos constructos generales no tienen definición, así que solo se usan en el modelo factorial de segundo orden del diagrama: %s. Escriba «general > factores: definición» para compararlos con los textos."
+            ],
+            "These general definitions are not closer, on average, to the definitions under them than to the other definitions: %s. As written, they do not describe their own constructs better than the rest.": [
+                "Estas definiciones generales no están más cerca, en promedio, de las definiciones que agrupan que de las demás definiciones: %s. Tal como están escritas, no describen sus propios constructos mejor que al resto."
+            ],
+            "A definition that is not under the general construct is closer to it than one that is: %s.": [
+                "Una definición que no está bajo el constructo general está más cerca de él que una que sí lo está: %s."
+            ],
+            "%s (%s closer than %s)": [
+                "%s (%s más cerca que %s)"
+            ],
+            "These definitions are closer to another general definition than to the one they are under: %s.": [
+                "Estas definiciones están más cerca de otra definición general que de aquella bajo la que están: %s."
+            ],
+            "Closer to the general": [
+                "Más cerca del general"
+            ],
+            "Closer to another general": [
+                "Más cerca de otro general"
+            ],
+            "Items closer to the definition of their general construct than to the definition of their own construct: %s. Their wording may be too broad for their construct; read them again before deciding anything.": [
+                "Ítems más cercanos a la definición de su constructo general que a la definición de su propio constructo: %s. Su redacción puede ser demasiado amplia para su constructo; léalos de nuevo antes de decidir nada."
+            ],
+            "Closer to the general: %d of %d positively worded items and %d of %d items declared reversed. A negation can move an item away from its own definition in the embeddings, which compare the topic and not the direction.": [
+                "Más cerca del general: %d de %d ítems redactados en positivo y %d de %d ítems declarados inversos. Una negación puede alejar un ítem de su propia definición en las incrustaciones, que comparan el tema y no el sentido."
+            ],
+            "Items closer to another general definition than to the general definition of their construct: %s.": [
+                "Ítems más cercanos a otra definición general que a la definición general de su constructo: %s."
+            ],
+            "Without factors, the construct of an item is the definition it lands on clearly; items without a clear closest definition are not in this table.": [
+                "Sin factores, el constructo de un ítem es la definición en la que cae con claridad; los ítems sin una definición más cercana clara no están en esta tabla."
+            ],
+            "No close item of its constructs": [
+                "Sin ítem cercano de sus constructos"
+            ],
+            "Every construct is under this general, so there are no items outside it to compare the facets with: the table only gives the closest item of its constructs.": [
+                "Todos los constructos están bajo este general, así que no hay ítems fuera de él con los que comparar las facetas: la tabla solo da el ítem más cercano de sus constructos."
+            ],
+            "Facets of the general definitions with no item of their constructs closer to them than the closest item of the other constructs: %s.": [
+                "Facetas de las definiciones generales sin un ítem de sus constructos más cercano a ellas que el ítem más cercano de los demás constructos: %s."
+            ],
+            "Every facet of the general definitions has an item of its constructs closer to it than any item of the other constructs.": [
+                "Cada faceta de las definiciones generales tiene un ítem de sus constructos más cercano a ella que cualquier ítem de los demás constructos."
+            ],
+            "Second-order definitions (lines with >) do not apply in scenario mode and are ignored.": [
+                "Las definiciones de segundo orden (líneas con >) no se aplican en modo escenario y se ignoran."
+            ],
+            "The general constructs declared in the definitions do not give an identified second-order model (each needs two factors, and a single general construct needs three), so the diagram shows the model without it.": [
+                "Los constructos generales declarados en las definiciones no dan un modelo de segundo orden identificado (cada uno necesita dos factores, y un único constructo general necesita tres), así que el diagrama muestra el modelo sin él."
+            ],
+            "This diagram uses the model with the general constructs declared in the definitions as second-order factors (their correlations with each other and with the factors outside them are estimated but not drawn), so its residuals can differ from those of the tables, which come from the model without them.": [
+                "Este diagrama usa el modelo con los constructos generales declarados en las definiciones como factores de segundo orden (sus correlaciones entre sí y con los factores que quedan fuera se estiman pero no se dibujan), así que sus residuales pueden diferir de los de las tablas, que vienen del modelo sin ellos."
+            ],
+            "White boxes in italics: the general constructs (second-order definitions), joined by solid lines to the anchors of their constructs.": [
+                "Recuadros blancos en cursiva: los constructos generales (definiciones de segundo orden), unidos con líneas continuas a las anclas de sus constructos."
+            ],
+            "How to read the second-order definitions": [
+                "Cómo leer las definiciones de segundo orden"
+            ],
+            "What the tables show: each general construct declared as \"general > factor, factor: definition\" against the definitions of its constructs and of the others (with the cosine with the centre of its definitions), the items of its constructs against their own definition and the general one, and the facets of the general definition with their closest items inside and outside its constructs.": [
+                "Qué muestran las tablas: cada constructo general declarado como «general > factor, factor: definición» frente a las definiciones de sus constructos y de los demás (con el coseno con el centro de sus definiciones), los ítems de sus constructos frente a su propia definición y a la general, y las facetas de la definición general con sus ítems más cercanos dentro y fuera de sus constructos."
+            ],
+            "How to read them: a general definition should be closer to the definitions it groups than to the others, and an item should be closer to its own definition than to the general one. An item closer to the general one may be worded too broadly for its construct; a definition closer to another general may belong under it.": [
+                "Cómo leerlas: una definición general debería estar más cerca de las definiciones que agrupa que de las demás, y un ítem debería estar más cerca de su propia definición que de la general. Un ítem más cercano a la general puede estar redactado de forma demasiado amplia para su constructo; una definición más cercana a otro general puede pertenecer a él."
+            ],
+            "Abstract texts are close to many texts: a general definition tends to be close to every item, so compare the differences with each other rather than with a fixed value. With the factor model of your data, the second-order option of the diagram uses these general constructs as second-order factors.": [
+                "Los textos abstractos están cerca de muchos textos: una definición general tiende a estar cerca de todos los ítems, así que compare las diferencias entre sí y no con un valor fijo. Con el modelo factorial de sus datos, la opción de segundo orden del diagrama usa estos constructos generales como factores de segundo orden."
+            ],
+            "Common misreading: the texts cannot show that the answers have a hierarchical structure. A second-order factor, a bifactor model and correlated factors can all fit the same texts; only the answers can tell them apart.": [
+                "Lectura errónea frecuente: los textos no pueden mostrar que las respuestas tengan una estructura jerárquica. Un factor de segundo orden, un modelo bifactor y factores correlacionados pueden ajustarse a los mismos textos; solo las respuestas permiten distinguirlos."
+            ],
+            "Second-order definitions": [
+                "Definiciones de segundo orden"
+            ],
+            "General construct": [
+                "Constructo general"
+            ],
+            "Its constructs": [
+                "Sus constructos"
+            ],
+            "Mean cosine with": [
+                "Coseno medio con"
+            ],
+            "Other definitions": [
+                "Otras definiciones"
+            ],
+            "Centre of its definitions": [
+                "Centro de sus definiciones"
+            ],
+            "Cosine with": [
+                "Coseno con"
+            ],
+            "Cosine of each general definition with the first-order definitions": [
+                "Coseno de cada definición general con las definiciones de primer orden"
+            ],
+            "Under this general": [
+                "Bajo este general"
+            ],
+            "Closest general": [
+                "General más cercano"
+            ],
+            "Items against their construct and their general construct": [
+                "Ítems frente a su constructo y a su constructo general"
+            ],
+            "Construct": [
+                "Constructo"
+            ],
+            "General definition": [
+                "Definición general"
+            ],
+            "Closest other general": [
+                "Otro general más cercano"
+            ],
+            "Coverage of the general definitions": [
+                "Cobertura de las definiciones generales"
+            ],
+            "Other constructs": [
+                "Otros constructos"
+            ],
+            "These names after > are not the names of the definitions: %s. Write each general construct as \"general > definition, definition: general definition\", with the names of the definitions.": [
+                "Estos nombres después de > no son nombres de las definiciones: %s. Escriba cada constructo general como «general > definición, definición: definición general», con los nombres de las definiciones."
+            ],
+            "These names after > are not the names of the factors: %s. Write each general construct as \"general > factor, factor: general definition\", with the names of the factor boxes.": [
+                "Estos nombres después de > no son nombres de los factores: %s. Escriba cada constructo general como «general > factor, factor: definición general», con los nombres de las cajas de factores."
+            ],
+            "These general constructs are placed under another general construct: %s. Only two levels are read: a general construct groups first-order factors.": [
+                "Estos constructos generales están colocados bajo otro constructo general: %s. Solo se leen dos niveles: un constructo general agrupa factores de primer orden."
+            ],
+            "These general constructs have the name of a first-order construct: %s. Give each general construct a name of its own.": [
+                "Estos constructos generales tienen el nombre de un constructo de primer orden: %s. Dé a cada constructo general un nombre propio."
+            ],
+            "More than one general construct has the name %s. Give each one a name of its own.": [
+                "Más de un constructo general tiene el nombre %s. Dé a cada uno un nombre propio."
+            ],
+            "These constructs are under more than one general construct: %s. Put each one under a single general construct.": [
+                "Estos constructos están bajo más de un constructo general: %s. Coloque cada uno bajo un solo constructo general."
+            ],
+            "These general constructs group fewer than two constructs: %s. A general construct needs at least two.": [
+                "Estos constructos generales agrupan menos de dos constructos: %s. Un constructo general necesita al menos dos."
+            ],
+            "The second-order definitions are left out until this is fixed; the first-order definitions are analysed as usual.": [
+                "Las definiciones de segundo orden se dejan fuera hasta que esto se corrija; las definiciones de primer orden se analizan como de costumbre."
             ]
         }
     }

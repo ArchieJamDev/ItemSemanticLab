@@ -211,6 +211,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # definición propia.
             factor_def <- if (free) rep(NA_character_, length(labels)) else factor
             private$.prepareAnchors(defs, labels, factor_def, ., texts = items$text)
+            private$.prepareGenerals(private$.hierarchy(.), defs, .)
             private$.prepareNli(if (free) defs[0, ] else defs, labels, factor, rev = pol$rev)
             summary <- self$results$summary
             for (i in seq_along(labels))
@@ -666,6 +667,211 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             pairs
         },
 
+        # ---------------------------------------------------------------------
+        # Second-order definitions (R/hierarchy.R).
+        # ES: Definiciones de segundo orden.
+        # ---------------------------------------------------------------------
+
+        # The general constructs declared in the definitions ("general > factor, factor:
+        # definition"), checked against the factor boxes with items or, with free
+        # definitions, against the names of the definitions. Returns NULL when there is
+        # none or the hierarchy has a problem (said in a notice when `notify`), otherwise
+        # the generals (general, text, members) with the attribute `free`.
+        # ES: Los constructos generales declarados en las definiciones, comprobados con las
+        # cajas de factores con ítems o, con definiciones libres, con los nombres de las
+        # definiciones. Devuelve NULL si no hay ninguno o la jerarquía tiene un problema.
+        .hierarchy = function(., notify = FALSE) {
+            r <- .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+                                         .("Definition %d"))
+            h <- r$hier
+            if (is.null(h) || nrow(h) == 0)
+                return(NULL)
+            free <- isTRUE(r$free)
+            names <- if (free) r$defs$factor else .is_factor_labels(self$options$factors)
+            # Free definitions with a problem of their own are already reported, and
+            # without them there is nothing to check the hierarchy against.
+            # ES: Las definiciones libres con un problema propio ya se informan, y sin
+            # ellas no hay con qué comprobar la jerarquía.
+            if (length(names) == 0)
+                return(NULL)
+            chk <- .is_check_hierarchy(h, names)
+            if (length(chk$problems) > 0) {
+                if (notify)
+                    .is_insert_notices(self$results, self$options,
+                                       .is_hierarchy_message(chk$problems, free, .), tag = "islGen")
+                return(NULL)
+            }
+            structure(chk$gens, free = free)
+        },
+
+        # The tables of the second-order definitions, laid out from the options (the
+        # generals, their constructs and their definitions), so they are shown before the
+        # button. Returns whether they are shown.
+        # ES: Las tablas de las definiciones de segundo orden, dispuestas desde las opciones,
+        # para que se vean antes del botón. Devuelve si se muestran.
+        .prepareGenerals = function(hier, defs, .) {
+            res <- self$results
+            show <- !is.null(hier) && nrow(hier) > 0 && isTRUE(self$options$showGenerals)
+            has_text <- show && any(!is.na(hier$text))
+            res$genSummary$setVisible(show)
+            res$guideGenerals$setVisible(show && isTRUE(self$options$showGuides))
+            res$genDefs$setVisible(has_text && nrow(defs) > 0)
+            res$genItems$setVisible(has_text)
+            res$genCoverage$setVisible(has_text)
+            if (!show)
+                return(FALSE)
+            free <- isTRUE(attr(hier, "free"))
+            gs <- res$genSummary
+            gs$getColumn("members")$setTitle(if (free) .("Its definitions") else .("Its factors"))
+            gs$deleteRows()
+            for (g in seq_len(nrow(hier)))
+                gs$addRow(rowKey = g, values = list(
+                    general = hier$general[g], members = paste(hier$members[[g]], collapse = ", "),
+                    text = if (is.na(hier$text[g])) "" else hier$text[g]))
+            gd <- res$genDefs
+            gd$getColumn("nearest")$setVisible(sum(!is.na(hier$text)) >= 2)
+            res$genItems$getColumn("construct")$setTitle(if (free) .("Closest definition") else .("Factor"))
+            two <- sum(!is.na(hier$text)) >= 2
+            res$genItems$getColumn("other")$setVisible(two)
+            res$genItems$getColumn("otherSim")$setVisible(two)
+            TRUE
+        },
+
+        # The second-order results after the embeddings: G (items by generals with a
+        # definition), GD (generals by first-order definitions), DD, Fg (facets of the
+        # general definitions by items); `construct` is the first-order construct of each
+        # item (its factor or, with free definitions, the definition it lands on clearly)
+        # and `own` its cosine with that definition. Returns a list for the
+        # interpretation, or NULL.
+        # ES: Los resultados de segundo orden después de las incrustaciones; `construct` es
+        # el constructo de primer orden de cada ítem (su factor o, con definiciones libres,
+        # la definición en la que cae con claridad) y `own` su coseno con esa definición.
+        .fillGenerals = function(hier, G, GD, DD, Fg, gfacets, defs, labels, construct, own, ., rev = NULL) {
+            if (!private$.prepareGenerals(hier, defs, .))
+                return(NULL)
+            res <- self$results
+            free <- isTRUE(attr(hier, "free"))
+            if (is.null(rev))
+                rev <- rep(FALSE, length(labels))
+            gs <- res$genSummary
+            no_text <- hier$general[is.na(hier$text)]
+            if (length(no_text) > 0)
+                gs$setNote("notext", sprintf(.("These general constructs have no definition, so they are only used in the second-order factor model of the diagram: %s. Write \"general > factors: definition\" to compare them with the texts."),
+                                             paste(no_text, collapse = ", ")), init = FALSE)
+            gens <- hier[!is.na(hier$text), , drop = FALSE]
+            out <- list(gens = gens, free = free)
+            if (nrow(gens) == 0 || is.null(G))
+                return(out)
+            rows <- match(gens$general, hier$general)
+
+            # 1. Each general against the first-order definitions.
+            # ES: 1. Cada general frente a las definiciones de primer orden.
+            if (nrow(defs) > 0 && !is.null(GD)) {
+                gdf <- .is_general_defs(GD, DD, gens, defs$factor)
+                out$defs <- gdf
+                s <- gdf$summary
+                for (g in seq_len(nrow(s)))
+                    gs$setRow(rowKey = rows[g], values = list(
+                        meanMembers = s$mean_members[g], meanOthers = s$mean_others[g], center = s$center[g]))
+                nc <- s$general[s$not_closer]
+                gs$setNote("closer", if (length(nc) > 0)
+                    sprintf(.("These general definitions are not closer, on average, to the definitions under them than to the other definitions: %s. As written, they do not describe their own constructs better than the rest."),
+                            paste(nc, collapse = ", "))
+                    else NULL, init = FALSE)
+                oc <- which(s$outsider_closer)
+                gs$setNote("outsider", if (length(oc) > 0)
+                    sprintf(.("A definition that is not under the general construct is closer to it than one that is: %s."),
+                            paste(sprintf(.("%s (%s closer than %s)"), s$general[oc], s$outsider[oc], s$weakest[oc]), collapse = "; "))
+                    else NULL, init = FALSE)
+                tb <- gdf$table
+                gd <- res$genDefs
+                gd$deleteRows()
+                for (r in seq_len(nrow(tb)))
+                    gd$addRow(rowKey = r, values = list(
+                        general = tb$general[r], definition = tb$definition[r],
+                        member = if (tb$member[r]) .("Yes") else .("No"), cosine = tb$cosine[r],
+                        nearest = if (is.na(tb$nearest[r])) "" else tb$nearest[r]))
+                el <- tb[tb$elsewhere, , drop = FALSE]
+                gd$setNote("elsewhere", if (nrow(el) > 0)
+                    sprintf(.("These definitions are closer to another general definition than to the one they are under: %s."),
+                            paste(sprintf("%s (%s)", el$definition, el$nearest), collapse = ", "))
+                    else NULL, init = FALSE)
+            }
+
+            # 2. The items of its constructs against their own definition and the general.
+            # ES: 2. Los ítems de sus constructos frente a su definición propia y el general.
+            it <- .is_general_items(G, own, construct, gens)
+            out$items <- it
+            gi <- res$genItems
+            gi$getColumn("rev")$setVisible(any(rev))
+            gi$deleteRows()
+            if (!is.null(it)) {
+                for (r in seq_len(nrow(it))) {
+                    i <- it$item[r]
+                    gi$addRow(rowKey = r, values = list(
+                        item = labels[i], construct = it$construct[r], general = it$general[r],
+                        rev = if (isTRUE(rev[i])) .("Yes") else "",
+                        own = it$own[r], gen = it$gen[r], diff = it$diff[r],
+                        other = if (is.na(it$other[r])) "" else it$other[r], otherSim = it$other_sim[r],
+                        status = paste(c(if (is.na(it$own[r])) .("No own definition"),
+                                         if (isTRUE(it$closer[r])) .("Closer to the general"),
+                                         if (isTRUE(it$elsewhere[r])) .("Closer to another general")),
+                                       collapse = "; ")))
+                }
+                cl <- it$item[it$closer]
+                gi$setNote("closer", if (length(cl) > 0)
+                    sprintf(.("Items closer to the definition of their general construct than to the definition of their own construct: %s. Their wording may be too broad for their construct; read them again before deciding anything."),
+                            paste(labels[cl], collapse = ", "))
+                    else if (any(!is.na(it$own)))
+                        .("Every item is closer to the definition of its own construct than to the definition of its general construct.")
+                    else NULL, init = FALSE)
+                if (any(rev[it$item]) && any(!is.na(it$own))) {
+                    has <- !is.na(it$own)
+                    rv <- rev[it$item]
+                    gi$setNote("direction", sprintf(.("Closer to the general: %d of %d positively worded items and %d of %d items declared reversed. A negation can move an item away from its own definition in the embeddings, which compare the topic and not the direction."),
+                                                    sum(it$closer & !rv), sum(has & !rv), sum(it$closer & rv), sum(has & rv)), init = FALSE)
+                }
+                ew <- it$item[it$elsewhere]
+                gi$setNote("elsewhere", if (length(ew) > 0)
+                    sprintf(.("Items closer to another general definition than to the general definition of their construct: %s."),
+                            paste(labels[ew], collapse = ", "))
+                    else NULL, init = FALSE)
+                if (free)
+                    gi$setNote("free", .("Without factors, the construct of an item is the definition it lands on clearly; items without a clear closest definition are not in this table."), init = FALSE)
+            }
+
+            # 3. The facets of each general definition, against the items of its constructs
+            #    and of the other constructs.
+            # ES: 3. Las facetas de cada definición general, frente a los ítems de sus
+            #    constructos y de los demás.
+            cg <- res$genCoverage
+            cg$deleteRows()
+            if (!is.null(Fg) && nrow(gfacets) > 0) {
+                cov <- .is_general_coverage(Fg, gfacets, construct, gens, labels, rev = if (any(rev)) rev)
+                out$coverage <- cov
+                for (r in seq_len(nrow(cov)))
+                    cg$addRow(rowKey = r, values = list(
+                        general = cov$general[r], facet = cov$text[r],
+                        ownItem = if (is.na(cov$own_item[r])) ""
+                                  else if (isTRUE(cov$own_rev[r])) paste(cov$own_item[r], "(R)") else cov$own_item[r],
+                        ownSim = cov$own_sim[r],
+                        otherItem = if (is.na(cov$other_item[r])) "" else cov$other_item[r],
+                        otherSim = cov$other_sim[r], margin = cov$margin[r],
+                        status = paste(c(if (isTRUE(cov$uncovered[r])) .("No close item of its constructs"),
+                                         if (isTRUE(cov$narrow[r])) .("Covered narrowly")),
+                                       collapse = "; ")))
+                unc <- which(cov$uncovered)
+                cg$setNote("total", if (all(is.na(cov$margin)))
+                    .("Every construct is under this general, so there are no items outside it to compare the facets with: the table only gives the closest item of its constructs.")
+                    else if (length(unc) > 0)
+                        sprintf(.("Facets of the general definitions with no item of their constructs closer to them than the closest item of the other constructs: %s."),
+                                paste(sprintf("%s: \"%s\"", cov$general[unc], .is_shorten(cov$text[unc], 60)), collapse = "; "))
+                    else .("Every facet of the general definitions has an item of its constructs closer to it than any item of the other constructs."),
+                    init = FALSE)
+            }
+            out
+        },
+
         # The table of the membership judgement (R/nli.R): one row per item, laid out from
         # the options so that the items are shown before the button. Shown only when the
         # option is on and there are definitions.
@@ -1013,11 +1219,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # de ellas; una definición que es una sola faceta no se incrusta dos veces.
             facets <- .is_definition_facets(defs)
             extra <- setdiff(unique(facets$text), defs$text)
-            all_texts <- c(texts, defs$text, extra)
+            # The general definitions (R/hierarchy.R) and their facets go last, so the
+            # texts of the first-order definitions keep their places.
+            # ES: Las definiciones generales y sus facetas van al final, así los textos de
+            # las definiciones de primer orden conservan su lugar.
+            hier <- private$.hierarchy(., notify = TRUE)
+            gens_t <- if (!is.null(hier)) hier[!is.na(hier$text), , drop = FALSE] else NULL
+            gfacets <- .is_definition_facets(if (!is.null(gens_t)) data.frame(factor = gens_t$general, text = gens_t$text,
+                                                                             stringsAsFactors = FALSE)
+                                             else defs[0, ])
+            more <- setdiff(unique(c(gens_t$text, gfacets$text)), c(defs$text, extra))
+            pool <- c(defs$text, extra, more)
+            all_texts <- c(texts, pool)
             n_items <- length(texts)
             only_items <- seq_len(n_items)
             only_defs <- n_items + seq_len(nrow(defs))
-            only_facets <- n_items + match(facets$text, c(defs$text, extra))
+            only_facets <- n_items + match(facets$text, pool)
+            only_gens <- n_items + match(gens_t$text, pool)
+            only_gfacets <- n_items + match(gfacets$text, pool)
 
             # 4. Embeddings (kept in memory per texts, model and prefix).
             S_all <- private$.similarity(model, ensured$path, all_texts, prefix, .)
@@ -1025,6 +1244,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             D <- if (nrow(defs) > 0) S_all[only_items, only_defs, drop = FALSE]
             DD <- if (nrow(defs) > 0) S_all[only_defs, only_defs, drop = FALSE]
             Fc <- if (nrow(facets) > 0) S_all[only_facets, only_items, drop = FALSE]
+            G <- if (length(only_gens) > 0) S_all[only_items, only_gens, drop = FALSE]
+            GD <- if (length(only_gens) > 0 && nrow(defs) > 0) S_all[only_gens, only_defs, drop = FALSE]
+            Fg <- if (nrow(gfacets) > 0) S_all[only_gfacets, only_items, drop = FALSE]
 
             # 5. Tables and plot.
             private$.fillSim(S, labels, .)
@@ -1063,11 +1285,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             factor_def <- if (free) rep(NA_character_, length(labels)) else factor
             anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor_def, texts, ., Fc = Fc, DD = DD, rev = rev)
             nli <- private$.fillNli(D, if (free) defs[0, ] else defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc, rev = rev)
+            # Second-order definitions: the first-order construct of each item is its
+            # factor or, with free definitions, the definition it lands on clearly.
+            # ES: Definiciones de segundo orden: el constructo de primer orden de cada ítem
+            # es su factor o, con definiciones libres, la definición en la que cae con claridad.
+            construct <- if (free) { if (!is.null(anchors)) anchors$clear_nearest else rep(NA_character_, length(labels)) }
+                         else factor
+            own <- if (nrow(defs) > 0) D[cbind(seq_along(labels), match(construct, defs$factor))]
+                   else rep(NA_real_, length(labels))
+            generals <- private$.fillGenerals(hier, G, GD, DD, Fg, gfacets, defs, labels, construct, own, ., rev = rev)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
                                    S_all = S_all, D = D, defs = defs$factor,
-                                   nearest = if (free && !is.null(anchors)) anchors$clear_nearest)
+                                   nearest = if (free && !is.null(anchors)) anchors$clear_nearest,
+                                   gens = gens_t, G = G)
             # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
             # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
             checks <- .is_check_texts(texts, labels, ., rev = rev)
@@ -1077,9 +1309,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs,
                                    nli = nli, nli_model = checked$nli_model, nli_path = checked$ensured_nli$path,
-                                   declared = pol$declared)
+                                   declared = pol$declared, gens = if (isTRUE(self$options$showGenerals)) gens_t)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
-                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev)
+                private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev,
+                                   generals = generals)
 
         },
 
@@ -1219,6 +1452,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 notes <- c(notes, .("There is more than one Domain line in the definitions: the first one is used."))
             if (isTRUE(dom$empty))
                 notes <- c(notes, .("The Domain line of the definitions has no text, so there is no domain saturation."))
+            if (nrow(.is_split_hierarchy(dom$text)$gens) > 0)
+                notes <- c(notes, .("Second-order definitions (lines with >) do not apply in scenario mode and are ignored."))
             stems <- vapply(active, function(s) s$stem, character(1))
             defs <- private$.definitions(stems, ., x = dom$text, single_free = FALSE)
             facets <- .is_definition_facets(defs)
@@ -1442,7 +1677,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # The states that the graphics draw from (small pieces only, so that exports work).
         # ES: Los estados de los que dibujan los gráficos (solo piezas pequeñas).
         .setPlotStates = function(S, labels, factor, cutoff, hc, texts, prefix, model, .,
-                                  S_all = S, D = NULL, defs = character(), nearest = NULL) {
+                                  S_all = S, D = NULL, defs = character(), nearest = NULL,
+                                  gens = NULL, G = NULL) {
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
             # The cache keeps the whole matrix of the texts that were embedded (items and
@@ -1456,10 +1692,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!is.null(hc))
                 self$results$dendrogram$setState(.is_dendro_segments(hc, labels))
             anchors <- isTRUE(self$options$showAnchors) && !is.null(D) && length(defs) > 0
+            # The general constructs with a definition are drawn above the anchors of their
+            # constructs (R/hierarchy.R).
+            # ES: Los constructos generales con definición se dibujan por encima de las
+            # anclas de sus constructos.
+            gen_on <- isTRUE(self$options$showAnchors) && isTRUE(self$options$showGenerals) &&
+                !is.null(G) && !is.null(gens) && nrow(gens) > 0
             self$results$semNetwork$setState(list(
                 S = S, labels = labels, factor = factor, cutoff = cutoff,
                 D = if (anchors) D, defs = if (anchors) defs,
-                nearest = if (anchors) nearest))
+                nearest = if (anchors) nearest,
+                G = if (gen_on) G, gens = if (gen_on) list(general = gens$general, members = gens$members)))
 
             # One network for each factor (needs two or more factors, and three items
             # in a factor for a network of its own).
@@ -1533,7 +1776,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL,
-                              nli = NULL, nli_model = NULL, nli_path = NULL, declared = character()) {
+                              nli = NULL, nli_model = NULL, nli_path = NULL, declared = character(), gens = NULL) {
             . <- lang$tr
             opt <- self$options
             # The code names the files as path/to/<file>: the folder of this computer holds
@@ -1545,7 +1788,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                    nli = if (!is.null(nli)) list(path = .is_code_path(nli_path), head = .is_code_path(nli_model$head),
                                                                  sha256 = nli_model$sha256, head_sha256 = nli_model$head_sha256,
                                                                  hyps = nli$hyps, units = nli$units),
-                                   declared = declared)
+                                   declared = declared, gens = gens)
             seeds <- c(sprintf(.("Items declared negatively worded (reversed): %s."), .is_reversed_list(declared, .)),
                        sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
                        .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0,
@@ -1572,7 +1815,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
-        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL, rev = NULL) {
+        .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL, rev = NULL,
+                              generals = NULL) {
             if (is.null(rev))
                 rev <- rep(FALSE, length(labels))
             idx <- which(lower.tri(S), arr.ind = TRUE)
@@ -1614,7 +1858,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           overlap = labels[nli$overlap], cut = self$options$nliContradiction,
                           n_rev = nli$n_rev, rev_expected = labels[nli$rev_expected],
                           rev_implies = labels[nli$rev_implies], rev_both = labels[nli$rev_both]),
-                      sfa_wording = if (!is.null(sfa)) sfa$wording)
+                      sfa_wording = if (!is.null(sfa)) sfa$wording,
+                      generals = if (!is.null(generals)) c(generals, list(labels = labels)))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))
             if (isTRUE(self$options$showInterpretation))
@@ -1687,12 +1932,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                 }),
                                 error = function(e) { .is_keep_restart(e); e })
                 fit_diag <- fit
-                # The diagram uses a second-order model only when it is asked for.
-                if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") &&
-                    fit$factors >= 3)
-                    fit_diag <- tryCatch(.is_memo(self$results$residualFit, .is_memo_key("cfa", data, labels, factor, ord, TRUE),
+                # The diagram uses a second-order model only when it is asked for. The
+                # general constructs declared in the definitions (R/hierarchy.R) decide which
+                # factors each general factor groups; without them one general factor groups
+                # them all.
+                # ES: El diagrama usa un modelo de segundo orden solo si se pide. Los
+                # constructos generales declarados en las definiciones deciden qué factores
+                # agrupa cada factor general; sin ellos, uno solo los agrupa a todos.
+                hier <- if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder)) private$.hierarchy(.)
+                hier_key <- if (!is.null(hier)) paste(hier$general, vapply(hier$members, paste, "", collapse = "+"), collapse = ";")
+                            else TRUE
+                usable <- if (!is.null(hier)) !is.null(.is_general_model(hier, unique(stats::na.omit(factor))))
+                          else !inherits(fit, "error") && fit$factors >= 3
+                if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !is.null(hier) && !usable)
+                    private$.note(.("The general constructs declared in the definitions do not give an identified second-order model (each needs two factors, and a single general construct needs three), so the diagram shows the model without it."))
+                if (isTRUE(opt$showFittedDiagram) && isTRUE(opt$secondOrder) && !inherits(fit, "error") && usable)
+                    fit_diag <- tryCatch(.is_memo(self$results$residualFit, .is_memo_key("cfa", data, labels, factor, ord, hier_key),
                                                   .is_cfa_residuals(data, labels, factor, ordinal = ord,
-                                                                    second = TRUE, checkpoint = ck)),
+                                                                    second = TRUE, checkpoint = ck, hier = hier)),
                                          error = function(e) { .is_keep_restart(e); fit })
                 if (inherits(fit, "error")) {
                     msg <- paste0(.("The factor model could not be fitted"), ": ", conditionMessage(fit))
@@ -2133,11 +2390,19 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 }
             }
             if (!is.null(lay$top)) {
-                e <- .is_ellipse(lay$top$node$x, lay$top$node$y, lay$top$node$rx, lay$top$node$ry)
+                # One ellipse per general factor: named after its general construct, or
+                # "Second order" when a single general factor groups every factor.
+                # ES: Una elipse por factor general: con el nombre de su constructo general,
+                # o «Segundo orden» cuando un solo factor general agrupa todos los factores.
+                tn <- lay$top$node
                 te <- lay$top$edges
                 te$lw <- w(te$label)
-                g <- g + ggplot2::geom_polygon(data = e, ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20") +
-                    ggplot2::geom_text(data = data.frame(x = lay$top$node$x, y = lay$top$node$y, label = .("Second order")),
+                for (k in seq_len(nrow(tn)))
+                    g <- g + ggplot2::geom_polygon(data = .is_ellipse(tn$x[k], tn$y[k], tn$rx[k], tn$ry[k]),
+                                                   ggplot2::aes(x = x, y = y), fill = "white", colour = "grey20")
+                g <- g +
+                    ggplot2::geom_text(data = data.frame(x = tn$x, y = tn$y,
+                                                         label = ifelse(nzchar(tn$group), tn$group, .("Second order"))),
                                        ggplot2::aes(x = x, y = y, label = label), size = po$lsize * 1.06) +
                     ggplot2::geom_segment(data = te, ggplot2::aes(x = x, y = y, xend = xend, yend = yend, linewidth = lw),
                                           arrow = arrow_end, colour = "grey30") +
@@ -2146,7 +2411,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         ggplot2::aes(x = x, y = y, label = label), size = po$elsize, label.size = 0,
                         label.padding = grid::unit(0.08, "lines"))
             }
-            model_note <- if (!is.null(state$second)) .("This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.") else ""
+            model_note <- if (!is.null(state$second) && !is.null(state$second$general) && any(nzchar(state$second$general)))
+                .("This diagram uses the model with the general constructs declared in the definitions as second-order factors (their correlations with each other and with the factors outside them are estimated but not drawn), so its residuals can differ from those of the tables, which come from the model without them.")
+                else if (!is.null(state$second)) .("This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.") else ""
             note <- if (nrow(lay$arcs) == 0)
                 sprintf(.("No residual correlation reaches %s."), format(state$cut))
                     else if (nrow(lay$arcs) < n_res)
@@ -2273,7 +2540,27 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Anclas de constructo: cada definición es un recuadro con su nombre, ubicado
             # donde cae entre los ítems, con líneas punteadas a los ítems de su factor. Se
             # dibujan debajo de los ítems y nunca los mueven.
-            anchors <- .is_anchor_spread(.is_anchor_positions(lay$nodes, state$D, state$defs), lay$nodes)
+            # The general constructs (R/hierarchy.R) are placed among the anchors of their
+            # constructs and spread with them, so no box hides another.
+            # ES: Los constructos generales se ubican entre las anclas de sus constructos y
+            # se separan junto con ellas, para que ningún recuadro tape a otro.
+            anchors <- .is_anchor_positions(lay$nodes, state$D, state$defs)
+            gpos <- .is_general_positions(lay$nodes, anchors, state$G, state$gens)
+            n_def <- if (is.null(anchors)) 0L else nrow(anchors)
+            both <- .is_anchor_spread(rbind(anchors, gpos), lay$nodes)
+            anchors <- if (n_def > 0) both[seq_len(n_def), , drop = FALSE]
+            gpos <- if (!is.null(gpos)) both[n_def + seq_len(nrow(gpos)), , drop = FALSE]
+            if (!is.null(gpos)) {
+                gties <- do.call(rbind, lapply(seq_len(nrow(gpos)), function(g) {
+                    mem <- if (!is.null(anchors)) which(anchors$factor %in% state$gens$members[[g]]) else integer(0)
+                    if (length(mem) == 0) return(NULL)
+                    data.frame(x = gpos$x[g], y = gpos$y[g], xend = anchors$x[mem], yend = anchors$y[mem])
+                }))
+                if (!is.null(gties))
+                    g <- g + ggplot2::geom_segment(
+                        data = gties, ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
+                        colour = "grey40", linewidth = 0.7, alpha = 0.8)
+            }
             if (!is.null(anchors)) {
                 ties <- do.call(rbind, lapply(seq_len(nrow(anchors)), function(j) {
                     # Free anchors: the items whose closest definition is clearly this one.
@@ -2299,6 +2586,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                         fill = ifelse(anchors$factor %in% names(cols), cols[anchors$factor], "white"),
                                         fontface = "bold", size = po$lsize * 1.05,
                                         label.padding = ggplot2::unit(0.3, "lines"))) +
+                (if (!is.null(gpos))
+                    ggplot2::geom_label(data = gpos, ggplot2::aes(x = x, y = y, label = factor),
+                                        fill = "white", fontface = "bold.italic", size = po$lsize * 1.1,
+                                        label.size = 0.9, label.padding = ggplot2::unit(0.35, "lines"))) +
                 ggplot2::scale_linewidth(range = c(0.3, po$esize), limits = lims,
                                          name = if (nzchar(po$ltitle)) po$ltitle else .("Cosine")) +
                 ggplot2::scale_alpha(range = c(0.35, 0.95), limits = lims, guide = "none") +
@@ -2308,7 +2599,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (!is.null(gpos)) .("White boxes in italics: the general constructs (second-order definitions), joined by solid lines to the anchors of their constructs.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 # The keys of the factors: large circles with the outline of the items, so

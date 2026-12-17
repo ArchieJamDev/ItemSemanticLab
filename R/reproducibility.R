@@ -78,7 +78,7 @@
 # ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
 # -----------------------------------------------------------------------------
 .is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL, nli = NULL,
-                           declared = character()) {
+                           declared = character(), gens = NULL) {
     code <- c(
         "library(edgemodelr)",
         "",
@@ -171,6 +171,38 @@
                       "dimnames(DD) <- list(names(definitions), names(definitions))",
                       "round(DD, 3)",
                       paste0("which(upper.tri(DD) & DD >= ", format(cut), ", arr.ind = TRUE)"))
+        }
+        # Second-order definitions (R/hierarchy.R): each general definition against the
+        # definitions, and the items closer to their general than to their own definition.
+        # ES: Definiciones de segundo orden: cada definición general frente a las
+        # definiciones, y los ítems más cercanos a su general que a su definición propia.
+        if (!is.null(gens) && nrow(gens) > 0) {
+            free <- .is_defs_free(defs)
+            code <- c(code, "",
+                      "# Second-order definitions: general constructs and the constructs under each one",
+                      paste0("generals <- ", .is_r_chr(gens$text, gens$general)),
+                      paste0("under <- list(", paste(sprintf("%s = %s", ifelse(make.names(gens$general) == gens$general, gens$general, encodeString(gens$general, quote = "\"")),
+                                                             vapply(gens$members, .is_r_chr, "")), collapse = ", "), ")"),
+                      paste0("ga <- similarity(", encodeString(models[[1]]$path, quote = "\""), ", ",
+                             encodeString(models[[1]]$prefix, quote = "\""), ", c(texts, definitions, generals))"),
+                      "k <- n + length(definitions)",
+                      "G <- ga[seq_len(n), k + seq_along(generals), drop = FALSE]",
+                      "GD <- ga[k + seq_along(generals), n + seq_along(definitions), drop = FALSE]",
+                      "dimnames(G) <- list(names(texts), names(generals))",
+                      "dimnames(GD) <- list(names(generals), names(definitions))",
+                      "round(GD, 3)",
+                      "# Mean cosine of each general definition with its definitions and with the others",
+                      "sapply(names(generals), function(g) c(own = mean(GD[g, colnames(GD) %in% under[[g]]]),",
+                      "                                      others = mean(GD[g, !colnames(GD) %in% under[[g]]])))",
+                      if (free) c(
+                          "# Without factors, the construct of an item is the definition it lands on clearly",
+                          sprintf("construct <- ifelse(apply(D, 1, function(v) -diff(sort(v, decreasing = TRUE)[1:2])) >= %.2f, nearest, NA)", .is_coverage_narrow),
+                          "own <- D[cbind(seq_len(n), match(construct, colnames(D)))]")
+                      else "construct <- own_factor",
+                      "general_of <- sapply(construct, function(f) { g <- names(under)[sapply(under, function(m) f %in% m)]; if (length(g) == 1) g else NA })",
+                      "gen <- G[cbind(seq_len(n), match(general_of, colnames(G)))]",
+                      "# Items closer to the definition of their general construct than to their own",
+                      "names(texts)[!is.na(own) & !is.na(gen) & own < gen]")
         }
         if (!is.null(nli) && nrow(defs) >= 1) {
             others <- as.integer(opt$nliOthers)

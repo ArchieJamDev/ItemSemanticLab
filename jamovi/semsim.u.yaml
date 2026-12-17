@@ -375,6 +375,8 @@ children:
             format: number
             enable: (showDefPairs)
           - type: CheckBox
+            name: showGenerals
+          - type: CheckBox
             name: showKeySummary
           - type: CheckBox
             name: showChoicesGuide

@@ -144,6 +144,21 @@ only. Each table below has its own check box and is on by default once there are
 - The declared items (or *none*) are always stated under the item summary and in the
   reproducibility record.
 
+### Second-order definitions (optional, from 1.7.0)
+
+- **General constructs in the editor of the definitions:** a line such as
+  `Stability > Agreeableness, Conscientiousness, Neuroticism: definition` declares a general
+  construct over some factors (or, without factors, over some definitions); several generals
+  are allowed, and factors may stay outside them.
+- **What it reports:** each general definition against the definitions under it and the others
+  (and the centre of its definitions), items closer to the general definition than to their
+  own, definitions closer to another general, and the facets of the general definition with
+  their closest items inside and outside its constructs. On the network the generals are
+  white boxes joined to the anchors of their constructs; with the factor model of your data
+  they become the second-order factors of the diagram.
+- **What it cannot say:** the texts cannot show that the answers are hierarchical; a
+  second-order model, a bifactor model and correlated factors can fit the same texts.
+
 ### Scenario mode (optional, from 1.6.0)
 
 - **Situational judgement items in the same editor:** with *Scenario mode* checked, each block is
@@ -241,7 +256,8 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
-| 1.6.0 | in development | Scenario mode for situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
+| 1.7.0 | in development | Second-order definitions: general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, and used as the second-order factors of the diagram of the factor model |
+| 1.6.0 | not released yet | Scenario mode for situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
 | 1.4.0 | not released (included in 1.5.0) | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
@@ -477,6 +493,15 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
   la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su
   definición es la verdadera alarma; una tabla propia dice en palabras cómo se leyó cada uno.
+- **Definiciones de segundo orden** (opcionales, desde la 1.7.0): una línea como
+  `Estabilidad > Amabilidad, Responsabilidad, Neuroticismo: definición` declara un constructo
+  general sobre algunos factores (o, sin factores, sobre algunas definiciones). Se compara la
+  definición general con las definiciones que agrupa y con las demás (y con el centro de sus
+  definiciones), se marcan los ítems más cercanos al general que a su propia definición y las
+  definiciones más cercanas a otro general, y se revisan las facetas de la definición general. En
+  la red los generales son recuadros blancos unidos a las anclas de sus constructos, y con los
+  datos pasan a ser los factores de segundo orden del diagrama del modelo factorial. Los textos no
+  pueden mostrar que las respuestas tengan una estructura jerárquica.
 - **Modo escenario** (opcional, desde la 1.6.0): con la casilla *Modo escenario*, cada bloque del
   editor es un escenario: identificador, `ESCENARIO:` con el escenario propiamente dicho y opciones
   como `A [low]: texto` con el nivel que usted declara en el constructo principal (la caja de factor

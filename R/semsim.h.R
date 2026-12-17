@@ -20,6 +20,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showCoverage = TRUE,
             showDefPairs = TRUE,
             defPairCut = 0.9,
+            showGenerals = TRUE,
             nli = FALSE,
             nliModel = "mminilm12",
             nliHypothesis = "facet",
@@ -159,6 +160,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.9)
+            private$..showGenerals <- jmvcore::OptionBool$new(
+                "showGenerals",
+                showGenerals,
+                default=TRUE)
             private$..nli <- jmvcore::OptionBool$new(
                 "nli",
                 nli,
@@ -466,6 +471,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showCoverage)
             self$.addOption(private$..showDefPairs)
             self$.addOption(private$..defPairCut)
+            self$.addOption(private$..showGenerals)
             self$.addOption(private$..nli)
             self$.addOption(private$..nliModel)
             self$.addOption(private$..nliHypothesis)
@@ -537,6 +543,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showCoverage = function() private$..showCoverage$value,
         showDefPairs = function() private$..showDefPairs$value,
         defPairCut = function() private$..defPairCut$value,
+        showGenerals = function() private$..showGenerals$value,
         nli = function() private$..nli$value,
         nliModel = function() private$..nliModel$value,
         nliHypothesis = function() private$..nliHypothesis$value,
@@ -607,6 +614,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showCoverage = NA,
         ..showDefPairs = NA,
         ..defPairCut = NA,
+        ..showGenerals = NA,
         ..nli = NA,
         ..nliModel = NA,
         ..nliHypothesis = NA,
@@ -695,6 +703,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         misassigned = function() private$.items[["misassigned"]],
         coverage = function() private$.items[["coverage"]],
         defPairs = function() private$.items[["defPairs"]],
+        guideGenerals = function() private$.items[["guideGenerals"]],
+        genSummary = function() private$.items[["genSummary"]],
+        genDefs = function() private$.items[["genDefs"]],
+        genItems = function() private$.items[["genItems"]],
+        genCoverage = function() private$.items[["genCoverage"]],
         guideNli = function() private$.items[["guideNli"]],
         nliProgress = function() private$.items[["nliProgress"]],
         nliTable = function() private$.items[["nliTable"]],
@@ -1469,6 +1482,206 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="guideGenerals",
+                title="How to read the second-order definitions",
+                visible=FALSE))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="genSummary",
+                title="Second-order definitions",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "colquitt_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="general", 
+                        `title`="General construct", 
+                        `type`="text"),
+                    list(
+                        `name`="members", 
+                        `title`="Its constructs", 
+                        `type`="text"),
+                    list(
+                        `name`="meanMembers", 
+                        `title`="Its definitions", 
+                        `type`="number", 
+                        `superTitle`="Mean cosine with"),
+                    list(
+                        `name`="meanOthers", 
+                        `title`="Other definitions", 
+                        `type`="number", 
+                        `superTitle`="Mean cosine with"),
+                    list(
+                        `name`="center", 
+                        `title`="Centre of its definitions", 
+                        `type`="number", 
+                        `superTitle`="Cosine with"),
+                    list(
+                        `name`="text", 
+                        `title`="Definition", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="genDefs",
+                title="Cosine of each general definition with the first-order definitions",
+                rows=0,
+                visible=FALSE,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="general", 
+                        `title`="General construct", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="definition", 
+                        `title`="Definition", 
+                        `type`="text"),
+                    list(
+                        `name`="member", 
+                        `title`="Under this general", 
+                        `type`="text"),
+                    list(
+                        `name`="cosine", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="nearest", 
+                        `title`="Closest general", 
+                        `type`="text", 
+                        `visible`=FALSE))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="genItems",
+                title="Items against their construct and their general construct",
+                rows=0,
+                visible=FALSE,
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="construct", 
+                        `title`="Construct", 
+                        `type`="text"),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="general", 
+                        `title`="General construct", 
+                        `type`="text"),
+                    list(
+                        `name`="own", 
+                        `title`="Own definition", 
+                        `type`="number", 
+                        `superTitle`="Cosine with"),
+                    list(
+                        `name`="gen", 
+                        `title`="General definition", 
+                        `type`="number", 
+                        `superTitle`="Cosine with"),
+                    list(
+                        `name`="diff", 
+                        `title`="Difference", 
+                        `type`="number"),
+                    list(
+                        `name`="other", 
+                        `title`="Closest other general", 
+                        `type`="text", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="genCoverage",
+                title="Coverage of the general definitions",
+                rows=0,
+                visible=FALSE,
+                refs=list(
+                    "clark_1995"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="general", 
+                        `title`="General construct", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="facet", 
+                        `title`="Facet", 
+                        `type`="text"),
+                    list(
+                        `name`="ownItem", 
+                        `title`="Closest item", 
+                        `type`="text", 
+                        `superTitle`="Its constructs"),
+                    list(
+                        `name`="ownSim", 
+                        `title`="Cosine", 
+                        `type`="number", 
+                        `superTitle`="Its constructs"),
+                    list(
+                        `name`="otherItem", 
+                        `title`="Closest item", 
+                        `type`="text", 
+                        `superTitle`="Other constructs"),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number", 
+                        `superTitle`="Other constructs"),
+                    list(
+                        `name`="margin", 
+                        `title`="Margin", 
+                        `type`="number"),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
+                        `type`="text"))))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="guideNli",
                 title="How to read the membership judgement (NLI)",
                 visible=FALSE))
@@ -1758,6 +1971,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemScale",
                     "residualCut",
                     "secondOrder",
+                    "definitionsText",
                     "plotTitle",
                     "networkLayout",
                     "nodeSize",
@@ -2229,7 +2443,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,6,0),
+                version = c(1,7,0),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -2266,6 +2480,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showCoverage .
 #' @param showDefPairs .
 #' @param defPairCut .
+#' @param showGenerals .
 #' @param nli .
 #' @param nliModel .
 #' @param nliHypothesis .
@@ -2350,6 +2565,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideGenerals} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$genSummary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$genDefs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$genItems} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$genCoverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideNli} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliProgress} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$nliTable} \tab \tab \tab \tab \tab a table \cr
@@ -2407,6 +2627,7 @@ semsim <- function(
     showCoverage = TRUE,
     showDefPairs = TRUE,
     defPairCut = 0.9,
+    showGenerals = TRUE,
     nli = FALSE,
     nliModel = "mminilm12",
     nliHypothesis = "facet",
@@ -2490,6 +2711,7 @@ semsim <- function(
         showCoverage = showCoverage,
         showDefPairs = showDefPairs,
         defPairCut = defPairCut,
+        showGenerals = showGenerals,
         nli = nli,
         nliModel = nliModel,
         nliHypothesis = nliHypothesis,
