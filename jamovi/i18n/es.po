@@ -2872,3 +2872,55 @@ msgstr "Estos ítems tienen un nombre en el editor pero ningún texto después: 
 #: R/shared-helpers.R
 msgid "These items have the same text (apart from capitals, spaces or punctuation), probably pasted twice: %s. Their cosine of 1 is the copy, not a finding: correct the text of one of them or remove it."
 msgstr "Estos ítems tienen el mismo texto (salvo mayúsculas, espacios o puntuación), probablemente pegado dos veces: %s. Su coseno de 1 es la copia, no un hallazgo: corrige el texto de uno de ellos o quítalo."
+
+#: R/semsim.b.R
+msgid "These definitions have a name but no text: %s."
+msgstr "Estas definiciones tienen nombre pero no tienen texto: %s."
+
+#: R/semsim.b.R
+msgid "These definitions are written twice with the same text, probably pasted twice: %s. Delete one of the copies."
+msgstr "Estas definiciones están escritas dos veces con el mismo texto, probablemente pegadas dos veces: %s. Borre una de las copias."
+
+#: R/semsim.b.R
+msgid "More than one definition has the name %s. Give each definition a name of its own."
+msgstr "Más de una definición tiene el nombre %s. Dé a cada definición un nombre propio."
+
+#: R/semsim.b.R
+msgid "Definition %d"
+msgstr "Definición %d"
+
+#: R/semsim.b.R
+msgid "Closest items"
+msgstr "Ítems más cercanos"
+
+#: R/semsim.b.R
+msgid "Difference with the second"
+msgstr "Diferencia con la segunda"
+
+#: R/semsim.b.R
+msgid "These definitions have the same text (apart from capitals, spaces or punctuation): %s. The cosine of 1 between them is the copy, not a finding: write each definition with a text of its own."
+msgstr "Estas definiciones tienen el mismo texto (salvo mayúsculas, espacios o puntuación): %s. El coseno de 1 entre ellas es la copia, no un hallazgo: escriba cada definición con un texto propio."
+
+#: R/semsim.b.R
+msgid "No item is assigned to a factor, so each definition is compared with every item, as a free anchor. Closest items: the items that land on that definition more clearly than on any other. Without the factor of each item there is no own definition, so the confusion matrix, the candidates for misassignment, the coverage and the membership judgement are not computed."
+msgstr "Ningún ítem está asignado a un factor, así que cada definición se compara con todos los ítems, como un ancla libre. Ítems más cercanos: los ítems que caen en esa definición con más claridad que en cualquier otra. Sin el factor de cada ítem no hay definición propia, así que no se calculan la matriz de confusión, los candidatos a mala asignación, la cobertura ni el juicio de pertenencia."
+
+#: R/semsim.b.R
+msgid "Items without a clear closest definition (difference with the second under %.2f), not counted in any definition: %s."
+msgstr "Ítems sin una definición más cercana clara (diferencia con la segunda menor que %.2f), que no se cuentan en ninguna definición: %s."
+
+#: R/semsim.b.R
+msgid "The differences between definitions are usually small (a few hundredths): read the closest definition as a description of the wording, not as evidence that an item belongs to a construct."
+msgstr "Las diferencias entre definiciones suelen ser pequeñas (unas centésimas): la definición más cercana describe la redacción, no es evidencia de que un ítem pertenezca a un constructo."
+
+#: R/semsim.b.R
+msgid "Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items."
+msgstr "Recuadros: las definiciones de constructo (anclas), ubicadas entre los tres ítems más cercanos a ellas, con líneas punteadas a los ítems que caen con claridad en ellas; no son ítems."
+
+#: R/semsim.b.R
+msgid "Items by closest definition, without factors: %s."
+msgstr "Ítems por definición más cercana, sin factores: %s."
+
+#: R/semsim.b.R
+msgid "Items without a clear closest definition (difference under %.2f) (%d): %s."
+msgstr "Ítems sin una definición más cercana clara (diferencia menor que %.2f) (%d): %s."

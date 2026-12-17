@@ -148,6 +148,96 @@
          problems = list(), notes = notes)
 }
 
+# -----------------------------------------------------------------------------
+# .is_free_definitions()
+#
+# The definitions as free anchors, when no item is assigned to a factor (no variable
+# in the factor boxes, or a single factor that holds every item): each line is one
+# definition, named by what comes before its colon ("name: definition", at most five
+# words) or, without a name, called by its position (fmt, e.g. "Definition %d").
+# Nothing is linked to a factor, so every item is compared with every definition.
+# Output: list(defs, problems): defs as in .is_link_definitions() with how = "free";
+# problems (empty, copies, repeated) is empty when every line is usable.
+#
+# ES: Las definiciones como anclas libres, cuando ningún ítem está asignado a un
+# factor (sin variables en las cajas, o un solo factor con todos los ítems): cada
+# línea es una definición, con el nombre que va antes de sus dos puntos o, sin
+# nombre, con su posición. No se vincula nada a un factor, así que cada ítem se
+# compara con cada definición.
+# -----------------------------------------------------------------------------
+.is_free_definitions <- function(x, fmt = "Definition %d") {
+    empty <- data.frame(factor = character(), text = character(), how = character(),
+                        stringsAsFactors = FALSE)
+    lines <- .is_lines(x)
+    if (length(lines) == 0)
+        return(list(defs = empty, problems = list()))
+    head <- sub("^([^:]{1,60}):.*$", "\\1", lines)
+    named <- head != lines & lengths(strsplit(trimws(head), "[[:space:]]+")) <= 5
+    body <- ifelse(named, trimws(substring(lines, nchar(head) + 2)), trimws(lines))
+    name <- ifelse(named, trimws(head), sprintf(fmt, seq_along(lines)))
+    problems <- list()
+    if (any(!nzchar(body)))
+        problems$empty <- unique(name[!nzchar(body)])
+    low <- tolower(name)
+    for (f in unique(low[duplicated(low)])) {
+        same <- length(unique(.is_norm_text(body[low == f]))) == 1
+        nm <- name[match(f, low)]
+        if (same) problems$copies <- c(problems$copies, nm)
+        else problems$repeated <- c(problems$repeated, nm)
+    }
+    if (length(problems) > 0)
+        return(list(defs = empty, problems = problems))
+    list(defs = data.frame(factor = name, text = body, how = "free", stringsAsFactors = FALSE),
+         problems = list())
+}
+
+# Whether the definitions are free anchors (.is_free_definitions()).
+# ES: Si las definiciones son anclas libres.
+.is_defs_free <- function(defs) {
+    !is.null(defs) && nrow(defs) > 0 && !is.null(defs$how) && all(defs$how %in% "free")
+}
+
+# -----------------------------------------------------------------------------
+# .is_resolve_definitions()
+#
+# The definitions of the editor, linked to the factor boxes when the items are
+# assigned to two or more factors (.is_link_definitions()), or free anchors when no
+# item is assigned to a factor, or a single factor holds them all and there is more
+# than one definition (.is_free_definitions()). Every place that reads the
+# definitions uses this, so the texts sent to the model are always the same.
+#
+# ES: Las definiciones del editor, vinculadas a las cajas de factores cuando los
+# ítems están asignados a dos o más factores, o anclas libres cuando ningún ítem está
+# asignado a un factor, o un solo factor los tiene todos y hay más de una definición.
+# Todos los lugares que leen las definiciones usan esta función, así que los textos
+# que van al modelo son siempre los mismos.
+# -----------------------------------------------------------------------------
+.is_resolve_definitions <- function(x, factors, fmt = "Definition %d") {
+    labels_f <- .is_factor_labels(factors)
+    n_lines <- length(.is_lines(x))
+    free <- n_lines > 0 && (length(labels_f) == 0 || (length(labels_f) == 1 && n_lines >= 2))
+    if (free)
+        return(c(.is_free_definitions(x, fmt), list(notes = list(), free = TRUE)))
+    c(.is_link_definitions(x, labels_f, .is_factor_labels(factors, with_items = FALSE)),
+      list(free = FALSE))
+}
+
+# The translated message that describes the problems of .is_free_definitions().
+# ES: El mensaje traducido que describe los problemas de .is_free_definitions().
+.is_free_definitions_message <- function(problems, .) {
+    msg <- character()
+    if (!is.null(problems$empty))
+        msg <- c(msg, sprintf(.("These definitions have a name but no text: %s."),
+                              paste(problems$empty, collapse = ", ")))
+    if (!is.null(problems$copies))
+        msg <- c(msg, sprintf(.("These definitions are written twice with the same text, probably pasted twice: %s. Delete one of the copies."),
+                              paste(problems$copies, collapse = ", ")))
+    if (!is.null(problems$repeated))
+        msg <- c(msg, sprintf(.("More than one definition has the name %s. Give each definition a name of its own."),
+                              paste(problems$repeated, collapse = ", ")))
+    paste(msg, collapse = " ")
+}
+
 # The translated message that describes the problems of .is_link_definitions().
 # ES: El mensaje traducido que describe los problemas de .is_link_definitions().
 .is_definitions_message <- function(problems, .) {
@@ -232,7 +322,8 @@
 #   table      one row per item: own (cosine with the definition of its factor, NA
 #              when its factor has no definition), closest other definition and its
 #              cosine, margin (own minus closest other) and `nearest` (the definition
-#              with the largest cosine).
+#              with the largest cosine); gap, the cosine of the nearest
+#              definition minus the one of the second (NA with one definition).
 #   confusion  counts of the items of each factor (rows) by nearest definition
 #              (columns), for the items whose factor has a definition.
 #   candidates the rows of `table` whose margin is below zero: items closer to the
@@ -260,8 +351,14 @@
             other[i] <- defs[b]; other_sim[i] <- D[i, b]
         }
     }
+    # The difference between the closest definition and the second one: with free
+    # anchors it says how clearly an item lands on one definition.
+    # ES: La diferencia entre la definición más cercana y la segunda: con anclas
+    # libres dice con qué claridad cae un ítem en una definición.
+    gap <- if (k >= 2) apply(D, 1, function(v) { v <- sort(v, decreasing = TRUE); v[1] - v[2] })
+           else rep(NA_real_, n)
     table <- data.frame(own = own, other = other, other_sim = other_sim,
-                        margin = own - other_sim, nearest = nearest,
+                        margin = own - other_sim, nearest = nearest, gap = gap,
                         stringsAsFactors = FALSE)
     has <- !is.na(own)
     confusion <- if (k >= 2 && any(has))

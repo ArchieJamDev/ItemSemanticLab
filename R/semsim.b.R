@@ -201,9 +201,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       else rep(NA_character_, length(labels))
 
             private$.prepareSim(labels)
-            defs <- .is_link_definitions(self$options$definitionsText, .is_factor_labels(self$options$factors))$defs
-            private$.prepareAnchors(defs, labels, factor, ., texts = items$text)
-            private$.prepareNli(defs, labels, factor, rev = pol$rev)
+            defs <- .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+                                            .("Definition %d"))$defs
+            free <- .is_defs_free(defs)
+            # Free anchors (no item assigned to a factor): no item has an own definition.
+            # ES: Anclas libres (ningún ítem asignado a un factor): ningún ítem tiene
+            # definición propia.
+            factor_def <- if (free) rep(NA_character_, length(labels)) else factor
+            private$.prepareAnchors(defs, labels, factor_def, ., texts = items$text)
+            private$.prepareNli(if (free) defs[0, ] else defs, labels, factor, rev = pol$rev)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -254,11 +260,27 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             k <- nrow(defs)
             o <- self$options
             n_factors <- length(unique(stats::na.omit(factor)))
+            free <- .is_defs_free(defs)
             self$results$anchors$setVisible(k > 0)
             self$results$guideAnchors$setVisible(k > 0 && isTRUE(o$showGuides))
             self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
-            self$results$confusion$setVisible(k >= 2 && isTRUE(o$showConfusion))
-            self$results$misassigned$setVisible(k >= 2 && isTRUE(o$showConfusion))
+            self$results$confusion$setVisible(k >= 2 && !free && isTRUE(o$showConfusion))
+            self$results$misassigned$setVisible(k >= 2 && !free && isTRUE(o$showConfusion))
+            # Free anchors: the columns say what they hold without factors (the closest
+            # definition and its difference with the second one), and the own definition
+            # is hidden, since no item has one.
+            # ES: Anclas libres: las columnas dicen lo que contienen sin factores (la
+            # definición más cercana y su diferencia con la segunda), y la definición
+            # propia se oculta, porque ningún ítem la tiene.
+            at <- self$results$anchors
+            at$getColumn("factor")$setTitle(if (free) .("Definition") else .("Factor"))
+            at$getColumn("items")$setTitle(if (free) .("Closest items") else .("Items"))
+            at$getColumn("how")$setVisible(!free)
+            ds <- self$results$defSim
+            ds$getColumn("own")$setVisible(!free)
+            ds$getColumn("factor")$setVisible(!free)
+            ds$getColumn("other")$setTitle(if (free) .("Closest definition") else .("Closest other definition"))
+            ds$getColumn("margin")$setTitle(if (free) .("Difference with the second") else .("Margin"))
             # Coverage needs two factors with a definition and items (.fillCoverage()).
             # ES: La cobertura necesita dos factores con definición e ítems.
             n_defined <- length(intersect(stats::na.omit(factor), defs$factor))
@@ -267,11 +289,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (k == 0)
                 return(invisible(NULL))
             checks <- .is_def_checks(defs, if (!is.null(texts)) .is_guess_lang(texts) else NA_character_)
-            at <- self$results$anchors
             at$deleteRows()
             for (j in seq_len(k))
                 at$addRow(rowKey = j, values = list(
-                    factor = defs$factor[j], items = sum(factor == defs$factor[j], na.rm = TRUE),
+                    factor = defs$factor[j], items = if (free) NA_integer_ else sum(factor == defs$factor[j], na.rm = TRUE),
                     words = checks$words[j],
                     how = if (identical(defs$how[j], "name")) .("By name") else .("By position"),
                     text = defs$text[j], check = .is_def_check_text(checks[j, ], .)))
@@ -291,7 +312,6 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 for (r in seq_len(ncol(pairs)))
                     dp$addRow(rowKey = r, values = list(a = defs$factor[pairs[1, r]], b = defs$factor[pairs[2, r]]))
             }
-            ds <- self$results$defSim
             have <- vapply(ds$columns, function(col) col$name, character(1))
             for (j in seq_len(k)) {
                 nm <- paste0("d", j)
@@ -305,7 +325,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (i in seq_along(labels))
                 ds$addRow(rowKey = i, values = list(
                     item = labels[i], factor = if (is.na(factor[i])) "" else factor[i]))
-            if (k >= 2) {
+            if (k >= 2 && !free) {
                 cf <- self$results$confusion
                 have <- vapply(cf$columns, function(col) col$name, character(1))
                 for (j in seq_len(k)) {
@@ -364,14 +384,36 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (length(.is_lines(x)) == 0)
                 return(empty)
             labels_f <- .is_factor_labels(self$options$factors)
-            if (length(labels_f) == 0) {
-                .is_insert_notices(self$results, self$options,
-                                   .("The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions."),
-                                   tag = "islDefs")
-                return(empty)
+            linked <- .is_resolve_definitions(x, self$options$factors, .("Definition %d"))
+            # Free anchors: no item is assigned to a factor, so each definition is
+            # compared with every item; only the checks of the definitions themselves
+            # apply (problems, copies, language).
+            # ES: Anclas libres: ningún ítem está asignado a un factor, así que cada
+            # definición se compara con todos los ítems; solo se aplican las
+            # comprobaciones de las propias definiciones.
+            if (isTRUE(linked$free)) {
+                if (length(linked$problems) > 0) {
+                    .is_insert_notices(self$results, self$options,
+                                       paste(.is_free_definitions_message(linked$problems, .),
+                                             .("The items are analysed without the definitions until this is fixed.")),
+                                       tag = "islDefs")
+                    return(empty)
+                }
+                defs <- linked$defs
+                notes <- character()
+                copies <- .is_copies(defs$text, defs$factor)
+                if (length(copies) > 0)
+                    notes <- c(notes, sprintf(.("These definitions have the same text (apart from capitals, spaces or punctuation): %s. The cosine of 1 between them is the copy, not a finding: write each definition with a text of its own."),
+                                              paste(vapply(copies, paste, character(1), collapse = " = "), collapse = "; ")))
+                lang_items <- .is_guess_lang(texts)
+                lang_defs <- .is_guess_lang(defs$text)
+                if (!is.na(lang_items) && !is.na(lang_defs) && lang_items != lang_defs)
+                    notes <- c(notes, sprintf(.("The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language."),
+                                              .is_lang_name(lang_defs, .), .is_lang_name(lang_items, .)))
+                if (length(notes) > 0)
+                    .is_insert_notices(self$results, self$options, notes, tag = "islDefsCheck")
+                return(defs)
             }
-            linked <- .is_link_definitions(x, labels_f,
-                                           .is_factor_labels(self$options$factors, with_items = FALSE))
             if (!is.null(linked$notes$no_items))
                 .is_insert_notices(self$results, self$options,
                                    sprintf(.("These factors have a definition but no items, so their definitions are left out: %s. Put items in the factor or delete its definition."),
@@ -425,6 +467,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             fit$coverage <- if (!is.null(Fc)) private$.fillCoverage(Fc, defs, labels, factor, ., rev = rev)
             fit$pairs <- if (!is.null(DD) && k >= 2) private$.fillDefPairs(DD, defs, .)
             tb <- fit$table
+            if (.is_defs_free(defs))
+                return(private$.fillFreeAnchors(fit, D, defs, labels, ., rev = rev))
             ds <- self$results$defSim
             for (i in seq_along(labels)) {
                 vals <- c(as.list(stats::setNames(D[i, ], paste0("d", seq_len(k)))),
@@ -476,6 +520,48 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (length(rc) > 0)
                 mt$setNote("rev", sprintf(.("Candidates declared reversed (%s): the negative wording can move an item away from the definition of its factor, so their distance may come from the wording and not from the content. Read them, or check them with the membership judgement (NLI), before moving them to another factor."),
                                           paste(labels[rc], collapse = ", ")), init = FALSE)
+            fit
+        },
+
+        # Free anchors (no item assigned to a factor): each item with its closest
+        # definition and the difference with the second one; the definitions table counts
+        # the items that land clearly on each definition. An item whose difference is
+        # under .is_coverage_narrow (the same mark as a narrow coverage) has no clear
+        # definition and is not counted. Returns `fit` with `free`, `clear_nearest` (the
+        # closest definition, NA when not clear) and `unclear` (their rows).
+        # ES: Anclas libres: cada ítem con su definición más cercana y la diferencia con
+        # la segunda; la tabla de las definiciones cuenta los ítems que caen con claridad
+        # en cada una. Un ítem con una diferencia menor que .is_coverage_narrow no tiene
+        # definición clara y no se cuenta.
+        .fillFreeAnchors = function(fit, D, defs, labels, ., rev = NULL) {
+            k <- nrow(defs)
+            tb <- fit$table
+            unclear <- if (k >= 2) which(tb$gap < .is_coverage_narrow) else integer(0)
+            clear_nearest <- tb$nearest
+            clear_nearest[unclear] <- NA_character_
+            fit$free <- TRUE
+            fit$clear_nearest <- clear_nearest
+            fit$unclear <- unclear
+            fit$counts <- table(factor(clear_nearest, levels = defs$factor))
+            ds <- self$results$defSim
+            for (i in seq_along(labels)) {
+                vals <- c(as.list(stats::setNames(D[i, ], paste0("d", seq_len(k)))),
+                          list(other = tb$nearest[i], otherSim = tb$other_sim[i],
+                               margin = if (k >= 2) tb$gap[i] else NA_real_,
+                               rev = if (isTRUE(rev[i])) .("Yes") else ""))
+                ds$setRow(rowKey = i, values = vals)
+            }
+            at <- self$results$anchors
+            for (j in seq_len(k))
+                at$setRow(rowKey = j, values = list(items = as.integer(fit$counts[[defs$factor[j]]])))
+            at$setNote("free", .("No item is assigned to a factor, so each definition is compared with every item, as a free anchor. Closest items: the items that land on that definition more clearly than on any other. Without the factor of each item there is no own definition, so the confusion matrix, the candidates for misassignment, the coverage and the membership judgement are not computed."),
+                       init = FALSE)
+            if (length(unclear) > 0)
+                ds$setNote("unclear", sprintf(.("Items without a clear closest definition (difference with the second under %.2f), not counted in any definition: %s."),
+                                              .is_coverage_narrow, paste(labels[unclear], collapse = ", ")), init = FALSE)
+            if (k >= 2)
+                ds$setNote("free", .("The differences between definitions are usually small (a few hundredths): read the closest definition as a description of the wording, not as evidence that an item belongs to a construct."),
+                           init = FALSE)
             fit
         },
 
@@ -964,12 +1050,19 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.fillGroups(S, labels, cutoff, ., rev = rev)
             sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, ., rev = rev)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
-            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor, texts, ., Fc = Fc, DD = DD, rev = rev)
-            nli <- private$.fillNli(D, defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc, rev = rev)
+            # Free anchors (no item assigned to a factor): no item has an own definition,
+            # and the membership judgement, which needs it, is not run.
+            # ES: Anclas libres: ningún ítem tiene definición propia, y el juicio de
+            # pertenencia, que la necesita, no se ejecuta.
+            free <- .is_defs_free(defs)
+            factor_def <- if (free) rep(NA_character_, length(labels)) else factor
+            anchors <- if (nrow(defs) > 0) private$.fillAnchors(D, defs, labels, factor_def, texts, ., Fc = Fc, DD = DD, rev = rev)
+            nli <- private$.fillNli(D, if (free) defs[0, ] else defs, labels, factor, texts, checked$nli_model, checked$ensured_nli, ., Fc = Fc, rev = rev)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
-                                   S_all = S_all, D = D, defs = defs$factor)
+                                   S_all = S_all, D = D, defs = defs$factor,
+                                   nearest = if (free && !is.null(anchors)) anchors$clear_nearest)
             # Quick checks of the texts (duplicates, length, negations), as notes of the item summary.
             # ES: Comprobaciones rápidas de los textos, como notas del resumen de los ítems.
             checks <- .is_check_texts(texts, labels, ., rev = rev)
@@ -1003,7 +1096,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: El modelo NLI, solo con su opción activada y con definiciones; si no está
             # listo, no detiene los demás resultados.
             nli_model <- NULL; ensured_nli <- NULL
-            if (isTRUE(self$options$nli) && length(.is_lines(self$options$definitionsText)) > 0) {
+            if (isTRUE(self$options$nli) && length(.is_lines(self$options$definitionsText)) > 0 &&
+                !isTRUE(.is_resolve_definitions(self$options$definitionsText, self$options$factors)$free)) {
                 nli_model <- .is_nli_model(self$options$nliModel)
                 ensured_nli <- .is_ensure_model(
                     nli_model,
@@ -1035,8 +1129,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             ready <- !nzchar(problem) && nrow(linked$items) >= 2
             if (ready) {
                 t0_texts <- c(linked$items$text,
-                              .is_link_definitions(self$options$definitionsText,
-                                                   .is_factor_labels(self$options$factors))$defs$text)
+                              .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+                                                      .("Definition %d"))$defs$text)
                 p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
                 ready <- !is.null(saved[[.is_sim_key(t0_texts, model, p0)]])
             }
@@ -1071,7 +1165,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # The states that the graphics draw from (small pieces only, so that exports work).
         # ES: Los estados de los que dibujan los gráficos (solo piezas pequeñas).
         .setPlotStates = function(S, labels, factor, cutoff, hc, texts, prefix, model, .,
-                                  S_all = S, D = NULL, defs = character()) {
+                                  S_all = S, D = NULL, defs = character(), nearest = NULL) {
             order <- if (isTRUE(self$options$orderByClusters) && !is.null(hc)) hc$order
                      else seq_along(labels)
             # The cache keeps the whole matrix of the texts that were embedded (items and
@@ -1087,7 +1181,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             anchors <- isTRUE(self$options$showAnchors) && !is.null(D) && length(defs) > 0
             self$results$semNetwork$setState(list(
                 S = S, labels = labels, factor = factor, cutoff = cutoff,
-                D = if (anchors) D, defs = if (anchors) defs))
+                D = if (anchors) D, defs = if (anchors) defs,
+                nearest = if (anchors) nearest))
 
             # One network for each factor (needs two or more factors, and three items
             # in a factor for a network of its own).
@@ -1232,7 +1327,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           coverage = anchors$coverage, pairs = anchors$pairs,
                           cut = self$options$defPairCut, checks = anchors$checks,
                           by_direction = anchors$by_direction,
-                          rev_candidates = labels[intersect(anchors$candidates, which(rev))]),
+                          rev_candidates = labels[intersect(anchors$candidates, which(rev))],
+                          free = isTRUE(anchors$free), counts = anchors$counts,
+                          unclear = labels[anchors$unclear]),
                       nli = if (!is.null(nli)) list(
                           agree = nli$agree, n_agree = nli$n_agree, agree_emb = nli$agree_emb,
                           contradict = labels[nli$contradict], other_first = vapply(nli$other_first, function(i)
@@ -1902,7 +1999,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             anchors <- .is_anchor_positions(lay$nodes, state$D, state$defs)
             if (!is.null(anchors)) {
                 ties <- do.call(rbind, lapply(seq_len(nrow(anchors)), function(j) {
-                    own <- which(lay$nodes$group == anchors$factor[j])
+                    # Free anchors: the items whose closest definition is clearly this one.
+                    # ES: Anclas libres: los ítems cuya definición más cercana es esta con claridad.
+                    own <- if (!is.null(state$nearest)) which(state$nearest %in% anchors$factor[j])
+                           else which(lay$nodes$group == anchors$factor[j])
                     if (length(own) == 0) return(NULL)
                     data.frame(x = anchors$x[j], y = anchors$y[j],
                                xend = lay$nodes$x[own], yend = lay$nodes$y[own])
@@ -1931,7 +2031,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 .is_no_axes() +
