@@ -79,3 +79,39 @@ the share of scenarios with a positive correlation, whether the criterion holds,
 share of scenarios whose order is coherent by the rule of the module (no pair of options
 out of order). The script is `validation/scenario_order.R`; it needs the included model
 and edgemodelr, and writes its results to the console.
+
+## Results (added after running, 2026-12-17)
+
+Run of `validation/scenario_order.R` with multilingual-e5-small (the included model,
+prefix `query: `). A first run gave meaningless figures because the local stand-in for
+edgemodelr used on the development machine sent a single text as separate characters; that
+was a fault of the test machine, not of the module, and the run was repeated after fixing it.
+The plan above was not changed.
+
+| Data set | Scenarios | Median Spearman | Permutation p | Positive | Coherent order (module rule) | Criterion |
+|---|---|---|---|---|---|---|
+| IPIP Big-Five markers (primary) | 50 | 0.894 | 0.0016 | 60 % | 36 % | **fails** (positive < 70 %) |
+| Modified Mercalli Intensity (secondary) | 30 | 0.800 | 0.0001 | 100 % | 3 % | holds |
+
+Median by factor of the IPIP: Agreeableness 0.89, Conscientiousness 0.89, Intellect 0.89,
+Extraversion 0.45, Emotional stability −0.45.
+
+**Decision, as fixed in advance:** the criterion fails on the primary data set (only 60 % of
+the scenarios have a positive correlation, against the 70 % required), so the check of the
+order against the declared levels is **off by default** in 1.6.0. The user can turn it on
+(*Check the order of the options against the declared levels*); the help says that it did
+not recover the declared level better than chance by the criterion of this test.
+
+What the figures say, briefly: when the level is written in the text itself (Mercalli) the
+contrast of poles follows it in every scenario; with statements of a construct keyed high or
+low (IPIP) it separates them in most scenarios of three factors but not in Emotional
+stability, where the negatively and positively keyed items share the words of emotions. The
+strict rule of the module (no pair of options out of order) is rarely met with six options
+(3 % in Mercalli, where the correlation is high), so a scenario marked *not coherent* there
+may still follow the declared levels on the whole.
+
+ES: **Resultado:** el criterio no se cumple en el conjunto principal (solo el 60 % de los
+escenarios del IPIP tiene correlación positiva; se pedía el 70 %), así que la comprobación
+del orden contra los niveles declarados queda **apagada por defecto** en la 1.6.0. Con la
+escala de Mercalli, donde el nivel está escrito en el propio texto, el contraste lo sigue en
+todos los escenarios.
