@@ -1933,6 +1933,12 @@
             ],
             "Items without a clear closest definition (difference under %.2f) (%d): %s.": [
                 "Ítems sin una definición más cercana clara (diferencia menor que %.2f) (%d): %s."
+            ],
+            "Pairs of definitions with a cosine of %.2f or more: %s. These definitions already overlap, before any data: make explicit what sets each one apart, or consider whether they describe one construct.": [
+                "Pares de definiciones con un coseno de %.2f o más: %s. Estas definiciones ya se solapan, antes de cualquier dato: conviene precisar qué distingue a cada una, o considerar si describen un solo constructo."
+            ],
+            "Definitions very close to each other (cosine %.2f or more), which overlap before any data: %s.": [
+                "Definiciones muy cercanas entre sí (coseno de %.2f o más), que se solapan antes de cualquier dato: %s."
             ]
         }
     }

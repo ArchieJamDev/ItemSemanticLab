@@ -19,7 +19,14 @@
 * **Network:** each definition has dotted lines to the items that land clearly on it. The key
   findings list the items by closest definition, and the R code of the reproducibility record
   computes the closest definition and the difference.
-* With items assigned to two or more factors everything is as in 1.4.0.
+* **Network, all modes:** the boxes of the definitions are moved to the closest free place, so that
+  they no longer overlap each other or hide items; the items never move.
+* **Network legend:** the colour keys of the factors are large circles with the outline of the items
+  (they took the small default size), so the colour of each factor can be told apart, also in the
+  dark theme.
+* The notes on very close definitions speak of definitions, not factors, when there are no factors.
+* Apart from the placement of the boxes, with items assigned to two or more factors everything is as
+  in 1.4.0.
 
 # ItemSemanticLab 1.4.0
 

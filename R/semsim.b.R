@@ -657,7 +657,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             close <- pairs[pairs$close, , drop = FALSE]
             if (isTRUE(cut > 0))
                 dp$setNote("total", if (nrow(close) > 0)
-                    sprintf(.("Pairs of definitions with a cosine of %.2f or more: %s. These factors already overlap in their definitions, before any data: make explicit what sets each one apart, or consider whether they are one construct."),
+                    sprintf(if (.is_defs_free(defs)) .("Pairs of definitions with a cosine of %.2f or more: %s. These definitions already overlap, before any data: make explicit what sets each one apart, or consider whether they describe one construct.")
+                            else .("Pairs of definitions with a cosine of %.2f or more: %s. These factors already overlap in their definitions, before any data: make explicit what sets each one apart, or consider whether they are one construct."),
                             cut, paste(sprintf("%s - %s", close$a, close$b), collapse = "; "))
                     else sprintf(.("No pair of definitions reaches a cosine of %.2f."), cut), init = FALSE)
             pairs
@@ -1996,7 +1997,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Anclas de constructo: cada definición es un recuadro con su nombre, ubicado
             # donde cae entre los ítems, con líneas punteadas a los ítems de su factor. Se
             # dibujan debajo de los ítems y nunca los mueven.
-            anchors <- .is_anchor_positions(lay$nodes, state$D, state$defs)
+            anchors <- .is_anchor_spread(.is_anchor_positions(lay$nodes, state$D, state$defs), lay$nodes)
             if (!is.null(anchors)) {
                 ties <- do.call(rbind, lapply(seq_len(nrow(anchors)), function(j) {
                     # Free anchors: the items whose closest definition is clearly this one.
@@ -2034,8 +2035,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                               caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
+                # The keys of the factors: large circles with the outline of the items, so
+                # the colour of each factor can be told apart (the size of the nodes is a
+                # mapped aesthetic, so without this the keys take the small default size).
+                # ES: Las claves de los factores: círculos grandes con el borde de los ítems,
+                # para distinguir el color de cada factor.
+                ggplot2::guides(fill = ggplot2::guide_legend(
+                    override.aes = list(size = 7, shape = shape, colour = "grey20", stroke = 0.8))) +
                 .is_no_axes() +
-                ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8)) +
+                ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 8),
+                               legend.key.size = ggplot2::unit(1.6, "lines"),
+                               legend.text = ggplot2::element_text(size = 11)) +
                 .is_legend_theme(po)
             if (length(groups) == 1 && groups == "")
                 g <- g + ggplot2::guides(fill = "none")

@@ -169,7 +169,8 @@
     if (!is.null(an$pairs) && nrow(an$pairs) > 0 && isTRUE(an$cut > 0)) {
         close <- an$pairs[an$pairs$close, , drop = FALSE]
         findings <- c(findings, if (nrow(close) > 0)
-            sprintf(.("Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."),
+            sprintf(if (isTRUE(an$free)) .("Definitions very close to each other (cosine %.2f or more), which overlap before any data: %s.")
+                    else .("Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."),
                     an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
             else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
     }

@@ -417,3 +417,16 @@ test_that("a single factor box with several definitions also uses free anchors",
     expect_false(res$confusion$visible)
     expect_false(anyNA(as.data.frame(res$defSim)$otherSim))
 })
+
+test_that("the boxes of the anchors are spread so that they do not overlap", {
+    nodes <- data.frame(x = c(0, 1, 2, 3, 4, 5), y = c(0, 1, 0, 1, 0, 1))
+    a <- data.frame(factor = c("Responsabilidad", "Extraversión"), x = c(2.5, 2.6), y = c(0.5, 0.5),
+                    stringsAsFactors = FALSE)
+    s <- ItemSemanticLab:::.is_anchor_spread(a, nodes)
+    xr <- 5; yr <- 1
+    hw <- (0.012 * nchar(a$factor) + 0.02) * xr
+    apart <- abs(s$x[1] - s$x[2]) >= hw[1] + hw[2] || abs(s$y[1] - s$y[2]) >= 2 * 0.03 * yr
+    expect_true(apart)
+    expect_equal(nodes, data.frame(x = c(0, 1, 2, 3, 4, 5), y = c(0, 1, 0, 1, 0, 1)))
+    expect_null(ItemSemanticLab:::.is_anchor_spread(NULL, nodes))
+})

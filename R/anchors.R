@@ -392,6 +392,56 @@
     data.frame(factor = defs, x = xy[, 1], y = xy[, 2], stringsAsFactors = FALSE)
 }
 
+# -----------------------------------------------------------------------------
+# .is_anchor_spread()
+#
+# The labels of the anchors are boxes wider than an item, so where two definitions land
+# near each other, or a definition lands on an item, the boxes overlap or hide it. Each
+# box is moved, one after the other, to the free place closest to where its definition
+# lands: the candidate places lie on rings around it, and the place chosen overlaps the
+# fewest boxes already placed, then the fewest items, then is the closest. The size of a
+# box is estimated in the units of the layout from the length of its name (`cex` scales
+# it). Items never move. Returns `anchors` with the new x and y.
+#
+# ES: Las etiquetas de las anclas son recuadros más anchos que un ítem, así que donde
+# dos definiciones caen cerca, o una definición cae sobre un ítem, los recuadros se
+# solapan o lo tapan. Cada recuadro se mueve, uno tras otro, al lugar libre más cercano
+# a donde cae su definición: el que solapa menos recuadros ya colocados, luego menos
+# ítems, y luego el más cercano. Los ítems nunca se mueven.
+# -----------------------------------------------------------------------------
+.is_anchor_spread <- function(anchors, nodes, cex = 1) {
+    if (is.null(anchors) || nrow(anchors) == 0 || nrow(nodes) == 0)
+        return(anchors)
+    xr <- diff(range(c(nodes$x, anchors$x))); yr <- diff(range(c(nodes$y, anchors$y)))
+    if (!is.finite(xr) || xr <= 0) xr <- 1
+    if (!is.finite(yr) || yr <= 0) yr <- 1
+    hw <- cex * (0.012 * nchar(anchors$factor) + 0.02) * xr   # half width of each box
+    hh <- cex * 0.03 * yr                                      # half height
+    rx <- 0.035 * xr; ry <- 0.035 * yr                         # radius of an item
+    ang <- seq(0, 2 * pi, length.out = 17)[-17]
+    rings <- seq(0, 0.4, by = 0.04)
+    cand <- do.call(rbind, lapply(rings, function(r)
+        if (r == 0) c(0, 0) else cbind(r * xr * cos(ang), r * yr * sin(ang))))
+    lo_x <- min(nodes$x) - 0.05 * xr; hi_x <- max(nodes$x) + 0.05 * xr
+    lo_y <- min(nodes$y) - 0.05 * yr; hi_y <- max(nodes$y) + 0.05 * yr
+    placed <- integer(0)
+    for (j in seq_len(nrow(anchors))) {
+        x <- anchors$x[j] + cand[, 1]; y <- anchors$y[j] + cand[, 2]
+        score <- vapply(seq_along(x), function(c) {
+            boxes <- sum(abs(anchors$x[placed] - x[c]) < hw[placed] + hw[j] &
+                         abs(anchors$y[placed] - y[c]) < hh + hh)
+            items <- sum(abs(nodes$x - x[c]) < hw[j] + rx & abs(nodes$y - y[c]) < hh + ry)
+            outside <- x[c] < lo_x || x[c] > hi_x || y[c] < lo_y || y[c] > hi_y
+            1000 * boxes + 10 * items + 100 * outside +
+                sqrt(((x[c] - anchors$x[j]) / xr)^2 + ((y[c] - anchors$y[j]) / yr)^2)
+        }, numeric(1))
+        best <- which.min(score)
+        anchors$x[j] <- x[best]; anchors$y[j] <- y[best]
+        placed <- c(placed, j)
+    }
+    anchors
+}
+
 # The names of the factor boxes that hold items, in order and once each: the factors that
 # a definition can be linked to. With with_items = FALSE, the names of the boxes that are
 # still empty, so that a definition written for one of them gets its own message.
