@@ -174,7 +174,22 @@ const factorVariables = function(ui) {
     return names;
 };
 
+// In scenario mode the lines are scenario blocks, not items, and negatively worded items
+// do not apply: the list offers nothing (R ignores the box, with a notice).
+// ES: En modo escenario las líneas son bloques de escenario, no ítems, y los ítems en
+// negativo no se aplican: la lista no ofrece nada.
+const scenarioMode = function(ui) {
+    try {
+        return ui.scenarioMode !== undefined && ui.scenarioMode.value() === true;
+    }
+    catch (e) {
+        return false;
+    }
+};
+
 const itemNames = function(ui) {
+    if (scenarioMode(ui))
+        return [];
     let vars = factorVariables(ui);
     return vars.length > 0 ? vars : lineNames(readOption(ui, 'itemsText'));
 };

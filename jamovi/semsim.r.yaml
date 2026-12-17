@@ -77,7 +77,7 @@ items:
     - name: guideLink
       title: How to read the link between variables and texts
       type: Html
-      visible: (showGuides && showLink)
+      visible: (showGuides && showLink && !scenarioMode)
 
     - name: link
       title: Link between the variables and the texts
@@ -87,6 +87,7 @@ items:
       clearWith:
         - factors
         - itemsText
+        - scenarioMode
         - negItems
       columns:
         - name: variable
@@ -116,16 +117,199 @@ items:
     - name: choicesGuide
       title: About your choices
       type: Html
-      visible: (showChoicesGuide)
+      visible: (showChoicesGuide && !scenarioMode)
+
+    # Scenario mode (R/scenarios.R): the scenario proper, the response options, the
+    # order and balance of the options, and the similarity between them. Shown only in
+    # scenario mode, where the tables of the items are hidden.
+    # ES: Modo escenario: el escenario propiamente dicho, las opciones de respuesta, el
+    # orden y equilibrio de las opciones, y la similitud entre ellas. Solo en modo
+    # escenario, donde las tablas de los ítems se ocultan.
+    - name: guideScenario
+      title: How to read the scenario tables
+      type: Html
+      visible: (showGuides && scenarioMode)
+
+    - name: scenStems
+      title: Scenarios
+      type: Table
+      rows: 0
+      visible: (scenarioMode)
+      refs:
+        - colquitt_2019
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - definitionsText
+        - scenarioMode
+      columns:
+        - name: id
+          title: Scenario
+          type: text
+        - name: factor
+          title: Principal construct
+          type: text
+        - name: words
+          title: Words
+          type: integer
+        - name: options
+          title: Options
+          type: integer
+        - name: own
+          title: Own definition
+          type: number
+        - name: nearest
+          title: Closest definition
+          type: text
+        - name: nearestSim
+          title: Cosine
+          type: number
+        - name: margin
+          title: Difference with the second
+          type: number
+        - name: domain
+          title: Domain
+          type: number
+          visible: false
+        - name: saturation
+          title: Domain minus own
+          type: number
+          visible: false
+
+    - name: scenOptions
+      title: Response options
+      type: Table
+      rows: 0
+      visible: (scenarioMode)
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - definitionsText
+        - scenarioMode
+        - scenCheckOrder
+      columns:
+        - name: id
+          title: Scenario
+          type: text
+          combineBelow: true
+        - name: letter
+          title: Option
+          type: text
+        - name: level
+          title: Declared level
+          type: text
+        - name: words
+          title: Words
+          type: integer
+        - name: own
+          title: Own definition
+          type: number
+        - name: facet
+          title: Closest facet
+          type: text
+        - name: facetSim
+          title: Cosine
+          type: number
+        - name: other
+          title: Closest other definition
+          type: text
+        - name: otherSim
+          title: Cosine
+          type: number
+        - name: contrast
+          title: Pole contrast
+          type: number
+          visible: (scenCheckOrder)
+        - name: text
+          title: Text
+          type: text
+
+    - name: scenOrder
+      title: Order and balance of the options
+      type: Table
+      rows: 0
+      visible: (scenarioMode)
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - definitionsText
+        - scenarioMode
+        - scenCheckOrder
+      columns:
+        - name: id
+          title: Scenario
+          type: text
+        - name: n
+          title: Options
+          type: integer
+        - name: nLevel
+          title: With level
+          type: integer
+        - name: rho
+          title: Spearman
+          type: number
+          visible: (scenCheckOrder)
+        - name: order
+          title: Semantic order
+          type: text
+          visible: (scenCheckOrder)
+        - name: wordsMin
+          title: Fewest words
+          type: integer
+        - name: wordsMax
+          title: Most words
+          type: integer
+        - name: facetRange
+          title: Spread of facet closeness
+          type: number
+        - name: balance
+          title: Elaboration
+          type: text
+
+    - name: scenPairs
+      title: Similarity between the options
+      type: Table
+      rows: 0
+      visible: (scenarioMode)
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+      columns:
+        - name: id
+          title: Scenario
+          type: text
+          combineBelow: true
+        - name: a
+          title: Option
+          type: text
+        - name: b
+          title: Option
+          type: text
+        - name: similarity
+          title: Cosine
+          type: number
+        - name: note
+          title: Note
+          type: text
 
     - name: guideSim
       title: How to read the similarity matrix
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: sim
       title: Cosine similarity between items
       type: Table
+      visible: (scenarioMode == FALSE)
       rows: 0
       refs:
         - reimers_2019
@@ -136,6 +320,7 @@ items:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - maxMatrix
       columns:
         - name: item
@@ -145,11 +330,12 @@ items:
     - name: guideSummary
       title: How to read the item summary
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: summary
       title: Items compared with the rest of the scale
       type: Table
+      visible: (scenarioMode == FALSE)
       rows: 0
       refs:
         - clark_1995
@@ -158,6 +344,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - negItems
       columns:
         - name: item
@@ -192,11 +379,12 @@ items:
     - name: guidePairs
       title: How to read the pairs
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: pairs
       title: Most similar pairs
       type: Table
+      visible: (scenarioMode == FALSE)
       rows: 0
       refs:
         - yen_1993
@@ -208,6 +396,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - topN
         - cutoffType
         - cutoffValue
@@ -242,11 +431,12 @@ items:
     - name: guideWithin
       title: How to read the comparison within and between factors
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: withinBetween
       title: Similarity within and between factors
       type: Table
+      visible: (scenarioMode == FALSE)
       rows: 0
       refs:
         - good_2005
@@ -256,6 +446,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - seed
       columns:
         - name: within
@@ -329,6 +520,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - negItems
       columns:
@@ -367,6 +559,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - negItems
       columns:
@@ -393,6 +586,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - negItems
       columns:
@@ -441,6 +635,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - negItems
       columns:
@@ -536,6 +731,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - nli
         - nliModel
@@ -597,6 +793,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - definitionsText
         - negItems
         - nli
@@ -638,13 +835,13 @@ items:
     - name: guideResiduals
       title: How to read the residual correlations
       type: Html
-      visible: (showGuides && showResiduals)
+      visible: (showGuides && showResiduals && !scenarioMode)
 
     - name: residualFit
       title: Fit of the factor model
       type: Table
       rows: 0
-      visible: (showResiduals)
+      visible: (showResiduals && !scenarioMode)
       refs:
         - rosseel_2012
         - li_2016
@@ -654,6 +851,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - itemScale
       columns:
         - name: n
@@ -679,7 +877,7 @@ items:
       title: Link between the similarity and the residual correlations
       type: Table
       rows: 0
-      visible: (showResiduals)
+      visible: (showResiduals && !scenarioMode)
       refs:
         - mantel_1967
       clearWith:
@@ -687,6 +885,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - itemScale
         - seed
         - residualCut
@@ -714,7 +913,7 @@ items:
       title: Residual correlation and similarity of the pairs
       type: Table
       rows: 0
-      visible: (showResiduals)
+      visible: (showResiduals && !scenarioMode)
       refs:
         - kline_2016
         - yen_1993
@@ -724,6 +923,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - itemScale
         - residualCut
         - cutoffType
@@ -746,7 +946,7 @@ items:
     - name: guideFitted
       title: How to read the diagram of the factor model
       type: Html
-      visible: (showGuides && showFittedDiagram)
+      visible: (showGuides && showFittedDiagram && !scenarioMode)
 
     - name: cfaDiagram
       title: Diagram of the factor model
@@ -754,11 +954,12 @@ items:
       width: 760
       height: 540
       renderFun: .cfadiagram
-      visible: (showFittedDiagram)
+      visible: (showFittedDiagram && !scenarioMode)
       clearWith:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - factors
         - itemScale
         - residualCut
@@ -787,7 +988,7 @@ items:
     - name: guideScatter
       title: How to read the plot of similarity and residuals
       type: Html
-      visible: (showGuides && showSimResidual)
+      visible: (showGuides && showSimResidual && !scenarioMode)
 
     - name: simResidualPlot
       title: Similarity and residual correlation of the pairs
@@ -795,11 +996,12 @@ items:
       width: 600
       height: 460
       renderFun: .simresidual
-      visible: (showSimResidual)
+      visible: (showSimResidual && !scenarioMode)
       clearWith:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - factors
         - itemScale
         - residualCut
@@ -830,13 +1032,13 @@ items:
     - name: guideDif
       title: How to read the differential item functioning
       type: Html
-      visible: (showGuides && showDif)
+      visible: (showGuides && showDif && !scenarioMode)
 
     - name: dif
       title: Differential item functioning by group
       type: Table
       rows: 0
-      visible: (showDif)
+      visible: (showDif && !scenarioMode)
       refs:
         - zumbo_1999
         - swaminathan_1990
@@ -847,6 +1049,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - groupVar
       columns:
         - name: item
@@ -879,11 +1082,12 @@ items:
     - name: guideGroups
       title: How to read the groups of items connected at the cutoff
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: groups
       title: Groups of items connected at the cutoff
       type: Table
+      visible: (scenarioMode == FALSE)
       rows: 0
       refs:
         - kaufman_1990
@@ -894,6 +1098,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - cutoffType
         - cutoffValue
         - negItems
@@ -923,13 +1128,13 @@ items:
     - name: guideSfa
       title: How to read the semantic factor analysis
       type: Html
-      visible: (showGuides && showSfa)
+      visible: (showGuides && showSfa && !scenarioMode)
 
     - name: sfaFit
       title: Semantic factor analysis
       type: Table
       rows: 0
-      visible: (showSfa)
+      visible: (showSfa && !scenarioMode)
       refs:
         - revelle_psych
         - arnulf_2014
@@ -938,6 +1143,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - sfaFactors
         - sfaCenter
         - negItems
@@ -965,12 +1171,13 @@ items:
       title: Eigenvalues of the similarity matrix
       type: Table
       rows: 0
-      visible: (showSfa)
+      visible: (showSfa && !scenarioMode)
       clearWith:
         - model
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - sfaFactors
         - sfaCenter
       columns:
@@ -988,12 +1195,13 @@ items:
       title: Semantic loadings
       type: Table
       rows: 0
-      visible: (showSfa)
+      visible: (showSfa && !scenarioMode)
       clearWith:
         - model
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - sfaFactors
         - sfaCenter
         - negItems
@@ -1022,7 +1230,7 @@ items:
       title: Congruence between your factors and the semantic factors
       type: Table
       rows: 0
-      visible: (showSfa)
+      visible: (showSfa && !scenarioMode)
       refs:
         - lorenzo_seva_2006
       clearWith:
@@ -1030,6 +1238,7 @@ items:
         - prefix
         - factors
         - itemsText
+        - scenarioMode
         - sfaFactors
         - sfaCenter
       columns:
@@ -1043,11 +1252,12 @@ items:
     - name: guideHeat
       title: How to read the heat map
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: heatmap
       title: Heat map of the similarity
       type: Image
+      visible: (scenarioMode == FALSE)
       width: 560
       height: 480
       renderFun: .heatmap
@@ -1055,17 +1265,19 @@ items:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - factors
         - orderByClusters
 
     - name: guideDendro
       title: How to read the dendrogram
       type: Html
-      visible: (showGuides)
+      visible: (showGuides && !scenarioMode)
 
     - name: dendrogram
       title: Hierarchical clustering of the items
       type: Image
+      visible: (scenarioMode == FALSE)
       width: 560
       height: 420
       renderFun: .dendrogram
@@ -1075,12 +1287,13 @@ items:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - factors
 
     - name: guideNetwork
       title: How to read the network of the items
       type: Html
-      visible: (showGuides && showNetwork)
+      visible: (showGuides && showNetwork && !scenarioMode)
 
     - name: semNetwork
       title: Network of the items
@@ -1088,11 +1301,12 @@ items:
       width: 640
       height: 520
       renderFun: .semnetwork
-      visible: (showNetwork && (networkScope:general || networkScope:both))
+      visible: (showNetwork && (networkScope:general || networkScope:both) && !scenarioMode)
       clearWith:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - definitionsText
         - showAnchors
         - factors
@@ -1123,11 +1337,12 @@ items:
       title: Network of each factor
       type: Array
       items: 0
-      visible: (showNetwork && (networkScope:byFactor || networkScope:both))
+      visible: (showNetwork && (networkScope:byFactor || networkScope:both) && !scenarioMode)
       clearWith:
         - model
         - prefix
         - itemsText
+        - scenarioMode
         - definitionsText
         - showAnchors
         - factors
@@ -1170,7 +1385,7 @@ items:
     - name: interpretation
       title: Applied interpretation
       type: Text
-      visible: (showInterpretation)
+      visible: (showInterpretation && !scenarioMode)
 
     # A paragraph for the Method section of a paper, written from what the run did.
     # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.

@@ -175,6 +175,82 @@ a cosine. The cosine of two texts measures closeness of topic, not direction
 The items declared always appear in a note under the item summary, in the
 reproducibility record and in its R code (or *none*).
 
+### Scenario Mode (Situational Judgement Items)
+
+The check box **Scenario mode** under the item texts (off by default) reads the
+same editor as blocks, one per scenario, instead of one item per line. Item mode
+and scenario mode share the definitions and their facets; what changes is the
+unit: a statement in item mode, and in scenario mode a scenario proper with its
+response options and the level that you declare for each option in the
+principal construct.
+
+```
+S51
+SCENARIO: You supervise claims intake after a storm. Four hundred claims are
+waiting, inspectors cannot reach the area for three days, and customers are
+calling. What do you do?
+A [low]: Hold every payment until an inspector has verified each claim.
+B [mid]: Pay photograph-only claims up to a fixed limit and review a sample daily.
+C [high]: Pay all photograph-only claims today and accept the losses.
+```
+
+- **First line:** the identifier of the scenario (`S51`). Without one, the
+  scenario is numbered by position (`S1`, `S2`...; `E1`, `E2`... in Spanish) and
+  a notice says so. With variables in the factor boxes, the identifier links the
+  scenario to its variable, as the names of the items do, and the factor box of
+  the variable is its **principal construct**. Without variables, the principal
+  construct is the definition whose name is the name of a factor box, or the only
+  definition there is.
+- **Marker of the scenario:** `SCENARIO:`, `ESCENARIO:`, `SITUATION:`,
+  `SITUACIÓN:` or `STEM:`, in any capitals and with or without the accent.
+  Everything after it until the first option is the scenario, even over several
+  lines.
+- **Options:** a letter, the declared level in brackets and the text. Levels are
+  `low`, `mid`, `high` (also `bajo`, `medio`, `alto`), read as 1, 2 and 3, or a
+  number if you work with declared weights (`A [-5]:`, `B [0]:`, `C [+10]:`). A
+  line that is not an option continues the option above it. The level is always
+  your declaration or the output of judges; the module never invents it.
+- **Blocks** are separated by a blank line, or by a new identifier or marker.
+- **Domain anchor:** a line of the definitions that starts with `Domain:` or
+  `Dominio:` (a reserved name, in any capitals) describes the setting that the
+  scenarios share. It is not a construct: each scenario is compared with it
+  (domain saturation).
+
+Nothing stops except a result that would mislead; every other problem is a
+notice that names the scenario and the option:
+
+- a scenario without options is analysed as an item;
+- an option without a declared level enters the profiles and the similarity
+  between options, but not the check of the order;
+- every option with the same level, or words mixed with numbers in one scenario:
+  the order is not checked there;
+- two options with the same text are named as a copy and marked *Same text*;
+- an **empty scenario with options** stops that scenario only: without the
+  scenario there is no demand of the construct to judge;
+- without the marker, a block with no options is read whole as the scenario; a
+  block with options and no marker has an empty scenario (see above);
+- a definition whose name does not match its factor box gets the notice of item
+  mode, and the definitions are left out until it is corrected;
+- typographic quotes, invisible characters and line separators are normalised
+  when the text is read, with a notice only if the content changes (text that is
+  not valid UTF-8).
+
+Negatively worded items, the membership judgement (NLI), the psychometric link
+and the semantic factor analysis do not apply in scenario mode: without response
+data every result describes the content of the texts.
+
+**Check the order of the options against the declared levels** (off by default)
+adds the contrast of poles, the semantic order and Spearman's correlation (see
+*Results*). In the validation fixed in advance
+([docs/VALIDATION_PLAN.md](https://github.com/ArchieJamDev/ItemSemanticLab/blob/main/docs/VALIDATION_PLAN.md)),
+with the public IPIP Big-Five markers, it did not recover the declared level
+better than chance by the agreed criterion (median Spearman 0.89, permutation
+p = 0.002, but only 60 % of the scenarios with a positive correlation, against
+the 70 % required), so it is off by default. With the Modified Mercalli scale,
+where the level is written in the text, it followed the level in every
+scenario. When it is on, read it as coherence of content, never as validity or
+as the real level of an option.
+
 ### Construct Definitions
 
 Optional. One line per factor with the definition of the construct, apart from
@@ -567,6 +643,45 @@ expected, it implies it (check the wording or the declaration), it implies one
 part and contradicts another (it may mix two ideas), or neither (the model did
 not read the negation). When another definition is contradicted at least as much,
 the reading says that the contradiction does not point to the own definition.
+
+### Scenario Mode: Scenarios, Options, Order and Balance
+
+Shown only in scenario mode, where the tables of the items are hidden.
+
+- **Scenarios:** for each scenario its principal construct, words and number of
+  options, the cosine with its own definition, the closest definition, its
+  cosine and the difference with the second. With a domain anchor, **Domain** is
+  the cosine with the domain and **Domain minus own** the domain saturation:
+  above zero, the scenario is closer to the setting than to the construct it
+  should call for.
+- **Response options:** for each option its declared level and words, the cosine
+  with the own definition, its **closest facet** (the number of the facet in
+  that definition) and its cosine, and the **closest other definition** and its
+  cosine: an option closer to another construct than to its own is named as a
+  possible contamination. With the order check on, **Pole contrast** is the mean
+  cosine of the option with the *other* options declared at the highest level
+  minus its mean cosine with the *other* options at the lowest level. An option
+  is never compared with itself, so an option alone at an extreme level defines
+  that pole and has no contrast (otherwise every pole would be closest to itself
+  by construction).
+- **Order and balance of the options:** the number of options and of options
+  with a level, on which every figure rests. With the order check on, the
+  **semantic order** is *coherent* when no option of lower level is closer to the
+  high pole, or farther from the low pole, than an option of higher level (with
+  three options low, mid and high: the middle option lies between the poles);
+  **Spearman** is computed only with four or more options with a contrast, and a
+  note gives the number of possible orders when there are fewer; options of
+  different level that are almost the same text (cosine 0.96 or more) are not
+  judged, because the module cannot tell their levels apart; a note gives the
+  share of scenarios with a coherent order. **Elaboration** is *unbalanced* when
+  the longest option has twice the words of the shortest or more, or the
+  closeness of the options to the facets differs by 0.04 or more: a long,
+  careful option can draw answers for its elaboration, whatever its level.
+- **Similarity between the options:** the cosine of every pair of options of a
+  scenario; a pair with the same text is marked.
+
+The key findings, the Method paragraph and the reproducibility record (with the
+equivalent R code) describe scenario mode when it is on.
 
 ### Groups of Items Connected at the Cutoff
 

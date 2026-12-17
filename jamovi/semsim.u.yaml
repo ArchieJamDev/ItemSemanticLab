@@ -86,6 +86,12 @@ children:
         events:
           creating: ./items-editor::creating
       - type: CheckBox
+        name: scenarioMode
+        children:
+          - type: CheckBox
+            name: scenCheckOrder
+            enable: (scenarioMode)
+      - type: CheckBox
         name: showLink
       # The items worded in the negative: the list on the left is filled with the names
       # of the items (jamovi/js/items-editor.js) and the user moves the reversed ones to

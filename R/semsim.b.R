@@ -183,6 +183,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .init = function() {
             lang <- .is_lang(self$options)
             . <- lang$tr
+            if (isTRUE(self$options$scenarioMode))
+                return(private$.initScenarios(.))
             vars <- .is_factor_variables(self$options$factors)
             linked <- tryCatch(.is_link_items(self$options$itemsText, vars, .("Item %d")),
                                error = function(e) NULL)
@@ -377,14 +379,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_insert_notices(self$results, self$options, notes, tag = "islTexts")
         },
 
-        .definitions = function(texts, .) {
-            x <- self$options$definitionsText
+        .definitions = function(texts, ., x = self$options$definitionsText, single_free = TRUE) {
             empty <- data.frame(factor = character(), text = character(), how = character(),
                                 stringsAsFactors = FALSE)
             if (length(.is_lines(x)) == 0)
                 return(empty)
             labels_f <- .is_factor_labels(self$options$factors)
-            linked <- .is_resolve_definitions(x, self$options$factors, .("Definition %d"))
+            linked <- .is_resolve_definitions(x, self$options$factors, .("Definition %d"),
+                                              single_free = single_free)
             # Free anchors: no item is assigned to a factor, so each definition is
             # compared with every item; only the checks of the definitions themselves
             # apply (problems, copies, language).
@@ -911,6 +913,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.dims <- list()
             private$.timing <- list()
             private$.t0 <- proc.time()[["elapsed"]]
+            if (isTRUE(self$options$scenarioMode))
+                return(private$.runScenarios(lang, .))
 
             # Every run rebuilds its tables from scratch: rows that jamovi restored from
             # an earlier run (options that do not clear a table) must not be added twice.
@@ -1077,6 +1081,278 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
                 private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev)
 
+        },
+
+        # ---------------------------------------------------------------------
+        # Scenario mode (R/scenarios.R). The item texts are read as scenario blocks; the
+        # tables of the items are hidden (jamovi/semsim.r.yaml) and four tables of their
+        # own are filled: the scenarios, the response options, the order and balance of
+        # the options, and the similarity between them.
+        # ES: Modo escenario. Los textos se leen como bloques de escenario; las tablas de
+        # los ítems se ocultan y se llenan cuatro tablas propias.
+        # ---------------------------------------------------------------------
+
+        # The scenarios of the editor, linked to the variables of the factor boxes when
+        # there are any (with the rules of the items: by name, or by position for the
+        # scenarios without an identifier). Returns list(scen, notes, linked, problem,
+        # factor_of): `factor_of` is the factor box of each scenario (NULL without
+        # variables).
+        # ES: Los escenarios del editor, vinculados a las variables de las cajas cuando las
+        # hay (con las reglas de los ítems).
+        .scenRead = function(.) {
+            p <- .is_parse_scenarios(self$options$itemsText, .("S%d"))
+            scen <- p$scen
+            vars <- .is_factor_variables(self$options$factors)
+            out <- list(scen = scen, notes = p$notes, linked = NULL, problem = "", factor_of = NULL)
+            if (length(scen) == 0)
+                return(out)
+            stems <- vapply(scen, function(s) s$stem, character(1))
+            ids <- vapply(scen, function(s) s$id, character(1))
+            if (length(vars) == 0) {
+                out$linked <- list(items = data.frame(variable = ids, text = stems,
+                                                      how = rep("id", length(ids)), stringsAsFactors = FALSE))
+                return(out)
+            }
+            lk <- .is_link_items(.is_scen_link_text(scen), vars, "#%d")
+            if (length(lk$problems) > 0) {
+                out$problem <- .is_link_message(lk$problems, .)
+                return(out)
+            }
+            k <- as.integer(sub("^#", "", lk$items$text))
+            pos <- match(seq_along(scen), k)
+            out$linked <- list(items = data.frame(variable = lk$items$variable[pos], text = stems,
+                                                  how = lk$items$how[pos], stringsAsFactors = FALSE))
+            out$factor_of <- .is_factor_of(out$linked$items$variable, self$options$factors, NA_character_)
+            out
+        },
+
+        .initScenarios = function(.) {
+            o <- self$options
+            if (isTRUE(o$showGuides)) {
+                label <- .("Guide: %s")
+                g <- .is_guide_text("intro", .)
+                self$results$intro$setContent(.is_guide_html(g$title, g$items, label = label))
+                g <- .is_guide_text("scenario", .)
+                self$results$guideScenario$setContent(.is_guide_html(g$title, g$items, label = label))
+            }
+            r <- tryCatch(private$.scenRead(.), error = function(e) NULL)
+            if (is.null(r) || length(r$scen) == 0)
+                return()
+            private$.fillLink(r$linked, r$problem, .)
+            if (nzchar(r$problem))
+                return()
+            tb <- self$results$scenStems
+            for (j in seq_along(r$scen)) {
+                s <- r$scen[[j]]
+                if (isTRUE(s$stop))
+                    next
+                f <- if (!is.null(r$factor_of)) r$factor_of[j] else NA_character_
+                tb$addRow(rowKey = s$id, values = list(id = s$id, factor = if (is.na(f)) "" else f,
+                                                       words = .is_word_count(s$stem),
+                                                       options = nrow(s$options)))
+            }
+        },
+
+        .runScenarios = function(lang, .) {
+            res <- self$results
+            o <- self$options
+            for (nm in c("status", "link", "scenStems", "scenOptions", "scenOrder", "scenPairs"))
+                res[[nm]]$deleteRows()
+            model <- .is_model(o$model)
+            r <- private$.scenRead(.)
+            scen <- r$scen
+            private$.fillLink(r$linked, r$problem, .)
+
+            notes <- .is_scen_notes_text(r$notes, .)
+            if (length(o$negItems) > 0)
+                notes <- c(notes, .("Negatively worded items do not apply in scenario mode, so that list is ignored: the level of each option is declared in brackets."))
+            if (isTRUE(o$nli))
+                notes <- c(notes, .("The membership judgement (NLI) does not apply in scenario mode and is not run."))
+            if (any(c(isTRUE(o$showResiduals), isTRUE(o$showDif), isTRUE(o$showFittedDiagram),
+                      isTRUE(o$showSimResidual), isTRUE(o$showSfa))))
+                notes <- c(notes, .("The psychometric link and the semantic factor analysis do not apply in scenario mode: without response data the results describe the content of the texts."))
+
+            # The model is checked first, as in item mode.
+            # ES: El modelo se comprueba primero, como en modo ítem.
+            ensured <- .is_ensure_model(model, checkpoint = function() private$.checkpoint(),
+                                        note = function(text) private$.note(text), . = .)
+            private$.setStatus(model, .is_status_text(ensured$code, .), ensured$path, 1)
+            if (!ensured$code %in% c("ready", "verified")) {
+                .is_insert_notices(res, o, notes, tag = "islScen")
+                return()
+            }
+
+            if (length(scen) == 0) {
+                if (isTRUE(o$run))
+                    jmvcore::reject(.("Write at least one scenario in the editor: an identifier on its first line, SCENARIO: with the scenario, and its response options as \"A [low]: text\"."),
+                                    code = "no_scenarios")
+                return()
+            }
+            if (nzchar(r$problem)) {
+                .is_insert_notices(res, o, notes, tag = "islScen")
+                if (isTRUE(o$run))
+                    jmvcore::reject(r$problem, code = "link_problem")
+                return()
+            }
+            keep <- !vapply(scen, function(s) isTRUE(s$stop), logical(1))
+            active <- scen[keep]
+            factor_of <- if (!is.null(r$factor_of)) r$factor_of[keep] else NULL
+            if (length(active) == 0) {
+                .is_insert_notices(res, o, notes, tag = "islScen")
+                return()
+            }
+            long <- unlist(lapply(active, function(s) {
+                w <- .is_word_count(c(s$stem, s$options$text))
+                c(if (w[1] > .is_max_words) s$id,
+                  if (length(w) > 1) paste(s$id, s$options$letter)[w[-1] > .is_max_words])
+            }))
+            if (length(long) > 0)
+                notes <- c(notes, sprintf(.("These texts are longer than the model can read (more than %d words): %s. The model reads only about the first 512 tokens of a text and leaves out the rest."),
+                                          .is_max_words, paste(utils::head(long, 20), collapse = ", ")))
+
+            # Definitions: the domain anchor is taken out first; one factor box with
+            # scenarios keeps its link (other names are reported as unknown).
+            # ES: Definiciones: primero se saca el ancla de dominio; una sola caja con
+            # escenarios conserva su vínculo.
+            dom <- .is_split_domain(o$definitionsText)
+            if (isTRUE(dom$repeated))
+                notes <- c(notes, .("There is more than one Domain line in the definitions: the first one is used."))
+            if (isTRUE(dom$empty))
+                notes <- c(notes, .("The Domain line of the definitions has no text, so there is no domain saturation."))
+            stems <- vapply(active, function(s) s$stem, character(1))
+            defs <- private$.definitions(stems, ., x = dom$text, single_free = FALSE)
+            facets <- .is_definition_facets(defs)
+            .is_insert_notices(res, o, notes, tag = "islScen")
+
+            tx <- .is_scen_texts(active, defs, facets, dom$domain)
+            prefix <- if (nzchar(o$prefix)) o$prefix else model$prefix
+            key <- .is_sim_key(tx$texts, model, prefix)
+            if (!isTRUE(o$run) && is.null(private$.savedMatrices()[[key]])) {
+                .is_insert_notices(res, o,
+                                   paste(.("The results are not calculated yet."),
+                                         .("The scenario texts or the model are new: press \"Activate calculations\" to run the model.")),
+                                   tag = "islPress", type = jmvcore::NoticeType$INFO)
+                return()
+            }
+            C <- private$.similarity(model, ensured$path, tx$texts, prefix, .)
+            res$status$setState(list(mats = stats::setNames(list(C), key),
+                                     dims = private$.dims[intersect(key, names(private$.dims))]))
+
+            box_labels <- .is_box_labels(o$factors)
+            own <- .is_scen_principal(length(active), factor_of, defs, box_labels)
+            fit <- .is_scen_fit(active, C, tx$at, defs, facets, own)
+            private$.fillScenarios(fit, defs, own, !is.na(dom$domain), .)
+
+            if (isTRUE(o$showKeySummary)) {
+                f <- .is_scen_findings(fit, ., order = isTRUE(o$scenCheckOrder))
+                res$keySummary$setContent(.is_md_section(.("Key findings"), f, .("Nothing to report.")))
+            }
+            if (isTRUE(o$showRepro) || isTRUE(o$showMethod)) {
+                version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+                dim <- private$.dims[[key]]
+                method <- .is_scen_method_text(., list(
+                    n = length(active), n_options = sum(vapply(active, function(s) nrow(s$options), integer(1))),
+                    model = model$name, dim = if (!is.na(model$dim)) model$dim else if (is.null(dim)) NA_integer_ else dim,
+                    edgemodelr = version("edgemodelr"), prefix = prefix, n_defs = nrow(defs),
+                    domain = !is.na(dom$domain), order = isTRUE(o$scenCheckOrder)))
+                res$method$setContent(.is_md_escape(method))
+                res$reproducibility$setContent(.is_repro_text(lang,
+                    .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0)))
+                res$reproducibilityCode$setContent(paste(.is_scen_repro_code(active, defs, dom$domain,
+                    .is_code_path(ensured$path), prefix, model$sha256, order = isTRUE(o$scenCheckOrder)), collapse = "\n"))
+            }
+        },
+
+        # The four tables of scenario mode, from .is_scen_fit().
+        # ES: Las cuatro tablas del modo escenario.
+        .fillScenarios = function(fit, defs, own, has_domain, .) {
+            res <- self$results
+            o <- self$options
+            check <- isTRUE(o$scenCheckOrder)
+            st <- fit$stems
+            tb <- res$scenStems
+            tb$getColumn("domain")$setVisible(has_domain)
+            tb$getColumn("saturation")$setVisible(has_domain)
+            for (i in seq_len(nrow(st)))
+                tb$addRow(rowKey = st$id[i], values = list(
+                    id = st$id[i], factor = st$factor[i], words = st$words[i], options = st$options[i],
+                    own = st$own[i], nearest = if (is.na(st$nearest[i])) "" else st$nearest[i],
+                    nearestSim = st$nearestSim[i], margin = st$margin[i],
+                    domain = st$domain[i], saturation = st$saturation[i]))
+            if (nrow(defs) == 0)
+                tb$setNote("defs", .("Without construct definitions the scenarios and options are compared only with each other."), init = FALSE)
+            else if (all(is.na(own)))
+                tb$setNote("own", .("No scenario has a principal construct with a definition: write a definition whose name is the name of the factor box, so that the own definition and the contamination of the options can be computed."), init = FALSE)
+            away <- st$id[nzchar(st$factor) & !is.na(st$own) & !is.na(st$nearest) & st$nearest != st$factor]
+            if (length(away) > 0)
+                tb$setNote("away", sprintf(.("Closer to another definition than to their principal construct: %s."), paste(away, collapse = ", ")), init = FALSE)
+            if (has_domain) {
+                sat <- st$id[!is.na(st$saturation) & st$saturation > 0]
+                tb$setNote("domain", if (length(sat) > 0)
+                    sprintf(.("Closer to the domain than to the construct (domain saturation): %s. The scenario may speak more of the setting than of what it asks."), paste(sat, collapse = ", "))
+                    else .("No scenario is closer to the domain than to its construct."), init = FALSE)
+            }
+
+            op <- fit$options
+            tb <- res$scenOptions
+            if (!is.null(op)) {
+                for (i in seq_len(nrow(op)))
+                    tb$addRow(rowKey = i, values = list(
+                        id = op$id[i], letter = op$letter[i], level = op$level[i], words = op$words[i],
+                        own = op$own[i], facet = if (is.na(op$facet[i])) "" else op$facet[i],
+                        facetSim = op$facetSim[i], other = if (is.na(op$other[i])) "" else op$other[i],
+                        otherSim = op$otherSim[i], contrast = op$contrast[i], text = op$text[i]))
+                cont <- op[op$contaminated, , drop = FALSE]
+                if (nrow(cont) > 0)
+                    tb$setNote("cont", sprintf(.("Closer to another construct than to their own (possible contamination): %s."),
+                                               paste0(cont$id, " ", cont$letter, " (", cont$other, ")", collapse = ", ")), init = FALSE)
+                if (any(!is.na(op$facet)))
+                    tb$setNote("facet", .("Closest facet: the number of the facet inside the definition of the principal construct (sentences, and parts separated by semicolons)."), init = FALSE)
+                if (check)
+                    tb$setNote("contrast", .("Pole contrast: mean cosine with the other options of the highest declared level minus mean cosine with the other options of the lowest. An option alone at an extreme level defines that pole and has no contrast."), init = FALSE)
+            }
+
+            or <- fit$order
+            tb <- res$scenOrder
+            if (!is.null(or)) {
+                for (i in seq_len(nrow(or)))
+                    tb$addRow(rowKey = or$id[i], values = list(
+                        id = or$id[i], n = or$n[i], nLevel = or$nLevel[i], rho = or$rho[i],
+                        order = .is_scen_order_text(or[i, ], .), wordsMin = or$wordsMin[i],
+                        wordsMax = or$wordsMax[i], facetRange = or$facetRange[i],
+                        balance = .is_scen_balance_text(or[i, ], .)))
+                if (check) {
+                    judged <- or[is.na(or$why), , drop = FALSE]
+                    if (nrow(judged) > 0) {
+                        ok <- sum(!nzchar(judged$wrong))
+                        tb$setNote("agg", sprintf(.("Order coherent with the declared levels in %d of %d scenarios checked (%.0f %%). This is coherence of content, not evidence of validity or of the real level of an option."),
+                                                  ok, nrow(judged), 100 * ok / nrow(judged)), init = FALSE)
+                    }
+                    few <- judged[judged$nRho < .is_scen_min_rho, , drop = FALSE]
+                    if (nrow(few) > 0)
+                        tb$setNote("few", sprintf(.("With fewer than %d options with a pole contrast Spearman is not computed and only the coherence of the order is said (%s: %s possible orders of the declared levels)."),
+                                                  .is_scen_min_rho, paste(few$id, collapse = ", "),
+                                                  paste(format(few$orders, big.mark = ","), collapse = ", ")), init = FALSE)
+                    close <- or[!is.na(or$why) & or$why == "close", , drop = FALSE]
+                    if (nrow(close) > 0)
+                        tb$setNote("close", sprintf(.("In %s options of different level are almost the same text (cosine of %.2f or more): the module cannot tell their levels apart there."),
+                                                    paste(close$id, collapse = ", "), .is_scen_same_cut), init = FALSE)
+                } else {
+                    tb$setNote("off", .("The order of the options against the declared levels is not checked (option off: in the validation of the module it did not recover the declared level better than chance)."), init = FALSE)
+                }
+                if (any(or$longer | or$facets))
+                    tb$setNote("bal", sprintf(.("Unbalanced elaboration: the longest option has %s or more times the words of the shortest, or the closeness of the options to the facets differs by %.2f or more."),
+                                              format(.is_scen_words_ratio), .is_scen_facet_gap), init = FALSE)
+            }
+
+            pr <- fit$pairs
+            tb <- res$scenPairs
+            if (!is.null(pr)) {
+                for (i in seq_len(nrow(pr)))
+                    tb$addRow(rowKey = i, values = list(id = pr$id[i], a = pr$a[i], b = pr$b[i],
+                                                        similarity = pr$similarity[i],
+                                                        note = if (isTRUE(pr$same[i])) .("Same text") else ""))
+            }
         },
 
         # Check the included model (its SHA-256 before its first use); it has its row in

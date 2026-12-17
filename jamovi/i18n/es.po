@@ -2932,3 +2932,379 @@ msgstr "Pares de definiciones con un coseno de %.2f o más: %s. Estas definicion
 #: R/semsim.b.R
 msgid "Definitions very close to each other (cosine %.2f or more), which overlap before any data: %s."
 msgstr "Definiciones muy cercanas entre sí (coseno de %.2f o más), que se solapan antes de cualquier dato: %s."
+
+#: R/scenarios.R
+msgid "The scenario texts were not valid UTF-8 and were read as Windows-1252: check that the accented letters are right."
+msgstr "Los textos de los escenarios no eran UTF-8 válido y se leyeron como Windows-1252: compruebe que las letras con tilde estén bien."
+
+#: R/scenarios.R
+msgid "These scenarios have no identifier on their first line and were numbered by position: %s."
+msgstr "Estos escenarios no tienen identificador en su primera línea y se numeraron por posición: %s."
+
+#: R/scenarios.R
+msgid "These scenario identifiers are repeated and were made unique: %s."
+msgstr "Estos identificadores de escenario están repetidos y se hicieron únicos: %s."
+
+#: R/scenarios.R
+msgid "These scenarios are empty (no text after SCENARIO:), so they are left out: without the scenario there is no demand of the construct to judge, and any figure would mislead: %s."
+msgstr "Estos escenarios están vacíos (sin texto después de ESCENARIO:), así que se dejan fuera: sin el escenario no hay demanda del constructo que juzgar, y cualquier cifra sería engañosa: %s."
+
+#: R/scenarios.R
+msgid "These scenarios have response options but no SCENARIO: line, so the scenario is empty: %s. Write SCENARIO: before the text of the scenario."
+msgstr "Estos escenarios tienen opciones de respuesta pero ninguna línea ESCENARIO:, así que el escenario queda vacío: %s. Escriba ESCENARIO: antes del texto del escenario."
+
+#: R/scenarios.R
+msgid "In these scenarios there are lines between the identifier and SCENARIO:, which were read as part of the scenario: %s."
+msgstr "En estos escenarios hay líneas entre el identificador y ESCENARIO:, que se leyeron como parte del escenario: %s."
+
+#: R/scenarios.R
+msgid "These scenarios have no response options, so the scenario is analysed as an item and there is no diagnosis of the options: %s."
+msgstr "Estos escenarios no tienen opciones de respuesta, así que el escenario se analiza como un ítem y no hay diagnóstico de las opciones: %s."
+
+#: R/scenarios.R
+msgid "These options have no text and were left out: %s."
+msgstr "Estas opciones no tienen texto y se dejaron fuera: %s."
+
+#: R/scenarios.R
+msgid "In these scenarios two options have the same letter, so the letters were made unique: %s."
+msgstr "En estos escenarios dos opciones tienen la misma letra, así que las letras se hicieron únicas: %s."
+
+#: R/scenarios.R
+msgid "These levels are not low, mid, high or a number, so the options are left out of the check of the order: %s."
+msgstr "Estos niveles no son low, mid, high ni un número, así que las opciones quedan fuera de la comprobación del orden: %s."
+
+#: R/scenarios.R
+msgid "These options have no declared level: they enter the profiles and the similarity between options, but not the check of the order: %s."
+msgstr "Estas opciones no tienen nivel declarado: entran en los perfiles y en la similitud entre opciones, pero no en la comprobación del orden: %s."
+
+#: R/scenarios.R
+msgid "In these scenarios no option has a declared level, so the order is not checked: %s."
+msgstr "En estos escenarios ninguna opción tiene nivel declarado, así que el orden no se comprueba: %s."
+
+#: R/scenarios.R
+msgid "These scenarios mix levels in words (low, mid, high) and numbers, which are not on one scale, so their order is not checked: %s. Use one kind of level in each scenario."
+msgstr "Estos escenarios mezclan niveles en palabras (low, mid, high) y números, que no están en una misma escala, así que su orden no se comprueba: %s. Use un solo tipo de nivel en cada escenario."
+
+#: R/scenarios.R
+msgid "In these scenarios every option has the same declared level, so there is no order to check: %s."
+msgstr "En estos escenarios todas las opciones tienen el mismo nivel declarado, así que no hay orden que comprobar: %s."
+
+#: R/scenarios.R
+msgid "These options have the same text (apart from capitals, spaces or punctuation), probably pasted twice: %s. Their similarity of 1 is the copy, not a finding."
+msgstr "Estas opciones tienen el mismo texto (salvo mayúsculas, espacios o puntuación), probablemente pegado dos veces: %s. Su similitud de 1 es la copia, no un hallazgo."
+
+#: R/scenarios.R
+msgid "Not checked: one option"
+msgstr "No comprobado: una sola opción"
+
+#: R/scenarios.R
+msgid "Not checked: words and numbers mixed"
+msgstr "No comprobado: palabras y números mezclados"
+
+#: R/scenarios.R
+msgid "Not checked: fewer than two declared levels"
+msgstr "No comprobado: menos de dos niveles declarados"
+
+#: R/scenarios.R
+msgid "Not checked: every level is the same"
+msgstr "No comprobado: todos los niveles son iguales"
+
+#: R/scenarios.R
+msgid "Not checked: options of different level almost identical (%s)"
+msgstr "No comprobado: opciones de distinto nivel casi idénticas (%s)"
+
+#: R/scenarios.R
+msgid "Not coherent: %s out of order"
+msgstr "No coherente: %s fuera de orden"
+
+#: R/scenarios.R
+msgid "Coherent with the declared levels"
+msgstr "Coherente con los niveles declarados"
+
+#: R/scenarios.R
+msgid "longest option %.1f times the shortest"
+msgstr "opción más larga %.1f veces la más corta"
+
+#: R/scenarios.R
+msgid "closeness to the facets differs by %.2f"
+msgstr "la cercanía a las facetas difiere en %.2f"
+
+#: R/scenarios.R
+msgid "Balanced"
+msgstr "Equilibrada"
+
+#: R/scenarios.R
+msgid "Unbalanced: "
+msgstr "Desequilibrada: "
+
+#: R/scenarios.R
+msgid "%d scenarios analysed."
+msgstr "%d escenarios analizados."
+
+#: R/scenarios.R
+msgid "Scenarios closer to another definition than to their own construct: %s."
+msgstr "Escenarios más cercanos a otra definición que a su propio constructo: %s."
+
+#: R/scenarios.R
+msgid "Scenarios closer to the domain than to the construct (domain saturation): %s."
+msgstr "Escenarios más cercanos al dominio que al constructo (saturación de dominio): %s."
+
+#: R/scenarios.R
+msgid "Options closer to another construct than to their own (possible contamination): %s."
+msgstr "Opciones más cercanas a otro constructo que al suyo (posible contaminación): %s."
+
+#: R/scenarios.R
+msgid "Order of the options coherent with the declared levels in %d of %d scenarios checked (coherence of content, not of the real level)."
+msgstr "Orden de las opciones coherente con los niveles declarados en %d de %d escenarios comprobados (coherencia de contenido, no del nivel real)."
+
+#: R/scenarios.R
+msgid "Options out of order: %s."
+msgstr "Opciones fuera de orden: %s."
+
+#: R/scenarios.R
+msgid "Options of different level almost identical, so the levels cannot be told apart: %s."
+msgstr "Opciones de distinto nivel casi idénticas, así que los niveles no se pueden distinguir: %s."
+
+#: R/scenarios.R
+msgid "Options with unbalanced elaboration: %s."
+msgstr "Opciones con elaboración desequilibrada: %s."
+
+#: R/scenarios.R
+msgid "The content of %d situational judgement scenarios (%d response options) was examined as the cosine between the embeddings of their texts, obtained on a local computer with the model %s (%d dimensions; edgemodelr %s)."
+msgstr "El contenido de %d escenarios de juicio situacional (%d opciones de respuesta) se examinó como el coseno entre las incrustaciones de sus textos, obtenidas en un equipo local con el modelo %s (%d dimensiones; edgemodelr %s)."
+
+#: R/scenarios.R
+msgid "Every text was preceded by the prefix \"%s\"."
+msgstr "Cada texto se precedió del prefijo \"%s\"."
+
+#: R/scenarios.R
+msgid "Each scenario and each option was compared with %d construct definitions and their facets (sentences and clauses separated by semicolons); an option closer to another definition than to that of its principal construct was flagged as possible contamination."
+msgstr "Cada escenario y cada opción se compararon con %d definiciones de constructo y sus facetas (oraciones y partes separadas por punto y coma); una opción más cercana a otra definición que a la de su constructo principal se señaló como posible contaminación."
+
+#: R/scenarios.R
+msgid "Each scenario was also compared with a description of the domain, and a scenario closer to the domain than to its construct was flagged as saturated by the domain."
+msgstr "Cada escenario también se comparó con una descripción del dominio, y un escenario más cercano al dominio que a su constructo se señaló como saturado por el dominio."
+
+#: R/scenarios.R
+msgid "The levels of the options were declared by the user in the principal construct. For each option, a contrast of poles was computed as its mean cosine with the other options declared at the highest level minus its mean cosine with the other options declared at the lowest level (an option was never compared with itself), and Spearman's rank correlation between that contrast and the declared level was computed for scenarios with four or more options with a contrast; the order was called coherent when no option of lower level was closer to the high pole, or farther from the low pole, than an option of higher level."
+msgstr "Los niveles de las opciones los declaró el usuario en el constructo principal. Para cada opción se calculó un contraste de polos como su coseno medio con las otras opciones declaradas en el nivel más alto menos su coseno medio con las otras opciones declaradas en el nivel más bajo (una opción nunca se comparó consigo misma), y se calculó la correlación de rangos de Spearman entre ese contraste y el nivel declarado en los escenarios con cuatro o más opciones con contraste; el orden se dijo coherente cuando ninguna opción de nivel más bajo estaba más cerca del polo alto, o más lejos del polo bajo, que una opción de nivel más alto."
+
+#: R/scenarios.R
+msgid "The elaboration of the options was compared through their length in words and the spread of their closeness to the facets. No response data were used: these results describe the coherence of the content of the texts, not their validity."
+msgstr "La elaboración de las opciones se comparó mediante su longitud en palabras y la amplitud de su cercanía a las facetas. No se usaron datos de respuesta: estos resultados describen la coherencia del contenido de los textos, no su validez."
+
+#: R/scenarios.R
+msgid "How to read the scenario tables"
+msgstr "Cómo leer las tablas de escenarios"
+
+#: R/scenarios.R
+msgid "What scenario mode reads: each block of the editor is one scenario, with an identifier, SCENARIO: and the scenario proper, and its response options as \"A [low]: text\". The level of each option is your declaration in the principal construct, the construct of the factor box of the scenario; the module never invents it."
+msgstr "Qué lee el modo escenario: cada bloque del editor es un escenario, con un identificador, ESCENARIO: y el escenario propiamente dicho, y sus opciones de respuesta como \"A [low]: texto\". El nivel de cada opción es su declaración en el constructo principal, el de la caja de factor del escenario; el módulo nunca lo inventa."
+
+#: R/scenarios.R
+msgid "Scenarios: the cosine of the scenario with the definition of its construct, the closest definition and the difference with the second. With a Domain line in the definitions, Domain minus own above zero means that the scenario speaks more of the setting than of the construct (domain saturation)."
+msgstr "Escenarios: el coseno del escenario con la definición de su constructo, la definición más cercana y la diferencia con la segunda. Con una línea Dominio en las definiciones, Dominio menos propia por encima de cero significa que el escenario habla más del ámbito que del constructo (saturación de dominio)."
+
+#: R/scenarios.R
+msgid "Response options: each option with its closest facet and the closest definition of another construct; an option closer to another construct than to its own may be contaminated. Similarity between the options shows options that say nearly the same thing."
+msgstr "Opciones de respuesta: cada opción con su faceta más cercana y la definición más cercana de otro constructo; una opción más cercana a otro constructo que al suyo puede estar contaminada. La similitud entre las opciones muestra opciones que dicen casi lo mismo."
+
+#: R/scenarios.R
+msgid "Order and balance: an option much longer, or much closer to the facets, than the others can draw answers for its elaboration rather than its level."
+msgstr "Orden y equilibrio: una opción mucho más larga, o mucho más cercana a las facetas, que las demás puede atraer respuestas por su elaboración y no por su nivel."
+
+#: R/scenarios.R
+msgid "The check of the order against the declared levels is optional and off by default, because in the validation of the module it did not recover the declared level better than chance with personality statements; when it is on, read it as coherence of content."
+msgstr "La comprobación del orden contra los niveles declarados es opcional y está apagada por defecto, porque en la validación del módulo no recuperó el nivel declarado mejor que el azar con enunciados de personalidad; cuando la active, léala como coherencia de contenido."
+
+#: R/scenarios.R
+msgid "Common misreading: without response data every figure here describes the texts. A coherent scenario is not a valid one, and the level of an option is decided by experts and by how people answer."
+msgstr "Lectura errónea común: sin datos de respuesta, cada cifra de aquí describe los textos. Un escenario coherente no es por ello válido, y el nivel de una opción lo deciden los expertos y la forma en que responden las personas."
+
+#: R/scenarios.R
+msgid "S%d"
+msgstr "E%d"
+
+#: R/scenarios.R
+msgid "Negatively worded items do not apply in scenario mode, so that list is ignored: the level of each option is declared in brackets."
+msgstr "Los ítems redactados en negativo no se aplican en modo escenario, así que esa lista se ignora: el nivel de cada opción se declara entre corchetes."
+
+#: R/scenarios.R
+msgid "The membership judgement (NLI) does not apply in scenario mode and is not run."
+msgstr "El juicio de pertenencia (NLI) no se aplica en modo escenario y no se ejecuta."
+
+#: R/scenarios.R
+msgid "The psychometric link and the semantic factor analysis do not apply in scenario mode: without response data the results describe the content of the texts."
+msgstr "El vínculo psicométrico y el análisis factorial semántico no se aplican en modo escenario: sin datos de respuesta, los resultados describen el contenido de los textos."
+
+#: R/scenarios.R
+msgid "Write at least one scenario in the editor: an identifier on its first line, SCENARIO: with the scenario, and its response options as \"A [low]: text\"."
+msgstr "Escriba al menos un escenario en el editor: un identificador en su primera línea, ESCENARIO: con el escenario, y sus opciones de respuesta como \"A [low]: texto\"."
+
+#: R/scenarios.R
+msgid "These texts are longer than the model can read (more than %d words): %s. The model reads only about the first 512 tokens of a text and leaves out the rest."
+msgstr "Estos textos son más largos de lo que el modelo puede leer (más de %d palabras): %s. El modelo lee solo unos 512 tokens de un texto y omite el resto."
+
+#: R/scenarios.R
+msgid "There is more than one Domain line in the definitions: the first one is used."
+msgstr "Hay más de una línea Dominio en las definiciones: se usa la primera."
+
+#: R/scenarios.R
+msgid "The Domain line of the definitions has no text, so there is no domain saturation."
+msgstr "La línea Dominio de las definiciones no tiene texto, así que no hay saturación de dominio."
+
+#: R/scenarios.R
+msgid "The scenario texts or the model are new: press \"Activate calculations\" to run the model."
+msgstr "Los textos de los escenarios o el modelo son nuevos: pulse \"Activar cálculos\" para ejecutar el modelo."
+
+#: R/scenarios.R
+msgid "Nothing to report."
+msgstr "Nada que informar."
+
+#: R/scenarios.R
+msgid "Without construct definitions the scenarios and options are compared only with each other."
+msgstr "Sin definiciones de constructo, los escenarios y las opciones solo se comparan entre sí."
+
+#: R/scenarios.R
+msgid "No scenario has a principal construct with a definition: write a definition whose name is the name of the factor box, so that the own definition and the contamination of the options can be computed."
+msgstr "Ningún escenario tiene un constructo principal con definición: escriba una definición cuyo nombre sea el de la caja de factor, para poder calcular la definición propia y la contaminación de las opciones."
+
+#: R/scenarios.R
+msgid "Closer to another definition than to their principal construct: %s."
+msgstr "Más cercanos a otra definición que a su constructo principal: %s."
+
+#: R/scenarios.R
+msgid "Closer to the domain than to the construct (domain saturation): %s. The scenario may speak more of the setting than of what it asks."
+msgstr "Más cercanos al dominio que al constructo (saturación de dominio): %s. El escenario puede hablar más del ámbito que de lo que pide."
+
+#: R/scenarios.R
+msgid "No scenario is closer to the domain than to its construct."
+msgstr "Ningún escenario está más cerca del dominio que de su constructo."
+
+#: R/scenarios.R
+msgid "Closer to another construct than to their own (possible contamination): %s."
+msgstr "Más cercanas a otro constructo que al suyo (posible contaminación): %s."
+
+#: R/scenarios.R
+msgid "Closest facet: the number of the facet inside the definition of the principal construct (sentences, and parts separated by semicolons)."
+msgstr "Faceta más cercana: el número de la faceta dentro de la definición del constructo principal (oraciones, y partes separadas por punto y coma)."
+
+#: R/scenarios.R
+msgid "Pole contrast: mean cosine with the other options of the highest declared level minus mean cosine with the other options of the lowest. An option alone at an extreme level defines that pole and has no contrast."
+msgstr "Contraste de polos: coseno medio con las otras opciones del nivel declarado más alto menos coseno medio con las otras opciones del más bajo. Una opción sola en un nivel extremo define ese polo y no tiene contraste."
+
+#: R/scenarios.R
+msgid "Order coherent with the declared levels in %d of %d scenarios checked (%.0f %%). This is coherence of content, not evidence of validity or of the real level of an option."
+msgstr "Orden coherente con los niveles declarados en %d de %d escenarios comprobados (%.0f %%). Es coherencia de contenido, no evidencia de validez ni del nivel real de una opción."
+
+#: R/scenarios.R
+msgid "With fewer than %d options with a pole contrast Spearman is not computed and only the coherence of the order is said (%s: %s possible orders of the declared levels)."
+msgstr "Con menos de %d opciones con contraste de polos no se calcula Spearman y solo se dice si el orden es coherente (%s: %s órdenes posibles de los niveles declarados)."
+
+#: R/scenarios.R
+msgid "In %s options of different level are almost the same text (cosine of %.2f or more): the module cannot tell their levels apart there."
+msgstr "En %s hay opciones de distinto nivel que son casi el mismo texto (coseno de %.2f o más): ahí el módulo no puede distinguir sus niveles."
+
+#: R/scenarios.R
+msgid "The order of the options against the declared levels is not checked (option off: in the validation of the module it did not recover the declared level better than chance)."
+msgstr "El orden de las opciones contra los niveles declarados no se comprueba (opción apagada: en la validación del módulo no recuperó el nivel declarado mejor que el azar)."
+
+#: R/scenarios.R
+msgid "Unbalanced elaboration: the longest option has %s or more times the words of the shortest, or the closeness of the options to the facets differs by %.2f or more."
+msgstr "Elaboración desequilibrada: la opción más larga tiene %s o más veces las palabras de la más corta, o la cercanía de las opciones a las facetas difiere en %.2f o más."
+
+#: R/scenarios.R
+msgid "Same text"
+msgstr "Mismo texto"
+
+#: R/scenarios.R
+msgid "Scenario mode (scenario, response options and declared levels)"
+msgstr "Modo escenario (escenario, opciones de respuesta y niveles declarados)"
+
+#: R/scenarios.R
+msgid "Check the order of the options against the declared levels"
+msgstr "Comprobar el orden de las opciones contra los niveles declarados"
+
+#: R/scenarios.R
+msgid "Scenarios"
+msgstr "Escenarios"
+
+#: R/scenarios.R
+msgid "Scenario"
+msgstr "Escenario"
+
+#: R/scenarios.R
+msgid "Principal construct"
+msgstr "Constructo principal"
+
+#: R/scenarios.R
+msgid "Options"
+msgstr "Opciones"
+
+#: R/scenarios.R
+msgid "Domain"
+msgstr "Dominio"
+
+#: R/scenarios.R
+msgid "Domain minus own"
+msgstr "Dominio menos propia"
+
+#: R/scenarios.R
+msgid "Response options"
+msgstr "Opciones de respuesta"
+
+#: R/scenarios.R
+msgid "Option"
+msgstr "Opción"
+
+#: R/scenarios.R
+msgid "Declared level"
+msgstr "Nivel declarado"
+
+#: R/scenarios.R
+msgid "Closest facet"
+msgstr "Faceta más cercana"
+
+#: R/scenarios.R
+msgid "Pole contrast"
+msgstr "Contraste de polos"
+
+#: R/scenarios.R
+msgid "Order and balance of the options"
+msgstr "Orden y equilibrio de las opciones"
+
+#: R/scenarios.R
+msgid "With level"
+msgstr "Con nivel"
+
+#: R/scenarios.R
+msgid "Spearman"
+msgstr "Spearman"
+
+#: R/scenarios.R
+msgid "Semantic order"
+msgstr "Orden semántico"
+
+#: R/scenarios.R
+msgid "Fewest words"
+msgstr "Menos palabras"
+
+#: R/scenarios.R
+msgid "Most words"
+msgstr "Más palabras"
+
+#: R/scenarios.R
+msgid "Spread of facet closeness"
+msgstr "Amplitud de la cercanía a las facetas"
+
+#: R/scenarios.R
+msgid "Elaboration"
+msgstr "Elaboración"
+
+#: R/scenarios.R
+msgid "Similarity between the options"
+msgstr "Similitud entre las opciones"
+
+#: R/scenarios.R
+msgid "Note"
+msgstr "Nota"

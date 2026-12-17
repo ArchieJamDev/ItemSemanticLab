@@ -27,7 +27,7 @@ title: Semantic Similarity
 menuGroup: Item Semantic Lab
 menuSubgroup: Similarity
 menuTitle: Semantic Similarity
-version: '1.5.0'
+version: '1.6.0'
 jas: '1.2'
 
 description:
@@ -134,6 +134,34 @@ options:
       title: Item texts
       type: String
       default: ""
+
+    # Scenario mode (situational judgement items): the item texts are read as blocks,
+    # one per scenario: an identifier, SCENARIO: (or ESCENARIO:, SITUATION:, SITUACIÓN:,
+    # STEM:) with the scenario proper, and response options "A [low]: text" with the
+    # level that the user declares for each one in the principal construct (R/scenarios.R).
+    # The definitions and their facets are the same as in item mode. Off by default.
+    # ES: Modo escenario (ítems de juicio situacional): los textos se leen como bloques,
+    # uno por escenario: un identificador, ESCENARIO: con el escenario propiamente dicho y
+    # las opciones de respuesta «A [low]: texto» con el nivel que el usuario declara para
+    # cada una en el constructo principal. Las definiciones y sus facetas son las mismas
+    # que en modo ítem. Apagado por defecto.
+    - name: scenarioMode
+      title: Scenario mode (scenario, response options and declared levels)
+      type: Bool
+      default: false
+
+    # The check of the semantic order of the options against the declared levels. Off by
+    # default: in the validation fixed in advance (docs/VALIDATION_PLAN.md) it did not
+    # recover the declared level better than chance by the agreed criterion with the
+    # public IPIP markers. The rest of scenario mode does not depend on it.
+    # ES: La comprobación del orden semántico de las opciones contra los niveles
+    # declarados. Apagada por defecto: en la validación fijada de antemano no recuperó el
+    # nivel declarado mejor que el azar según el criterio acordado con los marcadores
+    # públicos del IPIP. El resto del modo escenario no depende de ella.
+    - name: scenCheckOrder
+      title: Check the order of the options against the declared levels
+      type: Bool
+      default: false
 
     # Construct anchors: the definition of every factor, one per line as
     # "factor name: definition" (a line without a name is linked by position to the

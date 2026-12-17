@@ -12,6 +12,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 list(label="Factor 1", vars=list())),
             negItems = NULL,
             itemsText = "",
+            scenarioMode = FALSE,
+            scenCheckOrder = FALSE,
             definitionsText = "",
             showDefSim = TRUE,
             showConfusion = TRUE,
@@ -122,6 +124,14 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 itemsText,
                 hidden=TRUE,
                 default="")
+            private$..scenarioMode <- jmvcore::OptionBool$new(
+                "scenarioMode",
+                scenarioMode,
+                default=FALSE)
+            private$..scenCheckOrder <- jmvcore::OptionBool$new(
+                "scenCheckOrder",
+                scenCheckOrder,
+                default=FALSE)
             private$..definitionsText <- jmvcore::OptionString$new(
                 "definitionsText",
                 definitionsText,
@@ -448,6 +458,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..factors)
             self$.addOption(private$..negItems)
             self$.addOption(private$..itemsText)
+            self$.addOption(private$..scenarioMode)
+            self$.addOption(private$..scenCheckOrder)
             self$.addOption(private$..definitionsText)
             self$.addOption(private$..showDefSim)
             self$.addOption(private$..showConfusion)
@@ -517,6 +529,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         factors = function() private$..factors$value,
         negItems = function() private$..negItems$value,
         itemsText = function() private$..itemsText$value,
+        scenarioMode = function() private$..scenarioMode$value,
+        scenCheckOrder = function() private$..scenCheckOrder$value,
         definitionsText = function() private$..definitionsText$value,
         showDefSim = function() private$..showDefSim$value,
         showConfusion = function() private$..showConfusion$value,
@@ -585,6 +599,8 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..factors = NA,
         ..negItems = NA,
         ..itemsText = NA,
+        ..scenarioMode = NA,
+        ..scenCheckOrder = NA,
         ..definitionsText = NA,
         ..showDefSim = NA,
         ..showConfusion = NA,
@@ -659,6 +675,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         link = function() private$.items[["link"]],
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
+        guideScenario = function() private$.items[["guideScenario"]],
+        scenStems = function() private$.items[["scenStems"]],
+        scenOptions = function() private$.items[["scenOptions"]],
+        scenOrder = function() private$.items[["scenOrder"]],
+        scenPairs = function() private$.items[["scenPairs"]],
         guideSim = function() private$.items[["guideSim"]],
         sim = function() private$.items[["sim"]],
         guideSummary = function() private$.items[["guideSummary"]],
@@ -746,7 +767,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideLink",
                 title="How to read the link between variables and texts",
-                visible="(showGuides && showLink)"))
+                visible="(showGuides && showLink && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="link",
@@ -756,6 +777,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 clearWith=list(
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "negItems"),
                 columns=list(
                     list(
@@ -788,16 +810,228 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="choicesGuide",
                 title="About your choices",
-                visible="(showChoicesGuide)"))
+                visible="(showChoicesGuide && !scenarioMode)"))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="guideScenario",
+                title="How to read the scenario tables",
+                visible="(showGuides && scenarioMode)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="scenStems",
+                title="Scenarios",
+                rows=0,
+                visible="(scenarioMode)",
+                refs=list(
+                    "colquitt_2019"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "scenarioMode"),
+                columns=list(
+                    list(
+                        `name`="id", 
+                        `title`="Scenario", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Principal construct", 
+                        `type`="text"),
+                    list(
+                        `name`="words", 
+                        `title`="Words", 
+                        `type`="integer"),
+                    list(
+                        `name`="options", 
+                        `title`="Options", 
+                        `type`="integer"),
+                    list(
+                        `name`="own", 
+                        `title`="Own definition", 
+                        `type`="number"),
+                    list(
+                        `name`="nearest", 
+                        `title`="Closest definition", 
+                        `type`="text"),
+                    list(
+                        `name`="nearestSim", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="margin", 
+                        `title`="Difference with the second", 
+                        `type`="number"),
+                    list(
+                        `name`="domain", 
+                        `title`="Domain", 
+                        `type`="number", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="saturation", 
+                        `title`="Domain minus own", 
+                        `type`="number", 
+                        `visible`=FALSE))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="scenOptions",
+                title="Response options",
+                rows=0,
+                visible="(scenarioMode)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "scenarioMode",
+                    "scenCheckOrder"),
+                columns=list(
+                    list(
+                        `name`="id", 
+                        `title`="Scenario", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="letter", 
+                        `title`="Option", 
+                        `type`="text"),
+                    list(
+                        `name`="level", 
+                        `title`="Declared level", 
+                        `type`="text"),
+                    list(
+                        `name`="words", 
+                        `title`="Words", 
+                        `type`="integer"),
+                    list(
+                        `name`="own", 
+                        `title`="Own definition", 
+                        `type`="number"),
+                    list(
+                        `name`="facet", 
+                        `title`="Closest facet", 
+                        `type`="text"),
+                    list(
+                        `name`="facetSim", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="other", 
+                        `title`="Closest other definition", 
+                        `type`="text"),
+                    list(
+                        `name`="otherSim", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="contrast", 
+                        `title`="Pole contrast", 
+                        `type`="number", 
+                        `visible`="(scenCheckOrder)"),
+                    list(
+                        `name`="text", 
+                        `title`="Text", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="scenOrder",
+                title="Order and balance of the options",
+                rows=0,
+                visible="(scenarioMode)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "definitionsText",
+                    "scenarioMode",
+                    "scenCheckOrder"),
+                columns=list(
+                    list(
+                        `name`="id", 
+                        `title`="Scenario", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="Options", 
+                        `type`="integer"),
+                    list(
+                        `name`="nLevel", 
+                        `title`="With level", 
+                        `type`="integer"),
+                    list(
+                        `name`="rho", 
+                        `title`="Spearman", 
+                        `type`="number", 
+                        `visible`="(scenCheckOrder)"),
+                    list(
+                        `name`="order", 
+                        `title`="Semantic order", 
+                        `type`="text", 
+                        `visible`="(scenCheckOrder)"),
+                    list(
+                        `name`="wordsMin", 
+                        `title`="Fewest words", 
+                        `type`="integer"),
+                    list(
+                        `name`="wordsMax", 
+                        `title`="Most words", 
+                        `type`="integer"),
+                    list(
+                        `name`="facetRange", 
+                        `title`="Spread of facet closeness", 
+                        `type`="number"),
+                    list(
+                        `name`="balance", 
+                        `title`="Elaboration", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="scenPairs",
+                title="Similarity between the options",
+                rows=0,
+                visible="(scenarioMode)",
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode"),
+                columns=list(
+                    list(
+                        `name`="id", 
+                        `title`="Scenario", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="a", 
+                        `title`="Option", 
+                        `type`="text"),
+                    list(
+                        `name`="b", 
+                        `title`="Option", 
+                        `type`="text"),
+                    list(
+                        `name`="similarity", 
+                        `title`="Cosine", 
+                        `type`="number"),
+                    list(
+                        `name`="note", 
+                        `title`="Note", 
+                        `type`="text"))))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideSim",
                 title="How to read the similarity matrix",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sim",
                 title="Cosine similarity between items",
+                visible="(scenarioMode == FALSE)",
                 rows=0,
                 refs=list(
                     "reimers_2019",
@@ -808,6 +1042,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "maxMatrix"),
                 columns=list(
                     list(
@@ -818,11 +1053,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideSummary",
                 title="How to read the item summary",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Items compared with the rest of the scale",
+                visible="(scenarioMode == FALSE)",
                 rows=0,
                 refs=list(
                     "clark_1995"),
@@ -831,6 +1067,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "negItems"),
                 columns=list(
                     list(
@@ -874,11 +1111,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guidePairs",
                 title="How to read the pairs",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="pairs",
                 title="Most similar pairs",
+                visible="(scenarioMode == FALSE)",
                 rows=0,
                 refs=list(
                     "yen_1993",
@@ -890,6 +1128,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "topN",
                     "cutoffType",
                     "cutoffValue",
@@ -932,11 +1171,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideWithin",
                 title="How to read the comparison within and between factors",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="withinBetween",
                 title="Similarity within and between factors",
+                visible="(scenarioMode == FALSE)",
                 rows=0,
                 refs=list(
                     "good_2005",
@@ -946,6 +1186,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "seed"),
                 columns=list(
                     list(
@@ -1027,6 +1268,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "negItems"),
                 columns=list(
@@ -1072,6 +1314,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "negItems"),
                 columns=list(
@@ -1101,6 +1344,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "negItems"),
                 columns=list(
@@ -1151,6 +1395,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "negItems"),
                 columns=list(
@@ -1250,6 +1495,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "nli",
                     "nliModel",
@@ -1318,6 +1564,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "negItems",
                     "nli",
@@ -1367,13 +1614,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideResiduals",
                 title="How to read the residual correlations",
-                visible="(showGuides && showResiduals)"))
+                visible="(showGuides && showResiduals && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="residualFit",
                 title="Fit of the factor model",
                 rows=0,
-                visible="(showResiduals)",
+                visible="(showResiduals && !scenarioMode)",
                 refs=list(
                     "rosseel_2012",
                     "li_2016",
@@ -1383,6 +1630,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "itemScale"),
                 columns=list(
                     list(
@@ -1414,7 +1662,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="residualLink",
                 title="Link between the similarity and the residual correlations",
                 rows=0,
-                visible="(showResiduals)",
+                visible="(showResiduals && !scenarioMode)",
                 refs=list(
                     "mantel_1967"),
                 clearWith=list(
@@ -1422,6 +1670,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "itemScale",
                     "seed",
                     "residualCut",
@@ -1454,7 +1703,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="residualPairs",
                 title="Residual correlation and similarity of the pairs",
                 rows=0,
-                visible="(showResiduals)",
+                visible="(showResiduals && !scenarioMode)",
                 refs=list(
                     "kline_2016",
                     "yen_1993",
@@ -1464,6 +1713,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "itemScale",
                     "residualCut",
                     "cutoffType",
@@ -1490,7 +1740,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideFitted",
                 title="How to read the diagram of the factor model",
-                visible="(showGuides && showFittedDiagram)"))
+                visible="(showGuides && showFittedDiagram && !scenarioMode)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="cfaDiagram",
@@ -1498,11 +1748,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=760,
                 height=540,
                 renderFun=".cfadiagram",
-                visible="(showFittedDiagram)",
+                visible="(showFittedDiagram && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "factors",
                     "itemScale",
                     "residualCut",
@@ -1531,7 +1782,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideScatter",
                 title="How to read the plot of similarity and residuals",
-                visible="(showGuides && showSimResidual)"))
+                visible="(showGuides && showSimResidual && !scenarioMode)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="simResidualPlot",
@@ -1539,11 +1790,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=460,
                 renderFun=".simresidual",
-                visible="(showSimResidual)",
+                visible="(showSimResidual && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "factors",
                     "itemScale",
                     "residualCut",
@@ -1574,13 +1826,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideDif",
                 title="How to read the differential item functioning",
-                visible="(showGuides && showDif)"))
+                visible="(showGuides && showDif && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="dif",
                 title="Differential item functioning by group",
                 rows=0,
-                visible="(showDif)",
+                visible="(showDif && !scenarioMode)",
                 refs=list(
                     "zumbo_1999",
                     "swaminathan_1990",
@@ -1591,6 +1843,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "groupVar"),
                 columns=list(
                     list(
@@ -1631,11 +1884,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideGroups",
                 title="How to read the groups of items connected at the cutoff",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
                 title="Groups of items connected at the cutoff",
+                visible="(scenarioMode == FALSE)",
                 rows=0,
                 refs=list(
                     "kaufman_1990",
@@ -1646,6 +1900,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "cutoffType",
                     "cutoffValue",
                     "negItems"),
@@ -1682,13 +1937,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideSfa",
                 title="How to read the semantic factor analysis",
-                visible="(showGuides && showSfa)"))
+                visible="(showGuides && showSfa && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sfaFit",
                 title="Semantic factor analysis",
                 rows=0,
-                visible="(showSfa)",
+                visible="(showSfa && !scenarioMode)",
                 refs=list(
                     "revelle_psych",
                     "arnulf_2014"),
@@ -1697,6 +1952,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "sfaFactors",
                     "sfaCenter",
                     "negItems"),
@@ -1730,12 +1986,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="sfaEigen",
                 title="Eigenvalues of the similarity matrix",
                 rows=0,
-                visible="(showSfa)",
+                visible="(showSfa && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "sfaFactors",
                     "sfaCenter"),
                 columns=list(
@@ -1756,12 +2013,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="sfaLoadings",
                 title="Semantic loadings",
                 rows=0,
-                visible="(showSfa)",
+                visible="(showSfa && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "sfaFactors",
                     "sfaCenter",
                     "negItems"),
@@ -1796,7 +2054,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="sfaCongruence",
                 title="Congruence between your factors and the semantic factors",
                 rows=0,
-                visible="(showSfa)",
+                visible="(showSfa && !scenarioMode)",
                 refs=list(
                     "lorenzo_seva_2006"),
                 clearWith=list(
@@ -1804,6 +2062,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "itemsText",
+                    "scenarioMode",
                     "sfaFactors",
                     "sfaCenter"),
                 columns=list(
@@ -1819,11 +2078,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideHeat",
                 title="How to read the heat map",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="heatmap",
                 title="Heat map of the similarity",
+                visible="(scenarioMode == FALSE)",
                 width=560,
                 height=480,
                 renderFun=".heatmap",
@@ -1831,17 +2091,19 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "factors",
                     "orderByClusters")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideDendro",
                 title="How to read the dendrogram",
-                visible="(showGuides)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="dendrogram",
                 title="Hierarchical clustering of the items",
+                visible="(scenarioMode == FALSE)",
                 width=560,
                 height=420,
                 renderFun=".dendrogram",
@@ -1851,12 +2113,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "factors")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="guideNetwork",
                 title="How to read the network of the items",
-                visible="(showGuides && showNetwork)"))
+                visible="(showGuides && showNetwork && !scenarioMode)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="semNetwork",
@@ -1864,11 +2127,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=640,
                 height=520,
                 renderFun=".semnetwork",
-                visible="(showNetwork && (networkScope:general || networkScope:both))",
+                visible="(showNetwork && (networkScope:general || networkScope:both) && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "showAnchors",
                     "factors",
@@ -1899,11 +2163,12 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="semNetworkFactors",
                 title="Network of each factor",
                 items=0,
-                visible="(showNetwork && (networkScope:byFactor || networkScope:both))",
+                visible="(showNetwork && (networkScope:byFactor || networkScope:both) && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
                     "itemsText",
+                    "scenarioMode",
                     "definitionsText",
                     "showAnchors",
                     "factors",
@@ -1939,7 +2204,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="interpretation",
                 title="Applied interpretation",
-                visible="(showInterpretation)"))
+                visible="(showInterpretation && !scenarioMode)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="method",
@@ -1964,7 +2229,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ItemSemanticLab",
                 name = "semsim",
-                version = c(1,5,0),
+                version = c(1,6,0),
                 options = options,
                 results = semsimResults$new(options=options),
                 data = data,
@@ -1993,6 +2258,8 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param factors .
 #' @param negItems .
 #' @param itemsText .
+#' @param scenarioMode .
+#' @param scenCheckOrder .
 #' @param definitionsText .
 #' @param showDefSim .
 #' @param showConfusion .
@@ -2063,6 +2330,11 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$link} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$guideScenario} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$scenStems} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scenOptions} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scenOrder} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scenPairs} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideSim} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$sim} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideSummary} \tab \tab \tab \tab \tab a html \cr
@@ -2127,6 +2399,8 @@ semsim <- function(
                 list(label="Factor 1", vars=list())),
     negItems = NULL,
     itemsText = "",
+    scenarioMode = FALSE,
+    scenCheckOrder = FALSE,
     definitionsText = "",
     showDefSim = TRUE,
     showConfusion = TRUE,
@@ -2208,6 +2482,8 @@ semsim <- function(
         factors = factors,
         negItems = negItems,
         itemsText = itemsText,
+        scenarioMode = scenarioMode,
+        scenCheckOrder = scenCheckOrder,
         definitionsText = definitionsText,
         showDefSim = showDefSim,
         showConfusion = showConfusion,

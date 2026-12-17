@@ -212,10 +212,14 @@
 # Todos los lugares que leen las definiciones usan esta función, así que los textos
 # que van al modelo son siempre los mismos.
 # -----------------------------------------------------------------------------
-.is_resolve_definitions <- function(x, factors, fmt = "Definition %d") {
+# In scenario mode (single_free = FALSE) one factor box with scenarios keeps its link: the
+# other definitions are then names that are not factors and are reported as such.
+# ES: En modo escenario una sola caja con escenarios conserva su vínculo.
+.is_resolve_definitions <- function(x, factors, fmt = "Definition %d", single_free = TRUE) {
     labels_f <- .is_factor_labels(factors)
     n_lines <- length(.is_lines(x))
-    free <- n_lines > 0 && (length(labels_f) == 0 || (length(labels_f) == 1 && n_lines >= 2))
+    free <- n_lines > 0 && (length(labels_f) == 0 ||
+                            (single_free && length(labels_f) == 1 && n_lines >= 2))
     if (free)
         return(c(.is_free_definitions(x, fmt), list(notes = list(), free = TRUE)))
     c(.is_link_definitions(x, labels_f, .is_factor_labels(factors, with_items = FALSE)),
