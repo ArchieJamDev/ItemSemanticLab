@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.3.1-E6AC40" alt="Version 1.3.1">
+  <img src="https://img.shields.io/badge/version-1.5.0-E6AC40" alt="Version 1.5.0">
 </p>
 
 A jamovi module that measures the **semantic similarity of the items of a scale** with a
@@ -224,8 +224,8 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
-| 1.5.0 | in development | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
-| 1.4.0 | in development | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
+| 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
+| 1.4.0 | not released (included in 1.5.0) | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
 | 1.3.0 | 2026-12-16 | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
 | 1.2.0 | 2026-12-14 | Coverage of the definitions by facets, discrimination between definitions, checks of length and language |
@@ -389,13 +389,14 @@ Ho3) I can think of many ways to reach my current goals.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
-of Scale Items* (Version 1.3.1) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.25280663
+of Scale Items* (Version 1.5.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25345570
 
-The reference above uses the DOI of version 1.3.1. The DOI of the badge,
+The reference above uses the DOI of version 1.5.0. The DOI of the badge,
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
-example 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
+example 1.3.1 [10.5281/zenodo.25280663](https://doi.org/10.5281/zenodo.25280663), the version
+submitted to the jamovi Library, 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
 1.2.0 [10.5281/zenodo.25200919](https://doi.org/10.5281/zenodo.25200919),
 1.1.0 [10.5281/zenodo.25187489](https://doi.org/10.5281/zenodo.25187489),
 1.0.5 [10.5281/zenodo.25081987](https://doi.org/10.5281/zenodo.25081987) and 1.0.3
@@ -490,9 +491,10 @@ con **Módulos (+) > Sideload**. Las versiones están en la tabla [Versions](#ve
 cambio en [`NEWS.md`](NEWS.md).
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
-Semantic Similarity of Scale Items* (Versión 1.3.1) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.25280663. El DOI de todas las versiones es
-[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.3.0 tiene el DOI
-[10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
+Semantic Similarity of Scale Items* (Versión 1.5.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25345570. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.3.1, enviada a la
+jamovi Library, tiene el DOI [10.5281/zenodo.25280663](https://doi.org/10.5281/zenodo.25280663)
+y la 1.3.0, [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
 
 El diseño está en [`docs/DESIGN.md`](docs/DESIGN.md).

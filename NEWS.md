@@ -1,4 +1,4 @@
-# ItemSemanticLab 1.5.0 (development version)
+# ItemSemanticLab 1.5.0 (released 2026-12-17, DOI 10.5281/zenodo.25345570)
 
 ## Construct definitions without factors (free anchors)
 
@@ -27,6 +27,12 @@
 * The notes on very close definitions speak of definitions, not factors, when there are no factors.
 * Apart from the placement of the boxes, with items assigned to two or more factors everything is as
   in 1.4.0.
+
+## Citation
+
+* `CITATION.cff`, `.zenodo.json` and README cite 1.5.0 with its DOI, 10.5281/zenodo.25345570.
+  1.4.0 was not released on its own: its changes are part of 1.5.0. 1.3.1, the version
+  submitted to the jamovi Library, keeps its DOI, 10.5281/zenodo.25280663.
 
 # ItemSemanticLab 1.4.0
 
