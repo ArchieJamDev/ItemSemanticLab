@@ -144,6 +144,23 @@ only. Each table below has its own check box and is on by default once there are
 - The declared items (or *none*) are always stated under the item summary and in the
   reproducibility record.
 
+### Scenario mode (optional, from 1.6.0)
+
+- **Situational judgement items in the same editor:** with *Scenario mode* checked, each block is
+  one scenario: an identifier, `SCENARIO:` (or `ESCENARIO:`, `SITUATION:`, `SITUACIÓN:`,
+  `STEM:`) with the scenario proper, and options as `A [low]: text` with the level you declare
+  in the principal construct (the factor box of the scenario). The module never invents a level.
+- **What it reports:** the cosine of each scenario with its own definition and the closest one;
+  for each option its closest facet and the closest definition of another construct (possible
+  contamination); unbalanced elaboration of the options (length and closeness to the facets);
+  the similarity between options; and, with a `Domain:` line in the definitions, the domain
+  saturation of each scenario.
+- **Order against the declared levels (optional, off by default):** a contrast of poles built
+  from the options themselves, never comparing an option with itself. In a validation fixed in
+  advance ([`docs/VALIDATION_PLAN.md`](docs/VALIDATION_PLAN.md)) it did not meet the agreed
+  criterion with the public IPIP markers, so it stays off unless you turn it on, and it is read
+  as coherence of content, not validity.
+
 ### Link with the answers (optional, off by default)
 
 - **Residual correlations of a lavaan factor model** (ordered categories with WLSMV, or continuous
@@ -224,6 +241,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
+| 1.6.0 | in development | Scenario mode for situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
 | 1.4.0 | not released (included in 1.5.0) | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
@@ -459,6 +477,14 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
   la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su
   definición es la verdadera alarma; una tabla propia dice en palabras cómo se leyó cada uno.
+- **Modo escenario** (opcional, desde la 1.6.0): con la casilla *Modo escenario*, cada bloque del
+  editor es un escenario: identificador, `ESCENARIO:` con el escenario propiamente dicho y opciones
+  como `A [low]: texto` con el nivel que usted declara en el constructo principal (la caja de factor
+  del escenario). Informa la cercanía de cada escenario a su definición, la faceta más cercana de cada
+  opción y la definición ajena más cercana (posible contaminación), la elaboración desequilibrada, la
+  similitud entre opciones y, con una línea `Dominio:`, la saturación de dominio. La comprobación del
+  orden contra los niveles declarados es opcional y está apagada por defecto: en una validación
+  fijada de antemano no cumplió el criterio acordado con los marcadores públicos del IPIP.
 - **Vínculo con las respuestas** (opcional): correlaciones residuales de un modelo factorial de
   lavaan (WLSMV o MLR) frente a la similitud, con una prueba de permutación tipo Mantel, y DIF por
   regresión logística ordinal; además, un **análisis factorial semántico** opcional de la matriz de

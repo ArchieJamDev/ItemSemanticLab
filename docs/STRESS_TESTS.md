@@ -93,6 +93,37 @@ without the definitions and a notice says what to correct.
 | D11 | Factor boxes whose name was deleted | `""` and `" "` | Runs; called `Factor 1` and `Factor 2` (as jamovi names a new box), with a notice; definitions can use those names |
 | D12 | Factor names with a colon or accents | `F: 1`, `Ágencia` | Runs; the definitions are linked |
 
+## Scenario mode: cases and expected results
+
+The tests are in [`tests/testthat/test-scenarios.R`](../tests/testthat/test-scenarios.R).
+Scenario mode follows one rule: nothing stops except a result that would mislead;
+every other problem ends in results and a notice that names the scenario and the
+option.
+
+| # | Case | Example | Expected result |
+|---|---|---|---|
+| E1 | No identifier on the first line | `SCENARIO: text` as the first line | Runs; numbered by position (`S1`, `E1` in Spanish), with a notice |
+| E2 | Scenario without options | `S1` / `SCENARIO: text` | Runs; the scenario is analysed as an item, notice: no diagnosis of the options |
+| E3 | Option without a declared level | `B: text` | Runs; the option enters the profiles and the similarity, not the order, with a notice |
+| E4 | Every option at the same level | `A [mid]`, `B [mid]` | Runs; no order to check, with a notice |
+| E5 | Two options with the same text | `A [low]: Pay now.`, `B [high]: pay  now` | Runs; notice of an exact copy, the pair marked *Same text* (cosine 1.00) |
+| E6 | Empty scenario with options | `SCENARIO:` with nothing after it | That scenario only is left out, with a notice (any figure would mislead); the others run |
+| E7 | Marker missing | no `SCENARIO:` line | Without options the whole block is the scenario; with options the scenario is empty (E6) and the notice says to write `SCENARIO:` |
+| E8 | Words and numbers mixed | `A [low]`, `B [5]` | Runs; the order of that scenario is not checked, with a notice |
+| E9 | Unknown level | `A [lowest]` | Runs; the option is out of the order, with a notice that quotes it |
+| E10 | Box name that does not match the definition | box `Risk taking`, definition `Risktaking:` | Runs; the notice of item mode, definitions left out until corrected |
+| E11 | Typographic quotes, invisible characters, line separators | `“Quoted”`, zero-width space after `S1` | Normalised with no notice; text that is not valid UTF-8 is read as Windows-1252 with a notice |
+| E12 | Repeated identifiers or letters | `S52` twice, `A` twice | Made unique (`S52_1`, `A_1`), with a notice |
+| E13 | Any marker, any capitals, with or without accent | `ESCENARIO:`, `situacion:`, `STEM:` | Read as the marker |
+| E14 | Blocks without blank lines between them | `...C [high]: text` / `S52` / `SCENARIO: ...` | Two scenarios |
+| E15 | A scenario name that is not a variable | `S99` with variables `S51`, `S52` | Stops with the link message of the items (a scenario linked to the wrong answers would mislead) |
+| E16 | Options of different level almost the same text | cosine 0.96 or more | The order of that scenario is not judged, with a note: the module cannot tell their levels apart |
+| E17 | An empty editor | nothing | Stops with a message that says how to write a scenario |
+
+The order check never compares an option with itself (a test checks that an option
+alone at an extreme level has no contrast), and Spearman is computed only with four or
+more options with a contrast.
+
 ## Size
 
 | # | Case | Expected result |
@@ -225,6 +256,45 @@ definiciones y un aviso dice qué corregir.
   pueden usar esos nombres.
 - **D12** Nombres de factor con dos puntos o acentos: corre; las definiciones se vinculan.
 
+## Modo escenario: casos y resultado esperado
+
+Las pruebas están en `tests/testthat/test-scenarios.R`. El modo escenario sigue una
+regla: nada detiene salvo un resultado engañoso; cualquier otro problema termina en
+resultados y un aviso que nombra el escenario y la opción.
+
+- **E1** Sin identificador en la primera línea: corre; se numera por posición (`E1`),
+  con aviso.
+- **E2** Escenario sin opciones: corre; el escenario se analiza como ítem, con aviso de
+  que no hay diagnóstico de opciones.
+- **E3** Opción sin nivel declarado: entra en los perfiles y la similitud, no en el
+  orden, con aviso.
+- **E4** Todas las opciones con el mismo nivel: no hay orden que comprobar, con aviso.
+- **E5** Dos opciones con el mismo texto: aviso de duplicado exacto; el par se marca
+  *Mismo texto* (similitud 1,00).
+- **E6** Escenario vacío con opciones: solo ese escenario se deja fuera, con aviso
+  (cualquier cifra sería engañosa); los demás corren.
+- **E7** Falta el marcador: sin opciones, todo el bloque es el escenario; con opciones,
+  el escenario queda vacío (E6) y el aviso pide escribir `ESCENARIO:`.
+- **E8** Palabras y números mezclados: el orden de ese escenario no se comprueba, con
+  aviso.
+- **E9** Nivel desconocido (`A [lowest]`): la opción queda fuera del orden, con aviso.
+- **E10** Nombre de caja que no coincide con la definición: el aviso del modo ítem; las
+  definiciones quedan fuera hasta corregirlo.
+- **E11** Comillas tipográficas, caracteres invisibles, separadores: se normalizan sin
+  aviso; un texto que no es UTF-8 válido se lee como Windows-1252, con aviso.
+- **E12** Identificadores o letras repetidos: se hacen únicos (`S52_1`, `A_1`), con aviso.
+- **E13** Cualquier marcador (`ESCENARIO:`, `SITUACIÓN:`, `SCENARIO:`, `SITUATION:`,
+  `STEM:`), con cualquier mayúscula y con o sin tilde: se lee como marcador.
+- **E14** Bloques sin línea en blanco entre ellos: dos escenarios.
+- **E15** Un nombre de escenario que no es una variable: se detiene con el mensaje de
+  vínculo de los ítems (un escenario vinculado a respuestas ajenas sería engañoso).
+- **E16** Opciones de distinto nivel casi iguales (coseno de 0,96 o más): el orden de ese
+  escenario no se juzga, con nota.
+- **E17** Editor vacío: se detiene con un mensaje que explica cómo escribir un escenario.
+
+La comprobación de orden nunca compara una opción consigo misma, y Spearman solo se
+calcula con cuatro o más opciones con contraste.
+
 ## Tamaño
 
 - **S1** 1000 ítems en 4 factores, con definiciones: corre en menos de 120 s en la
@@ -241,8 +311,8 @@ menos de 2 s.
 
 ## Añadir un caso
 
-Agrega la entrada y el mensaje esperado al bloque `test_that()` que corresponda: las
+Agregue la entrada y el mensaje esperado al bloque `test_that()` que corresponda: las
 listas `cases` de la sección 5 ejecutan el análisis completo, y `stress_run()` ya
 hace fallar la prueba si el resultado es un error de R. Si el caso necesita un
-mensaje nuevo, escríbelo como literal `.()` en inglés y añade su traducción al
+mensaje nuevo, escríbalo como literal `.()` en inglés y añada su traducción al
 español en `jamovi/i18n/es.po` y `inst/i18n/es.json`.

@@ -1,3 +1,49 @@
+# ItemSemanticLab 1.6.0 (development version)
+
+## Scenario mode (situational judgement items)
+
+* **New check box *Scenario mode* under the item texts** (off by default, option
+  `scenarioMode`): the same editor is read as blocks, one per scenario: an identifier on the
+  first line, `SCENARIO:` (also `ESCENARIO:`, `SITUATION:`, `SITUACIÓN:` or `STEM:`, in any
+  capitals, with or without the accent) with the scenario proper, and the response options as
+  `A [low]: text`, with the level declared for each option in the principal construct (`low`,
+  `mid`, `high`, or a number such as `-5`, `0`, `+10`). The factor box of the scenario says its
+  principal construct, as in item mode. The level is always the user's declaration; the module
+  never invents it. The definitions and their facets are the same as in item mode.
+* **Domain anchor:** a line of the definitions named `Domain:` or `Dominio:` (reserved name)
+  describes the setting the scenarios share. It is not a construct: each scenario is compared
+  with it (*Domain minus own*, the domain saturation).
+* **Four tables of their own**, while the tables of the items are hidden: *Scenarios* (cosine
+  with the own definition, closest definition and difference with the second, domain), *Response
+  options* (closest facet, closest other definition, possible contamination), *Order and balance
+  of the options* (number of options on which each figure rests, unbalanced elaboration by length
+  and closeness to the facets) and *Similarity between the options*. Key findings, the Method
+  paragraph, the reproducibility record and its R code describe scenario mode.
+* **Optional order check, off by default** (*Check the order of the options against the declared
+  levels*, `scenCheckOrder`): a contrast of poles built from the scenario's own options declared
+  high and low, where an option is never compared with itself; the order is *coherent* when no
+  option of lower level is closer to the high pole, or farther from the low pole, than one of
+  higher level; Spearman's correlation only with four or more options with a contrast (with
+  fewer, the number of possible orders is given); options of different level that are almost the
+  same text are not judged; the share of scenarios with a coherent order. The texts speak of
+  coherence of content, never of validity or of the real level of an option.
+* **Validation fixed in advance** (`docs/VALIDATION_PLAN.md`, committed before running;
+  `validation/scenario_order.R`): with the public IPIP Big-Five markers the order check did not
+  meet the agreed criterion (median Spearman 0.89 and permutation p = 0.002, but only 60 % of
+  the scenarios with a positive correlation, against 70 % required), so it is off by default.
+  With the Modified Mercalli scale, where the level is written in the text, it followed the level
+  in every scenario.
+* **Stress cases** of the user's specification (`tests/testthat/test-scenarios.R`, documented in
+  `docs/STRESS_TESTS.md`): nothing stops except a result that would mislead (an empty scenario
+  with options stops only that scenario); missing identifiers, options without a level, equal or
+  mixed levels, copies of an option, a missing marker, repeated identifiers or letters,
+  typographic quotes and invisible characters end in results and a notice that names the
+  scenario and the option.
+* Negatively worded items, the membership judgement (NLI), the psychometric link and the semantic
+  factor analysis do not apply in scenario mode, and a notice says so when they are on. With
+  scenario mode off, everything is as in 1.5.0. Help (`jamovi/docs/semsim.md`), an optional
+  guide (off by default) and Spanish translations in *usted*.
+
 # ItemSemanticLab 1.5.0 (released 2026-12-17, DOI 10.5281/zenodo.25345570)
 
 ## Construct definitions without factors (free anchors)
