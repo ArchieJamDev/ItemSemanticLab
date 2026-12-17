@@ -139,6 +139,17 @@
             if (length(an$rev_candidates) > 0)
                 sprintf(.("Of those candidates, %s are declared reversed: the negative wording can explain their distance from the own definition."),
                         paste(an$rev_candidates, collapse = ", ")))
+    # Free anchors (no item assigned to a factor): how many items land clearly on each
+    # definition, and how many on none.
+    # ES: Anclas libres: cuántos ítems caen con claridad en cada definición, y cuántos
+    # en ninguna.
+    if (isTRUE(an$free) && length(an$counts) >= 2)
+        findings <- c(findings,
+            sprintf(.("Items by closest definition, without factors: %s."),
+                    paste(sprintf("%s %d", names(an$counts), as.integer(an$counts)), collapse = "; ")),
+            if (length(an$unclear) > 0)
+                sprintf(.("Items without a clear closest definition (difference under %.2f) (%d): %s."),
+                        .is_coverage_narrow, length(an$unclear), paste(an$unclear, collapse = ", ")))
     if (!is.null(an$coverage) && nrow(an$coverage) > 0) {
         unc <- an$coverage[an$coverage$uncovered %in% TRUE, , drop = FALSE]
         findings <- c(findings, if (nrow(unc) > 0)
@@ -158,7 +169,8 @@
     if (!is.null(an$pairs) && nrow(an$pairs) > 0 && isTRUE(an$cut > 0)) {
         close <- an$pairs[an$pairs$close, , drop = FALSE]
         findings <- c(findings, if (nrow(close) > 0)
-            sprintf(.("Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."),
+            sprintf(if (isTRUE(an$free)) .("Definitions very close to each other (cosine %.2f or more), which overlap before any data: %s.")
+                    else .("Definitions very close to each other (cosine %.2f or more), factors that overlap before any data: %s."),
                     an$cut, paste(sprintf("%s - %s (%.2f)", close$a, close$b, close$cosine), collapse = "; "))
             else sprintf(.("No pair of definitions reaches a cosine of %.2f."), an$cut))
     }

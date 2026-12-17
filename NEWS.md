@@ -1,4 +1,34 @@
-# ItemSemanticLab 1.4.0 (development version)
+# ItemSemanticLab 1.5.0 (development version)
+
+## Construct definitions without factors (free anchors)
+
+* **Definitions without assigning items to factors:** until now the definitions were linked to
+  the factor boxes, so with the item texts alone (no variables) or a single factor box they were
+  left out with a notice. Now, when no item is assigned to a factor (no variables in the factor
+  boxes, or one box that holds every item and more than one definition), each line of the
+  definitions editor is a free anchor, named by what comes before its colon (`Definition 1`,
+  `Definition 2`... without a name).
+* **Similarity of each item with the definitions:** the cosine with every definition, the
+  *Closest definition*, its cosine and the *Difference with the second*. Items whose difference is
+  under 0.01 (the mark of a narrow coverage) are named in a note as without a clear closest
+  definition.
+* **Construct definitions table:** *Closest items* counts the items that land clearly on each
+  definition. A note says that, without the factor of each item, the confusion matrix, the
+  candidates for misassignment, the coverage and the membership judgement (NLI) are not computed.
+  The discrimination between the definitions and the checks of length and language still apply.
+* **Network:** each definition has dotted lines to the items that land clearly on it. The key
+  findings list the items by closest definition, and the R code of the reproducibility record
+  computes the closest definition and the difference.
+* **Network, all modes:** the boxes of the definitions are moved to the closest free place, so that
+  they no longer overlap each other or hide items; the items never move.
+* **Network legend:** the colour keys of the factors are large circles with the outline of the items
+  (they took the small default size), so the colour of each factor can be told apart, also in the
+  dark theme.
+* The notes on very close definitions speak of definitions, not factors, when there are no factors.
+* Apart from the placement of the boxes, with items assigned to two or more factors everything is as
+  in 1.4.0.
+
+# ItemSemanticLab 1.4.0
 
 ## Negatively worded items (reversed), declared by the user
 

@@ -165,6 +165,14 @@ test_that("the reproducibility code repeats the comparison with the definitions"
     expect_true(any(grepl("definitions <- c(A = \"first\", B = \"second\")", code, fixed = TRUE)))
     expect_true(any(grepl("sort(margin[has & margin < 0])", code, fixed = TRUE)))
     expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
+    # Free anchors: the closest definition and the difference with the second one.
+    # ES: Anclas libres: la definición más cercana y la diferencia con la segunda.
+    free <- ItemSemanticLab:::.is_repro_code(c("x", "y"), c("one", "two"), c(NA, NA),
+                                             list(list(path = "m.gguf", prefix = "query: ")),
+                                             NA_real_, 1L, list(), transform(defs, how = "free"))
+    expect_true(any(grepl("gap <- apply(D", free, fixed = TRUE)))
+    expect_false(any(grepl("own_factor", free, fixed = TRUE)))
+    expect_false(inherits(try(parse(text = free), silent = TRUE), "try-error"))
     expect_false(any(grepl("definitions", ItemSemanticLab:::.is_repro_code(
         c("x", "y"), c("one", "two"), c("A", "B"), list(list(path = "m.gguf", prefix = "")), NA_real_, 1L, list()))))
 })
@@ -312,4 +320,113 @@ test_that("the reproducibility code adds the coverage and the pairs of definitio
     expect_true(any(grepl("sort(coverage[coverage >= 0 & coverage < 0.01])", code, fixed = TRUE)))
     expect_true(any(grepl("DD >= 0.85", code, fixed = TRUE)))
     expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
+})
+
+# -----------------------------------------------------------------------------
+# Free anchors (1.5.0): the definitions without any item assigned to a factor.
+# ES: Anclas libres: las definiciones sin ningún ítem asignado a un factor.
+# -----------------------------------------------------------------------------
+
+test_that("free definitions take their name before the colon, or their position", {
+    f <- ItemSemanticLab:::.is_free_definitions(
+        "Agency: energy to pursue goals.\nthinking of ways around a problem\nHope total - the whole of hope",
+        "Definition %d")
+    expect_length(f$problems, 0)
+    expect_equal(f$defs$factor, c("Agency", "Definition 2", "Definition 3"))
+    expect_equal(f$defs$text[1], "energy to pursue goals.")
+    expect_true(all(f$defs$how == "free"))
+    expect_true(ItemSemanticLab:::.is_defs_free(f$defs))
+    # A colon inside a long sentence is part of the definition.
+    # ES: Dos puntos dentro de una oración larga son parte de la definición.
+    f <- ItemSemanticLab:::.is_free_definitions("The perceived capacity to find many different routes: a skill")
+    expect_equal(f$defs$factor, "Definition 1")
+})
+
+test_that("free definitions report empty texts, copies and repeated names", {
+    f <- ItemSemanticLab:::.is_free_definitions("A: one\nB:\na: one\nC: x\nc: y")
+    expect_equal(nrow(f$defs), 0)
+    expect_equal(f$problems$empty, "B")
+    expect_equal(f$problems$copies, "A")
+    expect_equal(f$problems$repeated, "C")
+    msg <- ItemSemanticLab:::.is_free_definitions_message(f$problems, identity)
+    expect_match(msg, "a name but no text: B", fixed = TRUE)
+    expect_match(msg, "has the name C", fixed = TRUE)
+})
+
+test_that("definitions are free anchors only without an assignment of the items to factors", {
+    defs <- "Agency: energy.\nPathways: ways."
+    r <- ItemSemanticLab:::.is_resolve_definitions(defs, list())
+    expect_true(r$free); expect_equal(r$defs$factor, c("Agency", "Pathways"))
+    one <- list(list(label = "All", vars = c("a1", "a2", "p1", "p2")))
+    expect_true(ItemSemanticLab:::.is_resolve_definitions(defs, one)$free)
+    # One box and one definition: linked to that factor, as before.
+    # ES: Una caja y una definición: vinculada a ese factor, como antes.
+    r1 <- ItemSemanticLab:::.is_resolve_definitions("energy.", one)
+    expect_false(r1$free); expect_equal(r1$defs$factor, "All")
+    r2 <- ItemSemanticLab:::.is_resolve_definitions(defs, hope)
+    expect_false(r2$free); expect_equal(r2$defs$how, c("name", "name"))
+})
+
+test_that("the anchor fit gives the difference between the closest definition and the second", {
+    D <- matrix(c(0.9, 0.5, 0.8, 0.6, 0.1, 0.7), nrow = 2, dimnames = list(NULL, c("A", "B", "C")))
+    fit <- ItemSemanticLab:::.is_anchor_fit(D, c(NA, NA), c("A", "B", "C"))
+    expect_equal(fit$table$nearest, c("A", "C"))
+    expect_equal(fit$table$gap, c(0.1, 0.1))
+    expect_true(all(is.na(fit$table$own)))
+    expect_null(fit$confusion)
+})
+
+test_that("without factors the items are compared with every definition as free anchors", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
+    # Before the button the tables are laid out from the options.
+    # ES: Antes del botón las tablas se disponen desde las opciones.
+    res0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = hope_items,
+                                    definitionsText = hope_defs, model = "e5small", run = FALSE)
+    expect_true(res0$anchors$visible)
+    expect_true(res0$defSim$visible)
+    expect_false(res0$confusion$visible)
+    expect_false(res0$misassigned$visible)
+    expect_equal(as.data.frame(res0$anchors)$factor, c("Agency", "Pathways"))
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = hope_items,
+                                   definitionsText = hope_defs, model = "e5small", run = TRUE)
+    ds <- as.data.frame(res$defSim)
+    expect_equal(nrow(ds), 4)
+    expect_false(res$defSim$getColumn("own")$visible)
+    expect_false(res$defSim$getColumn("factor")$visible)
+    D <- as.matrix(ds[, c("d1", "d2")])
+    expect_equal(ds$other, c("Agency", "Pathways")[max.col(D, ties.method = "first")])
+    expect_equal(ds$otherSim, unname(apply(D, 1, max)))
+    expect_equal(ds$margin, unname(abs(D[, 1] - D[, 2])))
+    an <- as.data.frame(res$anchors)
+    expect_equal(sum(an$items), sum(ds$margin >= 0.01))
+    expect_false(res$confusion$visible)
+    expect_false(res$coverage$visible)
+    expect_true(res$defPairs$visible)
+    notices <- unlist(lapply(res$items, function(x) if (inherits(x, "Notice")) x$content))
+    expect_false(any(grepl("linked to the factor boxes", notices, fixed = TRUE)))
+})
+
+test_that("a single factor box with several definitions also uses free anchors", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
+    one <- list(list(label = "All", vars = c("a1", "a2", "p1", "p2")))
+    res <- ItemSemanticLab::semsim(data = hope_data, factors = one, itemsText = hope_items,
+                                   definitionsText = hope_defs, model = "e5small", run = TRUE)
+    expect_equal(as.data.frame(res$anchors)$factor, c("Agency", "Pathways"))
+    expect_false(res$confusion$visible)
+    expect_false(anyNA(as.data.frame(res$defSim)$otherSim))
+})
+
+test_that("the boxes of the anchors are spread so that they do not overlap", {
+    nodes <- data.frame(x = c(0, 1, 2, 3, 4, 5), y = c(0, 1, 0, 1, 0, 1))
+    a <- data.frame(factor = c("Responsabilidad", "Extraversión"), x = c(2.5, 2.6), y = c(0.5, 0.5),
+                    stringsAsFactors = FALSE)
+    s <- ItemSemanticLab:::.is_anchor_spread(a, nodes)
+    xr <- 5; yr <- 1
+    hw <- (0.012 * nchar(a$factor) + 0.02) * xr
+    apart <- abs(s$x[1] - s$x[2]) >= hw[1] + hw[2] || abs(s$y[1] - s$y[2]) >= 2 * 0.03 * yr
+    expect_true(apart)
+    expect_equal(nodes, data.frame(x = c(0, 1, 2, 3, 4, 5), y = c(0, 1, 0, 1, 0, 1)))
+    expect_null(ItemSemanticLab:::.is_anchor_spread(NULL, nodes))
 })

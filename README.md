@@ -95,6 +95,12 @@ only. Each table below has its own check box and is on by default once there are
 - **Discrimination between the definitions:** the cosine of every pair of definitions; a pair
   at or above an adjustable cut (0.90 by default, calibrated with multilingual-e5-small) is
   marked as very close, because those constructs already overlap on paper.
+- **Definitions without factors (from 1.5.0):** with no item assigned to a factor (texts
+  without variables, or one factor box with every item), the definitions are free anchors: each
+  item gets its cosine with every definition, its closest definition and the difference with the
+  second one, and each definition the count of items that land clearly on it (difference of
+  0.01 or more). The confusion matrix, misassignment, coverage and NLI need factors and are left
+  out.
 - **Checks of the definitions:** notices when a name matches no factor, a factor has two
   definitions, a definition is empty or missing, a definition is very short (under 8 words) or
   very long (over 80), the lengths are very unequal (3 to 1 or more), or a definition seems to be
@@ -218,6 +224,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
+| 1.5.0 | in development | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
 | 1.4.0 | in development | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
 | 1.3.0 | 2026-12-16 | Membership judgement by NLI (second included model); both models as one GGUF of 96.4 MB; only the included model (no model of your own, no second model); optional teaching guides, off by default, headed *Guide: ...*; fixed reading notes and the model table moved to the help panel; fixes of jamovi's review of 1.0.5; *Covered narrowly* facets |
@@ -436,7 +443,10 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   (facetas sin un ítem de su factor más cercano que los demás, o cubiertas por poco),
   **discriminación** entre definiciones (aviso desde un coseno de 0,90, ajustable) y
   **comprobaciones** (definición muy corta o muy larga, longitudes muy desiguales, otro idioma,
-  nombres que no coinciden con un factor).
+  nombres que no coinciden con un factor). Desde la 1.5.0, **sin factores** (textos sin
+  variables, o una sola caja con todos los ítems) las definiciones son anclas libres: cada ítem
+  con su coseno con cada definición, su definición más cercana y la diferencia con la segunda, y
+  cuántos ítems caen con claridad en cada definición.
 - **Juicio de pertenencia por NLI** (opcional, **apagado por defecto**): el segundo modelo lee cada
   ítem con una hipótesis hecha con cada faceta de una definición (o la definición entera) y da la
   probabilidad de que la implique, la contradiga o ninguna de las dos, con marcas para una

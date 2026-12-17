@@ -121,10 +121,22 @@
                   "n <- length(texts)",
                   "D <- all[seq_len(n), n + seq_along(definitions), drop = FALSE]",
                   "dimnames(D) <- list(names(texts), names(definitions))",
-                  paste0("own_factor <- ", .is_r_chr(group, labels)),
-                  "own <- D[cbind(seq_len(n), match(own_factor, colnames(D)))]",
+                  if (!.is_defs_free(defs)) c(
+                      paste0("own_factor <- ", .is_r_chr(group, labels)),
+                      "own <- D[cbind(seq_len(n), match(own_factor, colnames(D)))]"),
                   "nearest <- colnames(D)[max.col(D, ties.method = \"first\")]")
-        if (nrow(defs) >= 2)
+        # Free anchors (no item assigned to a factor): the closest definition of every
+        # item and its difference with the second one.
+        # ES: Anclas libres: la definición más cercana de cada ítem y su diferencia con
+        # la segunda.
+        if (.is_defs_free(defs) && nrow(defs) >= 2)
+            code <- c(code,
+                      "# Free anchors: closest definition and difference with the second one",
+                      "gap <- apply(D, 1, function(v) -diff(sort(v, decreasing = TRUE)[1:2]))",
+                      sprintf("table(factor(nearest[gap >= %.2f], colnames(D)))", .is_coverage_narrow),
+                      sprintf("# Without a clear closest definition (difference under %.2f)", .is_coverage_narrow),
+                      sprintf("names(texts)[gap < %.2f]", .is_coverage_narrow))
+        if (nrow(defs) >= 2 && !.is_defs_free(defs))
             code <- c(code,
                       "# Closest other definition, margin and semantic confusion matrix",
                       "other <- sapply(seq_len(n), function(i) max(D[i, colnames(D) != own_factor[i]]))",

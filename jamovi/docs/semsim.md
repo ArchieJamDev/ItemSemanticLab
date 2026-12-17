@@ -196,6 +196,21 @@ and when the definitions seem to be written in another language than the items.
 A factor box whose name was deleted is called by its position (`Factor 2`), and
 two boxes with the same name are reported.
 
+**Definitions without factors (free anchors).** When no item is assigned to a
+factor (the item texts are used without variables, or a single factor box holds
+every item and there is more than one definition), the definitions are not
+linked to factors: each line is one definition, named by what comes before its
+colon (or `Definition 1`, `Definition 2`... without a name), and every item is
+compared with every definition. The table of the items gives the cosine with
+each definition, the closest definition and its difference with the second one;
+the table of the definitions counts the items that land on each one. An item
+whose difference is under 0.01 has no clear closest definition and is not
+counted. Without the factor of each item there is no own definition, so the
+confusion matrix, the candidates for misassignment, the coverage and the
+membership judgement (NLI) are not computed; the discrimination between the
+definitions and the checks of length and language are. On the network, each
+definition has dotted lines to the items that land clearly on it.
+
 **Facets.** For the coverage, each definition is cut into facets at every full
 stop that ends a sentence and at every semicolon (`Agency: the drive to start
 toward goals; persistence when obstacles appear; ...`). Nothing else is cut, so
