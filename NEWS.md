@@ -32,7 +32,7 @@
 * The texts speak of content: the similarity of the texts cannot show that the answers have a
   hierarchical structure (second-order, bifactor or correlated factors).
 
-# ItemSemanticLab 1.6.0
+# ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 
 ## Scenario mode (situational judgement items)
 

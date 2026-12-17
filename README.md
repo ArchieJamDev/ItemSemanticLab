@@ -257,7 +257,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 | Version | Released | Main changes |
 |---|---|---|
 | 1.7.0 | in development | Second-order definitions: general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, and used as the second-order factors of the diagram of the factor model |
-| 1.6.0 | not released yet | Scenario mode for situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
+| 1.6.0 | not released (included in 1.7.0) | Scenario mode for situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
 | 1.4.0 | not released (included in 1.5.0) | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
