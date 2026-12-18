@@ -1,4 +1,7 @@
-# ItemSemanticLab 1.8.0 (development version)
+# ItemSemanticLab 1.8.0 (released 2026-12-18, DOI 10.5281/zenodo.25400753)
+
+* `CITATION.cff`, `.zenodo.json` and README cite 1.8.0 with its DOI, 10.5281/zenodo.25400753.
+  1.7.0 keeps its own DOI, 10.5281/zenodo.25397334.
 
 ## Semantic consistency
 

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.7.0-E6AC40" alt="Version 1.7.0">
+  <img src="https://img.shields.io/badge/version-1.8.0-E6AC40" alt="Version 1.8.0">
 </p>
 
 A jamovi module that measures the **semantic similarity of the items of a scale** with a
@@ -18,8 +18,8 @@ psychometrics of the scale: the residual correlations of a confirmatory factor a
 judgement tests (SJT)**, scenario by scenario and option by option, and **second-order
 definitions** (a general construct above some factors).
 
-> **Latest release: 1.7.0** (2026-12-18, [DOI 10.5281/zenodo.25397334](https://doi.org/10.5281/zenodo.25397334)),
-> with situational judgement items (SJT) and second-order definitions. **Version 1.3.1** is the version
+> **Latest release: 1.8.0** (2026-12-18, [DOI 10.5281/zenodo.25400753](https://doi.org/10.5281/zenodo.25400753)),
+> with semantic consistency (the logic of `psych::alpha()` on the texts, crossed with the coverage of the facets) and a descriptive omega of the semantic factors. **Version 1.3.1** is the version
 > submitted to the jamovi Library. Two language models are part
 > of the module and run offline, so nothing is downloaded and no text leaves your computer:
 > **multilingual-e5-small** for the embeddings of every analysis and **multilingual MiniLMv2
@@ -174,7 +174,7 @@ only. Each table below has its own check box and is on by default once there are
 - **What it cannot say:** the texts cannot show that the answers are hierarchical; a
   second-order model, a bifactor model and correlated factors can fit the same texts.
 
-### Semantic consistency (from 1.8.0, development version)
+### Semantic consistency (from 1.8.0)
 
 - **The logic of `psych::alpha()` on the texts:** for each factor with three items or more, the
   formula of the standardized alpha with the mean similarity of its items; for each item, its
@@ -293,7 +293,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
-| 1.8.0 | not released yet | Semantic consistency: the logic of `psych::alpha()` on the cosines centered on the mean item (consistency of each factor, similarity of each item with the rest, consistency without it), crossed with the coverage of the facets of the definitions; descriptive omega of the semantic factors (as in semanticfa) |
+| 1.8.0 | 2026-12-18 | Semantic consistency: the logic of `psych::alpha()` on the cosines centered on the mean item (consistency of each factor, similarity of each item with the rest, consistency without it), crossed with the coverage of the facets of the definitions; descriptive omega of the semantic factors (as in semanticfa) |
 | 1.7.0 | 2026-12-18 | Second-order definitions in a box of their own (*Second-Order Definitions*): general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, used as the second-order factors of the diagram of the factor model, and compared with the scenarios of SJT items; "Scenario mode" renamed *Situational judgement items* (SJT); no empty tables (a result with nothing to show is hidden); the lessons of jamovi's reviews of the sibling modules (guides as native Text, visibility in the results definition, shorter option titles) |
 | 1.6.0 | not released (included in 1.7.0) | Situational judgement items (SJT): scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
@@ -493,13 +493,13 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652634.svg)](https://doi.org/10.5281/zenodo.24652634)
 
 Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the Semantic Similarity
-of Scale Items* (Version 1.7.0) [Computer software]. Zenodo.
-https://doi.org/10.5281/zenodo.25397334
+of Scale Items* (Version 1.8.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.25400753
 
-The reference above uses the DOI of version 1.7.0. The DOI of the badge,
+The reference above uses the DOI of version 1.8.0. The DOI of the badge,
 [10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634), is the one of all the
 versions, which always points to the latest one. Earlier versions have their own DOI, for
-example 1.5.0 [10.5281/zenodo.25345570](https://doi.org/10.5281/zenodo.25345570), 1.3.1 [10.5281/zenodo.25280663](https://doi.org/10.5281/zenodo.25280663), the version
+example 1.7.0 [10.5281/zenodo.25397334](https://doi.org/10.5281/zenodo.25397334), 1.5.0 [10.5281/zenodo.25345570](https://doi.org/10.5281/zenodo.25345570), 1.3.1 [10.5281/zenodo.25280663](https://doi.org/10.5281/zenodo.25280663), the version
 submitted to the jamovi Library, 1.3.0 [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823),
 1.2.0 [10.5281/zenodo.25200919](https://doi.org/10.5281/zenodo.25200919),
 1.1.0 [10.5281/zenodo.25187489](https://doi.org/10.5281/zenodo.25187489),
@@ -525,8 +525,8 @@ psicometría de la escala: las correlaciones residuales de un análisis factoria
 (dependencia local) y el funcionamiento diferencial de los ítems (DIF). También lee **pruebas de
 juicio situacional (SJT, por sus siglas en inglés)**, escenario por escenario y opción por opción,
 y **definiciones de segundo orden** (un constructo general por encima de algunos factores). La
-última versión publicada es la **1.7.0** (DOI [10.5281/zenodo.25397334](https://doi.org/10.5281/zenodo.25397334)),
-que trae los ítems de juicio situacional y las definiciones de segundo orden. Su único análisis,
+última versión publicada es la **1.8.0** (DOI [10.5281/zenodo.25400753](https://doi.org/10.5281/zenodo.25400753)),
+que trae la consistencia semántica (la lógica de `psych::alpha()` sobre los textos, cruzada con la cobertura de las facetas) y el omega descriptivo de los factores semánticos. Su único análisis,
 **Similitud semántica**, está en **Análisis > Item Semantic Lab**, bajo el apartado *Similitud*
 del menú.
 
@@ -579,7 +579,7 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   de juicio situacional cada escenario y opción se compara con el general de su constructo principal, como
   comparación declarada (igual que el ancla de dominio) que no compite con las definiciones. Los textos no
   pueden mostrar que las respuestas tengan una estructura jerárquica.
-- **Consistencia semántica** (desde la 1.8.0, en desarrollo): la lógica de `psych::alpha()`
+- **Consistencia semántica** (desde la 1.8.0): la lógica de `psych::alpha()`
   aplicada a los textos, siempre sobre los cosenos centrados en el ítem medio y sin cambiar el
   signo de los ítems inversos: la consistencia de cada factor con tres ítems o más, la similitud
   de cada ítem con el resto de su factor y la consistencia sin él. Con definiciones se cruza con la
@@ -629,9 +629,10 @@ con **Módulos (+) > Sideload**. Las versiones están en la tabla [Versions](#ve
 cambio en [`NEWS.md`](NEWS.md).
 
 **Cómo citar.** Chacón Chacón, A. (2026). *ItemSemanticLab: A jamovi Module for the
-Semantic Similarity of Scale Items* (Versión 1.7.0) [Software]. Zenodo.
-https://doi.org/10.5281/zenodo.25397334. El DOI de todas las versiones es
-[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.5.0 tiene el DOI
+Semantic Similarity of Scale Items* (Versión 1.8.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25400753. El DOI de todas las versiones es
+[10.5281/zenodo.24652634](https://doi.org/10.5281/zenodo.24652634); la 1.7.0 tiene el DOI
+[10.5281/zenodo.25397334](https://doi.org/10.5281/zenodo.25397334); la 1.5.0 tiene el DOI
 [10.5281/zenodo.25345570](https://doi.org/10.5281/zenodo.25345570); la 1.3.1, enviada a la
 jamovi Library, tiene el DOI [10.5281/zenodo.25280663](https://doi.org/10.5281/zenodo.25280663)
 y la 1.3.0, [10.5281/zenodo.25278823](https://doi.org/10.5281/zenodo.25278823).
