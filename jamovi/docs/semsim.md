@@ -175,12 +175,13 @@ a cosine. The cosine of two texts measures closeness of topic, not direction
 The items declared always appear in a note under the item summary, in the
 reproducibility record and in its R code (or *none*).
 
-### Scenario Mode (Situational Judgement Items)
+### Situational Judgement Items
 
-The check box **Scenario mode** under the item texts (off by default) reads the
-same editor as blocks, one per scenario, instead of one item per line. Item mode
-and scenario mode share the definitions and their facets; what changes is the
-unit: a statement in item mode, and in scenario mode a scenario proper with its
+The check box **Situational judgement items** under the item texts (off by default)
+reads the same editor as blocks, one per scenario, instead of one item per line.
+Ordinary items and situational judgement items share the definitions and their
+facets; what changes is the unit: a statement in an ordinary item, and in a
+situational judgement item a scenario proper with its
 response options and the level that you declare for each option in the
 principal construct.
 
@@ -236,7 +237,7 @@ notice that names the scenario and the option:
   not valid UTF-8).
 
 Negatively worded items, the membership judgement (NLI), the psychometric link
-and the semantic factor analysis do not apply in scenario mode: without response
+and the semantic factor analysis do not apply to situational judgement items: without response
 data every result describes the content of the texts.
 
 **Check option order against levels** (off by default)
@@ -316,7 +317,7 @@ two generals with the same name, a factor under two generals and a general
 construct with fewer than two constructs are reported in a notice, and the
 second-order definitions are left out until it is fixed.
 
-In scenario mode the names after `>` are the principal constructs (the factor
+With situational judgement items the names after `>` are the principal constructs (the factor
 boxes or the definitions). The general of each scenario is the general its
 principal construct is under, and, like the domain anchor, it is a declared
 comparison: it never competes with the definitions, so the closest definition
@@ -721,9 +722,9 @@ part and contradicts another (it may mix two ideas), or neither (the model did
 not read the negation). When another definition is contradicted at least as much,
 the reading says that the contradiction does not point to the own definition.
 
-### Scenario Mode: Scenarios, Options, Order and Balance
+### Situational Judgement Items: Scenarios, Options, Order and Balance
 
-Shown only in scenario mode, where the tables of the items are hidden.
+Shown only with *Situational judgement items* checked, where the tables of the items are hidden.
 
 - **Scenarios:** for each scenario its principal construct, words and number of
   options, the cosine with its own definition, the closest definition, its
@@ -758,7 +759,7 @@ Shown only in scenario mode, where the tables of the items are hidden.
   scenario; a pair with the same text is marked.
 
 The key findings, the Method paragraph and the reproducibility record (with the
-equivalent R code) describe scenario mode when it is on.
+equivalent R code) describe the situational judgement items when the option is on.
 
 ### Groups of Items Connected at the Cutoff
 

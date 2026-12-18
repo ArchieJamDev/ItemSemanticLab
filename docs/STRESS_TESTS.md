@@ -93,10 +93,10 @@ without the definitions and a notice says what to correct.
 | D11 | Factor boxes whose name was deleted | `""` and `" "` | Runs; called `Factor 1` and `Factor 2` (as jamovi names a new box), with a notice; definitions can use those names |
 | D12 | Factor names with a colon or accents | `F: 1`, `Ágencia` | Runs; the definitions are linked |
 
-## Scenario mode: cases and expected results
+## Situational judgement items: cases and expected results
 
 The tests are in [`tests/testthat/test-scenarios.R`](../tests/testthat/test-scenarios.R).
-Scenario mode follows one rule: nothing stops except a result that would mislead;
+The analysis of situational judgement items follows one rule: nothing stops except a result that would mislead;
 every other problem ends in results and a notice that names the scenario and the
 option.
 
@@ -256,10 +256,10 @@ definiciones y un aviso dice qué corregir.
   pueden usar esos nombres.
 - **D12** Nombres de factor con dos puntos o acentos: corre; las definiciones se vinculan.
 
-## Modo escenario: casos y resultado esperado
+## Ítems de juicio situacional: casos y resultado esperado
 
-Las pruebas están en `tests/testthat/test-scenarios.R`. El modo escenario sigue una
-regla: nada detiene salvo un resultado engañoso; cualquier otro problema termina en
+Las pruebas están en `tests/testthat/test-scenarios.R`. El análisis de los ítems de juicio
+situacional sigue una regla: nada detiene salvo un resultado engañoso; cualquier otro problema termina en
 resultados y un aviso que nombra el escenario y la opción.
 
 - **E1** Sin identificador en la primera línea: corre; se numera por posición (`E1`),

@@ -345,7 +345,7 @@ test_that("in scenario mode each scenario and option is compared with its genera
     expect_true(grepl("does not show a hierarchical structure", note, fixed = TRUE) ||
                 grepl("Every scenario is closer", note, fixed = TRUE))
     expect_match(gen$res$reproducibilityCode$content, "General: Work style", fixed = TRUE)
-    expect_false(grepl("do not apply in scenario mode", gen$notices, fixed = TRUE))
+    expect_false(grepl("do not apply to situational judgement items", gen$notices, fixed = TRUE))
 })
 
 test_that("in scenario mode the box of the second-order definitions is read too", {

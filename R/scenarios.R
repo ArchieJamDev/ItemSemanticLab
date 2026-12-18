@@ -48,7 +48,7 @@
 #
 # ES: El modo ítem y el modo escenario comparten las definiciones y sus facetas; lo
 # que cambia es la unidad. En modo ítem la unidad es una aseveración; en modo
-# escenario es una situación (el tronco) con sus opciones de respuesta, y cada opción
+# escenario es una situación (el escenario propiamente dicho) con sus opciones de respuesta, y cada opción
 # lleva el nivel que el usuario declara para ella en el constructo principal (el de la
 # caja de factor del escenario). El nivel es siempre una declaración del usuario (o la
 # salida de jueces), nunca lo inventa el módulo: el módulo solo comprueba si el orden
@@ -64,7 +64,7 @@
 # ES: Los nombres reservados del ancla de dominio: una línea del editor de definiciones
 # que empieza por uno de ellos («Dominio: reclamaciones de seguros tras desastres
 # naturales») no es un constructo; describe el ámbito que comparten los escenarios, y
-# los troncos se comparan con ella (saturación de dominio). Se aceptan el nombre en
+# los escenarios se comparan con ella (saturación de dominio). Se aceptan el nombre en
 # inglés y en español, con cualquier mayúscula, sea cual sea el idioma de jamovi.
 .IS_DOMAIN_NAMES <- c("domain", "dominio")
 
@@ -282,7 +282,7 @@
 # content, so it is not reported. Text that was not valid UTF-8, which is read as
 # Windows-1252 and can change accented letters, is reported.
 #
-# ES: Salida: una lista con una entrada por escenario (id, nombrado, tronco, opciones,
+# ES: Salida: una lista con una entrada por escenario (id, nombrado, escenario, opciones,
 # detenido) y las notas que los avisos nombran. Un escenario con la situación vacía no
 # se puede juzgar: se deja fuera con un aviso y los demás siguen. El texto se limpia
 # primero y las comillas tipográficas pasan a rectas, lo que no cambia el contenido y
@@ -602,7 +602,7 @@
 #     and longest option and the spread of the closeness to the facets, from which
 #     the elaboration is told unbalanced; the option-option cosines.
 #
-# ES: Lo que se calcula: del tronco, el coseno con su definición, la definición más
+# ES: Lo que se calcula: del escenario, el coseno con su definición, la definición más
 # cercana, su coseno y la diferencia con la segunda, y el coseno con el ancla de dominio
 # y la saturación de dominio (coseno con el dominio menos coseno con su definición: por
 # encima de cero, la situación habla más del ámbito que del constructo); de cada
