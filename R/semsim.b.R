@@ -150,10 +150,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             label <- .("Guide: %s")
             if (isTRUE(o$showGuides)) {
                 g <- .is_guide_text("intro", .)
-                res$intro$setContent(.is_guide_html(g$title, g$items, label = label))
+                .is_set_guide(res$intro, g$title, g$items, label = label)
                 for (name in names(.IS_GUIDES)) {
                     g <- .is_guide_text(.IS_GUIDES[[name]], .)
-                    res[[name]]$setContent(.is_guide_html(g$title, g$items, label = label))
+                    .is_set_guide(res[[name]], g$title, g$items, label = label)
                 }
             }
             if (!isTRUE(o$showChoicesGuide))
@@ -166,8 +166,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             has_cutoff <- !is.null(o$cutoffValue) && !is.na(o$cutoffValue) && o$cutoffValue > 0
             ch <- .is_choices_text(o, vars, length(how), sum(how == "name"), n_factors, model,
                                    has_cutoff, .)
-            res$choicesGuide$setContent(.is_guide_html(ch$title, paragraphs = ch$intro,
-                                                       pairs = ch$pairs, label = label))
+            .is_set_guide(res$choicesGuide, ch$title, paragraphs = ch$intro,
+                          pairs = ch$pairs, label = label)
         },
 
         # The structure of the results that only depends on the options: the link table,
@@ -1438,9 +1438,9 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(o$showGuides)) {
                 label <- .("Guide: %s")
                 g <- .is_guide_text("intro", .)
-                self$results$intro$setContent(.is_guide_html(g$title, g$items, label = label))
+                .is_set_guide(self$results$intro, g$title, g$items, label = label)
                 g <- .is_guide_text("scenario", .)
-                self$results$guideScenario$setContent(.is_guide_html(g$title, g$items, label = label))
+                .is_set_guide(self$results$guideScenario, g$title, g$items, label = label)
             }
             r <- tryCatch(private$.scenRead(.), error = function(e) NULL)
             if (is.null(r) || length(r$scen) == 0)

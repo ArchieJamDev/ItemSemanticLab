@@ -88,15 +88,18 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
     expect_false(opts$showGuides)
     expect_false(opts$showChoicesGuide)
     # Turned on, the introduction, the guides and "About your choices" are filled
-    # in, each headed "Guide: ...", with a grey bar on its left.
+    # in as native Text results (Markdown, no HTML), each titled "Guide: ...".
     # ES: Activadas, se llenan la introducción, las guías y «Acerca de sus
-    # elecciones», cada una con el título «Guía: ...» y una barra gris a la izquierda.
+    # elecciones» como resultados Text nativos (Markdown, sin HTML), cada una con el
+    # título «Guía: ...».
     r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
                                  showGuides = TRUE, showChoicesGuide = TRUE)
     intro <- r$intro$content
-    expect_match(intro, "Guide: What this analysis does", fixed = TRUE)
-    expect_match(intro, "border-left: 3px solid", fixed = TRUE)
-    expect_match(r$guidePairs$content, "Guide: How to read the pairs", fixed = TRUE)
+    expect_equal(r$intro$title, "Guide: What this analysis does")
+    expect_true(inherits(r$intro, "Text"))
+    expect_false(grepl("<", intro, fixed = TRUE))
+    expect_match(intro, "^- ", perl = TRUE)
+    expect_equal(r$guidePairs$title, "Guide: How to read the pairs")
     # Before the button the summary shows the items, so its guide is shown; the pairs
     # have no rows yet, so their table and its guide are hidden (no empty tables).
     # ES: Antes del botón el resumen muestra los ítems, así que su guía se ve; los pares
@@ -105,7 +108,8 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
     expect_false(r$pairs$visible)
     expect_false(r$guidePairs$visible)
     choices <- r$choicesGuide$content
-    expect_match(choices, "Guide: About your choices", fixed = TRUE)
+    expect_equal(r$choicesGuide$title, "Guide: About your choices")
+    expect_false(grepl("<", choices, fixed = TRUE))
     expect_false(grepl("not part of", paste(intro, choices), fixed = TRUE))
     expect_match(choices, "Model: multilingual-e5-small.", fixed = TRUE)
     expect_match(choices, "Cutoff: none set.", fixed = TRUE)
@@ -124,10 +128,10 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
         expect_false(r0[[name]]$visible, info = name)
 })
 
-test_that("the text of a guide is escaped", {
-    html <- ItemSemanticLab:::.is_guide_html("A <b> & \"c\"", items = c("x < y", "z"))
-    expect_match(html, "Guide: A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
-    expect_match(html, "<li style=\"margin: 0.15em 0;\">x &lt; y</li>", fixed = TRUE)
+test_that("the text of a guide is escaped for Markdown", {
+    md <- ItemSemanticLab:::.is_guide_md(items = c("x < y", "a *b* [c]"), paragraphs = "1. one",
+                                         pairs = list(c("Head:", "body_text")))
+    expect_equal(md, "1\\. one\n\n**Head:** body\\_text\n\n- x &lt; y\n- a \\*b\\* \\[c\\]")
 })
 
 test_that("every text of the guides has its Spanish translation, in usted", {
