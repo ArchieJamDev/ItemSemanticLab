@@ -21,6 +21,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showCoverage = TRUE,
             showDefPairs = TRUE,
             defPairCut = 0.9,
+            showConsistency = TRUE,
             showGenerals = TRUE,
             nli = FALSE,
             nliModel = "mminilm12",
@@ -166,6 +167,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.9)
+            private$..showConsistency <- jmvcore::OptionBool$new(
+                "showConsistency",
+                showConsistency,
+                default=TRUE)
             private$..showGenerals <- jmvcore::OptionBool$new(
                 "showGenerals",
                 showGenerals,
@@ -478,6 +483,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showCoverage)
             self$.addOption(private$..showDefPairs)
             self$.addOption(private$..defPairCut)
+            self$.addOption(private$..showConsistency)
             self$.addOption(private$..showGenerals)
             self$.addOption(private$..nli)
             self$.addOption(private$..nliModel)
@@ -551,6 +557,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showCoverage = function() private$..showCoverage$value,
         showDefPairs = function() private$..showDefPairs$value,
         defPairCut = function() private$..defPairCut$value,
+        showConsistency = function() private$..showConsistency$value,
         showGenerals = function() private$..showGenerals$value,
         nli = function() private$..nli$value,
         nliModel = function() private$..nliModel$value,
@@ -623,6 +630,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showCoverage = NA,
         ..showDefPairs = NA,
         ..defPairCut = NA,
+        ..showConsistency = NA,
         ..showGenerals = NA,
         ..nli = NA,
         ..nliModel = NA,
@@ -712,6 +720,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         misassigned = function() private$.items[["misassigned"]],
         coverage = function() private$.items[["coverage"]],
         defPairs = function() private$.items[["defPairs"]],
+        guideConsistency = function() private$.items[["guideConsistency"]],
+        consistency = function() private$.items[["consistency"]],
+        consistencyItems = function() private$.items[["consistencyItems"]],
         guideGenerals = function() private$.items[["guideGenerals"]],
         genSummary = function() private$.items[["genSummary"]],
         genDefs = function() private$.items[["genDefs"]],
@@ -738,6 +749,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         sfaEigen = function() private$.items[["sfaEigen"]],
         sfaLoadings = function() private$.items[["sfaLoadings"]],
         sfaCongruence = function() private$.items[["sfaCongruence"]],
+        sfaOmega = function() private$.items[["sfaOmega"]],
         guideHeat = function() private$.items[["guideHeat"]],
         heatmap = function() private$.items[["heatmap"]],
         guideDendro = function() private$.items[["guideDendro"]],
@@ -1514,6 +1526,111 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="cosine", 
                         `title`="Cosine", 
                         `type`="number"),
+                    list(
+                        `name`="status", 
+                        `title`="Status", 
+                        `type`="text"))))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideConsistency",
+                title="How to read the semantic consistency",
+                visible="(showGuides && showConsistency && !scenarioMode)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="consistency",
+                title="Semantic consistency of the factors",
+                rows=0,
+                visible="(showConsistency && !scenarioMode)",
+                refs=list(
+                    "revelle_psych",
+                    "clark_1995"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "generalsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text"),
+                    list(
+                        `name`="k", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean similarity (centered)", 
+                        `type`="number"),
+                    list(
+                        `name`="consistency", 
+                        `title`="Consistency", 
+                        `type`="number"),
+                    list(
+                        `name`="covered", 
+                        `title`="Covered", 
+                        `type`="integer", 
+                        `superTitle`="Facets of the definition", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="facets", 
+                        `title`="Total", 
+                        `type`="integer", 
+                        `superTitle`="Facets of the definition", 
+                        `visible`=FALSE))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="consistencyItems",
+                title="Semantic consistency of each item",
+                rows=0,
+                visible="(showConsistency && !scenarioMode)",
+                refs=list(
+                    "revelle_psych"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "definitionsText",
+                    "generalsText",
+                    "negItems"),
+                columns=list(
+                    list(
+                        `name`="item", 
+                        `title`="Item", 
+                        `type`="text"),
+                    list(
+                        `name`="factor", 
+                        `title`="Factor", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="rev", 
+                        `title`="Reversed", 
+                        `type`="text", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="rest", 
+                        `title`="Similarity with the rest", 
+                        `type`="number"),
+                    list(
+                        `name`="without", 
+                        `title`="Consistency without it", 
+                        `type`="number"),
+                    list(
+                        `name`="change", 
+                        `title`="Change", 
+                        `type`="number"),
+                    list(
+                        `name`="lost", 
+                        `title`="Facets left without a close item", 
+                        `type`="text", 
+                        `visible`=FALSE),
                     list(
                         `name`="status", 
                         `title`="Status", 
@@ -2333,6 +2450,44 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="matched", 
                         `title`="Matched semantic factor", 
                         `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaOmega",
+                title="Descriptive omega of the semantic factors",
+                rows=0,
+                visible="(showSfa && !scenarioMode)",
+                refs=list(
+                    "mcdonald_1999",
+                    "yanitski_semanticfa"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "sfaFactors",
+                    "sfaCenter"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Semantic factor", 
+                        `type`="text"),
+                    list(
+                        `name`="k", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="members", 
+                        `title`="Items on the factor", 
+                        `type`="text"),
+                    list(
+                        `name`="omega", 
+                        `title`="Omega", 
+                        `type`="number"),
+                    list(
+                        `name`="matched", 
+                        `title`="Matched to your factor", 
+                        `type`="text"))))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="guideHeat",
@@ -2528,6 +2683,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showCoverage .
 #' @param showDefPairs .
 #' @param defPairCut .
+#' @param showConsistency .
 #' @param showGenerals .
 #' @param nli .
 #' @param nliModel .
@@ -2613,6 +2769,9 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$misassigned} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$coverage} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$defPairs} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$guideConsistency} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$consistency} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$consistencyItems} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideGenerals} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$genSummary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$genDefs} \tab \tab \tab \tab \tab a table \cr
@@ -2639,6 +2798,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$sfaEigen} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaLoadings} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaCongruence} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$sfaOmega} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDendro} \tab \tab \tab \tab \tab a text \cr
@@ -2676,6 +2836,7 @@ semsim <- function(
     showCoverage = TRUE,
     showDefPairs = TRUE,
     defPairCut = 0.9,
+    showConsistency = TRUE,
     showGenerals = TRUE,
     nli = FALSE,
     nliModel = "mminilm12",
@@ -2761,6 +2922,7 @@ semsim <- function(
         showCoverage = showCoverage,
         showDefPairs = showDefPairs,
         defPairCut = defPairCut,
+        showConsistency = showConsistency,
         showGenerals = showGenerals,
         nli = nli,
         nliModel = nliModel,

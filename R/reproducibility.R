@@ -78,7 +78,7 @@
 # ES: Salida: las líneas de código R que repiten los cálculos de la ejecución.
 # -----------------------------------------------------------------------------
 .is_repro_code <- function(labels, texts, factor, models, cutoff, seed, opt, defs = NULL, nli = NULL,
-                           declared = character(), gens = NULL) {
+                           declared = character(), gens = NULL, consistency = FALSE) {
     code <- c(
         "library(edgemodelr)",
         "",
@@ -285,6 +285,25 @@
                   "    mean(sims[s]) - mean(sims[!s])",
                   "})",
                   "p <- (1 + sum(abs(perm) >= abs(observed))) / (length(perm) + 1)")
+    # Semantic consistency (R/consistency.R): psych::alpha() on the cosines centered on the
+    # mean item, for each factor with three items or more; no sign is changed.
+    # ES: Consistencia semántica: psych::alpha() sobre los cosenos centrados en el ítem
+    # medio, por factor con tres ítems o más; no se cambia ningún signo.
+    if (isTRUE(consistency) && any(!is.na(factor)))
+        code <- c(code, "",
+                  "# Semantic consistency: the logic of psych::alpha() on the cosines centered on the mean",
+                  "# item (a description of the wording, not a reliability; no sign is changed)",
+                  paste0("item_factor <- ", .is_r_chr(ifelse(is.na(factor), "", factor), labels)),
+                  "H <- diag(nrow(S)) - 1 / nrow(S)",
+                  "Sc <- H %*% S %*% H",
+                  "Sc <- Sc / sqrt(outer(diag(Sc), diag(Sc)))",
+                  "dimnames(Sc) <- dimnames(S)",
+                  sprintf("for (f in setdiff(names(which(table(item_factor) >= %d)), \"\")) {", .is_consistency_min),
+                  "    a <- psych::alpha(Sc[item_factor == f, item_factor == f], keys = FALSE, warnings = FALSE)",
+                  "    cat(f, \": consistency\", round(a$total$std.alpha, 3), \"\\n\")",
+                  "    print(round(data.frame(rest = a$item.stats$r.drop, without = a$alpha.drop$std.alpha,",
+                  "                           row.names = rownames(a$item.stats)), 3))",
+                  "}")
     fitted <- any(!is.na(factor)) && (isTRUE(opt$showResiduals) || isTRUE(opt$showFittedDiagram) ||
                                        isTRUE(opt$showSimResidual))
     if (fitted) {
@@ -411,6 +430,9 @@
     if (!is.null(i$wb))
         parts <- c(parts, sprintf(.("The mean similarity of the pairs of items within the same factor (%.2f) and between factors (%.2f) was compared with a permutation test (2000 permutations of the factor labels, seed %d; p %s)."),
                                   i$wb$within, i$wb$between, as.integer(i$seed), fmt_p(i$wb$p)))
+    if (!is.null(i$consistency))
+        parts <- c(parts, sprintf(.("The semantic consistency of %d factors was described with the formula of the standardized alpha applied to the cosines centered on the mean of the %d items, with the similarity of each item with the rest of its factor and the consistency without it (psych); no sign was changed, and it describes the wording, not the reliability of the answers."),
+                                  as.integer(i$consistency$factors), as.integer(i$consistency$n)))
     if (!is.null(i$cfa))
         parts <- c(parts, sprintf(.("A confirmatory factor model with %d factors was fitted with lavaan %s (%s, %d respondents) and the residual correlations were compared with the similarity with a permutation test of the items (2000 permutations, seed %d; Spearman rho = %.2f, p %s)."),
                                   as.integer(i$cfa$factors), i$cfa$lavaan,

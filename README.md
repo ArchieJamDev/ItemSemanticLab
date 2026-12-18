@@ -174,6 +174,23 @@ only. Each table below has its own check box and is on by default once there are
 - **What it cannot say:** the texts cannot show that the answers are hierarchical; a
   second-order model, a bifactor model and correlated factors can fit the same texts.
 
+### Semantic consistency (from 1.8.0, development version)
+
+- **The logic of `psych::alpha()` on the texts:** for each factor with three items or more, the
+  formula of the standardized alpha with the mean similarity of its items; for each item, its
+  similarity with the rest of its factor (r.drop) and the consistency without it.
+- **On the cosines centered on the mean item**, never on the raw ones (which give 0.96 or more
+  for any factor), and with no sign changed for reversed items.
+- **Balance with the coverage:** with definitions, the facets covered in each factor and the
+  facets each item is needed for; an item whose removal raises the consistency but loses a facet
+  is marked, so that the consistency is never raised by narrowing the construct.
+- **What it cannot say:** it is a description of the wording, not a reliability and not an
+  expected alpha; general language models do not turn similarities into correlations between
+  answers.
+- **Descriptive omega of the semantic factors:** with the semantic factor analysis, the
+  one-factor omega of the loadings of the items of each semantic factor, as semanticfa reports
+  it; descriptive, not hierarchical, not a reliability.
+
 ### Situational judgement items, SJT (optional, from 1.6.0)
 
 For the items of a **situational judgement test (SJT)**: a scenario followed by response
@@ -276,6 +293,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
+| 1.8.0 | not released yet | Semantic consistency: the logic of `psych::alpha()` on the cosines centered on the mean item (consistency of each factor, similarity of each item with the rest, consistency without it), crossed with the coverage of the facets of the definitions; descriptive omega of the semantic factors (as in semanticfa) |
 | 1.7.0 | 2026-12-18 | Second-order definitions in a box of their own (*Second-Order Definitions*): general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, used as the second-order factors of the diagram of the factor model, and compared with the scenarios of SJT items; "Scenario mode" renamed *Situational judgement items* (SJT); no empty tables (a result with nothing to show is hidden); the lessons of jamovi's reviews of the sibling modules (guides as native Text, visibility in the results definition, shorter option titles) |
 | 1.6.0 | not released (included in 1.7.0) | Situational judgement items (SJT): scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
@@ -561,6 +579,14 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   de juicio situacional cada escenario y opción se compara con el general de su constructo principal, como
   comparación declarada (igual que el ancla de dominio) que no compite con las definiciones. Los textos no
   pueden mostrar que las respuestas tengan una estructura jerárquica.
+- **Consistencia semántica** (desde la 1.8.0, en desarrollo): la lógica de `psych::alpha()`
+  aplicada a los textos, siempre sobre los cosenos centrados en el ítem medio y sin cambiar el
+  signo de los ítems inversos: la consistencia de cada factor con tres ítems o más, la similitud
+  de cada ítem con el resto de su factor y la consistencia sin él. Con definiciones se cruza con la
+  cobertura de las facetas y se marca el ítem cuya eliminación subiría la consistencia pero
+  dejaría una faceta sin un ítem cercano. Describe la redacción: no es una fiabilidad ni un alfa
+  esperado. Con el análisis factorial semántico, un omega descriptivo de cada factor semántico,
+  como lo informa semanticfa (no jerárquico, no es una fiabilidad).
 - **Ítems de juicio situacional, SJT** (opcional, desde la 1.6.0): para los ítems de una prueba de
   juicio situacional (un escenario seguido de opciones de respuesta). La casilla se llamó «Modo
   escenario» en las primeras compilaciones; los análisis guardados se abren igual. Con la casilla *Ítems de juicio situacional*, cada bloque del

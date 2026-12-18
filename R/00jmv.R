@@ -208,6 +208,19 @@
         `title`="psych: Procedures for psychological, psychometric, and personality research", 
         `publisher`="Northwestern University", 
         `url`="https://CRAN.R-project.org/package=psych"), 
+    `yanitski_semanticfa`=list(
+        `type`="software", 
+        `author`="Yanitski, D., & Westbury, C.", 
+        `year`=2026, 
+        `title`="semanticfa: Semantic factor analysis of language model embeddings", 
+        `publisher`="CRAN", 
+        `url`="https://CRAN.R-project.org/package=semanticfa"), 
+    `mcdonald_1999`=list(
+        `type`="book", 
+        `author`="McDonald, R. P.", 
+        `year`=1999, 
+        `title`="Test theory: A unified treatment", 
+        `publisher`="Lawrence Erlbaum Associates"), 
     `lorenzo_seva_2006`=list(
         `type`="article", 
         `author`="Lorenzo-Seva, U., & ten Berge, J. M. F.", 

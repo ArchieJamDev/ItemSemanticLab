@@ -388,6 +388,8 @@ children:
             format: number
             enable: (showDefPairs)
           - type: CheckBox
+            name: showConsistency
+          - type: CheckBox
             name: showGenerals
           - type: CheckBox
             name: showKeySummary

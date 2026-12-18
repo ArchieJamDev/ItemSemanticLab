@@ -143,8 +143,45 @@
     # ES: El KMO es un dato descriptivo extra: si no se puede calcular (por ejemplo, matriz
     # singular), la tabla lo muestra como ausente; el análisis no depende de él.
     kmo <- tryCatch(psych::KMO(S)$MSA, error = function(e) NA_real_)
-    list(loadings = L, phi = phi, assigned = assigned, top = top,
+    list(loadings = L, phi = phi, assigned = assigned, top = top, omega = .is_sfa_omega(L, assigned),
          eigen = ev, rmsr = fit$rms, varexp = sum(fit$Vaccounted["Proportion Var", ]), kmo = kmo,
          congruence = congr, match = match, agree = agree,
          nfactors = ncol(L), centered = centered, warnings = unique(warns))
+}
+
+# -----------------------------------------------------------------------------
+# .is_sfa_omega()
+#
+# Input: L - the loadings of the semantic factor analysis (items by semantic factors,
+#   rows named by item); assigned - the semantic factor of each item (its highest
+#   loading).
+# Output: one row per semantic factor: factor, k (items whose highest loading is on
+#   it), members, omega and `heywood` (a loading of 1 or more, which leaves no unique
+#   part).
+#
+# The omega that semanticfa reports among its diagnostics (Yanitski & Westbury): a
+# one-factor omega, (sum of the loadings)^2 / ((sum of the loadings)^2 + sum of
+# (1 - loading^2)) (McDonald, 1999), over the items whose highest loading is on the
+# factor. Absolute loadings are used, since the sign of a factor is arbitrary. It is
+# descriptive: it rises with the number of items, it is computed on the similarities of
+# the texts and not on answers, and it is not the hierarchical omega. Fewer than three
+# items give no omega.
+# ES: El omega que semanticfa informa entre sus diagnósticos: un omega de un factor sobre
+# los ítems cuya carga más alta está en el factor, con las cargas en valor absoluto. Es
+# descriptivo: sube con el número de ítems, se calcula con las similitudes de los textos y
+# no con respuestas, y no es el omega jerárquico. Con menos de tres ítems no hay omega.
+# -----------------------------------------------------------------------------
+.is_sfa_omega <- function(L, assigned) {
+    rows <- lapply(seq_len(ncol(L)), function(j) {
+        idx <- which(assigned == colnames(L)[j])
+        l <- abs(L[idx, j])
+        heywood <- any(l >= 1)
+        om <- if (length(idx) >= .is_consistency_min && !heywood)
+            sum(l)^2 / (sum(l)^2 + sum(1 - l^2)) else NA_real_
+        data.frame(factor = colnames(L)[j], k = length(idx), members = paste(rownames(L)[idx], collapse = ", "),
+                   omega = om, heywood = heywood, stringsAsFactors = FALSE)
+    })
+    out <- do.call(rbind, rows)
+    rownames(out) <- NULL
+    out
 }

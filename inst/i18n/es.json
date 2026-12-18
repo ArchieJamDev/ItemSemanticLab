@@ -2413,6 +2413,129 @@
             ],
             "These lines of the second-order definitions do not declare a general construct and are left out: %s. Write each one as \"general > factor, factor: general definition\".": [
                 "Estas líneas de las definiciones de segundo orden no declaran un constructo general y se dejan fuera: %s. Escriba cada una como «general > factor, factor: definición general»."
+            ],
+            "%s has %d of %d facets of its definition covered": [
+                "%s tiene cubiertas %d de %d facetas de su definición"
+            ],
+            "Change": [
+                "Cambio"
+            ],
+            "Common misreading: this is not a reliability and not an estimate of the alpha that the answers will have. General language models do not turn similarities into correlations between answers; the reliability is computed with the answers of people.": [
+                "Lectura errónea común: esto no es una fiabilidad ni una estimación del alfa que tendrán las respuestas. Los modelos de lenguaje generales no convierten las similitudes en correlaciones entre respuestas; la fiabilidad se calcula con las respuestas de las personas."
+            ],
+            "Consistency": [
+                "Consistencia"
+            ],
+            "Consistency without it": [
+                "Consistencia sin él"
+            ],
+            "Covered": [
+                "Cubiertas"
+            ],
+            "Facets left without a close item": [
+                "Facetas que quedan sin un ítem cercano"
+            ],
+            "Facets of the definition": [
+                "Facetas de la definición"
+            ],
+            "Factors with fewer than three items have no consistency: %s.": [
+                "Los factores con menos de tres ítems no tienen consistencia: %s."
+            ],
+            "How it is computed: the cosines are first centered on the mean item, which removes what all the texts share; without that, every factor of a scale gets 0.96 or more. The values depend on the model and on which items are in the analysis, so compare the factors and the items of one analysis with each other.": [
+                "Cómo se calcula: primero los cosenos se centran sobre el ítem medio, lo que quita lo que comparten todos los textos; sin eso, cada factor de una escala obtiene 0,96 o más. Los valores dependen del modelo y de qué ítems hay en el análisis, así que compare entre sí los factores y los ítems de un mismo análisis."
+            ],
+            "How to read the semantic consistency": [
+                "Cómo leer la consistencia semántica"
+            ],
+            "Items whose removal would raise the consistency of their factor at the cost of the coverage of its definition: %s.": [
+                "Ítems cuya eliminación subiría la consistencia de su factor a costa de la cobertura de su definición: %s."
+            ],
+            "Leaves facets covered narrowly if removed": [
+                "Si se elimina, deja facetas cubiertas por poco"
+            ],
+            "Mean similarity (centered)": [
+                "Similitud media (centrada)"
+            ],
+            "No sign is changed for the items declared reversed: the embeddings compare the topic of the texts, not their direction, so turning a reversed item around would give impossible values.": [
+                "No se cambia el signo de los ítems declarados inversos: las incrustaciones comparan el tema de los textos, no su sentido, así que invertir un ítem inverso daría valores imposibles."
+            ],
+            "No sign was changed for the items declared reversed (%s): the similarity compares the topic of the texts, not their direction.": [
+                "No se cambió el signo de los ítems declarados inversos (%s): la similitud compara el tema de los textos, no su sentido."
+            ],
+            "Raises the consistency if removed, but leaves facets without a close item": [
+                "Si se elimina, sube la consistencia, pero deja facetas sin un ítem cercano"
+            ],
+            "Read the consistency with the coverage: %s. A high consistency with facets left out may come from a narrow set of items.": [
+                "Lea la consistencia junto con la cobertura: %s. Una consistencia alta con facetas fuera puede venir de un conjunto estrecho de ítems."
+            ],
+            "Removing these items would raise the consistency of their factor but leave facets of its definition without a close item: %s. The consistency would rise by narrowing the construct.": [
+                "Eliminar estos ítems subiría la consistencia de su factor, pero dejaría facetas de su definición sin un ítem cercano: %s. La consistencia subiría estrechando el constructo."
+            ],
+            "Same formula as the standardized alpha, applied to the similarities of the texts centered on the mean of the %d items of the analysis: it describes the wording and does not estimate the reliability of the answers. Compare the factors of this analysis with each other, not with a fixed value.": [
+                "Misma fórmula que el alfa estandarizado, aplicada a las similitudes de los textos centradas sobre la media de los %d ítems del análisis: describe la redacción y no estima la fiabilidad de las respuestas. Compare entre sí los factores de este análisis, no con un valor fijo."
+            ],
+            "Semantic consistency": [
+                "Consistencia semántica"
+            ],
+            "Semantic consistency of each item": [
+                "Consistencia semántica de cada ítem"
+            ],
+            "Semantic consistency of the factors": [
+                "Consistencia semántica de los factores"
+            ],
+            "Semantic consistency of the factors (similarities centered on the mean item; a description of the wording, not a reliability): %s.": [
+                "Consistencia semántica de los factores (similitudes centradas sobre el ítem medio; una descripción de la redacción, no una fiabilidad): %s."
+            ],
+            "Similarity with the rest": [
+                "Similitud con el resto"
+            ],
+            "The balance with the coverage: a factor can become more consistent by dropping the only item close to a facet of its definition. The status marks those items, and the table of the factors shows how many facets are covered, so that the consistency is never raised by narrowing the construct (Clark & Watson, 1995).": [
+                "El equilibrio con la cobertura: un factor puede volverse más consistente al quitar el único ítem cercano a una faceta de su definición. El estado señala esos ítems, y la tabla de los factores muestra cuántas facetas están cubiertas, para que la consistencia nunca suba estrechando el constructo (Clark y Watson, 1995)."
+            ],
+            "The semantic consistency of %d factors was described with the formula of the standardized alpha applied to the cosines centered on the mean of the %d items, with the similarity of each item with the rest of its factor and the consistency without it (psych); no sign was changed, and it describes the wording, not the reliability of the answers.": [
+                "La consistencia semántica de %d factores se describió con la fórmula del alfa estandarizado aplicada a los cosenos centrados sobre la media de los %d ítems, con la similitud de cada ítem con el resto de su factor y la consistencia sin él (psych); no se cambió ningún signo, y describe la redacción, no la fiabilidad de las respuestas."
+            ],
+            "The similarities could not be centered on the mean item (an item is the mean item itself), so the consistency is not computed.": [
+                "Las similitudes no se pudieron centrar sobre el ítem medio (un ítem es el propio ítem medio), así que la consistencia no se calcula."
+            ],
+            "Total": [
+                "Total"
+            ],
+            "What it shows: for each factor with three items or more, the formula of the standardized alpha applied to the similarities of its items; for each item, its similarity with the rest of its factor, the consistency of the factor without it and, with definitions, the facets that would be left without a close item. It is the logic of psych::alpha() applied to the texts (Revelle, psych).": [
+                "Qué muestra: para cada factor con tres ítems o más, la fórmula del alfa estandarizado aplicada a las similitudes de sus ítems; para cada ítem, su similitud con el resto de su factor, la consistencia del factor sin él y, con definiciones, las facetas que quedarían sin un ítem cercano. Es la lógica de psych::alpha() aplicada a los textos (Revelle, psych)."
+            ],
+            "Consistency below zero (%s): on average its items are less similar to each other than to the mean item of the analysis, so their wording does not gather around a common content.": [
+                "Consistencia por debajo de cero (%s): en promedio sus ítems se parecen menos entre sí que al ítem medio del análisis, así que su redacción no se agrupa en torno a un contenido común."
+            ],
+            "A loading of 1 or more leaves no unique part, so these semantic factors have no omega: %s.": [
+                "Una carga de 1 o más no deja parte única, así que estos factores semánticos no tienen omega: %s."
+            ],
+            "Descriptive omega of the semantic factors": [
+                "Omega descriptivo de los factores semánticos"
+            ],
+            "Descriptive, as in semanticfa: a one-factor omega from the loadings (absolute values) of the items whose highest loading is on each semantic factor. It rises with the number of items, describes the wording and does not estimate the reliability of the answers; it is not the hierarchical omega.": [
+                "Descriptivo, como en semanticfa: un omega de un factor con las cargas (en valor absoluto) de los ítems cuya carga más alta está en cada factor semántico. Sube con el número de ítems, describe la redacción y no estima la fiabilidad de las respuestas; no es el omega jerárquico."
+            ],
+            "Items on the factor": [
+                "Ítems del factor"
+            ],
+            "Matched to your factor": [
+                "Emparejado con su factor"
+            ],
+            "Omega": [
+                "Omega"
+            ],
+            "Semantic factor": [
+                "Factor semántico"
+            ],
+            "Semantic factors with fewer than three items have no omega: %s.": [
+                "Los factores semánticos con menos de tres ítems no tienen omega: %s."
+            ],
+            "The matrix was not centered on the mean item, so the loadings, and the omega, also hold what all the texts share; with the option to remove it the omega describes what sets each group of items apart.": [
+                "La matriz no se centró sobre el ítem medio, así que las cargas, y el omega, también contienen lo que comparten todos los textos; con la opción de quitarlo, el omega describe lo que distingue a cada grupo de ítems."
+            ],
+            "The omega of each semantic factor is descriptive, as in semanticfa: it is computed from the loadings of its items, rises with the number of items and is not a reliability.": [
+                "El omega de cada factor semántico es descriptivo, como en semanticfa: se calcula con las cargas de sus ítems, sube con el número de ítems y no es una fiabilidad."
             ]
         }
     }
