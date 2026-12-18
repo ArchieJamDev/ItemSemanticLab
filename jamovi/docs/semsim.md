@@ -292,6 +292,34 @@ stop that ends a sentence and at every semicolon (`Agency: the drive to start
 toward goals; persistence when obstacles appear; ...`). Nothing else is cut, so
 you decide the facets: write them as sentences, or separate them with
 semicolons. A definition with neither is a single facet.
+
+**Second-order definitions (general constructs).** A line with `>` declares a
+general construct above some factors: its name, `>`, the names of the factor
+boxes it groups (separated by commas or semicolons) and, after a colon, its
+definition (`Stability > Agreeableness, Conscientiousness, Neuroticism: a
+tendency to keep emotional, social and motivational balance`). Several general
+constructs can be declared, and a factor may stay outside all of them. Without
+factors (free anchors) the names after `>` are the names of the definitions.
+The first-order definitions are read exactly as without these lines. A general
+construct without a definition (no colon) is only used in the second-order
+factor model of the diagram. Only two levels are read: a general construct
+groups first-order constructs, never other general constructs. Names that are
+not factors (or definitions), a general construct with the name of a factor,
+two generals with the same name, a factor under two generals and a general
+construct with fewer than two constructs are reported in a notice, and the
+second-order definitions are left out until it is fixed.
+
+In scenario mode the names after `>` are the principal constructs (the factor
+boxes or the definitions). The general of each scenario is the general its
+principal construct is under, and, like the domain anchor, it is a declared
+comparison: it never competes with the definitions, so the closest definition
+and the difference with the second one do not change. The table of the
+scenarios adds the general, the cosine with it and *Own minus general* (below
+zero, the scenario is closer to its general than to its principal construct,
+and may be written in terms too broad for it); the table of the options adds
+the cosine of each option with the general. This is a reading of content:
+being closer to the general does not show a hierarchical structure in the
+answers.
 ### Membership Judgement (NLI)
 
 Optional and off by default; it needs construct definitions. A second model,
@@ -406,7 +434,13 @@ worth a closer look (Kline, 2016).
 **Differential item functioning by group** needs the grouping variable.
 **Diagram of the factor model** and **Plot of the similarity against the
 residual correlation** draw the fitted model and the pairs; a **Second-order
-factor** needs at least three factors.
+factor** needs at least three factors. When general constructs are declared in
+the definitions (`general > factor, factor: ...`), the diagram uses them: one
+second-order factor per general construct, over its factors only, and the
+factors outside them stay correlated with them (these correlations are
+estimated but not drawn). Each general construct needs two factors, and a
+single general construct needs three; otherwise the model is not identified,
+a note says so and the diagram shows the model without it.
 
 ### Semantic Factor Analysis
 
@@ -423,14 +457,16 @@ deserves attention (candidate pairs, pairs across factors); the caption of each 
 colour is never the only cue. **Show the definitions as anchors** (on by default
 when there are definitions) draws each definition as a labelled box at the mean
 position of the three items closest to it, with dotted lines to the items of its
-factor; the anchors never change where the items are.
+factor; the anchors never change where the items are. A general construct
+(second-order definition) is a white box in italics at the mean position of
+the anchors of its constructs, joined to them by solid lines.
 
 ### Report Content
 
 Which optional tables and plots are shown (among them **Item-definition
-similarity**, **Semantic confusion matrix**, **Coverage of the definitions** and
-**Discrimination between the definitions**, which appear only when there are
-construct definitions), and three short texts written from
+similarity**, **Semantic confusion matrix**, **Coverage of the definitions**,
+**Discrimination between the definitions** and **Second-order definitions**,
+which appear only when there are construct definitions), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
 paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed, the times of the run
@@ -596,6 +632,40 @@ neuroticism and negative affectivity, or emotional exhaustion and fatigue:
 Definitions written with the same template and the same words come closer
 too. With another model, compare the pairs with each other and adjust the
 value.
+
+### Second-Order Definitions
+
+Shown when a general construct is declared in the definitions (option
+**Second-order definitions**, on by default).
+
+- **Second-order definitions**: each general construct with the constructs it
+  groups, the mean cosine of its definition with the definitions under it and
+  with the other definitions, and its cosine with the centre of its definitions
+  (the mean of their embeddings). A note names the general definitions that are
+  not closer, on average, to their own definitions than to the others, and
+  those to which a definition outside them is closer than one of their own.
+- **Cosine of each general definition with the first-order definitions**: one
+  row per general and definition; with two or more generals, the closest
+  general of each definition, and a note for the definitions closer to another
+  general than to the one they are under.
+- **Items against their construct and their general construct**: for the items
+  of the constructs under a general, the cosine with their own definition and
+  with the general definition, and the difference. An item closer to the
+  general definition than to its own may be worded too broadly for its
+  construct. With two or more generals, an item closer to another general is
+  marked too. Items declared reversed are counted apart. Without factors, the
+  construct of an item is the definition it lands on clearly.
+- **Coverage of the general definitions**: each facet of a general definition
+  with its closest item among the items of its constructs and among the items of
+  the other constructs; a facet with no item of its constructs closer than the
+  closest item outside is marked. When every construct is under the general,
+  there is nothing outside to compare with.
+
+Abstract texts are close to many texts, so a general definition tends to be
+close to every item: compare the cosines and the differences with each other
+rather than with a fixed value. The texts cannot show that the answers have a
+hierarchical structure: a second-order factor, a bifactor model and correlated
+factors can all fit the same texts, and only the answers can tell them apart.
 ### Membership Judgement (NLI)
 
 One row per item: the probabilities of **entailment**, **neutral** and

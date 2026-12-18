@@ -3308,3 +3308,251 @@ msgstr "Similitud entre las opciones"
 #: R/scenarios.R
 msgid "Note"
 msgstr "Nota"
+
+#: R/interpretation.R
+msgid "General definitions that are not closer, on average, to the definitions under them than to the others: %s."
+msgstr "Definiciones generales que no están más cerca, en promedio, de las definiciones que agrupan que de las demás: %s."
+
+#: R/interpretation.R
+msgid "Definitions closer to another general definition than to the one they are under: %s."
+msgstr "Definiciones más cercanas a otra definición general que a aquella bajo la que están: %s."
+
+#: R/interpretation.R
+msgid "Items closer to the definition of their general construct than to the definition of their own construct (%d): %s."
+msgstr "Ítems más cercanos a la definición de su constructo general que a la definición de su propio constructo (%d): %s."
+
+#: R/semsim.b.R
+msgid "Every item is closer to the definition of its own construct than to the definition of its general construct."
+msgstr "Todos los ítems están más cerca de la definición de su propio constructo que de la definición de su constructo general."
+
+#: R/semsim.b.R
+msgid "Its definitions"
+msgstr "Sus definiciones"
+
+#: R/semsim.b.R
+msgid "Its factors"
+msgstr "Sus factores"
+
+#: R/semsim.b.R
+msgid "These general constructs have no definition, so they are only used in the second-order factor model of the diagram: %s. Write \"general > factors: definition\" to compare them with the texts."
+msgstr "Estos constructos generales no tienen definición, así que solo se usan en el modelo factorial de segundo orden del diagrama: %s. Escriba «general > factores: definición» para compararlos con los textos."
+
+#: R/semsim.b.R
+msgid "These general definitions are not closer, on average, to the definitions under them than to the other definitions: %s. As written, they do not describe their own constructs better than the rest."
+msgstr "Estas definiciones generales no están más cerca, en promedio, de las definiciones que agrupan que de las demás definiciones: %s. Tal como están escritas, no describen sus propios constructos mejor que al resto."
+
+#: R/semsim.b.R
+msgid "A definition that is not under the general construct is closer to it than one that is: %s."
+msgstr "Una definición que no está bajo el constructo general está más cerca de él que una que sí lo está: %s."
+
+#: R/semsim.b.R
+msgid "%s (%s closer than %s)"
+msgstr "%s (%s más cerca que %s)"
+
+#: R/semsim.b.R
+msgid "These definitions are closer to another general definition than to the one they are under: %s."
+msgstr "Estas definiciones están más cerca de otra definición general que de aquella bajo la que están: %s."
+
+#: R/semsim.b.R
+msgid "Closer to the general"
+msgstr "Más cerca del general"
+
+#: R/semsim.b.R
+msgid "Closer to another general"
+msgstr "Más cerca de otro general"
+
+#: R/semsim.b.R
+msgid "Items closer to the definition of their general construct than to the definition of their own construct: %s. Their wording may be too broad for their construct; read them again before deciding anything."
+msgstr "Ítems más cercanos a la definición de su constructo general que a la definición de su propio constructo: %s. Su redacción puede ser demasiado amplia para su constructo; léalos de nuevo antes de decidir nada."
+
+#: R/semsim.b.R
+msgid "Closer to the general: %d of %d positively worded items and %d of %d items declared reversed. A negation can move an item away from its own definition in the embeddings, which compare the topic and not the direction."
+msgstr "Más cerca del general: %d de %d ítems redactados en positivo y %d de %d ítems declarados inversos. Una negación puede alejar un ítem de su propia definición en las incrustaciones, que comparan el tema y no el sentido."
+
+#: R/semsim.b.R
+msgid "Items closer to another general definition than to the general definition of their construct: %s."
+msgstr "Ítems más cercanos a otra definición general que a la definición general de su constructo: %s."
+
+#: R/semsim.b.R
+msgid "Without factors, the construct of an item is the definition it lands on clearly; items without a clear closest definition are not in this table."
+msgstr "Sin factores, el constructo de un ítem es la definición en la que cae con claridad; los ítems sin una definición más cercana clara no están en esta tabla."
+
+#: R/semsim.b.R
+msgid "No close item of its constructs"
+msgstr "Sin ítem cercano de sus constructos"
+
+#: R/semsim.b.R
+msgid "Every construct is under this general, so there are no items outside it to compare the facets with: the table only gives the closest item of its constructs."
+msgstr "Todos los constructos están bajo este general, así que no hay ítems fuera de él con los que comparar las facetas: la tabla solo da el ítem más cercano de sus constructos."
+
+#: R/semsim.b.R
+msgid "Facets of the general definitions with no item of their constructs closer to them than the closest item of the other constructs: %s."
+msgstr "Facetas de las definiciones generales sin un ítem de sus constructos más cercano a ellas que el ítem más cercano de los demás constructos: %s."
+
+#: R/semsim.b.R
+msgid "Every facet of the general definitions has an item of its constructs closer to it than any item of the other constructs."
+msgstr "Cada faceta de las definiciones generales tiene un ítem de sus constructos más cercano a ella que cualquier ítem de los demás constructos."
+
+#: R/semsim.b.R
+msgid "The general constructs declared in the definitions do not give an identified second-order model (each needs two factors, and a single general construct needs three), so the diagram shows the model without it."
+msgstr "Los constructos generales declarados en las definiciones no dan un modelo de segundo orden identificado (cada uno necesita dos factores, y un único constructo general necesita tres), así que el diagrama muestra el modelo sin él."
+
+#: R/semsim.b.R
+msgid "This diagram uses the model with the general constructs declared in the definitions as second-order factors (their correlations with each other and with the factors outside them are estimated but not drawn), so its residuals can differ from those of the tables, which come from the model without them."
+msgstr "Este diagrama usa el modelo con los constructos generales declarados en las definiciones como factores de segundo orden (sus correlaciones entre sí y con los factores que quedan fuera se estiman pero no se dibujan), así que sus residuales pueden diferir de los de las tablas, que vienen del modelo sin ellos."
+
+#: R/semsim.b.R
+msgid "White boxes in italics: the general constructs (second-order definitions), joined by solid lines to the anchors of their constructs."
+msgstr "Recuadros blancos en cursiva: los constructos generales (definiciones de segundo orden), unidos con líneas continuas a las anclas de sus constructos."
+
+#: R/texts.R
+msgid "How to read the second-order definitions"
+msgstr "Cómo leer las definiciones de segundo orden"
+
+#: R/texts.R
+msgid "What the tables show: each general construct declared as \"general > factor, factor: definition\" against the definitions of its constructs and of the others (with the cosine with the centre of its definitions), the items of its constructs against their own definition and the general one, and the facets of the general definition with their closest items inside and outside its constructs."
+msgstr "Qué muestran las tablas: cada constructo general declarado como «general > factor, factor: definición» frente a las definiciones de sus constructos y de los demás (con el coseno con el centro de sus definiciones), los ítems de sus constructos frente a su propia definición y a la general, y las facetas de la definición general con sus ítems más cercanos dentro y fuera de sus constructos."
+
+#: R/texts.R
+msgid "How to read them: a general definition should be closer to the definitions it groups than to the others, and an item should be closer to its own definition than to the general one. An item closer to the general one may be worded too broadly for its construct; a definition closer to another general may belong under it."
+msgstr "Cómo leerlas: una definición general debería estar más cerca de las definiciones que agrupa que de las demás, y un ítem debería estar más cerca de su propia definición que de la general. Un ítem más cercano a la general puede estar redactado de forma demasiado amplia para su constructo; una definición más cercana a otro general puede pertenecer a él."
+
+#: R/texts.R
+msgid "Abstract texts are close to many texts: a general definition tends to be close to every item, so compare the differences with each other rather than with a fixed value. With the factor model of your data, the second-order option of the diagram uses these general constructs as second-order factors."
+msgstr "Los textos abstractos están cerca de muchos textos: una definición general tiende a estar cerca de todos los ítems, así que compare las diferencias entre sí y no con un valor fijo. Con el modelo factorial de sus datos, la opción de segundo orden del diagrama usa estos constructos generales como factores de segundo orden."
+
+#: R/texts.R
+msgid "Common misreading: the texts cannot show that the answers have a hierarchical structure. A second-order factor, a bifactor model and correlated factors can all fit the same texts; only the answers can tell them apart."
+msgstr "Lectura errónea frecuente: los textos no pueden mostrar que las respuestas tengan una estructura jerárquica. Un factor de segundo orden, un modelo bifactor y factores correlacionados pueden ajustarse a los mismos textos; solo las respuestas permiten distinguirlos."
+
+#: semsim/options/showGenerals.title
+msgid "Second-order definitions"
+msgstr "Definiciones de segundo orden"
+
+#: semsim/results/genSummary.columns.title
+msgid "General construct"
+msgstr "Constructo general"
+
+#: semsim/results/genSummary.columns.title
+msgid "Its constructs"
+msgstr "Sus constructos"
+
+#: semsim/results/genSummary.columns.superTitle
+msgid "Mean cosine with"
+msgstr "Coseno medio con"
+
+#: semsim/results/genSummary.columns.title
+msgid "Other definitions"
+msgstr "Otras definiciones"
+
+#: semsim/results/genSummary.columns.title
+msgid "Centre of its definitions"
+msgstr "Centro de sus definiciones"
+
+#: semsim/results/genSummary.columns.superTitle
+msgid "Cosine with"
+msgstr "Coseno con"
+
+#: semsim/results/genDefs.title
+msgid "Cosine of each general definition with the first-order definitions"
+msgstr "Coseno de cada definición general con las definiciones de primer orden"
+
+#: semsim/results/genDefs.columns.title
+msgid "Under this general"
+msgstr "Bajo este general"
+
+#: semsim/results/genDefs.columns.title
+msgid "Closest general"
+msgstr "General más cercano"
+
+#: semsim/results/genItems.title
+msgid "Items against their construct and their general construct"
+msgstr "Ítems frente a su constructo y a su constructo general"
+
+#: semsim/results/genItems.columns.title
+msgid "Construct"
+msgstr "Constructo"
+
+#: semsim/results/genItems.columns.title
+msgid "General definition"
+msgstr "Definición general"
+
+#: semsim/results/genItems.columns.title
+msgid "Closest other general"
+msgstr "Otro general más cercano"
+
+#: semsim/results/genCoverage.title
+msgid "Coverage of the general definitions"
+msgstr "Cobertura de las definiciones generales"
+
+#: semsim/results/genCoverage.columns.superTitle
+msgid "Other constructs"
+msgstr "Otros constructos"
+
+#: R/hierarchy.R
+msgid "These names after > are not the names of the definitions: %s. Write each general construct as \"general > definition, definition: general definition\", with the names of the definitions."
+msgstr "Estos nombres después de > no son nombres de las definiciones: %s. Escriba cada constructo general como «general > definición, definición: definición general», con los nombres de las definiciones."
+
+#: R/hierarchy.R
+msgid "These names after > are not the names of the factors: %s. Write each general construct as \"general > factor, factor: general definition\", with the names of the factor boxes."
+msgstr "Estos nombres después de > no son nombres de los factores: %s. Escriba cada constructo general como «general > factor, factor: definición general», con los nombres de las cajas de factores."
+
+#: R/hierarchy.R
+msgid "These general constructs are placed under another general construct: %s. Only two levels are read: a general construct groups first-order factors."
+msgstr "Estos constructos generales están colocados bajo otro constructo general: %s. Solo se leen dos niveles: un constructo general agrupa factores de primer orden."
+
+#: R/hierarchy.R
+msgid "These general constructs have the name of a first-order construct: %s. Give each general construct a name of its own."
+msgstr "Estos constructos generales tienen el nombre de un constructo de primer orden: %s. Dé a cada constructo general un nombre propio."
+
+#: R/hierarchy.R
+msgid "More than one general construct has the name %s. Give each one a name of its own."
+msgstr "Más de un constructo general tiene el nombre %s. Dé a cada uno un nombre propio."
+
+#: R/hierarchy.R
+msgid "These constructs are under more than one general construct: %s. Put each one under a single general construct."
+msgstr "Estos constructos están bajo más de un constructo general: %s. Coloque cada uno bajo un solo constructo general."
+
+#: R/hierarchy.R
+msgid "These general constructs group fewer than two constructs: %s. A general construct needs at least two."
+msgstr "Estos constructos generales agrupan menos de dos constructos: %s. Un constructo general necesita al menos dos."
+
+#: R/hierarchy.R
+msgid "The second-order definitions are left out until this is fixed; the first-order definitions are analysed as usual."
+msgstr "Las definiciones de segundo orden se dejan fuera hasta que esto se corrija; las definiciones de primer orden se analizan como de costumbre."
+
+#: R/scenarios.R
+msgid "Scenarios closer to the definition of their general construct than to the definition of their principal construct: %s."
+msgstr "Escenarios más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s."
+
+#: R/semsim.b.R
+msgid "These general constructs have no definition, so the scenarios are not compared with them: %s."
+msgstr "Estos constructos generales no tienen definición, así que los escenarios no se comparan con ellos: %s."
+
+#: R/semsim.b.R
+msgid "Closer to the definition of their general construct than to the definition of their principal construct: %s. The scenario may be written in terms too broad for its construct. This is a reading of content: being closer to the general does not show a hierarchical structure in the answers."
+msgstr "Más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s. El escenario puede estar escrito en términos demasiado amplios para su constructo. Es una lectura de contenido: estar más cerca del general no muestra una estructura jerárquica en las respuestas."
+
+#: R/semsim.b.R
+msgid "Every scenario is closer to the definition of its principal construct than to the definition of its general construct."
+msgstr "Todos los escenarios están más cerca de la definición de su constructo principal que de la definición de su constructo general."
+
+#: R/semsim.b.R
+msgid "No scenario has a principal construct with a definition under a general construct, so none is compared with a general definition."
+msgstr "Ningún escenario tiene un constructo principal con definición bajo un constructo general, así que ninguno se compara con una definición general."
+
+#: R/semsim.b.R
+msgid "Options closer to the definition of their general construct than to the definition of their principal construct: %s."
+msgstr "Opciones más cercanas a la definición de su constructo general que a la definición de su constructo principal: %s."
+
+#: semsim/results/scenStems.columns.title
+msgid "Cosine with the general"
+msgstr "Coseno con el general"
+
+#: semsim/results/scenStems.columns.title
+msgid "Own minus general"
+msgstr "Propia menos general"
+
+#: R/texts.R
+msgid "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers."
+msgstr "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."

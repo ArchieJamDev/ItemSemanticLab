@@ -177,6 +177,18 @@ items:
           title: Domain minus own
           type: number
           visible: false
+        - name: general
+          title: General construct
+          type: text
+          visible: false
+        - name: genSim
+          title: Cosine with the general
+          type: number
+          visible: false
+        - name: genDiff
+          title: Own minus general
+          type: number
+          visible: false
 
     - name: scenOptions
       title: Response options
@@ -224,6 +236,10 @@ items:
           title: Pole contrast
           type: number
           visible: (scenCheckOrder)
+        - name: genSim
+          title: Cosine with the general
+          type: number
+          visible: false
         - name: text
           title: Text
           type: text
@@ -700,6 +716,183 @@ items:
           title: Status
           type: text
 
+    - name: guideGenerals
+      title: How to read the second-order definitions
+      type: Html
+      visible: false
+
+    # Second-order definitions (R/hierarchy.R): each general construct against the
+    # definitions of its constructs and of the others, the items of its constructs, and
+    # the facets of its definition. Shown only when a general construct is declared.
+    # ES: Definiciones de segundo orden: cada constructo general frente a las definiciones
+    # de sus constructos y de los demás, los ítems de sus constructos y las facetas de su
+    # definición. Solo se muestran si se declara un constructo general.
+    - name: genSummary
+      title: Second-order definitions
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - colquitt_2019
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - negItems
+      columns:
+        - name: general
+          title: General construct
+          type: text
+        - name: members
+          title: Its constructs
+          type: text
+        - name: meanMembers
+          title: Its definitions
+          type: number
+          superTitle: Mean cosine with
+        - name: meanOthers
+          title: Other definitions
+          type: number
+          superTitle: Mean cosine with
+        - name: center
+          title: Centre of its definitions
+          type: number
+          superTitle: Cosine with
+        - name: text
+          title: Definition
+          type: text
+
+    - name: genDefs
+      title: Cosine of each general definition with the first-order definitions
+      type: Table
+      rows: 0
+      visible: false
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - negItems
+      columns:
+        - name: general
+          title: General construct
+          type: text
+          combineBelow: true
+        - name: definition
+          title: Definition
+          type: text
+        - name: member
+          title: Under this general
+          type: text
+        - name: cosine
+          title: Cosine
+          type: number
+        - name: nearest
+          title: Closest general
+          type: text
+          visible: false
+
+    - name: genItems
+      title: Items against their construct and their general construct
+      type: Table
+      rows: 0
+      visible: false
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - negItems
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: construct
+          title: Construct
+          type: text
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
+        - name: general
+          title: General construct
+          type: text
+        - name: own
+          title: Own definition
+          type: number
+          superTitle: Cosine with
+        - name: gen
+          title: General definition
+          type: number
+          superTitle: Cosine with
+        - name: diff
+          title: Difference
+          type: number
+        - name: other
+          title: Closest other general
+          type: text
+          visible: false
+        - name: otherSim
+          title: Cosine
+          type: number
+          visible: false
+        - name: status
+          title: Status
+          type: text
+
+    - name: genCoverage
+      title: Coverage of the general definitions
+      type: Table
+      rows: 0
+      visible: false
+      refs:
+        - clark_1995
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - negItems
+      columns:
+        - name: general
+          title: General construct
+          type: text
+          combineBelow: true
+        - name: facet
+          title: Facet
+          type: text
+        - name: ownItem
+          title: Closest item
+          type: text
+          superTitle: Its constructs
+        - name: ownSim
+          title: Cosine
+          type: number
+          superTitle: Its constructs
+        - name: otherItem
+          title: Closest item
+          type: text
+          superTitle: Other constructs
+        - name: otherSim
+          title: Cosine
+          type: number
+          superTitle: Other constructs
+        - name: margin
+          title: Margin
+          type: number
+        - name: status
+          title: Status
+          type: text
+
     - name: guideNli
       title: How to read the membership judgement (NLI)
       type: Html
@@ -964,6 +1157,7 @@ items:
         - itemScale
         - residualCut
         - secondOrder
+        - definitionsText
         - plotTitle
         - networkLayout
         - nodeSize

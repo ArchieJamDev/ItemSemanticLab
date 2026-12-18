@@ -99,7 +99,27 @@
     }
 
     top <- NULL
-    if (isTRUE(second) && sum(named) >= 2) {
+    # Several general factors (the general constructs declared in the definitions,
+    # R/hierarchy.R): a named list, general -> its factors. Each one is drawn above the
+    # middle of its factors, pushed apart so that the ellipses do not overlap.
+    # ES: Varios factores generales (los constructos generales declarados en las
+    # definiciones): una lista con nombre, general -> sus factores. Cada uno se dibuja
+    # sobre el centro de sus factores, separados para que las elipses no se solapen.
+    if (is.list(second) && length(second) > 0) {
+        gx <- vapply(second, function(m) mean(factors$x[factors$group %in% m]), numeric(1))
+        o <- order(gx)
+        for (k in seq_along(o)[-1])
+            gx[o[k]] <- max(gx[o[k]], gx[o[k - 1]] + 2.6)
+        node <- data.frame(group = names(second), x = unname(gx), y = 4.6, rx = 1.1, ry = 0.5,
+                           stringsAsFactors = FALSE)
+        edges <- do.call(rbind, lapply(seq_along(second), function(g) {
+            k <- which(factors$group %in% second[[g]])
+            data.frame(x = unname(gx[g]), y = 4.6 - 0.5, xend = factors$x[k], yend = 2.3 + 0.5,
+                       label = NA_real_, general = names(second)[g], factor = factors$group[k],
+                       stringsAsFactors = FALSE)
+        }))
+        top <- list(node = node, edges = edges)
+    } else if (isTRUE(second) && sum(named) >= 2) {
         gx <- mean(factors$x[named])
         top <- data.frame(group = "", x = gx, y = 4.6, rx = 1.1, ry = 0.5, stringsAsFactors = FALSE)
         between <- vapply(which(named), function(k) {
@@ -107,7 +127,8 @@
             if (all(inside)) NA_real_ else mean(S[inside, !inside])
         }, numeric(1))
         top <- list(node = top, edges = data.frame(
-            x = gx, y = 4.6 - 0.5, xend = factors$x[named], yend = 2.3 + 0.5, label = between))
+            x = gx, y = 4.6 - 0.5, xend = factors$x[named], yend = 2.3 + 0.5, label = between,
+            general = "", factor = factors$group[named], stringsAsFactors = FALSE))
     }
     list(items = items, factors = factors[named, , drop = FALSE], factors_all = factors, loadings = loadings,
          arcs = arcs, links = links, top = top, named = which(named), n_groups = length(groups))
@@ -244,7 +265,10 @@
 # del par.
 # -----------------------------------------------------------------------------
 .is_fit_layout <- function(S, labels, factor, R, loadings, fcor, second_o, cut) {
-    base <- .is_diagram_layout(S, labels, factor, cutoff = Inf, second = !is.null(second_o))
+    sec <- if (is.null(second_o)) FALSE
+           else if (is.null(second_o$general) || all(second_o$general %in% c("", NA))) TRUE
+           else { gn <- unique(second_o$general); stats::setNames(lapply(gn, function(g) second_o$factor[second_o$general == g]), gn) }
+    base <- .is_diagram_layout(S, labels, factor, cutoff = Inf, second = sec)
     if (is.null(base) || is.null(loadings) || nrow(base$factors) == 0)
         return(NULL)
     f_x <- stats::setNames(base$factors$x, base$factors$group)
@@ -265,7 +289,8 @@
     top <- NULL
     if (!is.null(second_o) && !is.null(base$top)) {
         edges <- base$top$edges
-        edges$label <- second_o$est[match(base$factors$group, second_o$factor)]
+        gen <- if (is.null(second_o$general)) rep("", nrow(second_o)) else second_o$general
+        edges$label <- second_o$est[match(paste(edges$general, edges$factor), paste(gen, second_o$factor))]
         top <- list(node = base$top$node, edges = edges)
     }
     list(items = items, factors = base$factors, factors_all = base$factors_all, loadings = ld,

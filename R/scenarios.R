@@ -773,6 +773,12 @@
         if (length(away) > 0)
             out <- c(out, sprintf(.("Scenarios closer to another definition than to their own construct: %s."),
                                   paste(away, collapse = ", ")))
+        if (!is.null(st$closer)) {
+            gcl <- st$id[st$closer %in% TRUE]
+            if (length(gcl) > 0)
+                out <- c(out, sprintf(.("Scenarios closer to the definition of their general construct than to the definition of their principal construct: %s."),
+                                      paste(gcl, collapse = ", ")))
+        }
         sat <- st$id[!is.na(st$saturation) & st$saturation > 0]
         if (length(sat) > 0)
             out <- c(out, sprintf(.("Scenarios closer to the domain than to the construct (domain saturation): %s."),
@@ -834,7 +840,8 @@
 # Spearman's correlation with the level.
 # ES: El código R equivalente del modo escenario.
 # -----------------------------------------------------------------------------
-.is_scen_repro_code <- function(scen, defs, domain, model_path, prefix, sha256 = NA_character_, order = FALSE) {
+.is_scen_repro_code <- function(scen, defs, domain, model_path, prefix, sha256 = NA_character_, order = FALSE,
+                                gens = NULL) {
     lab <- function(s) c(paste0(s$id, " scenario"),
                          if (nrow(s$options) > 0) paste0(s$id, " ", s$options$letter))
     texts <- unlist(lapply(scen, function(s) c(s$stem, s$options$text)), use.names = FALSE)
@@ -845,10 +852,15 @@
     if (!is.na(domain)) {
         texts <- c(texts, domain); labels <- c(labels, "Domain")
     }
+    if (!is.null(gens) && nrow(gens) > 0) {
+        texts <- c(texts, gens$text); labels <- c(labels, paste0("General: ", gens$general))
+    }
     code <- c(
         "library(edgemodelr)",
         "",
-        "# The scenarios, their options, the definitions and the domain.",
+        if (!is.null(gens) && nrow(gens) > 0)
+            "# The scenarios, their options, the definitions, the domain and the general definitions."
+        else "# The scenarios, their options, the definitions and the domain.",
         paste0("texts <- ", .is_r_chr(texts, labels)),
         "",
         if (!is.na(sha256)) paste0("# SHA-256 of the model file: ", sha256),
@@ -883,4 +895,40 @@
                   "cor(level, contrast, method = \"spearman\", use = \"complete.obs\")")
     }
     code
+}
+
+# -----------------------------------------------------------------------------
+# .is_scen_general()
+#
+# The general constructs (R/hierarchy.R) in scenario mode: the general of each scenario
+# is the general its principal construct is under. Input: C - the cosine matrix of the
+# texts; at - their places (.is_scen_texts()), with `gen`, the places of the general
+# definitions; gens - the generals with a definition; own - the principal construct of
+# each scenario; stems, options - the tables of .is_scen_fit().
+# Output: list(stems, options): `stems` with general, genSim (cosine of the scenario
+# with its general), genDiff (cosine with its own definition minus cosine with its
+# general) and closer (the scenario is closer to its general than to its principal
+# construct); `options` with genSim and closer. Rows without a general keep NA.
+#
+# ES: Los constructos generales en modo escenario: el general de cada escenario es el
+# general bajo el que está su constructo principal. Se compara el coseno del escenario
+# (y de cada opción) con su definición propia y con la definición general.
+# -----------------------------------------------------------------------------
+.is_scen_general <- function(C, at, gens, own, stems, options) {
+    gen_of <- rep(NA_character_, length(own))
+    for (g in seq_len(nrow(gens)))
+        gen_of[!is.na(own) & own %in% gens$members[[g]]] <- gens$general[g]
+    k <- match(gen_of, gens$general)
+    stems$general <- gen_of
+    stems$genSim <- ifelse(is.na(k), NA_real_, C[cbind(at$stem, at$gen[ifelse(is.na(k), 1L, k)])])
+    stems$genDiff <- stems$own - stems$genSim
+    stems$closer <- !is.na(stems$genDiff) & stems$genDiff < 0
+    if (!is.null(options) && nrow(options) > 0) {
+        oi <- unlist(at$opt)
+        j <- match(options$id, stems$id)
+        ko <- k[j]
+        options$genSim <- ifelse(is.na(ko), NA_real_, C[cbind(oi, at$gen[ifelse(is.na(ko), 1L, ko)])])
+        options$closer <- !is.na(options$genSim) & !is.na(options$own) & options$genSim > options$own
+    }
+    list(stems = stems, options = options)
 }

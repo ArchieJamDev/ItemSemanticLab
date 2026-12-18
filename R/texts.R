@@ -78,6 +78,7 @@
         scenario = list(title = .("How to read the scenario tables"), items = c(
             .("What scenario mode reads: each block of the editor is one scenario, with an identifier, SCENARIO: and the scenario proper, and its response options as \"A [low]: text\". The level of each option is your declaration in the principal construct, the construct of the factor box of the scenario; the module never invents it."),
             .("Scenarios: the cosine of the scenario with the definition of its construct, the closest definition and the difference with the second. With a Domain line in the definitions, Domain minus own above zero means that the scenario speaks more of the setting than of the construct (domain saturation)."),
+            .("General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers."),
             .("Response options: each option with its closest facet and the closest definition of another construct; an option closer to another construct than to its own may be contaminated. Similarity between the options shows options that say nearly the same thing."),
             paste(.("Order and balance: an option much longer, or much closer to the facets, than the others can draw answers for its elaboration rather than its level."),
                   .("The check of the order against the declared levels is optional and off by default, because in the validation of the module it did not recover the declared level better than chance with personality statements; when it is on, read it as coherence of content.")),
@@ -115,6 +116,11 @@
             paste(.("Definitions work best when they are full sentences in the language of the items and of similar length: labels of one or two words look alike to a model, and a very long definition seems close to every item."),
                   .("Items declared negatively worded can lie farther from their own definition, because the negation moves the embedding even when the topic is the same. They stay in the tables, marked, with the counts apart for each direction; a facet that only reversed items cover is marked as covered only by reversed items.")),
             .("Common misreading: a flag here is a reason to read the texts again, not to move, remove or merge anything. Whether an item belongs to a construct is decided by people who know the construct and by how people answer."))),
+        generals = list(title = .("How to read the second-order definitions"), items = c(
+            .("What the tables show: each general construct declared as \"general > factor, factor: definition\" against the definitions of its constructs and of the others (with the cosine with the centre of its definitions), the items of its constructs against their own definition and the general one, and the facets of the general definition with their closest items inside and outside its constructs."),
+            .("How to read them: a general definition should be closer to the definitions it groups than to the others, and an item should be closer to its own definition than to the general one. An item closer to the general one may be worded too broadly for its construct; a definition closer to another general may belong under it."),
+            .("Abstract texts are close to many texts: a general definition tends to be close to every item, so compare the differences with each other rather than with a fixed value. With the factor model of your data, the second-order option of the diagram uses these general constructs as second-order factors."),
+            .("Common misreading: the texts cannot show that the answers have a hierarchical structure. A second-order factor, a bifactor model and correlated factors can all fit the same texts; only the answers can tell them apart."))),
         nli = list(title = .("How to read the membership judgement (NLI)"), items = c(
             .("What it shows: for each item, the probabilities that its text implies (entailment), leaves open (neutral) or contradicts the hypothesis of its own definition; the most probable other definition and the margin, own entailment minus that one."),
             .("How to read it: a margin below zero means that the model reads the item as implying another construct more than its own. A contradiction is expected for a reversed item; otherwise it points to wording that says the opposite of the construct, or to an item in the wrong factor."),
@@ -175,6 +181,7 @@
 # resultados.
 .IS_GUIDES <- c(guideLink = "link", guideSim = "matrix", guideSummary = "summary",
                 guidePairs = "pairs", guideWithin = "within", guideAnchors = "anchors",
+                guideGenerals = "generals",
                 guideNli = "nli", guideResiduals = "residuals", guideFitted = "fitted",
                 guideScatter = "scatter", guideDif = "dif", guideGroups = "groups",
                 guideSfa = "sfa", guideHeat = "heat", guideDendro = "dendro",

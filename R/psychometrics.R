@@ -72,7 +72,14 @@
 # residuales, índices de ajuste, n y número de factores. Falla con un mensaje
 # que dice por qué.
 # -----------------------------------------------------------------------------
-.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE, checkpoint = function() NULL) {
+# With `hier`, the general constructs declared in the definitions (R/hierarchy.R), the
+# second-order part follows them (.is_general_model()): one general factor per general
+# construct, over its factors only; without it, one general factor over every factor.
+# ES: Con `hier`, los constructos generales declarados en las definiciones, la parte de
+# segundo orden los sigue: un factor general por constructo general, solo sobre sus
+# factores; sin él, un factor general sobre todos los factores.
+.is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE, checkpoint = function() NULL,
+                              hier = NULL) {
     if (!requireNamespace("lavaan", quietly = TRUE))
         stop("The package lavaan is not installed.", call. = FALSE)
     k <- length(labels)
@@ -91,8 +98,11 @@
         collapse = "\n")
     # A second-order factor needs at least three first-order factors.
     # ES: Un factor de segundo orden necesita al menos tres factores de primer orden.
-    second <- isTRUE(second) && length(fac) >= 3
-    if (second)
+    gm <- if (isTRUE(second) && !is.null(hier)) .is_general_model(hier, fac)
+    second <- isTRUE(second) && (if (!is.null(hier)) !is.null(gm) else length(fac) >= 3)
+    if (second && !is.null(gm))
+        model <- paste(c(model, gm$lines), collapse = "\n")
+    else if (second)
         model <- paste0(model, "\nG =~ ", paste0("F", seq_along(fac), collapse = " + "))
     for (nm in names(d))
         d[[nm]] <- if (ordinal) ordered(d[[nm]]) else as.numeric(d[[nm]])
@@ -138,8 +148,11 @@
         loadings <- data.frame(item = as.integer(sub("^v", "", lo$rhs)),
                                factor = fac[match(lo$lhs, fn)], est = lo$est.std, stringsAsFactors = FALSE)
         if (second) {
-            g <- std[std$op == "=~" & std$lhs == "G", , drop = FALSE]
-            second_o <- data.frame(factor = fac[match(g$rhs, fn)], est = g$est.std, stringsAsFactors = FALSE)
+            gl <- if (!is.null(gm)) gm$gens$latent else "G"
+            g <- std[std$op == "=~" & std$lhs %in% gl, , drop = FALSE]
+            second_o <- data.frame(factor = fac[match(g$rhs, fn)], est = g$est.std,
+                                   general = if (!is.null(gm)) gm$gens$general[match(g$lhs, gl)] else "",
+                                   stringsAsFactors = FALSE)
         } else {
             cv <- std[std$op == "~~" & std$lhs %in% fn & std$rhs %in% fn & std$lhs != std$rhs, , drop = FALSE]
             if (nrow(cv) > 0)
