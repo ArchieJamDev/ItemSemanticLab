@@ -7,15 +7,13 @@ authors:
   - Arquímedes De León Chacón Chacón
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
-  ItemSemanticLab computes the semantic similarity of scale items with an
-  embedding model included in the module (multilingual-e5-small), run locally
-  without downloading anything, and relates it to the
-  scale's psychometrics: residual correlations of a factor model, differential
-  item functioning and an optional semantic factor analysis. An optional
-  membership judgement reads each item against the construct definitions with
-  a natural language inference model, also included in the module
-  (multilingual MiniLMv2 mnli-xnli). Full manual and
-  worked examples: https://imetric.es/index.php/en/itemsemanticlab
+  ItemSemanticLab computes the semantic similarity of scale items with a
+  sentence-embedding model included in the module, run locally with no
+  downloads, and relates it to the scale's psychometrics: residual
+  correlations of a factor model, differential item functioning and a
+  semantic factor analysis. It also compares the items with construct
+  definitions, with an optional natural language inference judgement. Full
+  manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab
 usesNative: false
 minApp: 28.14.0
 menuIcons:
