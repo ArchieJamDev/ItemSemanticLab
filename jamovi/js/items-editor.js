@@ -195,16 +195,32 @@ const itemNames = function(ui) {
     return vars.length > 0 ? vars : lineNames(readOption(ui, 'itemsText'));
 };
 
+// The helper that turns values into the items of a list. jamovi gives it to the events
+// of a module as the free variable `utils` (with `FormatDef`). The events context (`this`)
+// has it only in modules of the old kind (jus 2.0): in a jus 3.0 module like this one
+// `this.valuesToItems` does not exist, and calling it left the list empty (1.4.0 to 1.7.0).
+// ES: La función que convierte valores en los elementos de una lista. jamovi la da a los
+// eventos de un módulo como la variable libre `utils` (junto con `FormatDef`). El contexto
+// de los eventos (`this`) solo la tiene en módulos antiguos (jus 2.0): en un módulo jus 3.0
+// como este `this.valuesToItems` no existe, y llamarla dejaba la lista vacía.
+const toItems = function(values, context) {
+    if (typeof utils !== 'undefined' && utils !== null && typeof utils.valuesToItems === 'function')
+        return utils.valuesToItems(values, FormatDef.term);
+    if (context !== undefined && context !== null && typeof context.valuesToItems === 'function')
+        return context.valuesToItems(values, FormatDef.term);
+    throw new Error('valuesToItems is not available');
+};
+
 // Fill the list with the current item names and take out of the box the names that
 // are no longer items.
 // ES: Llenar la lista con los nombres actuales de los ítems y sacar de la caja los
 // nombres que ya no son ítems.
 const refreshNegItems = function(ui, context) {
-    if (ui.negSupplier === undefined || context === undefined || context === null)
+    if (ui.negSupplier === undefined)
         return;
     let names = itemNames(ui);
     let terms = names.map((n) => [n]);
-    ui.negSupplier.setValue(context.valuesToItems(terms, FormatDef.term));
+    ui.negSupplier.setValue(toItems(terms, context));
     pruneNegItems(ui, names);
 };
 
