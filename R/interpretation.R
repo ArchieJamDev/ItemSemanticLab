@@ -125,6 +125,18 @@
             findings <- c(findings, sprintf(.("Candidates for redundancy (every pair of the group reaches the cutoff): %s."),
                                             paste(group_text(complete), collapse = "; ")))
     }
+    # Semantic consistency (R/consistency.R): a description of the wording, with the items
+    # whose removal would raise it at the cost of the coverage.
+    # ES: Consistencia semántica: una descripción de la redacción, con los ítems cuya
+    # eliminación la subiría a costa de la cobertura.
+    co <- r$consistency
+    if (!is.null(co) && !is.null(co$factors)) {
+        findings <- c(findings, sprintf(.("Semantic consistency of the factors (similarities centered on the mean item; a description of the wording, not a reliability): %s."),
+                                        .is_consistency_list(co$factors)))
+        if (!is.null(co$items$tradeoff) && any(co$items$tradeoff))
+            findings <- c(findings, sprintf(.("Items whose removal would raise the consistency of their factor at the cost of the coverage of its definition: %s."),
+                                            paste(co$items$label[co$items$tradeoff], collapse = ", ")))
+    }
     an <- r$anchors
     if (!is.null(an) && is.finite(an$agree))
         findings <- c(findings,

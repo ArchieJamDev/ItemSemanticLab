@@ -1,3 +1,29 @@
+# ItemSemanticLab 1.8.0 (development version)
+
+## Semantic consistency
+
+* **The logic of `psych::alpha()` applied to the texts** (option *Semantic consistency* in
+  Report content, on by default; shown for factors with three items or more). The table
+  *Semantic consistency of the factors* gives, for each factor, the formula of the standardized
+  alpha with the mean similarity of its items; *Semantic consistency of each item* gives the
+  similarity of each item with the rest of its factor (psych's r.drop), the consistency without
+  it and the change. The values match `psych::alpha()` run on the same matrix.
+* **Always on the cosines centered on the mean item:** with raw cosines every factor gets 0.96
+  or more. No sign is changed for the items declared reversed (the embeddings compare the topic,
+  not the direction). The note under the table says how many items the matrix was centered on
+  and that the result describes the wording, not the reliability of the answers; there are no
+  intervals and no fixed cut.
+* **Balance with the coverage:** with construct definitions, the table of the factors shows how
+  many facets of each definition are covered, and each item lists the facets that would be left
+  without a close item if it were removed. An item whose removal raises the consistency but
+  loses a facet is marked, so that nobody raises the consistency by narrowing the construct.
+* **Not an expected alpha:** no correlation or alpha "estimated" from the texts is shown. The
+  evaluation before this version found that no calibration of the cosines of
+  multilingual-e5-small recovers the empirical alpha of `psych::bfi` (mean error 0.17).
+* Hidden for situational judgement items (their options do not form a scale); second-order
+  constructs are not computed. Key findings, the method paragraph and the reproducibility code
+  (with `psych::alpha()`) include it.
+
 # ItemSemanticLab 1.7.0 (released 2026-12-18, DOI 10.5281/zenodo.25397334)
 
 * `CITATION.cff`, `.zenodo.json` and README cite 1.7.0 with its DOI, 10.5281/zenodo.25397334.

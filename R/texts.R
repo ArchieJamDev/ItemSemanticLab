@@ -116,6 +116,12 @@
             paste(.("Definitions work best when they are full sentences in the language of the items and of similar length: labels of one or two words look alike to a model, and a very long definition seems close to every item."),
                   .("Items declared negatively worded can lie farther from their own definition, because the negation moves the embedding even when the topic is the same. They stay in the tables, marked, with the counts apart for each direction; a facet that only reversed items cover is marked as covered only by reversed items.")),
             .("Common misreading: a flag here is a reason to read the texts again, not to move, remove or merge anything. Whether an item belongs to a construct is decided by people who know the construct and by how people answer."))),
+        consistency = list(title = .("How to read the semantic consistency"), items = c(
+            .("What it shows: for each factor with three items or more, the formula of the standardized alpha applied to the similarities of its items; for each item, its similarity with the rest of its factor, the consistency of the factor without it and, with definitions, the facets that would be left without a close item. It is the logic of psych::alpha() applied to the texts (Revelle, psych)."),
+            .("How it is computed: the cosines are first centered on the mean item, which removes what all the texts share; without that, every factor of a scale gets 0.96 or more. The values depend on the model and on which items are in the analysis, so compare the factors and the items of one analysis with each other."),
+            .("No sign is changed for the items declared reversed: the embeddings compare the topic of the texts, not their direction, so turning a reversed item around would give impossible values."),
+            .("The balance with the coverage: a factor can become more consistent by dropping the only item close to a facet of its definition. The status marks those items, and the table of the factors shows how many facets are covered, so that the consistency is never raised by narrowing the construct (Clark & Watson, 1995)."),
+            .("Common misreading: this is not a reliability and not an estimate of the alpha that the answers will have. General language models do not turn similarities into correlations between answers; the reliability is computed with the answers of people."))),
         generals = list(title = .("How to read the second-order definitions"), items = c(
             .("What the tables show: each general construct declared as \"general > factor, factor: definition\" against the definitions of its constructs and of the others (with the cosine with the centre of its definitions), the items of its constructs against their own definition and the general one, and the facets of the general definition with their closest items inside and outside its constructs."),
             .("How to read them: a general definition should be closer to the definitions it groups than to the others, and an item should be closer to its own definition than to the general one. An item closer to the general one may be worded too broadly for its construct; a definition closer to another general may belong under it."),
@@ -181,7 +187,7 @@
 # resultados.
 .IS_GUIDES <- c(guideLink = "link", guideSim = "matrix", guideSummary = "summary",
                 guidePairs = "pairs", guideWithin = "within", guideAnchors = "anchors",
-                guideGenerals = "generals",
+                guideConsistency = "consistency", guideGenerals = "generals",
                 guideNli = "nli", guideResiduals = "residuals", guideFitted = "fitted",
                 guideScatter = "scatter", guideDif = "dif", guideGroups = "groups",
                 guideSfa = "sfa", guideHeat = "heat", guideDendro = "dendro",
@@ -194,6 +200,7 @@
 .IS_GUIDE_OF <- list(
     guideLink = "link", guideSim = "sim", guideSummary = "summary", guidePairs = "pairs",
     guideWithin = "withinBetween", guideAnchors = c("anchors", "defSim", "confusion", "misassigned", "coverage", "defPairs"),
+    guideConsistency = c("consistency", "consistencyItems"),
     guideGenerals = c("genSummary", "genDefs", "genItems", "genCoverage"),
     guideNli = c("nliTable", "nliReversed"),
     guideResiduals = c("residualFit", "residualLink", "residualPairs"),

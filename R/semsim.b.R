@@ -131,7 +131,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # alguno.
         .showRevColumns = function(show) {
             cols <- list(link = "rev", summary = "rev", pairs = "direction", defSim = "rev",
-                         misassigned = "rev", sfaLoadings = "rev", nliTable = "rev")
+                         misassigned = "rev", sfaLoadings = "rev", nliTable = "rev",
+                         consistencyItems = "rev")
             for (t in names(cols))
                 self$results[[t]]$getColumn(cols[[t]])$setVisible(isTRUE(show))
         },
@@ -213,6 +214,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             private$.prepareAnchors(defs, labels, factor_def, ., texts = items$text)
             private$.prepareGenerals(private$.hierarchy(.), defs, .)
             private$.prepareNli(if (free) defs[0, ] else defs, labels, factor, rev = pol$rev)
+            private$.prepareConsistency(labels, factor, ., rev = pol$rev)
             summary <- self$results$summary
             for (i in seq_along(labels))
                 summary$addRow(rowKey = i, values = list(
@@ -648,6 +650,100 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 cv$setNote("single", sprintf(.("These definitions are a single facet: %s. To check each part, write the parts as sentences or separate them with semicolons."),
                                              paste(single, collapse = ", ")), init = FALSE)
             cov
+        },
+
+        # The rows of the semantic consistency, from the options: one for each factor with
+        # three items or more and one for each of its items. Returns those factors.
+        # ES: Las filas de la consistencia semántica, desde las opciones: una por factor con
+        # tres ítems o más y una por cada uno de sus ítems. Devuelve esos factores.
+        .prepareConsistency = function(labels, factor, ., rev = NULL) {
+            ct <- self$results$consistency
+            ci <- self$results$consistencyItems
+            ct$deleteRows()
+            ci$deleteRows()
+            fac <- unique(stats::na.omit(factor))
+            fac <- fac[vapply(fac, function(f) sum(factor == f, na.rm = TRUE) >= .is_consistency_min, logical(1))]
+            for (j in seq_along(fac))
+                ct$addRow(rowKey = j, values = list(factor = fac[j], k = sum(factor == fac[j], na.rm = TRUE)))
+            for (i in which(factor %in% fac))
+                ci$addRow(rowKey = i, values = list(item = labels[i], factor = factor[i],
+                                                    rev = if (isTRUE(rev[i])) .("Yes") else ""))
+            fac
+        },
+
+        # Semantic consistency (R/consistency.R): the formula of the standardized alpha on
+        # the cosines centered on the mean item, the similarity of each item with the rest of
+        # its factor and the consistency without it; with definitions, the facets that each
+        # item is needed for. Returns the result for the key findings and the method.
+        # ES: Consistencia semántica: la fórmula del alfa estandarizado sobre los cosenos
+        # centrados en el ítem medio, la similitud de cada ítem con el resto de su factor y
+        # la consistencia sin él; con definiciones, las facetas para las que hace falta cada
+        # ítem.
+        .fillConsistency = function(S, labels, factor, ., Fc = NULL, facets = NULL, cov = NULL, rev = NULL) {
+            if (is.null(rev))
+                rev <- rep(FALSE, length(labels))
+            fac <- private$.prepareConsistency(labels, factor, ., rev = rev)
+            if (length(fac) == 0)
+                return(NULL)
+            ct <- self$results$consistency
+            ci <- self$results$consistencyItems
+            cons <- .is_consistency(S, factor, labels)
+            if (is.null(cons$factors)) {
+                ct$setNote("na", .("The similarities could not be centered on the mean item (an item is the mean item itself), so the consistency is not computed."), init = FALSE)
+                return(NULL)
+            }
+            with_cov <- !is.null(cov) && !is.null(Fc) && !is.null(facets) && nrow(facets) > 0
+            if (with_cov)
+                cons <- .is_consistency_coverage(cons, Fc, facets, factor, labels, cov, rev = if (any(rev)) rev)
+            ct$getColumn("covered")$setVisible(with_cov)
+            ct$getColumn("facets")$setVisible(with_cov)
+            ci$getColumn("lost")$setVisible(with_cov)
+            fa <- cons$factors
+            for (j in seq_len(nrow(fa)))
+                ct$setRow(rowKey = j, values = list(
+                    mean = fa$mean[j], consistency = fa$consistency[j],
+                    covered = if (with_cov) fa$covered[j] else NA_integer_,
+                    facets = if (with_cov) fa$facets[j] else NA_integer_))
+            it <- cons$items
+            for (r in seq_len(nrow(it))) {
+                lost <- if (with_cov) it$lost[[r]] else integer(0)
+                narrowed <- if (with_cov) it$narrowed[[r]] else integer(0)
+                # The status only marks what touches the coverage: with small, noisy values a
+                # positive change alone is common, and it is already in its column.
+                # ES: El estado solo marca lo que toca la cobertura: con valores pequeños y
+                # ruidosos un cambio positivo solo es frecuente, y ya está en su columna.
+                up <- isTRUE(it$change[r] > 0)
+                ci$setRow(rowKey = it$item[r], values = list(
+                    rest = it$rest[r], without = it$without[r], change = it$change[r],
+                    lost = if (length(lost) > 0) paste(.is_shorten(facets$text[lost], 50), collapse = "; ") else "",
+                    status = paste(c(if (up && length(lost) > 0) .("Raises the consistency if removed, but leaves facets without a close item"),
+                                     if (length(narrowed) > 0) .("Leaves facets covered narrowly if removed")),
+                                   collapse = "; ")))
+            }
+            ct$setNote("basis", sprintf(.("Same formula as the standardized alpha, applied to the similarities of the texts centered on the mean of the %d items of the analysis: it describes the wording and does not estimate the reliability of the answers. Compare the factors of this analysis with each other, not with a fixed value."),
+                                        as.integer(cons$n_center)), init = FALSE)
+            neg <- which(fa$consistency < 0)
+            if (length(neg) > 0)
+                ct$setNote("negative", sprintf(.("Consistency below zero (%s): on average its items are less similar to each other than to the mean item of the analysis, so their wording does not gather around a common content."),
+                                               paste(fa$factor[neg], collapse = ", ")), init = FALSE)
+            few <- setdiff(unique(stats::na.omit(factor)), fa$factor)
+            if (length(few) > 0)
+                ct$setNote("few", sprintf(.("Factors with fewer than three items have no consistency: %s."),
+                                          paste(few, collapse = ", ")), init = FALSE)
+            rev_in <- which(rev & factor %in% fa$factor)
+            if (length(rev_in) > 0)
+                ct$setNote("rev", sprintf(.("No sign was changed for the items declared reversed (%s): the similarity compares the topic of the texts, not their direction."),
+                                          paste(labels[rev_in], collapse = ", ")), init = FALSE)
+            gap <- if (with_cov) which(!is.na(fa$facets) & fa$covered < fa$facets) else integer(0)
+            if (length(gap) > 0)
+                ct$setNote("coverage", sprintf(.("Read the consistency with the coverage: %s. A high consistency with facets left out may come from a narrow set of items."),
+                                               paste(sprintf(.("%s has %d of %d facets of its definition covered"), fa$factor[gap],
+                                                             as.integer(fa$covered[gap]), as.integer(fa$facets[gap])), collapse = "; ")), init = FALSE)
+            trade <- if (with_cov) which(it$tradeoff) else integer(0)
+            if (length(trade) > 0)
+                ci$setNote("tradeoff", sprintf(.("Removing these items would raise the consistency of their factor but leave facets of its definition without a close item: %s. The consistency would rise by narrowing the construct."),
+                                               paste(it$label[trade], collapse = ", ")), init = FALSE)
+            cons
         },
 
         # Discrimination: the cosine of every pair of definitions, marked when it reaches
@@ -1347,6 +1443,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             own <- if (nrow(defs) > 0) D[cbind(seq_along(labels), match(construct, defs$factor))]
                    else rep(NA_real_, length(labels))
             generals <- private$.fillGenerals(hier, G, GD, DD, Fg, gfacets, defs, labels, construct, own, ., rev = rev)
+            # Semantic consistency, crossed with the coverage of the facets (R/consistency.R).
+            # ES: Consistencia semántica, cruzada con la cobertura de las facetas.
+            cons <- if (isTRUE(self$options$showConsistency))
+                private$.fillConsistency(S, labels, factor, ., Fc = Fc, facets = facets,
+                                         cov = if (!is.null(anchors) && !free) anchors$coverage, rev = rev)
             .is_insert_notices(self$results, self$options, psy$warnings)
 
             private$.setPlotStates(S, labels, factor, cutoff, hc, all_texts, prefix, model, .,
@@ -1362,10 +1463,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showRepro) || isTRUE(self$options$showMethod))
                 private$.fillRepro(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb, psy, defs,
                                    nli = nli, nli_model = checked$nli_model, nli_path = checked$ensured_nli$path,
-                                   declared = pol$declared, gens = if (isTRUE(self$options$showGenerals)) gens_t)
+                                   declared = pol$declared, gens = if (isTRUE(self$options$showGenerals)) gens_t,
+                                   cons = cons)
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
                 private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev,
-                                   generals = generals)
+                                   generals = generals, cons = cons)
         },
 
         .run = function() {
@@ -1970,7 +2072,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # Reproducibility record: versions, seeds and the equivalent R code of this run.
         # ES: Registro de reproducibilidad: versiones, semillas y código R equivalente.
         .fillRepro = function(lang, labels, texts, factor, prefix, model, ensured, cutoff, wb = NULL, psy = NULL, defs = NULL,
-                              nli = NULL, nli_model = NULL, nli_path = NULL, declared = character(), gens = NULL) {
+                              nli = NULL, nli_model = NULL, nli_path = NULL, declared = character(), gens = NULL,
+                              cons = NULL) {
             . <- lang$tr
             opt <- self$options
             # The code names the files as path/to/<file>: the folder of this computer holds
@@ -1982,7 +2085,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                    nli = if (!is.null(nli)) list(path = .is_code_path(nli_path), head = .is_code_path(nli_model$head),
                                                                  sha256 = nli_model$sha256, head_sha256 = nli_model$head_sha256,
                                                                  hyps = nli$hyps, units = nli$units),
-                                   declared = declared, gens = gens)
+                                   declared = declared, gens = gens, consistency = !is.null(cons))
             seeds <- c(sprintf(.("Items declared negatively worded (reversed): %s."), .is_reversed_list(declared, .)),
                        sprintf(.("Seed of the permutation tests: %d."), as.integer(opt$seed)),
                        .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0,
@@ -1994,6 +2097,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       else { d <- private$.dims[[.is_sim_key(c(texts, defs$text), model, prefix)]]; if (is.null(d)) NA_integer_ else as.integer(d) }, edgemodelr = version("edgemodelr"),
                 prefix = prefix, cutoff = cutoff, cutoff_type = opt$cutoffType, cutoff_value = opt$cutoffValue,
                 seed = opt$seed, wb = wb, reversed = declared,
+                consistency = if (!is.null(cons)) list(factors = nrow(cons$factors), n = cons$n_center),
                 cfa = if (!is.null(psy$link) && !is.null(psy$n_fit))
                     list(n = psy$n_fit, factors = psy$n_factors, scale = opt$itemScale, lavaan = version("lavaan"),
                          rho = psy$link$rho, p = psy$link$p),
@@ -2010,7 +2114,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
         # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
         .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL, rev = NULL,
-                              generals = NULL) {
+                              generals = NULL, cons = NULL) {
             if (is.null(rev))
                 rev <- rep(FALSE, length(labels))
             idx <- which(lower.tri(S), arr.ind = TRUE)
@@ -2053,6 +2157,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                           n_rev = nli$n_rev, rev_expected = labels[nli$rev_expected],
                           rev_implies = labels[nli$rev_implies], rev_both = labels[nli$rev_both]),
                       sfa_wording = if (!is.null(sfa)) sfa$wording,
+                      consistency = cons,
                       generals = if (!is.null(generals)) c(generals, list(labels = labels)))
             if (isTRUE(self$options$showKeySummary))
                 self$results$keySummary$setContent(.is_key_findings(lang, r))

@@ -474,7 +474,8 @@ the anchors of its constructs, joined to them by solid lines.
 Which optional tables and plots are shown (among them **Item-definition
 similarity**, **Semantic confusion matrix**, **Coverage of the definitions**,
 **Discrimination between the definitions** and **Second-order definitions**,
-which appear only when there are construct definitions), and three short texts written from
+which appear only when there are construct definitions, and **Semantic consistency**,
+which needs factors with three items or more), and three short texts written from
 your results: **Key findings**, **Applied interpretation** and the **Method
 paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed, the times of the run
@@ -640,6 +641,45 @@ neuroticism and negative affectivity, or emotional exhaustion and fatigue:
 Definitions written with the same template and the same words come closer
 too. With another model, compare the pairs with each other and adjust the
 value.
+
+### Semantic Consistency
+
+The logic of `psych::alpha()` applied to the texts (Revelle, psych). For each
+factor with three items or more, **Consistency** is the formula of the
+standardized alpha, k r / (1 + (k - 1) r), with the mean similarity r of its
+items. For each item, **Similarity with the rest** is psych's r.drop (the sum of
+its similarities with the other items of its factor over the square root of the
+sum of their matrix), **Consistency without it** is the same formula without the
+item, and **Change** is that value minus the consistency of the factor.
+
+The cosines are first centered on the mean item, which removes what all the texts
+share: with raw cosines every factor of a scale gets 0.96 or more (with
+multilingual-e5-small, any two of the 25 items of `psych::bfi` are 0.76 to 0.97).
+The values depend on the model and on which items are in the analysis (the note
+says how many items the matrix was centered on), so compare the factors and the
+items of one analysis with each other, never with 0.70 or another fixed value.
+No sign is changed for the items declared reversed: the embeddings compare the
+topic, not the direction, and turning a reversed item around gives impossible
+values with this model.
+
+With construct definitions, the consistency is read with the coverage. The table
+of the factors shows how many facets of each definition are covered (see
+*Coverage of the Definitions*), and the table of the items names the facets that
+would be left without a close item of the factor if the item were removed. An
+item whose removal raises the consistency but leaves a facet without a close item
+is marked **Raises the consistency if removed, but leaves facets without a close
+item**: the consistency would rise by narrowing the construct, a classic way of
+buying internal consistency at the cost of content validity (Clark & Watson,
+1995). An item whose removal would leave a facet covered only narrowly is marked
+too.
+
+This is not a reliability, and not an estimate of the alpha that the answers will
+have. General language models do not turn similarities into correlations between
+answers: in the evaluation of the module with the 2800 answers of `psych::bfi`, a
+"synthetic alpha" calibrated from the cosines missed the empirical alpha by 0.17
+on average and did not tell the factors apart. Second-order constructs are not
+computed (only the factor boxes), and the tables are hidden for situational
+judgement items, whose options do not form a scale.
 
 ### Second-Order Definitions
 

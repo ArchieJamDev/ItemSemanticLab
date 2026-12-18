@@ -725,6 +725,106 @@ items:
           title: Status
           type: text
 
+    - name: guideConsistency
+      title: How to read the semantic consistency
+      type: Text
+      visible: (showGuides && showConsistency && !scenarioMode)
+
+    # Semantic consistency (R/consistency.R): for each factor with three items or more,
+    # the standardized-alpha formula on the cosines centered on the mean item; for each
+    # item, its similarity with the rest of its factor, the consistency without it and the
+    # facets of its definition that would be left without a close item. Hidden for
+    # situational judgement items, where the options do not form a scale.
+    # ES: Consistencia semántica: por factor con tres ítems o más, la fórmula del alfa
+    # estandarizado sobre los cosenos centrados en el ítem medio; por ítem, su similitud
+    # con el resto de su factor, la consistencia sin él y las facetas de su definición que
+    # quedarían sin un ítem cercano. Oculta en los ítems de juicio situacional.
+    - name: consistency
+      title: Semantic consistency of the factors
+      type: Table
+      rows: 0
+      visible: (showConsistency && !scenarioMode)
+      refs:
+        - revelle_psych
+        - clark_1995
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - generalsText
+        - negItems
+      columns:
+        - name: factor
+          title: Factor
+          type: text
+        - name: k
+          title: Items
+          type: integer
+        - name: mean
+          title: Mean similarity (centered)
+          type: number
+        - name: consistency
+          title: Consistency
+          type: number
+        - name: covered
+          title: Covered
+          type: integer
+          superTitle: Facets of the definition
+          visible: false
+        - name: facets
+          title: Total
+          type: integer
+          superTitle: Facets of the definition
+          visible: false
+
+    - name: consistencyItems
+      title: Semantic consistency of each item
+      type: Table
+      rows: 0
+      visible: (showConsistency && !scenarioMode)
+      refs:
+        - revelle_psych
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - definitionsText
+        - generalsText
+        - negItems
+      columns:
+        - name: item
+          title: Item
+          type: text
+        - name: factor
+          title: Factor
+          type: text
+          combineBelow: true
+        - name: rev
+          title: Reversed
+          type: text
+          visible: false
+        - name: rest
+          title: Similarity with the rest
+          type: number
+        - name: without
+          title: Consistency without it
+          type: number
+        - name: change
+          title: Change
+          type: number
+        - name: lost
+          title: Facets left without a close item
+          type: text
+          visible: false
+        - name: status
+          title: Status
+          type: text
+
     - name: guideGenerals
       title: How to read the second-order definitions
       type: Text

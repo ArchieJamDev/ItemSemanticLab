@@ -230,6 +230,18 @@ options:
       max: 1
       default: 0.9
 
+    # Semantic consistency (R/consistency.R): the logic of psych::alpha() on the cosine
+    # matrix centered on the mean item, for each factor with three items or more, crossed
+    # with the coverage of the facets when there are definitions. A description of the
+    # wording, never a reliability.
+    # ES: Consistencia semántica: la lógica de psych::alpha() sobre la matriz de cosenos
+    # centrada en el ítem medio, por factor con tres ítems o más, cruzada con la cobertura
+    # de las facetas si hay definiciones. Describe la redacción, nunca es una fiabilidad.
+    - name: showConsistency
+      title: Semantic consistency
+      type: Bool
+      default: true
+
     # Second-order definitions (R/hierarchy.R): written in their own box (generalsText)
     # as "general > factor, factor: general definition". The tables are shown only when
     # such a line is there.
