@@ -40,6 +40,44 @@
 * The texts speak of content: the similarity of the texts cannot show that the answers have a
   hierarchical structure (second-order, bifactor or correlated factors).
 
+## No empty tables
+
+* A result with nothing to show is hidden: a table without rows, a plot without its data, a
+  text without content, and the guide of results that are all hidden. Before the items are
+  written, with a problem in the link (only the link table, which explains it, is shown) and
+  before the calculation (the pairs, the groups and the plots wait for the button; the matrix
+  and the item summary still show the items), the results come back as soon as there is
+  something to show.
+* Without factors or without the data of the items, the tables that need them are no longer
+  shown with an empty row: *Similarity within and between factors*, the residual correlations,
+  differential item functioning and the semantic factor analysis are hidden, and a note of the
+  model status says what they need (the comparison within and between factors only when some
+  factor was declared). A real failure (a factor model that cannot be fitted, groups too
+  small, too few items) still keeps its table with the reason.
+
+## What jamovi asked of the sibling modules
+
+Lessons of jamovi's reviews of EGAnetLab, MokkenLab, AssumptionsLab, PLSsemLab and FiabilityLab,
+applied before ItemSemanticLab's next review. Results do not change and no option is renamed,
+so saved analyses open as before.
+
+* **Guides as native Text:** the introduction, *About your choices* and every *How to read*
+  guide are Text results (Markdown) titled "Guide: ...", without HTML or inline styles. They
+  stay off by default.
+* **Visibility in the results definition:** the tables of the definitions, of the second-order
+  definitions and of the membership judgement follow their options in `semsim.r.yaml`; R only
+  hides them when the definitions make them not applicable.
+* **Shorter option titles** that fit the panel (*Scenario mode (scenarios and options)*,
+  *Check option order against levels*, *Center on the mean item*, *Semantic factors (0 = as
+  defined)*, *Fitted model diagram*, *Similarity vs. residual plot*), and variable boxes in
+  Title Case (*Negatively Worded Items (Reversed)*, *Grouping Variable (Optional)*).
+* **Model size** in a numeric column, *Size (MB)*.
+* **Module description** under 500 characters, ending with the link to the manual.
+* Internal: `lavaan` is no longer checked with `requireNamespace()` (it is in Imports);
+  `.run()` is split into named steps; `tools/add_menu_icons.R` adds the menu icon to a `.jmo`
+  built with jmvtools; one unused catalogue entry removed; `tests/testthat/test-audit.R` has
+  one regression test per finding (the saved state of a 70-item run is 0.4 MB).
+
 # ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 
 ## Scenario mode (situational judgement items)

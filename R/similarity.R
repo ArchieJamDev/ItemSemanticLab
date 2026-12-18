@@ -406,7 +406,7 @@
     if (!is.null(rev) && any(rev)) {
         neg <- labels[has_neg & !rev]
         if (length(neg) > 0)
-            out <- c(out, sprintf(.("Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items."), paste(neg, collapse = ", ")))
+            out <- c(out, sprintf(.("Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively Worded Items."), paste(neg, collapse = ", ")))
     } else {
         neg <- labels[has_neg]
         if (length(neg) > 0)

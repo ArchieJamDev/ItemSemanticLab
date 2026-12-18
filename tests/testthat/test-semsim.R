@@ -88,18 +88,28 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
     expect_false(opts$showGuides)
     expect_false(opts$showChoicesGuide)
     # Turned on, the introduction, the guides and "About your choices" are filled
-    # in, each headed "Guide: ...", with a grey bar on its left.
+    # in as native Text results (Markdown, no HTML), each titled "Guide: ...".
     # ES: Activadas, se llenan la introducción, las guías y «Acerca de sus
-    # elecciones», cada una con el título «Guía: ...» y una barra gris a la izquierda.
+    # elecciones» como resultados Text nativos (Markdown, sin HTML), cada una con el
+    # título «Guía: ...».
     r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
                                  showGuides = TRUE, showChoicesGuide = TRUE)
     intro <- r$intro$content
-    expect_match(intro, "Guide: What this analysis does", fixed = TRUE)
-    expect_match(intro, "border-left: 3px solid", fixed = TRUE)
-    expect_match(r$guidePairs$content, "Guide: How to read the pairs", fixed = TRUE)
-    expect_true(r$guidePairs$visible)
+    expect_equal(r$intro$title, "Guide: What this analysis does")
+    expect_true(inherits(r$intro, "Text"))
+    expect_false(grepl("<", intro, fixed = TRUE))
+    expect_match(intro, "^- ", perl = TRUE)
+    expect_equal(r$guidePairs$title, "Guide: How to read the pairs")
+    # Before the button the summary shows the items, so its guide is shown; the pairs
+    # have no rows yet, so their table and its guide are hidden (no empty tables).
+    # ES: Antes del botón el resumen muestra los ítems, así que su guía se ve; los pares
+    # aún no tienen filas, así que su tabla y su guía se ocultan.
+    expect_true(r$guideSummary$visible)
+    expect_false(r$pairs$visible)
+    expect_false(r$guidePairs$visible)
     choices <- r$choicesGuide$content
-    expect_match(choices, "Guide: About your choices", fixed = TRUE)
+    expect_equal(r$choicesGuide$title, "Guide: About your choices")
+    expect_false(grepl("<", choices, fixed = TRUE))
     expect_false(grepl("not part of", paste(intro, choices), fixed = TRUE))
     expect_match(choices, "Model: multilingual-e5-small.", fixed = TRUE)
     expect_match(choices, "Cutoff: none set.", fixed = TRUE)
@@ -118,10 +128,10 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
         expect_false(r0[[name]]$visible, info = name)
 })
 
-test_that("the text of a guide is escaped", {
-    html <- ItemSemanticLab:::.is_guide_html("A <b> & \"c\"", items = c("x < y", "z"))
-    expect_match(html, "Guide: A &lt;b&gt; &amp; &quot;c&quot;", fixed = TRUE)
-    expect_match(html, "<li style=\"margin: 0.15em 0;\">x &lt; y</li>", fixed = TRUE)
+test_that("the text of a guide is escaped for Markdown", {
+    md <- ItemSemanticLab:::.is_guide_md(items = c("x < y", "a *b* [c]"), paragraphs = "1. one",
+                                         pairs = list(c("Head:", "body_text")))
+    expect_equal(md, "1\\. one\n\n**Head:** body\\_text\n\n- x &lt; y\n- a \\*b\\* \\[c\\]")
 })
 
 test_that("every text of the guides has its Spanish translation, in usted", {
@@ -227,4 +237,76 @@ test_that("each table gets a short note, and the notes about the result appear o
     # Every note is at most two sentences.
     all_notes <- c(notes(an$results$sim), notes(an$results$summary), notes(an$results$pairs), notes(an$results$withinBetween))
     expect_true(all(lengths(gregexpr("[.!?](\\s|$)", all_notes)) <= 3))
+})
+
+# Every visible result of a run, with what makes it empty (a table without rows, a plot
+# without its data, a text without content).
+# ES: Cada resultado visible de una ejecución, con lo que lo deja vacío.
+visible_empty <- function(group) {
+    out <- character()
+    for (item in group$items) {
+        if (!isTRUE(item$visible) || inherits(item, "Notice"))
+            next
+        if (inherits(item, "Array") || inherits(item, "Group"))
+            out <- c(out, visible_empty(item))
+        else if (inherits(item, "Table") && item$rowCount == 0)
+            out <- c(out, item$name)
+        else if (inherits(item, "Image") && is.null(item$state))
+            out <- c(out, item$name)
+        else if ((inherits(item, "Html") || inherits(item, "Text") || inherits(item, "Preformatted")) &&
+                 !nzchar(paste(item$content, collapse = "")))
+            out <- c(out, item$name)
+    }
+    out
+}
+
+test_that("no empty tables: without items only the model status is shown", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = "", model = "e5small", run = FALSE,
+                                   showKeySummary = TRUE, showGuides = TRUE, showChoicesGuide = TRUE)
+    expect_equal(visible_empty(res), character())
+    for (nm in c("link", "sim", "summary", "pairs", "withinBetween", "groups", "heatmap",
+                 "dendrogram", "keySummary", "guideSim", "guideSummary", "choicesGuide", "reproducibilityCode"))
+        expect_false(res[[nm]]$visible, info = nm)
+    expect_true(res$status$visible)
+    expect_true(res$intro$visible)
+    # Scenario mode without scenarios, the same.
+    # ES: Modo escenario sin escenarios, lo mismo.
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = "", model = "e5small", run = FALSE,
+                                   scenarioMode = TRUE)
+    expect_equal(visible_empty(res), character())
+    expect_false(res$scenStems$visible)
+})
+
+test_that("no empty tables: a problem in the link shows only the link that explains it", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    d <- data.frame(a = 1:5, b = 5:1, c = c(1, 3, 2, 5, 4))
+    res <- ItemSemanticLab::semsim(data = d, factors = list(list(label = "F", vars = c("a", "b", "c"))),
+                                   itemsText = paste(c("x: I feel hopeful.", "y: I feel confident.", "z: I am tired."), collapse = "\n"),
+                                   model = "e5small", run = FALSE)
+    expect_true(res$link$visible)
+    expect_equal(visible_empty(res), character())
+    expect_false(res$sim$visible)
+    expect_false(res$summary$visible)
+})
+
+test_that("no empty tables: without factors or data the tables that need them are hidden, with a note", {
+    skip_if_not_installed("edgemodelr")
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    six <- paste(c("a: I feel hopeful.", "b: I feel confident.", "c: I am tired.",
+                   "d: I sleep badly.", "e: I enjoy parties.", "f: I talk to strangers."), collapse = "\n")
+    res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = six, model = "e5small", run = TRUE,
+                                   showResiduals = TRUE, showDif = TRUE, showSfa = TRUE, showGuides = TRUE)
+    expect_equal(visible_empty(res), character())
+    for (nm in c("withinBetween", "guideWithin", "residualFit", "residualLink", "residualPairs",
+                 "guideResiduals", "dif", "guideDif", "sfaFit", "sfaEigen", "guideSfa"))
+        expect_false(res[[nm]]$visible, info = nm)
+    for (nm in c("link", "sim", "summary", "pairs", "groups", "heatmap", "dendrogram"))
+        expect_true(res[[nm]]$visible, info = nm)
+    notes <- paste(vapply(res$status$notes, function(n) n$note, character(1)), collapse = " ")
+    expect_match(notes, "needs the variables of the data set", fixed = TRUE)
+    expect_match(notes, "semantic factor analysis needs factors", fixed = TRUE)
+    # No factor was declared, so the comparison within and between factors is not missed.
+    # ES: No se declaró ningún factor, así que no se echa en falta la comparación.
+    expect_false(grepl("within and between factors needs", notes, fixed = TRUE))
 })

@@ -43,7 +43,7 @@ items:
     # tablas.
     - name: intro
       title: What this analysis does
-      type: Html
+      type: Text
       visible: (showGuides)
 
     # The state of this table is the cache of the similarity matrices (saved with the
@@ -68,15 +68,15 @@ items:
           title: Model
           type: text
         - name: size
-          title: Size
-          type: text
+          title: Size (MB)
+          type: number
         - name: state
           title: Status
           type: text
 
     - name: guideLink
       title: How to read the link between variables and texts
-      type: Html
+      type: Text
       visible: (showGuides && showLink && !scenarioMode)
 
     - name: link
@@ -116,7 +116,7 @@ items:
 
     - name: choicesGuide
       title: About your choices
-      type: Html
+      type: Text
       visible: (showChoicesGuide && !scenarioMode)
 
     # Scenario mode (R/scenarios.R): the scenario proper, the response options, the
@@ -127,7 +127,7 @@ items:
     # escenario, donde las tablas de los ítems se ocultan.
     - name: guideScenario
       title: How to read the scenario tables
-      type: Html
+      type: Text
       visible: (showGuides && scenarioMode)
 
     - name: scenStems
@@ -319,7 +319,7 @@ items:
 
     - name: guideSim
       title: How to read the similarity matrix
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: sim
@@ -345,7 +345,7 @@ items:
 
     - name: guideSummary
       title: How to read the item summary
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: summary
@@ -394,7 +394,7 @@ items:
 
     - name: guidePairs
       title: How to read the pairs
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: pairs
@@ -446,7 +446,7 @@ items:
 
     - name: guideWithin
       title: How to read the comparison within and between factors
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: withinBetween
@@ -487,8 +487,8 @@ items:
 
     - name: guideAnchors
       title: How to read the comparison with the construct definitions
-      type: Html
-      visible: false
+      type: Text
+      visible: (showGuides && !scenarioMode)
 
     # Construct anchors (R/anchors.R): the definitions that were linked to the factors,
     # and how every item compares with them. Shown only when there are definitions.
@@ -498,7 +498,7 @@ items:
       title: Construct definitions (anchors)
       type: Table
       rows: 0
-      visible: false
+      visible: (!scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -528,7 +528,7 @@ items:
       title: Similarity of each item with the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showDefSim && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -567,7 +567,7 @@ items:
       title: Semantic confusion matrix
       type: Table
       rows: 0
-      visible: false
+      visible: (showConfusion && !scenarioMode)
       refs:
         - anderson_1991
       clearWith:
@@ -594,7 +594,7 @@ items:
       title: Candidates for misassignment
       type: Table
       rows: 0
-      visible: false
+      visible: (showConfusion && !scenarioMode)
       refs:
         - anderson_1991
       clearWith:
@@ -642,7 +642,7 @@ items:
       title: Coverage of the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showCoverage && !scenarioMode)
       refs:
         - clark_1995
         - colquitt_2019
@@ -693,7 +693,7 @@ items:
       title: Discrimination between the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showDefPairs && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -718,8 +718,8 @@ items:
 
     - name: guideGenerals
       title: How to read the second-order definitions
-      type: Html
-      visible: false
+      type: Text
+      visible: (showGenerals && showGuides && !scenarioMode)
 
     # Second-order definitions (R/hierarchy.R): each general construct against the
     # definitions of its constructs and of the others, the items of its constructs, and
@@ -731,7 +731,7 @@ items:
       title: Second-order definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -769,7 +769,7 @@ items:
       title: Cosine of each general definition with the first-order definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       clearWith:
         - model
         - prefix
@@ -801,7 +801,7 @@ items:
       title: Items against their construct and their general construct
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       clearWith:
         - model
         - prefix
@@ -851,7 +851,7 @@ items:
       title: Coverage of the general definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       refs:
         - clark_1995
       clearWith:
@@ -895,8 +895,8 @@ items:
 
     - name: guideNli
       title: How to read the membership judgement (NLI)
-      type: Html
-      visible: false
+      type: Text
+      visible: (nli && showGuides && !scenarioMode)
 
     # Membership judgement by NLI (R/nli.R): the progress while the pairs are judged,
     # then one row per item. Shown only when the option is on and there are definitions.
@@ -911,7 +911,7 @@ items:
       title: Membership judgement (NLI)
       type: Table
       rows: 0
-      visible: false
+      visible: (nli && !scenarioMode)
       refs:
         - bowman_2015
         - williams_2018
@@ -980,7 +980,7 @@ items:
       title: Negatively worded items in the judgement (NLI)
       type: Table
       rows: 0
-      visible: false
+      visible: (nli && !scenarioMode)
       clearWith:
         - model
         - prefix
@@ -1027,7 +1027,7 @@ items:
 
     - name: guideResiduals
       title: How to read the residual correlations
-      type: Html
+      type: Text
       visible: (showGuides && showResiduals && !scenarioMode)
 
     - name: residualFit
@@ -1138,7 +1138,7 @@ items:
 
     - name: guideFitted
       title: How to read the diagram of the factor model
-      type: Html
+      type: Text
       visible: (showGuides && showFittedDiagram && !scenarioMode)
 
     - name: cfaDiagram
@@ -1181,7 +1181,7 @@ items:
 
     - name: guideScatter
       title: How to read the plot of similarity and residuals
-      type: Html
+      type: Text
       visible: (showGuides && showSimResidual && !scenarioMode)
 
     - name: simResidualPlot
@@ -1225,7 +1225,7 @@ items:
 
     - name: guideDif
       title: How to read the differential item functioning
-      type: Html
+      type: Text
       visible: (showGuides && showDif && !scenarioMode)
 
     - name: dif
@@ -1275,7 +1275,7 @@ items:
 
     - name: guideGroups
       title: How to read the groups of items connected at the cutoff
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: groups
@@ -1321,7 +1321,7 @@ items:
 
     - name: guideSfa
       title: How to read the semantic factor analysis
-      type: Html
+      type: Text
       visible: (showGuides && showSfa && !scenarioMode)
 
     - name: sfaFit
@@ -1445,7 +1445,7 @@ items:
 
     - name: guideHeat
       title: How to read the heat map
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: heatmap
@@ -1465,7 +1465,7 @@ items:
 
     - name: guideDendro
       title: How to read the dendrogram
-      type: Html
+      type: Text
       visible: (showGuides && !scenarioMode)
 
     - name: dendrogram
@@ -1486,7 +1486,7 @@ items:
 
     - name: guideNetwork
       title: How to read the network of the items
-      type: Html
+      type: Text
       visible: (showGuides && showNetwork && !scenarioMode)
 
     - name: semNetwork

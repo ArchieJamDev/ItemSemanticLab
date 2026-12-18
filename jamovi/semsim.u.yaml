@@ -69,7 +69,7 @@ children:
                     change: ./items-editor::onItemsChanged
                   ghostText: drag variables here
       - type: TargetLayoutBox
-        label: Grouping Variable (optional)
+        label: Grouping Variable (Optional)
         children:
           - type: VariablesListBox
             name: groupVar
@@ -110,7 +110,7 @@ children:
           change: ./items-editor::onChangeNegSupplier
         children:
           - type: TargetLayoutBox
-            label: Negatively worded items (reversed)
+            label: Negatively Worded Items (Reversed)
             children:
               - type: ListBox
                 name: negItems

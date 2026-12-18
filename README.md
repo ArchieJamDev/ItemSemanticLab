@@ -220,8 +220,8 @@ only. Each table below has its own check box and is on by default once there are
 - **Teaching guides, optional and off by default:** *How to read each table* (a short guide
   before each table and plot, plus *What this analysis does* at the top) and *About your choices*
   (each decision as it is set now and when another would fit better). Every guide starts with its
-  own title, *Guide: ...* (*Guía: ...* in Spanish), and has a grey bar on its left, so it is
-  clearly apart from the results.
+  own title, *Guide: ...* (*Guía: ...* in Spanish), as a plain text block without styles, so it
+  is clearly apart from the results.
 - **Reproducibility record** (on by default): the versions, the date and the seed, plus the
   **equivalent R code** of the run, with the item texts, the definitions and the model files
   named as `path/to/<file>` with their SHA-256.
@@ -247,7 +247,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 | Semantic confusion matrix, candidates for misassignment and coverage of the definitions | Heat map of the similarity, ordered by clusters |
 | ![Hierarchical clustering of the items](docs/screenshots/05-dendrogram.png) | ![Network of the items](docs/screenshots/06-item-network.png) |
 | Hierarchical clustering of the items | Network of the items with the definitions as anchors |
-| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Diagram of the factor model with residuals and similarity](docs/screenshots/09-factor-model-diagram.png) |
+| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Fitted model diagram](docs/screenshots/09-factor-model-diagram.png) |
 | Network of each factor, with its legend | Diagram of the factor model (CFA, WLSMV) with the residual correlations and the similarity of the pairs |
 | ![Similarity against the residual correlation](docs/screenshots/10-similarity-vs-residual.png) | ![Differential item functioning by group](docs/screenshots/11-dif-by-group.png) |
 | Similarity of the wording against the residual correlation of every pair | Differential item functioning by gender, next to the mean similarity of each item |
@@ -530,7 +530,7 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
 - **Informe y reproducibilidad:** hallazgos clave, interpretación aplicada y párrafo de Método,
   escritos a partir de los datos y activados por defecto, cada uno con su casilla en *Contenido del
   Informe*; **guías opcionales «Guía: …»**, apagadas por defecto («Cómo leer cada tabla» y «Acerca
-  de sus elecciones»), con una barra gris a la izquierda; y el **registro de reproducibilidad** con
+  de sus elecciones»), como texto nativo de jamovi; y el **registro de reproducibilidad** con
   el código R equivalente, que incluye los textos, las definiciones y el SHA-256 de los modelos.
   Los textos en español tratan al lector de usted.
 

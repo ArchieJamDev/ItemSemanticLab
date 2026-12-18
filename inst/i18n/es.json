@@ -122,17 +122,14 @@
             "Decimals of the values": [
                 "Decimales de los valores"
             ],
-            "Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.": [
-                "Define los factores en la caja Factores, o fija el número de factores semánticos, para ejecutar el análisis."
-            ],
             "df": [
                 "gl"
             ],
             "Diagram of the factor model": [
                 "Diagrama del modelo factorial"
             ],
-            "Diagram of the factor model with residuals and similarity": [
-                "Diagrama del modelo factorial con residuos y similitud"
+            "Fitted model diagram": [
+                "Diagrama del modelo ajustado"
             ],
             "Diamond": [
                 "Rombo"
@@ -200,7 +197,7 @@
             "Grouping variable": [
                 "Variable de agrupación"
             ],
-            "Grouping Variable (optional)": [
+            "Grouping Variable (Optional)": [
                 "Variable de agrupación (opcional)"
             ],
             "Groups of items connected at the cutoff": [
@@ -287,8 +284,8 @@
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
-            "ItemSemanticLab computes the semantic similarity of scale items with an embedding model included in the module (multilingual-e5-small), run locally without downloading anything, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
-                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small), ejecutado localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+            "ItemSemanticLab computes the semantic similarity of scale items with a sentence-embedding model included in the module, run locally with no downloads, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and a semantic factor analysis. It also compares the items with construct definitions, with an optional natural language inference judgement. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
+                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación de oraciones incluido en el módulo, ejecutado localmente sin descargas, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico. También compara los ítems con definiciones de constructo, con un juicio opcional por inferencia de lenguaje natural. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
             ],
             "KMO": [
                 "KMO"
@@ -425,8 +422,8 @@
             "Number of pairs to list": [
                 "Número de pares a listar"
             ],
-            "Number of semantic factors (0 = those you defined)": [
-                "Número de factores semánticos (0 = los que definiste)"
+            "Semantic factors (0 = as defined)": [
+                "Factores semánticos (0 = los definidos)"
             ],
             "One network for each factor": [
                 "Una red para cada factor"
@@ -473,11 +470,8 @@
             "Pairs within factors": [
                 "Pares dentro de los factores"
             ],
-            "Place a grouping variable in its box to compute this table.": [
-                "Coloca una variable de agrupación en su caja para calcular esta tabla."
-            ],
-            "Plot of the similarity against the residual correlation": [
-                "Gráfico de la similitud frente a la correlación residual"
+            "Similarity vs. residual plot": [
+                "Gráfico de similitud frente a residuo"
             ],
             "Plot Options": [
                 "Opciones de los gráficos"
@@ -500,8 +494,8 @@
             "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
                 "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
             ],
-            "Remove what all the texts share (center on the mean item)": [
-                "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
+            "Center on the mean item": [
+                "Centrar sobre el ítem medio"
             ],
             "Repeated identifiers were made unique.": [
                 "Los identificadores repetidos se hicieron únicos."
@@ -614,8 +608,8 @@
             "Simulated answers (1 to 5) to the 12 CPC-12R items, with age and sex, to try the link with the factor model and DIF - they are not real data, see data/README.md": [
                 "Respuestas simuladas (1 a 5) a los 12 ítems de la CPC-12R, con edad y sexo, para probar el vínculo con el modelo factorial y el DIF: no son datos reales, véase data/README.md"
             ],
-            "Size": [
-                "Tamaño"
+            "Size (MB)": [
+                "Tamaño (MB)"
             ],
             "Size of the effect": [
                 "Tamaño del efecto"
@@ -730,12 +724,6 @@
             ],
             "These names in the editor are not among the items of the factors: %s.": [
                 "Estos nombres del editor no están entre los ítems de los factores: %s."
-            ],
-            "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
-                "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
-            ],
-            "This comparison needs at least two factors, each with items.": [
-                "Esta comparación necesita al menos dos factores, cada uno con ítems."
             ],
             "This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.": [
                 "Este diagrama usa el modelo con un factor de segundo orden, así que sus residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
@@ -1033,9 +1021,6 @@
             ],
             "Spanish": [
                 "español"
-            ],
-            "The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions.": [
-                "Las definiciones de constructo se vinculan a las cajas de factores: coloca los ítems en los factores para compararlos con las definiciones."
             ],
             "The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language.": [
                 "Las definiciones parecen estar escritas en otro idioma que los ítems (%s frente a %s). Escríbelas en el idioma de los ítems: un modelo multilingüe también acerca los textos que comparten idioma."
@@ -1751,7 +1736,7 @@
             "Declared reversed, implying one part of their definition and contradicting another: %s. Read them: the item may mix two ideas.": [
                 "Declarados inversos, que implican una parte de su definición y contradicen otra: %s. Léalos: el ítem puede mezclar dos ideas."
             ],
-            "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor.": [
+            "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively Worded Items; if not, check their wording or their factor.": [
                 "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
             ],
             "Items declared negatively worded (reversed): %s.": [
@@ -1778,7 +1763,7 @@
             "Groups that join items of opposite direction (%s): they share a topic, but an item and a reversed item are not duplicates, so these groups are not candidates for redundancy.": [
                 "Grupos que unen ítems de sentido opuesto (%s): comparten un tema, pero un ítem y un ítem inverso no son duplicados, así que estos grupos no son candidatos a redundancia."
             ],
-            "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items.": [
+            "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively Worded Items.": [
                 "Ítems con una negación que no están declarados inversos: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo."
             ],
             "If you declared the negatively worded items, Direction says whether the two items go the same way or in opposite ways. A pair of opposite direction is similar in topic, as a reversed item is built to be, so it is never a candidate for redundancy.": [
@@ -1808,10 +1793,10 @@
             "High entailment from": [
                 "Implicación alta desde"
             ],
-            "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
+            "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively Worded Items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
                 "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, páselos a Ítems redactados en negativo, debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
             ],
-            "Negatively worded items (reversed)": [
+            "Negatively Worded Items (Reversed)": [
                 "Ítems redactados en negativo (inversos)"
             ],
             "Negatively worded items in the judgement (NLI)": [
@@ -1841,7 +1826,7 @@
             "Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded.": [
                 "Implica: implicación desde %.2f (Implicación alta desde). Contradice: contradicción desde %.2f (Contradicción alta desde). Las probabilidades son las del ítem con su propia definición; los puntajes del ítem no se recodifican."
             ],
-            "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items.": [
+            "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively Worded Items.": [
                 "Estos ítems se eligieron como redactados en negativo pero ya no son ítems del análisis, así que se ignoraron: %s. Quítelos de Ítems redactados en negativo."
             ],
             "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\").": [
@@ -2153,11 +2138,11 @@
             "Same text": [
                 "Mismo texto"
             ],
-            "Scenario mode (scenario, response options and declared levels)": [
-                "Modo escenario (escenario, opciones de respuesta y niveles declarados)"
+            "Scenario mode (scenarios and options)": [
+                "Modo escenario (escenarios y opciones)"
             ],
-            "Check the order of the options against the declared levels": [
-                "Comprobar el orden de las opciones contra los niveles declarados"
+            "Check option order against levels": [
+                "Comprobar el orden de las opciones con los niveles"
             ],
             "Scenarios": [
                 "Escenarios"
@@ -2407,6 +2392,21 @@
             ],
             "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers.": [
                 "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."
+            ],
+            "The psychometric link (residual correlations, differential item functioning) needs the variables of the data set in the factor boxes, linked to the item texts, so its tables are not shown.": [
+                "El vínculo psicométrico (correlaciones residuales, funcionamiento diferencial de los ítems) necesita las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems, así que sus tablas no se muestran."
+            ],
+            "Differential item functioning needs a grouping variable in its box, so its table is not shown.": [
+                "El funcionamiento diferencial de los ítems necesita una variable de agrupación en su caja, así que su tabla no se muestra."
+            ],
+            "The comparison within and between factors needs at least two factors, each with items, so its table is not shown.": [
+                "La comparación dentro y entre factores necesita al menos dos factores, cada uno con ítems, así que su tabla no se muestra."
+            ],
+            "The semantic factor analysis needs factors in the Factors box, or a number of semantic factors, so its tables are not shown.": [
+                "El análisis factorial semántico necesita factores en la caja Factores, o un número de factores semánticos, así que sus tablas no se muestran."
+            ],
+            "Negatively worded items (reversed)": [
+                "Ítems redactados en negativo (inversos)"
             ]
         }
     }

@@ -919,9 +919,11 @@ These rules come from the packaging test of edgemodelr inside a jamovi module
 - **Ribbon icon in the .jmo.** The jamovi-compiler published on npm (0.3.5,
   inside jmvtools) does not copy the `menuIcons` files, so a .jmo built with
   it has no `icons/` folder and jamovi shows no icon for the menu group. Only
-  the compiler kept in jamovi's own repository copies them. After building,
-  check the .jmo and add `ItemSemanticLab/icons/itemsemanticlab.svg` from
-  `jamovi/icons/` if it is missing.
+  the compiler kept in jamovi's own repository copies them. After building, run
+  `Rscript tools/add_menu_icons.R ItemSemanticLab_<version>.jmo` from the
+  repository root: it adds every icon of `menuIcons` to the .jmo (or, given the
+  folder of an installed module, copies them there). Same script as
+  AssumptionsLab; EGAnetLab does it in its release workflow.
 - **Never claim a model is available without checking.** The model catalog
   (`models.csv`) records origin, commit, size, SHA-256, licence, prefix and
   dimension; the module reads descriptions from it.
@@ -954,9 +956,10 @@ módulo de jamovi (Windows 11, jamovi 2.7.41, R 4.5.0, edgemodelr 0.7.0; etiquet
 - **Icono de la cinta en el .jmo.** El jamovi-compiler publicado en npm (0.3.5,
   dentro de jmvtools) no copia los archivos de `menuIcons`: el .jmo queda sin
   carpeta `icons/` y jamovi no muestra el icono del grupo de menú. Solo el
-  compilador del repositorio de jamovi los copia. Después de compilar, revisa el
-  .jmo y añade `ItemSemanticLab/icons/itemsemanticlab.svg` desde `jamovi/icons/`
-  si falta.
+  compilador del repositorio de jamovi los copia. Después de compilar, ejecuta
+  `Rscript tools/add_menu_icons.R ItemSemanticLab_<versión>.jmo` desde la raíz
+  del repositorio: añade al .jmo cada icono de `menuIcons` (o, con la carpeta de
+  un módulo instalado, los copia allí).
 
 -------------------------------------------------------------------------------
 
