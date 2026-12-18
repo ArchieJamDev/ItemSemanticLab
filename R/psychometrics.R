@@ -80,8 +80,6 @@
 # factores; sin él, un factor general sobre todos los factores.
 .is_cfa_residuals <- function(data, labels, factor, ordinal = TRUE, second = FALSE, checkpoint = function() NULL,
                               hier = NULL) {
-    if (!requireNamespace("lavaan", quietly = TRUE))
-        stop("The package lavaan is not installed.", call. = FALSE)
     k <- length(labels)
     use <- which(!is.na(factor))
     d <- data[, use, drop = FALSE]
