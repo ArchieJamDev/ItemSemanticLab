@@ -3,7 +3,8 @@
 // -----------------------------------------------------------------------------
 // ItemSemanticLab
 // Editors of the item texts (one item per line, "id: text") and of the construct
-// definitions (one factor per line, "factor name: definition").
+// definitions (one factor per line, "factor name: definition") and of the second-order
+// definitions (one general construct per line, "general > factor, factor: definition").
 //
 // Copyright (C) 2026 Arquímedes De León Chacón Chacón
 //
@@ -21,7 +22,8 @@
 // an option would be a duplicate and jamovi would not load the options panel).
 // The pattern is the one used by modules with a syntax editor (SEMLj, Rj); the
 // code is our own. The construct definitions have a second editor built the same
-// way: the empty control `definitionsEditor` and the hidden option `definitionsText`.
+// way: the empty control `definitionsEditor` and the hidden option `definitionsText`,
+// and the second-order definitions a third one (`generalsEditor`, `generalsText`).
 //
 // ES: jamovi no tiene un control de texto de varias líneas, así que el editor
 // es un control personalizado: un `CustomControl` vacío de la interfaz del
@@ -32,7 +34,8 @@
 // duplicado y jamovi no cargaría el panel de opciones). El patrón es el de los
 // módulos con editor de sintaxis (SEMLj, Rj); el código es propio. Las
 // definiciones de constructo tienen un segundo editor hecho igual: el control
-// vacío `definitionsEditor` y la opción oculta `definitionsText`.
+// vacío `definitionsEditor` y la opción oculta `definitionsText`, y las de segundo
+// orden un tercero (`generalsEditor`, `generalsText`).
 //
 // The option is updated when the editor loses focus (not on every key press,
 // because jamovi runs the analysis on every change of an option). The editor
@@ -47,10 +50,10 @@
 const ace = require('brace');
 require('brace/mode/text');
 
-// The two editors: the control that holds each one, the option that stores its text and
+// The three editors: the control that holds each one, the option that stores its text and
 // the example shown while it is empty. The examples show the forms of name that are
 // accepted; the words that explain them are in the module's help, not in the editor.
-// ES: Los dos editores: el control que contiene cada uno, la opción que guarda su texto y
+// ES: Los tres editores: el control que contiene cada uno, la opción que guarda su texto y
 // el ejemplo que se muestra mientras está vacío. Los ejemplos muestran las formas de
 // nombre que se aceptan; las palabras que las explican están en la ayuda del módulo.
 const EDITORS = {
@@ -71,6 +74,14 @@ const EDITORS = {
         placeholder:
             'Agency: the perceived capacity to start and keep moving toward one\'s goals.\n' +
             'Pathways: the perceived capacity to find ways to reach one\'s goals.\n' +
+            '...'
+    },
+    generals: {
+        control: 'generalsEditor',
+        option: 'generalsText',
+        height: '90px',
+        placeholder:
+            'Hope > Agency, Pathways: setting goals and finding ways to reach them.\n' +
             '...'
     }
 };
@@ -345,6 +356,10 @@ const events = {
 
     creatingDefinitions: safely('creatingDefinitions', function(ui) {
         build(ui, EDITORS.definitions);
+    }),
+
+    creatingGenerals: safely('creatingGenerals', function(ui) {
+        build(ui, EDITORS.generals);
     }),
 
     loaded: safely('loaded', function(ui) {

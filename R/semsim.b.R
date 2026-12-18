@@ -203,7 +203,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                       else rep(NA_character_, length(labels))
 
             private$.prepareSim(labels)
-            defs <- .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+            defs <- .is_resolve_definitions(private$.defsText(), self$options$factors,
                                             .("Definition %d"))$defs
             free <- .is_defs_free(defs)
             # Free anchors (no item assigned to a factor): no item has an own definition.
@@ -386,7 +386,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 .is_insert_notices(self$results, self$options, notes, tag = "islTexts")
         },
 
-        .definitions = function(texts, ., x = self$options$definitionsText, single_free = TRUE) {
+        .definitions = function(texts, ., x = private$.defsText(), single_free = TRUE) {
             empty <- data.frame(factor = character(), text = character(), how = character(),
                                 stringsAsFactors = FALSE)
             if (length(.is_lines(x)) == 0)
@@ -686,8 +686,21 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # ES: Los constructos generales declarados en las definiciones, comprobados con las
         # cajas de factores con ítems o, con definiciones libres, con los nombres de las
         # definiciones. Devuelve NULL si no hay ninguno o la jerarquía tiene un problema.
+        # The text of the definitions with the lines of the box of the second-order
+        # definitions added at the end (.is_join_generals() in R/hierarchy.R).
+        # ES: El texto de las definiciones con las líneas de la caja de las definiciones
+        # de segundo orden añadidas al final.
+        .defsText = function() {
+            .is_join_generals(self$options$definitionsText, self$options$generalsText)$text
+        },
+
         .hierarchy = function(., notify = FALSE) {
-            r <- .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+            if (notify) {
+                bad <- .is_join_generals(self$options$definitionsText, self$options$generalsText)$bad
+                if (length(bad) > 0)
+                    .is_insert_notices(self$results, self$options, .is_join_message(bad, .), tag = "islGenLines")
+            }
+            r <- .is_resolve_definitions(private$.defsText(), self$options$factors,
                                          .("Definition %d"))
             h <- r$hier
             if (is.null(h) || nrow(h) == 0)
@@ -1573,7 +1586,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # scenarios keeps its link (other names are reported as unknown).
             # ES: Definiciones: primero se saca el ancla de dominio; una sola caja con
             # escenarios conserva su vínculo.
-            dom <- .is_split_domain(o$definitionsText)
+            dom <- .is_split_domain(private$.defsText())
             if (isTRUE(dom$repeated))
                 notes <- c(notes, .("There is more than one Domain line in the definitions: the first one is used."))
             if (isTRUE(dom$empty))
@@ -1589,6 +1602,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # sobre los constructos principales. Cada escenario y opción se compara con el
             # general de su constructo principal.
             sg <- NULL
+            notes <- c(notes, .is_join_message(.is_join_generals(o$definitionsText, o$generalsText)$bad, .))
             hg <- .is_split_hierarchy(dom$text)$gens
             if (nrow(hg) > 0) {
                 chk <- .is_check_hierarchy(hg, unique(c(defs$factor, .is_box_labels(o$factors))))
@@ -1788,8 +1802,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: El modelo NLI, solo con su opción activada y con definiciones; si no está
             # listo, no detiene los demás resultados.
             nli_model <- NULL; ensured_nli <- NULL
-            if (isTRUE(self$options$nli) && length(.is_lines(self$options$definitionsText)) > 0 &&
-                !isTRUE(.is_resolve_definitions(self$options$definitionsText, self$options$factors)$free)) {
+            if (isTRUE(self$options$nli) && length(.is_lines(private$.defsText())) > 0 &&
+                !isTRUE(.is_resolve_definitions(private$.defsText(), self$options$factors)$free)) {
                 nli_model <- .is_nli_model(self$options$nliModel)
                 ensured_nli <- .is_ensure_model(
                     nli_model,
@@ -1821,7 +1835,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             ready <- !nzchar(problem) && nrow(linked$items) >= 2
             if (ready) {
                 t0_texts <- c(linked$items$text,
-                              .is_resolve_definitions(self$options$definitionsText, self$options$factors,
+                              .is_resolve_definitions(private$.defsText(), self$options$factors,
                                                       .("Definition %d"))$defs$text)
                 p0 <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
                 ready <- !is.null(saved[[.is_sim_key(t0_texts, model, p0)]])

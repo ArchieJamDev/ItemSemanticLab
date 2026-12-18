@@ -177,6 +177,20 @@ options:
       type: String
       default: ""
 
+    # Second-order definitions (R/hierarchy.R), in a box of their own under the construct
+    # definitions, one general construct per line as "general > factor, factor: general
+    # definition". Lines with ">" written in the box of the definitions (files from 1.7.0)
+    # are still read. Edited in the third editor of jamovi/js/items-editor.js.
+    # ES: Definiciones de segundo orden, en una caja propia debajo de las definiciones de
+    # constructo, un constructo general por línea como «general > factor, factor:
+    # definición general». Las líneas con «>» escritas en la caja de las definiciones
+    # (archivos de 1.7.0) se siguen leyendo.
+    - name: generalsText
+      hidden: true
+      title: Second-order definitions
+      type: String
+      default: ""
+
     # Results of the definitions: the similarity of every item with every definition,
     # and the semantic confusion matrix with the candidates for misassignment.
     # ES: Resultados de las definiciones: la similitud de cada ítem con cada definición,
@@ -214,10 +228,10 @@ options:
       max: 1
       default: 0.9
 
-    # Second-order definitions (R/hierarchy.R): written in the editor of the definitions
+    # Second-order definitions (R/hierarchy.R): written in their own box (generalsText)
     # as "general > factor, factor: general definition". The tables are shown only when
     # such a line is there.
-    # ES: Definiciones de segundo orden: se escriben en el editor de las definiciones como
+    # ES: Definiciones de segundo orden: se escriben en su propia caja (generalsText) como
     # «general > factor, factor: definición general». Las tablas solo se muestran si hay
     # una línea así.
     - name: showGenerals

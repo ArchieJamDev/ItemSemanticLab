@@ -293,14 +293,21 @@ toward goals; persistence when obstacles appear; ...`). Nothing else is cut, so
 you decide the facets: write them as sentences, or separate them with
 semicolons. A definition with neither is a single facet.
 
-**Second-order definitions (general constructs).** A line with `>` declares a
-general construct above some factors: its name, `>`, the names of the factor
+**Second-order definitions (general constructs).** They have a box of their
+own, **Second-Order Definitions**, right under the construct definitions. Each
+line declares a general construct above some factors: its name, `>`, the names of the factor
 boxes it groups (separated by commas or semicolons) and, after a colon, its
 definition (`Stability > Agreeableness, Conscientiousness, Neuroticism: a
 tendency to keep emotional, social and motivational balance`). Several general
 constructs can be declared, and a factor may stay outside all of them. Without
 factors (free anchors) the names after `>` are the names of the definitions.
-The first-order definitions are read exactly as without these lines. A general
+The general definition is an anchor of its own: it is embedded like the other
+definitions and compared with them, with the items and with its facets (it never
+competes with the first-order definitions for the closest one). The
+first-order definitions are read exactly as without these lines. A line of the
+box that does not declare a general construct is left out and named in a
+notice. Lines with `>` written in the box of the construct definitions (as in
+files saved with an earlier development version) are still read. A general
 construct without a definition (no colon) is only used in the second-order
 factor model of the diagram. Only two levels are read: a general construct
 groups first-order constructs, never other general constructs. Names that are
@@ -435,7 +442,7 @@ worth a closer look (Kline, 2016).
 **Diagram of the factor model** and **Plot of the similarity against the
 residual correlation** draw the fitted model and the pairs; a **Second-order
 factor** needs at least three factors. When general constructs are declared in
-the definitions (`general > factor, factor: ...`), the diagram uses them: one
+the second-order definitions (`general > factor, factor: ...`), the diagram uses them: one
 second-order factor per general construct, over its factors only, and the
 factors outside them stay correlated with them (these correlations are
 estimated but not drawn). Each general construct needs two factors, and a
@@ -635,7 +642,7 @@ value.
 
 ### Second-Order Definitions
 
-Shown when a general construct is declared in the definitions (option
+Shown when a general construct is declared in the second-order definitions (option
 **Second-order definitions**, on by default).
 
 - **Second-order definitions**: each general construct with the constructs it

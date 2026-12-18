@@ -131,6 +131,19 @@ children:
         stretchFactor: 1
         events:
           creating: ./items-editor::creatingDefinitions
+  # The second-order definitions (general constructs), in a box of their own right under
+  # the definitions of the factors they group.
+  # ES: Las definiciones de segundo orden (constructos generales), en una caja propia justo
+  # debajo de las definiciones de los factores que agrupan.
+  - type: Label
+    label: 'Second-Order Definitions (optional, one per line, as general > factor, factor: definition)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: generalsEditor
+        stretchFactor: 1
+        events:
+          creating: ./items-editor::creatingGenerals
   # Membership judgement by NLI (optional, off by default): it reads the items with
   # the definitions above, so it comes right under them.
   # ES: Juicio de pertenencia por NLI (opcional, apagado por defecto): lee los ítems

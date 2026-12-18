@@ -143,6 +143,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - generalsText
         - scenarioMode
       columns:
         - name: id
@@ -201,6 +202,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - generalsText
         - scenarioMode
         - scenCheckOrder
       columns:
@@ -255,6 +257,7 @@ items:
         - factors
         - itemsText
         - definitionsText
+        - generalsText
         - scenarioMode
         - scenCheckOrder
       columns:
@@ -504,6 +507,7 @@ items:
       clearWith:
         - factors
         - definitionsText
+        - generalsText
       columns:
         - name: factor
           title: Factor
@@ -538,6 +542,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: item
@@ -577,6 +582,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: factor
@@ -604,6 +610,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: item
@@ -653,6 +660,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: factor
@@ -701,6 +709,7 @@ items:
         - prefix
         - factors
         - definitionsText
+        - generalsText
         - defPairCut
       columns:
         - name: a
@@ -741,6 +750,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: general
@@ -777,6 +787,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: general
@@ -809,6 +820,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: item
@@ -861,6 +873,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
       columns:
         - name: general
@@ -926,6 +939,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - nli
         - nliModel
         - nliHypothesis
@@ -988,6 +1002,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - negItems
         - nli
         - nliModel
@@ -1158,6 +1173,7 @@ items:
         - residualCut
         - secondOrder
         - definitionsText
+        - generalsText
         - plotTitle
         - networkLayout
         - nodeSize
@@ -1502,6 +1518,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - showAnchors
         - factors
         - cutoffType
@@ -1538,6 +1555,7 @@ items:
         - itemsText
         - scenarioMode
         - definitionsText
+        - generalsText
         - showAnchors
         - factors
         - cutoffType

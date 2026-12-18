@@ -15,6 +15,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             scenarioMode = FALSE,
             scenCheckOrder = FALSE,
             definitionsText = "",
+            generalsText = "",
             showDefSim = TRUE,
             showConfusion = TRUE,
             showCoverage = TRUE,
@@ -136,6 +137,11 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..definitionsText <- jmvcore::OptionString$new(
                 "definitionsText",
                 definitionsText,
+                hidden=TRUE,
+                default="")
+            private$..generalsText <- jmvcore::OptionString$new(
+                "generalsText",
+                generalsText,
                 hidden=TRUE,
                 default="")
             private$..showDefSim <- jmvcore::OptionBool$new(
@@ -466,6 +472,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..scenarioMode)
             self$.addOption(private$..scenCheckOrder)
             self$.addOption(private$..definitionsText)
+            self$.addOption(private$..generalsText)
             self$.addOption(private$..showDefSim)
             self$.addOption(private$..showConfusion)
             self$.addOption(private$..showCoverage)
@@ -538,6 +545,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scenarioMode = function() private$..scenarioMode$value,
         scenCheckOrder = function() private$..scenCheckOrder$value,
         definitionsText = function() private$..definitionsText$value,
+        generalsText = function() private$..generalsText$value,
         showDefSim = function() private$..showDefSim$value,
         showConfusion = function() private$..showConfusion$value,
         showCoverage = function() private$..showCoverage$value,
@@ -609,6 +617,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..scenarioMode = NA,
         ..scenCheckOrder = NA,
         ..definitionsText = NA,
+        ..generalsText = NA,
         ..showDefSim = NA,
         ..showConfusion = NA,
         ..showCoverage = NA,
@@ -843,6 +852,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "definitionsText",
+                    "generalsText",
                     "scenarioMode"),
                 columns=list(
                     list(
@@ -914,6 +924,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "definitionsText",
+                    "generalsText",
                     "scenarioMode",
                     "scenCheckOrder"),
                 columns=list(
@@ -980,6 +991,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "definitionsText",
+                    "generalsText",
                     "scenarioMode",
                     "scenCheckOrder"),
                 columns=list(
@@ -1262,7 +1274,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "colquitt_2019"),
                 clearWith=list(
                     "factors",
-                    "definitionsText"),
+                    "definitionsText",
+                    "generalsText"),
                 columns=list(
                     list(
                         `name`="factor", 
@@ -1303,6 +1316,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1349,6 +1363,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1379,6 +1394,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1430,6 +1446,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1482,6 +1499,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "prefix",
                     "factors",
                     "definitionsText",
+                    "generalsText",
                     "defPairCut"),
                 columns=list(
                     list(
@@ -1520,6 +1538,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1562,6 +1581,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1599,6 +1619,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1661,6 +1682,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems"),
                 columns=list(
                     list(
@@ -1730,6 +1752,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "nli",
                     "nliModel",
                     "nliHypothesis",
@@ -1799,6 +1822,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "negItems",
                     "nli",
                     "nliModel",
@@ -1992,6 +2016,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "residualCut",
                     "secondOrder",
                     "definitionsText",
+                    "generalsText",
                     "plotTitle",
                     "networkLayout",
                     "nodeSize",
@@ -2368,6 +2393,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "showAnchors",
                     "factors",
                     "cutoffType",
@@ -2404,6 +2430,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "scenarioMode",
                     "definitionsText",
+                    "generalsText",
                     "showAnchors",
                     "factors",
                     "cutoffType",
@@ -2495,6 +2522,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param scenarioMode .
 #' @param scenCheckOrder .
 #' @param definitionsText .
+#' @param generalsText .
 #' @param showDefSim .
 #' @param showConfusion .
 #' @param showCoverage .
@@ -2642,6 +2670,7 @@ semsim <- function(
     scenarioMode = FALSE,
     scenCheckOrder = FALSE,
     definitionsText = "",
+    generalsText = "",
     showDefSim = TRUE,
     showConfusion = TRUE,
     showCoverage = TRUE,
@@ -2726,6 +2755,7 @@ semsim <- function(
         scenarioMode = scenarioMode,
         scenCheckOrder = scenCheckOrder,
         definitionsText = definitionsText,
+        generalsText = generalsText,
         showDefSim = showDefSim,
         showConfusion = showConfusion,
         showCoverage = showCoverage,
