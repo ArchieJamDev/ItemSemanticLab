@@ -974,6 +974,9 @@
             "Construct Definitions (optional, one per line, as factor name: definition)": [
                 "Definiciones de constructo (opcional, una por línea, como nombre del factor: definición)"
             ],
+            "Second-Order Definitions (optional, one per line, as general > factor, factor: definition)": [
+                "Definiciones de segundo orden (opcional, una por línea, como general > factor, factor: definición)"
+            ],
             "Cosine with the definition of": [
                 "Coseno con la definición de"
             ],
@@ -2390,8 +2393,8 @@
             "Own minus general": [
                 "Propia menos general"
             ],
-            "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers.": [
-                "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."
+            "General constructs: with a line \"general > construct, construct: definition\" in the box of the second-order definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers.": [
+                "Constructos generales: con una línea «general > constructo, constructo: definición» en la caja de las definiciones de segundo orden, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."
             ],
             "The psychometric link (residual correlations, differential item functioning) needs the variables of the data set in the factor boxes, linked to the item texts, so its tables are not shown.": [
                 "El vínculo psicométrico (correlaciones residuales, funcionamiento diferencial de los ítems) necesita las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems, así que sus tablas no se muestran."
@@ -2407,6 +2410,9 @@
             ],
             "Negatively worded items (reversed)": [
                 "Ítems redactados en negativo (inversos)"
+            ],
+            "These lines of the second-order definitions do not declare a general construct and are left out: %s. Write each one as \"general > factor, factor: general definition\".": [
+                "Estas líneas de las definiciones de segundo orden no declaran un constructo general y se dejan fuera: %s. Escriba cada una como «general > factor, factor: definición general»."
             ]
         }
     }

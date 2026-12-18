@@ -2,12 +2,16 @@
 
 ## Second-order definitions (general constructs)
 
-* **A general construct above some factors, in the editor of the definitions:** a line
+* **A general construct above some factors, in a box of its own:** under the construct
+  definitions, the box *Second-Order Definitions* takes one general construct per line. A line
   `Stability > Agreeableness, Conscientiousness, Neuroticism: definition` declares a general
   construct, the factors it groups (the names of the factor boxes, separated by commas or
   semicolons) and, after the colon, its definition. Several general constructs can be declared,
   and factors may stay outside all of them. Without factors, the names after `>` are the names
-  of the free definitions. The first-order definitions are read exactly as before.
+  of the free definitions. The first-order definitions are read exactly as before. The general
+  definition is an anchor of its own, compared with the definitions, the items and its facets.
+  A line of the box that does not declare a general construct is named in a notice and left
+  out; lines with `>` written in the box of the definitions are still read.
 * **Nothing is guessed:** names that are not factors (or definitions), a general construct under
   another one (only two levels are read), a general construct with the name of a factor, two
   generals with the same name, a factor under two generals and a general with fewer than two

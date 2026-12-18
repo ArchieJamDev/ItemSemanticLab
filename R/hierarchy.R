@@ -105,6 +105,46 @@
 }
 
 # -----------------------------------------------------------------------------
+# .is_join_generals()
+#
+# The second-order definitions have a box of their own (option generalsText), under the
+# construct definitions; the lines with ">" that are still written in the box of the
+# definitions (files from 1.7.0) are read too. Each line of the second-order box must
+# declare a general construct ("general > factor, factor: general definition"); those
+# lines are added at the end of the text of the definitions, so everything else reads
+# them as before.
+# Input: defs - the text of the definitions box; gens - the text of the second-order box.
+# Output: list(text, bad): the text of the definitions with the general lines added, and
+#   the lines of the second-order box that do not declare a general construct (they are
+#   left out and reported).
+#
+# ES: Las definiciones de segundo orden tienen una caja propia (opción generalsText),
+# debajo de las definiciones de constructo; las líneas con «>» que siguen escritas en la
+# caja de las definiciones (archivos de 1.7.0) también se leen. Cada línea de la caja de
+# segundo orden debe declarar un constructo general; esas líneas se añaden al final del
+# texto de las definiciones, así todo lo demás las lee como antes. Las que no declaran
+# un general se dejan fuera y se informan.
+# -----------------------------------------------------------------------------
+.is_join_generals <- function(defs, gens) {
+    defs <- if (is.null(defs)) "" else defs
+    lines <- .is_lines(if (is.null(gens)) "" else gens)
+    if (length(lines) == 0)
+        return(list(text = defs, bad = character()))
+    ok <- vapply(lines, function(l) nrow(.is_split_hierarchy(l)$gens) == 1, TRUE, USE.NAMES = FALSE)
+    text <- paste(c(if (nzchar(trimws(defs))) defs, lines[ok]), collapse = "\n")
+    list(text = text, bad = lines[!ok])
+}
+
+# The translated notice for the lines of the second-order box that do not declare a
+# general construct. ES: El aviso traducido para esas líneas.
+.is_join_message <- function(bad, .) {
+    if (length(bad) == 0)
+        return(character())
+    sprintf(.("These lines of the second-order definitions do not declare a general construct and are left out: %s. Write each one as \"general > factor, factor: general definition\"."),
+            paste(sprintf("\"%s\"", utils::head(bad, 5)), collapse = "; "))
+}
+
+# -----------------------------------------------------------------------------
 # .is_check_hierarchy()
 #
 # Input: gens (.is_split_hierarchy()); names - the first-order constructs it can point to:

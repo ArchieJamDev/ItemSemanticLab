@@ -227,6 +227,53 @@ test_that("without factors the generals group free definitions", {
     expect_true(all(gi$construct %in% c("A", "C", "N")))
 })
 
+test_that("the box of the second-order definitions gives the same results as the old lines", {
+    join <- ItemSemanticLab:::.is_join_generals
+    # Each line of the box must declare a general; the others are left out and reported.
+    # ES: Cada línea de la caja debe declarar un general; las demás se dejan fuera y se informan.
+    j <- join("A: one.\nB: two.", "G > A, B: both.\nG2: no members\n\n")
+    expect_equal(j$text, "A: one.\nB: two.\nG > A, B: both.")
+    expect_equal(j$bad, "G2: no members")
+    expect_equal(join("A: one.", "")$text, "A: one.")
+    expect_equal(join("A: one.", NULL)$bad, character())
+    expect_equal(join("", "G > A, B")$text, "G > A, B")
+    expect_match(ItemSemanticLab:::.is_join_message("G2: no members", function(x) x), "\"G2: no members\"", fixed = TRUE)
+    expect_equal(ItemSemanticLab:::.is_join_message(character(), function(x) x), character())
+
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = h_embed, .package = "ItemSemanticLab")
+    gen_line <- "Stability > A, C, N: caring, careful and calm; little worry; kindness and plans."
+    old <- ItemSemanticLab::semsim(data = h_data, factors = h_factors, itemsText = h_items,
+                                   definitionsText = h_defs, model = "e5small", run = TRUE)
+    box <- ItemSemanticLab::semsim(data = h_data, factors = h_factors, itemsText = h_items,
+                                   definitionsText = paste(h_first, collapse = "\n"), generalsText = gen_line,
+                                   model = "e5small", run = TRUE)
+    for (t in c("genSummary", "genDefs", "genItems", "genCoverage", "anchors", "sim"))
+        expect_equal(as.data.frame(box[[t]]), as.data.frame(old[[t]]), info = t)
+    expect_equal(box$semNetwork$state$gens$general, "Stability")
+    # Before the button the tables are laid out from the box too.
+    # ES: Antes del botón las tablas también se disponen desde la caja.
+    pre <- ItemSemanticLab::semsim(data = h_data, factors = h_factors, itemsText = h_items,
+                                   definitionsText = paste(h_first, collapse = "\n"), generalsText = gen_line,
+                                   model = "e5small", run = FALSE)
+    expect_true(pre$genSummary$visible)
+    expect_equal(as.data.frame(pre$genSummary)$members, "A, C, N")
+    # A line of the box that is not a general is reported; the valid ones are used.
+    # ES: Una línea de la caja que no es un general se informa; las válidas se usan.
+    mixed <- ItemSemanticLab::semsim(data = h_data, factors = h_factors, itemsText = h_items,
+                                     definitionsText = paste(h_first, collapse = "\n"),
+                                     generalsText = paste(gen_line, "Plasticity: open and lively.", sep = "\n"),
+                                     model = "e5small", run = TRUE)
+    expect_true(any(grepl("do not declare a general construct", h_notices(mixed), fixed = TRUE)))
+    expect_equal(as.data.frame(mixed$genSummary)$general, "Stability")
+    expect_equal(as.data.frame(mixed$anchors)$factor, c("A", "C", "N", "E"))
+    # The same general in both boxes is a repeated name, reported like any other.
+    # ES: El mismo general en las dos cajas es un nombre repetido, informado como cualquier otro.
+    both <- ItemSemanticLab::semsim(data = h_data, factors = h_factors, itemsText = h_items,
+                                    definitionsText = h_defs, generalsText = gen_line, model = "e5small", run = TRUE)
+    expect_true(any(grepl("More than one general construct has the name Stability", h_notices(both), fixed = TRUE)))
+})
+
 test_that("the diagram uses the declared generals, or says why it cannot", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     local_mocked_bindings(.is_embed = h_embed, .package = "ItemSemanticLab")
@@ -299,6 +346,16 @@ test_that("in scenario mode each scenario and option is compared with its genera
                 grepl("Every scenario is closer", note, fixed = TRUE))
     expect_match(gen$res$reproducibilityCode$content, "General: Work style", fixed = TRUE)
     expect_false(grepl("do not apply in scenario mode", gen$notices, fixed = TRUE))
+})
+
+test_that("in scenario mode the box of the second-order definitions is read too", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = h_embed, .package = "ItemSemanticLab")
+    line <- "Work style > Risk taking, Customer orientation: how a person acts at work, quickly or carefully, for customers."
+    old <- hs_run(c(hs_defs, line))$res
+    box <- hs_run(hs_defs, generalsText = paste(line, "Not a general", sep = "\n"))
+    expect_equal(as.data.frame(box$res$scenStems), as.data.frame(old$scenStems))
+    expect_match(box$notices, "do not declare a general construct and are left out: \"Not a general\"", fixed = TRUE)
 })
 
 test_that("stress cases of the general in scenario mode end in a notice, never an error", {
