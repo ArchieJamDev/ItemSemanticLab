@@ -261,14 +261,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # así que se disponen antes del botón.
         .prepareAnchors = function(defs, labels, factor, ., texts = NULL) {
             k <- nrow(defs)
-            o <- self$options
             n_factors <- length(unique(stats::na.omit(factor)))
             free <- .is_defs_free(defs)
-            self$results$anchors$setVisible(k > 0)
-            self$results$guideAnchors$setVisible(k > 0 && isTRUE(o$showGuides))
-            self$results$defSim$setVisible(k > 0 && isTRUE(o$showDefSim))
-            self$results$confusion$setVisible(k >= 2 && !free && isTRUE(o$showConfusion))
-            self$results$misassigned$setVisible(k >= 2 && !free && isTRUE(o$showConfusion))
+            # Visibility follows the options in semsim.r.yaml; R only hides what the
+            # definitions make not applicable (it never shows what an option hides).
+            # ES: La visibilidad sigue a las opciones en semsim.r.yaml; R solo oculta lo que
+            # las definiciones vuelven no aplicable (nunca muestra lo que oculta una opción).
+            res <- self$results
+            hide <- function(...) for (nm in c(...)) res[[nm]]$setVisible(FALSE)
+            if (k == 0)
+                hide("anchors", "guideAnchors", "defSim")
+            if (k < 2 || free)
+                hide("confusion", "misassigned")
             # Free anchors: the columns say what they hold without factors (the closest
             # definition and its difference with the second one), and the own definition
             # is hidden, since no item has one.
@@ -287,8 +291,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # Coverage needs two factors with a definition and items (.fillCoverage()).
             # ES: La cobertura necesita dos factores con definición e ítems.
             n_defined <- length(intersect(stats::na.omit(factor), defs$factor))
-            self$results$coverage$setVisible(k > 0 && n_defined >= 2 && isTRUE(o$showCoverage))
-            self$results$defPairs$setVisible(k >= 2 && isTRUE(o$showDefPairs))
+            if (k == 0 || n_defined < 2)
+                hide("coverage")
+            if (k < 2)
+                hide("defPairs")
             if (k == 0)
                 return(invisible(NULL))
             checks <- .is_def_checks(defs, if (!is.null(texts)) .is_guess_lang(texts) else NA_character_)
@@ -713,11 +719,18 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             res <- self$results
             show <- !is.null(hier) && nrow(hier) > 0 && isTRUE(self$options$showGenerals)
             has_text <- show && any(!is.na(hier$text))
-            res$genSummary$setVisible(show)
-            res$guideGenerals$setVisible(show && isTRUE(self$options$showGuides))
-            res$genDefs$setVisible(has_text && nrow(defs) > 0)
-            res$genItems$setVisible(has_text)
-            res$genCoverage$setVisible(has_text)
+            # The options decide in semsim.r.yaml; R only hides what does not apply.
+            # ES: Las opciones deciden en semsim.r.yaml; R solo oculta lo que no aplica.
+            if (!show) {
+                res$genSummary$setVisible(FALSE)
+                res$guideGenerals$setVisible(FALSE)
+            }
+            if (!has_text || nrow(defs) == 0)
+                res$genDefs$setVisible(FALSE)
+            if (!has_text) {
+                res$genItems$setVisible(FALSE)
+                res$genCoverage$setVisible(FALSE)
+            }
             if (!show)
                 return(FALSE)
             free <- isTRUE(attr(hier, "free"))
@@ -915,15 +928,20 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         .prepareNli = function(defs, labels, factor, rev = NULL) {
             show <- isTRUE(self$options$nli) && nrow(defs) > 0
             tbl <- self$results$nliTable
-            tbl$setVisible(show)
-            self$results$guideNli$setVisible(show && isTRUE(self$options$showGuides))
+            # The options decide in semsim.r.yaml; without definitions there is nothing to judge.
+            # ES: Las opciones deciden en semsim.r.yaml; sin definiciones no hay nada que juzgar.
+            if (!show) {
+                tbl$setVisible(FALSE)
+                self$results$guideNli$setVisible(FALSE)
+            }
             # The items declared reversed get a table of their own under the judgement,
             # which says in words how their negative wording was read.
             # ES: Los ítems declarados inversos tienen una tabla propia bajo el juicio, que
             # dice en palabras cómo se leyó su redacción negativa.
             revs <- if (is.null(rev)) integer(0) else which(rev %in% TRUE)
             rtbl <- self$results$nliReversed
-            rtbl$setVisible(show && length(revs) > 0)
+            if (!show || length(revs) == 0)
+                rtbl$setVisible(FALSE)
             if (!show)
                 return(invisible(NULL))
             tbl$deleteRows()

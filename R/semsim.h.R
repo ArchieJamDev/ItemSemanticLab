@@ -1251,13 +1251,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideAnchors",
                 title="How to read the comparison with the construct definitions",
-                visible=FALSE))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="anchors",
                 title="Construct definitions (anchors)",
                 rows=0,
-                visible=FALSE,
+                visible="(!scenarioMode)",
                 refs=list(
                     "colquitt_2019"),
                 clearWith=list(
@@ -1293,7 +1293,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="defSim",
                 title="Similarity of each item with the definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showDefSim && !scenarioMode)",
                 refs=list(
                     "colquitt_2019"),
                 clearWith=list(
@@ -1339,7 +1339,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="confusion",
                 title="Semantic confusion matrix",
                 rows=0,
-                visible=FALSE,
+                visible="(showConfusion && !scenarioMode)",
                 refs=list(
                     "anderson_1991"),
                 clearWith=list(
@@ -1369,7 +1369,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="misassigned",
                 title="Candidates for misassignment",
                 rows=0,
-                visible=FALSE,
+                visible="(showConfusion && !scenarioMode)",
                 refs=list(
                     "anderson_1991"),
                 clearWith=list(
@@ -1419,7 +1419,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="coverage",
                 title="Coverage of the definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showCoverage && !scenarioMode)",
                 refs=list(
                     "clark_1995",
                     "colquitt_2019"),
@@ -1474,7 +1474,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="defPairs",
                 title="Discrimination between the definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showDefPairs && !scenarioMode)",
                 refs=list(
                     "colquitt_2019"),
                 clearWith=list(
@@ -1504,13 +1504,13 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideGenerals",
                 title="How to read the second-order definitions",
-                visible=FALSE))
+                visible="(showGenerals && showGuides && !scenarioMode)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="genSummary",
                 title="Second-order definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showGenerals && !scenarioMode)",
                 refs=list(
                     "colquitt_2019"),
                 clearWith=list(
@@ -1554,7 +1554,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="genDefs",
                 title="Cosine of each general definition with the first-order definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showGenerals && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
@@ -1591,7 +1591,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="genItems",
                 title="Items against their construct and their general construct",
                 rows=0,
-                visible=FALSE,
+                visible="(showGenerals && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",
@@ -1651,7 +1651,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="genCoverage",
                 title="Coverage of the general definitions",
                 rows=0,
-                visible=FALSE,
+                visible="(showGenerals && !scenarioMode)",
                 refs=list(
                     "clark_1995"),
                 clearWith=list(
@@ -1704,7 +1704,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="guideNli",
                 title="How to read the membership judgement (NLI)",
-                visible=FALSE))
+                visible="(nli && showGuides && !scenarioMode)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="nliProgress",
@@ -1715,7 +1715,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="nliTable",
                 title="Membership judgement (NLI)",
                 rows=0,
-                visible=FALSE,
+                visible="(nli && !scenarioMode)",
                 refs=list(
                     "bowman_2015",
                     "williams_2018",
@@ -1791,7 +1791,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="nliReversed",
                 title="Negatively worded items in the judgement (NLI)",
                 rows=0,
-                visible=FALSE,
+                visible="(nli && !scenarioMode)",
                 clearWith=list(
                     "model",
                     "prefix",

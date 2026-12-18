@@ -488,7 +488,7 @@ items:
     - name: guideAnchors
       title: How to read the comparison with the construct definitions
       type: Html
-      visible: false
+      visible: (showGuides && !scenarioMode)
 
     # Construct anchors (R/anchors.R): the definitions that were linked to the factors,
     # and how every item compares with them. Shown only when there are definitions.
@@ -498,7 +498,7 @@ items:
       title: Construct definitions (anchors)
       type: Table
       rows: 0
-      visible: false
+      visible: (!scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -528,7 +528,7 @@ items:
       title: Similarity of each item with the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showDefSim && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -567,7 +567,7 @@ items:
       title: Semantic confusion matrix
       type: Table
       rows: 0
-      visible: false
+      visible: (showConfusion && !scenarioMode)
       refs:
         - anderson_1991
       clearWith:
@@ -594,7 +594,7 @@ items:
       title: Candidates for misassignment
       type: Table
       rows: 0
-      visible: false
+      visible: (showConfusion && !scenarioMode)
       refs:
         - anderson_1991
       clearWith:
@@ -642,7 +642,7 @@ items:
       title: Coverage of the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showCoverage && !scenarioMode)
       refs:
         - clark_1995
         - colquitt_2019
@@ -693,7 +693,7 @@ items:
       title: Discrimination between the definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showDefPairs && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -719,7 +719,7 @@ items:
     - name: guideGenerals
       title: How to read the second-order definitions
       type: Html
-      visible: false
+      visible: (showGenerals && showGuides && !scenarioMode)
 
     # Second-order definitions (R/hierarchy.R): each general construct against the
     # definitions of its constructs and of the others, the items of its constructs, and
@@ -731,7 +731,7 @@ items:
       title: Second-order definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       refs:
         - colquitt_2019
       clearWith:
@@ -769,7 +769,7 @@ items:
       title: Cosine of each general definition with the first-order definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       clearWith:
         - model
         - prefix
@@ -801,7 +801,7 @@ items:
       title: Items against their construct and their general construct
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       clearWith:
         - model
         - prefix
@@ -851,7 +851,7 @@ items:
       title: Coverage of the general definitions
       type: Table
       rows: 0
-      visible: false
+      visible: (showGenerals && !scenarioMode)
       refs:
         - clark_1995
       clearWith:
@@ -896,7 +896,7 @@ items:
     - name: guideNli
       title: How to read the membership judgement (NLI)
       type: Html
-      visible: false
+      visible: (nli && showGuides && !scenarioMode)
 
     # Membership judgement by NLI (R/nli.R): the progress while the pairs are judged,
     # then one row per item. Shown only when the option is on and there are definitions.
@@ -911,7 +911,7 @@ items:
       title: Membership judgement (NLI)
       type: Table
       rows: 0
-      visible: false
+      visible: (nli && !scenarioMode)
       refs:
         - bowman_2015
         - williams_2018
@@ -980,7 +980,7 @@ items:
       title: Negatively worded items in the judgement (NLI)
       type: Table
       rows: 0
-      visible: false
+      visible: (nli && !scenarioMode)
       clearWith:
         - model
         - prefix
