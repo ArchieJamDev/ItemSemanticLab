@@ -135,18 +135,20 @@ options:
       type: String
       default: ""
 
-    # Scenario mode (situational judgement items): the item texts are read as blocks,
+    # Situational judgement items (internal name scenarioMode, kept from 1.6.0 so that saved
+    # analyses open the same): the item texts are read as blocks,
     # one per scenario: an identifier, SCENARIO: (or ESCENARIO:, SITUATION:, SITUACIÓN:,
     # STEM:) with the scenario proper, and response options "A [low]: text" with the
     # level that the user declares for each one in the principal construct (R/scenarios.R).
     # The definitions and their facets are the same as in item mode. Off by default.
-    # ES: Modo escenario (ítems de juicio situacional): los textos se leen como bloques,
+    # ES: Ítems de juicio situacional (nombre interno scenarioMode, se conserva desde la 1.6.0
+    # para que los análisis guardados se abran igual): los textos se leen como bloques,
     # uno por escenario: un identificador, ESCENARIO: con el escenario propiamente dicho y
     # las opciones de respuesta «A [low]: texto» con el nivel que el usuario declara para
     # cada una en el constructo principal. Las definiciones y sus facetas son las mismas
     # que en modo ítem. Apagado por defecto.
     - name: scenarioMode
-      title: Scenario mode (scenarios and options)
+      title: Situational judgement items
       type: Bool
       default: false
 

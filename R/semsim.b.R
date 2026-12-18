@@ -1524,12 +1524,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
             notes <- .is_scen_notes_text(r$notes, .)
             if (length(o$negItems) > 0)
-                notes <- c(notes, .("Negatively worded items do not apply in scenario mode, so that list is ignored: the level of each option is declared in brackets."))
+                notes <- c(notes, .("Negatively worded items do not apply to situational judgement items, so that list is ignored: the level of each option is declared in brackets."))
             if (isTRUE(o$nli))
-                notes <- c(notes, .("The membership judgement (NLI) does not apply in scenario mode and is not run."))
+                notes <- c(notes, .("The membership judgement (NLI) does not apply to situational judgement items and is not run."))
             if (any(c(isTRUE(o$showResiduals), isTRUE(o$showDif), isTRUE(o$showFittedDiagram),
                       isTRUE(o$showSimResidual), isTRUE(o$showSfa))))
-                notes <- c(notes, .("The psychometric link and the semantic factor analysis do not apply in scenario mode: without response data the results describe the content of the texts."))
+                notes <- c(notes, .("The psychometric link and the semantic factor analysis do not apply to situational judgement items: without response data the results describe the content of the texts."))
 
             # The model is checked first, as in item mode.
             # ES: El modelo se comprueba primero, como en modo ítem.
