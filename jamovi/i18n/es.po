@@ -449,19 +449,21 @@ msgstr "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
 
 #: package.description
 msgid ""
-"ItemSemanticLab computes the semantic similarity of scale items with an "
-"embedding model included in the module (multilingual-e5-small), run locally "
-"without downloading anything, and relates it to the scale's psychometrics: "
-"residual correlations of a factor model, differential item functioning and "
-"an optional semantic factor analysis. Full manual and worked examples: "
-"https://imetric.es/index.php/en/itemsemanticlab"
+"ItemSemanticLab computes the semantic similarity of scale items with a "
+"sentence-embedding model included in the module, run locally with no "
+"downloads, and relates it to the scale's psychometrics: residual "
+"correlations of a factor model, differential item functioning and a semantic "
+"factor analysis. It also compares the items with construct definitions, with "
+"an optional natural language inference judgement. Full manual and worked "
+"examples: https://imetric.es/index.php/en/itemsemanticlab"
 msgstr ""
 "ItemSemanticLab calcula la similitud semántica de los ítems de una escala "
-"con un modelo de incrustación incluido en el módulo (multilingual-e5-small), "
-"ejecutado localmente sin descargar nada, y la relaciona con la psicometría "
-"de la escala: correlaciones residuales de un modelo factorial, "
-"funcionamiento diferencial de los ítems y un análisis factorial semántico "
-"opcional. Manual completo y ejemplos: "
+"con un modelo de incrustación de oraciones incluido en el módulo, ejecutado "
+"localmente sin descargas, y la relaciona con la psicometría de la escala: "
+"correlaciones residuales de un modelo factorial, funcionamiento diferencial "
+"de los ítems y un análisis factorial semántico. También compara los ítems "
+"con definiciones de constructo, con un juicio opcional por inferencia de "
+"lenguaje natural. Manual completo y ejemplos: "
 "https://imetric.es/index.php/en/itemsemanticlab"
 
 #: semsim/results/sfaFit.columns.title
@@ -935,8 +937,8 @@ msgstr ""
 "reales, véase data/README.md"
 
 #: semsim/results/status.columns.title
-msgid "Size"
-msgstr "Tamaño"
+msgid "Size (MB)"
+msgstr "Tamaño (MB)"
 
 #: semsim/results/dif.columns.title
 msgid "Size of the effect"
@@ -1686,10 +1688,6 @@ msgstr "Similitud de cada ítem con las definiciones"
 #: R/anchors.R
 msgid "Spanish"
 msgstr "español"
-
-#: R/semsim.b.R
-msgid "The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions."
-msgstr "Las definiciones de constructo se vinculan a las cajas de factores: coloca los ítems en los factores para compararlos con las definiciones."
 
 #: R/semsim.b.R
 msgid "The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language."

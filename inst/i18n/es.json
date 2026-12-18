@@ -284,8 +284,8 @@
             "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s.": [
                 "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
             ],
-            "ItemSemanticLab computes the semantic similarity of scale items with an embedding model included in the module (multilingual-e5-small), run locally without downloading anything, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and an optional semantic factor analysis. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
-                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación incluido en el módulo (multilingual-e5-small), ejecutado localmente sin descargar nada, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico opcional. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
+            "ItemSemanticLab computes the semantic similarity of scale items with a sentence-embedding model included in the module, run locally with no downloads, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and a semantic factor analysis. It also compares the items with construct definitions, with an optional natural language inference judgement. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab": [
+                "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación de oraciones incluido en el módulo, ejecutado localmente sin descargas, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico. También compara los ítems con definiciones de constructo, con un juicio opcional por inferencia de lenguaje natural. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
             ],
             "KMO": [
                 "KMO"
@@ -608,8 +608,8 @@
             "Simulated answers (1 to 5) to the 12 CPC-12R items, with age and sex, to try the link with the factor model and DIF - they are not real data, see data/README.md": [
                 "Respuestas simuladas (1 a 5) a los 12 ítems de la CPC-12R, con edad y sexo, para probar el vínculo con el modelo factorial y el DIF: no son datos reales, véase data/README.md"
             ],
-            "Size": [
-                "Tamaño"
+            "Size (MB)": [
+                "Tamaño (MB)"
             ],
             "Size of the effect": [
                 "Tamaño del efecto"
@@ -1021,9 +1021,6 @@
             ],
             "Spanish": [
                 "español"
-            ],
-            "The construct definitions are linked to the factor boxes: put the items in the factors to compare them with the definitions.": [
-                "Las definiciones de constructo se vinculan a las cajas de factores: coloca los ítems en los factores para compararlos con las definiciones."
             ],
             "The definitions seem to be written in another language than the items (%s against %s). Write them in the language of the items: a multilingual model also places texts closer when they share a language.": [
                 "Las definiciones parecen estar escritas en otro idioma que los ítems (%s frente a %s). Escríbelas en el idioma de los ítems: un modelo multilingüe también acerca los textos que comparten idioma."
