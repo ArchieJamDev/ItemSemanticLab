@@ -24,6 +24,16 @@
   constructs are not computed. Key findings, the method paragraph and the reproducibility code
   (with `psych::alpha()`) include it.
 
+## Descriptive omega in the semantic factor analysis
+
+* **A new table, *Descriptive omega of the semantic factors*,** under the congruence: for each
+  semantic factor, the items whose highest loading is on it, the one-factor omega of their
+  loadings (McDonald, 1999) and the factor of yours matched to it, as semanticfa reports it in
+  its diagnostics. Absolute loadings; fewer than three items, or a loading of 1 or more, give no
+  omega. The note says that it is descriptive, rises with the number of items, is not the
+  hierarchical omega and does not estimate the reliability of the answers; without centering on
+  the mean item a second note says that it also holds what all the texts share.
+
 # ItemSemanticLab 1.7.0 (released 2026-12-18, DOI 10.5281/zenodo.25397334)
 
 * `CITATION.cff`, `.zenodo.json` and README cite 1.7.0 with its DOI, 10.5281/zenodo.25397334.

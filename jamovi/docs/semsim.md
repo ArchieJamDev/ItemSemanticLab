@@ -862,6 +862,18 @@ to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006). A semantic factor is
 not a psychological factor, and a low match does not show that your model is
 wrong.
 
+**Descriptive omega of the semantic factors** gives, for each semantic factor,
+the items whose highest loading is on it and the one-factor omega of their
+loadings, (sum of the loadings)² / ((sum of the loadings)² + sum of
+(1 − loading²)) (McDonald, 1999), as semanticfa reports it among its
+diagnostics (Yanitski & Westbury). Absolute loadings are used, since the sign of
+a factor is arbitrary; a semantic factor with fewer than three items, or with a
+loading of 1 or more, has no omega. It is descriptive: it rises with the number
+of items, it is computed from the similarities of the texts and not from
+answers, and it is not the hierarchical omega. Without centering, the loadings,
+and the omega, also hold what all the texts share, so read it with *Remove what
+all the texts share* ticked.
+
 With items declared reversed, the loadings table marks them, and a semantic
 factor is noted when at least three items fall on it, at least three quarters of
 them are reversed and they come from two or more of your factors: it may gather

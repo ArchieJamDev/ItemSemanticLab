@@ -160,7 +160,8 @@
             .("Why it matters here: when the wording of an item differs between groups, for example in two language versions, the difference can come from the wording; the mean similarity shows how close the item is in meaning to the others."),
             .("Common misreading: DIF does not mean that the item is biased in itself; look for the cause in the content, the translation or the sample."))),
         sfa = list(title = .("How to read the semantic factor analysis"), items = c(
-            .("What it shows: an exploratory factor analysis of the cosine matrix, with nobody's answers (minimum residual, oblimin; Revelle, psych). It asks which groups of items the wording itself separates."),
+            paste(.("What it shows: an exploratory factor analysis of the cosine matrix, with nobody's answers (minimum residual, oblimin; Revelle, psych). It asks which groups of items the wording itself separates."),
+                  .("The omega of each semantic factor is descriptive, as in semanticfa: it is computed from the loadings of its items, rises with the number of items and is not a reliability.")),
             .("The number of factors is yours to choose; by default it is the number of factors you defined. No retention rule is applied, because the rules designed for responses are not reliable with embedding matrices; the eigenvalues are only an orientation."),
             .("Most of the variance is usually in one general factor, because all the items speak about the same topic. Removing what all the texts share (centring on the mean item) takes that part out so that the differences between groups of items show."),
             paste(.("Tucker's congruence compares each of your factors with the semantic factor it resembles most: near 1 means the same pattern, about .85 to .94 a fair similarity (Lorenzo-Seva & ten Berge, 2006)."),
@@ -205,7 +206,7 @@
     guideNli = c("nliTable", "nliReversed"),
     guideResiduals = c("residualFit", "residualLink", "residualPairs"),
     guideFitted = "cfaDiagram", guideScatter = "simResidualPlot", guideDif = "dif",
-    guideGroups = "groups", guideSfa = c("sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"),
+    guideGroups = "groups", guideSfa = c("sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence", "sfaOmega"),
     guideHeat = "heatmap", guideDendro = "dendrogram",
     guideNetwork = c("semNetwork", "semNetworkFactors"),
     guideScenario = c("scenStems", "scenOptions", "scenOrder", "scenPairs"))

@@ -186,3 +186,19 @@ test_that("the reproducibility code gives the same consistency as the module", {
     co <- ItemSemanticLab:::.is_consistency(S, cons_factor)
     expect_true(any(grepl(sprintf("A : consistency %s", round(co$factors$consistency[1], 3)), out, fixed = TRUE)))
 })
+
+test_that("with the semantic factor analysis the descriptive omega is filled, with its note", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
+    res <- ItemSemanticLab::semsim(data = six_data, factors = six, itemsText = six_items, model = "e5small",
+                                   run = TRUE, showSfa = TRUE, sfaCenter = TRUE)
+    om <- as.data.frame(res$sfaOmega)
+    expect_true(res$sfaOmega$visible)
+    expect_equal(om$factor, c("S1", "S2"))
+    expect_equal(sum(om$k), 6L)
+    notes <- vapply(res$sfaOmega$notes, function(n) n$note, "")
+    expect_true(any(grepl("not the hierarchical omega", notes, fixed = TRUE)))
+    expect_false(any(grepl("was not centered", notes, fixed = TRUE)))
+    res <- ItemSemanticLab::semsim(data = six_data, factors = six, itemsText = six_items, model = "e5small", run = TRUE)
+    expect_false(res$sfaOmega$visible)
+})

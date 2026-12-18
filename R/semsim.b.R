@@ -1496,7 +1496,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ítem) se quedan hasta que el cálculo sigue, para que los ítems se vean antes.
             for (nm in c("status", "link", "pairs", "withinBetween", "groups",
                          "residualFit", "residualLink", "residualPairs", "dif",
-                         "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
+                         "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence", "sfaOmega"))
                 self$results[[nm]]$deleteRows()
 
             model <- .is_model(self$options$model)
@@ -2558,7 +2558,40 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 cg$addRow(rowKey = 1, values = list(factor = "-"))
                 cg$setNote("na", .("The congruence needs two or more factors defined in the Factors box."), init = FALSE)
             }
+            private$.fillSfaOmega(sfa, .)
             sfa
+        },
+
+        # The descriptive omega of each semantic factor (R/sfa.R, .is_sfa_omega()), as
+        # semanticfa reports it, with the factor of the user matched to it.
+        # ES: El omega descriptivo de cada factor semántico, como lo informa semanticfa, con
+        # el factor del usuario emparejado con él.
+        .fillSfaOmega = function(sfa, .) {
+            om <- sfa$omega
+            if (is.null(om) || nrow(om) == 0)
+                return(invisible(NULL))
+            ot <- self$results$sfaOmega
+            matched <- vapply(seq_len(nrow(om)), function(j) {
+                u <- if (!is.null(sfa$match)) names(sfa$match)[which(sfa$match == j)] else character()
+                if (length(u) == 0) "-" else paste(u, collapse = ", ")
+            }, "")
+            for (j in seq_len(nrow(om)))
+                ot$addRow(rowKey = j, values = list(factor = om$factor[j], k = as.integer(om$k[j]),
+                                                    members = om$members[j], omega = om$omega[j], matched = matched[j]))
+            ot$setNote("basis", .("Descriptive, as in semanticfa: a one-factor omega from the loadings (absolute values) of the items whose highest loading is on each semantic factor. It rises with the number of items, describes the wording and does not estimate the reliability of the answers; it is not the hierarchical omega."),
+                       init = FALSE)
+            if (!isTRUE(sfa$centered))
+                ot$setNote("center", .("The matrix was not centered on the mean item, so the loadings, and the omega, also hold what all the texts share; with the option to remove it the omega describes what sets each group of items apart."),
+                           init = FALSE)
+            few <- om$factor[om$k < .is_consistency_min & !om$heywood]
+            if (length(few) > 0)
+                ot$setNote("few", sprintf(.("Semantic factors with fewer than three items have no omega: %s."),
+                                          paste(few, collapse = ", ")), init = FALSE)
+            hw <- om$factor[om$heywood]
+            if (length(hw) > 0)
+                ot$setNote("heywood", sprintf(.("A loading of 1 or more leaves no unique part, so these semantic factors have no omega: %s."),
+                                              paste(hw, collapse = ", ")), init = FALSE)
+            invisible(NULL)
         },
 
         # Groups of near-redundant items at the user's cutoff.

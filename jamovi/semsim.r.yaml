@@ -1559,6 +1559,45 @@ items:
           title: Matched semantic factor
           type: text
 
+    # Descriptive omega of each semantic factor (R/sfa.R, .is_sfa_omega()), as semanticfa
+    # reports it: a one-factor omega from the loadings of the items whose highest loading is
+    # on the factor. Not the hierarchical omega and not a reliability.
+    # ES: Omega descriptivo de cada factor semántico, como lo informa semanticfa: un omega de
+    # un factor con las cargas de los ítems cuya carga más alta está en el factor. No es el
+    # omega jerárquico ni una fiabilidad.
+    - name: sfaOmega
+      title: Descriptive omega of the semantic factors
+      type: Table
+      rows: 0
+      visible: (showSfa && !scenarioMode)
+      refs:
+        - mcdonald_1999
+        - yanitski_semanticfa
+      clearWith:
+        - model
+        - prefix
+        - factors
+        - itemsText
+        - scenarioMode
+        - sfaFactors
+        - sfaCenter
+      columns:
+        - name: factor
+          title: Semantic factor
+          type: text
+        - name: k
+          title: Items
+          type: integer
+        - name: members
+          title: Items on the factor
+          type: text
+        - name: omega
+          title: Omega
+          type: number
+        - name: matched
+          title: Matched to your factor
+          type: text
+
     - name: guideHeat
       title: How to read the heat map
       type: Text

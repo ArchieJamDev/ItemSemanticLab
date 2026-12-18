@@ -2506,6 +2506,36 @@
             ],
             "Consistency below zero (%s): on average its items are less similar to each other than to the mean item of the analysis, so their wording does not gather around a common content.": [
                 "Consistencia por debajo de cero (%s): en promedio sus ítems se parecen menos entre sí que al ítem medio del análisis, así que su redacción no se agrupa en torno a un contenido común."
+            ],
+            "A loading of 1 or more leaves no unique part, so these semantic factors have no omega: %s.": [
+                "Una carga de 1 o más no deja parte única, así que estos factores semánticos no tienen omega: %s."
+            ],
+            "Descriptive omega of the semantic factors": [
+                "Omega descriptivo de los factores semánticos"
+            ],
+            "Descriptive, as in semanticfa: a one-factor omega from the loadings (absolute values) of the items whose highest loading is on each semantic factor. It rises with the number of items, describes the wording and does not estimate the reliability of the answers; it is not the hierarchical omega.": [
+                "Descriptivo, como en semanticfa: un omega de un factor con las cargas (en valor absoluto) de los ítems cuya carga más alta está en cada factor semántico. Sube con el número de ítems, describe la redacción y no estima la fiabilidad de las respuestas; no es el omega jerárquico."
+            ],
+            "Items on the factor": [
+                "Ítems del factor"
+            ],
+            "Matched to your factor": [
+                "Emparejado con su factor"
+            ],
+            "Omega": [
+                "Omega"
+            ],
+            "Semantic factor": [
+                "Factor semántico"
+            ],
+            "Semantic factors with fewer than three items have no omega: %s.": [
+                "Los factores semánticos con menos de tres ítems no tienen omega: %s."
+            ],
+            "The matrix was not centered on the mean item, so the loadings, and the omega, also hold what all the texts share; with the option to remove it the omega describes what sets each group of items apart.": [
+                "La matriz no se centró sobre el ítem medio, así que las cargas, y el omega, también contienen lo que comparten todos los textos; con la opción de quitarlo, el omega describe lo que distingue a cada grupo de ítems."
+            ],
+            "The omega of each semantic factor is descriptive, as in semanticfa: it is computed from the loadings of its items, rises with the number of items and is not a reliability.": [
+                "El omega de cada factor semántico es descriptivo, como en semanticfa: se calcula con las cargas de sus ítems, sube con el número de ítems y no es una fiabilidad."
             ]
         }
     }

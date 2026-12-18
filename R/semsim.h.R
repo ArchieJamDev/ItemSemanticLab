@@ -749,6 +749,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         sfaEigen = function() private$.items[["sfaEigen"]],
         sfaLoadings = function() private$.items[["sfaLoadings"]],
         sfaCongruence = function() private$.items[["sfaCongruence"]],
+        sfaOmega = function() private$.items[["sfaOmega"]],
         guideHeat = function() private$.items[["guideHeat"]],
         heatmap = function() private$.items[["heatmap"]],
         guideDendro = function() private$.items[["guideDendro"]],
@@ -2449,6 +2450,44 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="matched", 
                         `title`="Matched semantic factor", 
                         `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="sfaOmega",
+                title="Descriptive omega of the semantic factors",
+                rows=0,
+                visible="(showSfa && !scenarioMode)",
+                refs=list(
+                    "mcdonald_1999",
+                    "yanitski_semanticfa"),
+                clearWith=list(
+                    "model",
+                    "prefix",
+                    "factors",
+                    "itemsText",
+                    "scenarioMode",
+                    "sfaFactors",
+                    "sfaCenter"),
+                columns=list(
+                    list(
+                        `name`="factor", 
+                        `title`="Semantic factor", 
+                        `type`="text"),
+                    list(
+                        `name`="k", 
+                        `title`="Items", 
+                        `type`="integer"),
+                    list(
+                        `name`="members", 
+                        `title`="Items on the factor", 
+                        `type`="text"),
+                    list(
+                        `name`="omega", 
+                        `title`="Omega", 
+                        `type`="number"),
+                    list(
+                        `name`="matched", 
+                        `title`="Matched to your factor", 
+                        `type`="text"))))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="guideHeat",
@@ -2759,6 +2798,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$sfaEigen} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaLoadings} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sfaCongruence} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$sfaOmega} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$guideHeat} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$heatmap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$guideDendro} \tab \tab \tab \tab \tab a text \cr

@@ -88,3 +88,27 @@ test_that("Tucker's congruence is not rounded", {
     r <- ItemSemanticLab:::.is_sfa(S, fac, 2)
     expect_false(all(abs(r$congruence * 100 - round(r$congruence * 100)) < 1e-9))
 })
+
+test_that("the omega of each semantic factor is the one-factor omega of semanticfa", {
+    L <- matrix(c(0.7, 0.6, -0.8, 0.1, 0.2, 0.0,
+                  0.1, 0.0, 0.2, 0.5, 0.6, 1.1), 6, dimnames = list(paste0("i", 1:6), c("S1", "S2")))
+    om <- ItemSemanticLab:::.is_sfa_omega(L, c("S1", "S1", "S1", "S2", "S2", "S2"))
+    l <- c(0.7, 0.6, 0.8)                                   # absolute values
+    expect_equal(om$omega[1], sum(l)^2 / (sum(l)^2 + sum(1 - l^2)))
+    expect_equal(om$members[1], "i1, i2, i3")
+    expect_true(is.na(om$omega[2]))                         # a loading over 1 leaves no unique part
+    expect_true(om$heywood[2])
+    om <- ItemSemanticLab:::.is_sfa_omega(L[, 1, drop = FALSE] * 0.9, rep("S1", 6))
+    expect_false(is.na(om$omega))
+    expect_true(is.na(ItemSemanticLab:::.is_sfa_omega(L, c("S1", "S1", "S2", "S2", "S2", "S2"))$omega[1]))   # two items
+})
+
+test_that("the semantic factor analysis fills the table of the omega", {
+    skip_if_not_installed("psych")
+    S <- make_cosine(2)
+    fac <- rep(c("A", "B"), each = 6)
+    r <- ItemSemanticLab:::.is_sfa(S, fac, 2, center = TRUE)
+    expect_equal(nrow(r$omega), 2L)
+    expect_equal(sum(r$omega$k), 12L)
+    expect_true(all(r$omega$omega > 0 & r$omega$omega < 1, na.rm = TRUE))
+})
