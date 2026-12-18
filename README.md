@@ -7,7 +7,11 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.8.0-E6AC40" alt="Version 1.8.0">
+  <a href="https://github.com/ArchieJamDev/ItemSemanticLab/releases/tag/v1.8.0"><img src="https://img.shields.io/badge/version-1.8.0-E6AC40" alt="Version 1.8.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25400753"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25400753-blue" alt="DOI 10.5281/zenodo.25400753"></a>
+  <img src="https://img.shields.io/badge/jamovi-28.14%2B-6B8E23" alt="jamovi 28.14 or later">
+  <a href="https://github.com/ArchieJamDev/ItemSemanticLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ItemSemanticLab/actions/workflows/jamovi-check.yml/badge.svg" alt="Validate jamovi module"></a>
+  <img src="https://img.shields.io/badge/models-included%2C%20offline-555555" alt="Models included, offline">
 </p>
 
 A jamovi module that measures the **semantic similarity of the items of a scale** with a
@@ -57,6 +61,8 @@ The same questions apply to a **situational judgement test (SJT)**: does each sc
 the construct it should measure, does each response option sit where its declared level says,
 or does it lean towards another construct? And when a few factors are meant to sit under a
 **general construct**, does its definition really group them, or is it close to everything?
+And does each factor hold together in its wording, or does an item raise that consistency only
+by leaving a facet of the definition without an item?
 ItemSemanticLab answers these questions from the texts alone, before any data are collected.
 
 ## What it does
@@ -234,6 +240,7 @@ analyses open as before. See [How to write situational judgement items](#how-to-
 
 ### Integrated warnings
 
+- No empty tables: a result with nothing to show for this run is hidden (from 1.7.0).
 - Warnings appear only when the run gives a reason. The notes under each table point out the
   items, facets or pairs that need a look; the **key findings** list the uncovered facets and the
   very close definitions; and the **points of uncertainty** name what weakens this run: a cutoff
@@ -270,7 +277,7 @@ were removed at the request of the jamovi Library).
 
 ## Screenshots
 
-ItemSemanticLab 1.3.1 in jamovi 28.19 (Spanish interface), with the 25 items of the BFI-25
+ItemSemanticLab 1.3.1 in jamovi 28.19 (Spanish interface; the tables added since 1.4.0 are not in these screenshots), with the 25 items of the BFI-25
 bundled with the module (`itemsemanticlab_bfi.csv` and `itemsemanticlab_bfi_items.csv`, public
 IPIP items, with the 2800 answers of the same file for the factor model and the DIF by gender) and five short construct definitions written for this example.
 
@@ -316,7 +323,10 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
-| 1.3.1 (current) | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
+| 1.8.0 (latest release) | 28.14 or later | Build from source |
+| 1.7.0 | 28.14 or later | Build from source |
+| 1.5.0 | 28.14 or later | Build from source |
+| 1.3.1 (submitted to the jamovi Library) | 28.14 or later | jamovi Library (once the jamovi team publishes it), or build from source |
 | 1.3.0 | 28.14 or later | Build from source |
 | 1.2.0 | 28.14 or later | Build from source |
 | 1.1.0 | 28.14 or later | Build from source |
@@ -332,11 +342,11 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   edgemodelr is newer than the CRAN copy that jamovi's compiler uses, so the build needs the
   `--mirror https://cloud.r-project.org` option of jamovi-compiler (see
   [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) §19).
-- **jamovi 2.7.x.** Versions 1.0.5 to 1.3.1 do not install there. Use 1.0.3: download its `.jmo` and
+- **jamovi 2.7.x.** Versions 1.0.5 and later do not install there. Use 1.0.3: download its `.jmo` and
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4 to 1.3.1 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4 to 1.8.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -604,6 +614,8 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
 - **Gráficos:** red de los ítems, diagrama del modelo factorial con los residuos coloreados por
   similitud y dispersión de la similitud frente a las correlaciones residuales, configurables en
   Opciones de gráficos.
+- **Sin tablas vacías** (desde la 1.7.0): un resultado sin nada que mostrar en esta ejecución se
+  oculta.
 - **Advertencias integradas:** aparecen solo cuando la ejecución da un motivo, en las notas de las
   tablas, en los hallazgos clave y en los puntos de incertidumbre. Las advertencias fijas (la
   cercanía semántica no sustituye el juicio experto ni la evidencia de las respuestas; las
@@ -620,7 +632,7 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
 El módulo nunca dice que un ítem deba eliminarse: cada marca es un motivo para releer los textos
 con la evidencia de las respuestas.
 
-**Instalación.** Las versiones 1.0.5 a 1.3.1 necesitan **jamovi 28.14 o posterior**. La 1.3.1 es
+**Instalación.** Desde la 1.0.5, todas las versiones necesitan **jamovi 28.14 o posterior**. La 1.3.1 es
 la versión enviada a la biblioteca de jamovi; el módulo se instalará desde la biblioteca cuando el
 equipo de jamovi lo publique. Por ahora se compila desde el código fuente. Con jamovi 2.7 se puede
 usar la versión 1.0.3, cuyo `.jmo` para Windows está en la

@@ -2,6 +2,9 @@
 
 * `CITATION.cff`, `.zenodo.json` and README cite 1.8.0 with its DOI, 10.5281/zenodo.25400753.
   1.7.0 keeps its own DOI, 10.5281/zenodo.25397334.
+* README brought up to date with the release: badges for the version, the DOI, the minimum
+  jamovi (28.14), the CI check and the included offline models; 1.8.0, 1.7.0 and 1.5.0 in the
+  install table; no empty tables listed among the integrated warnings (English and Spanish).
 
 ## Semantic consistency
 
