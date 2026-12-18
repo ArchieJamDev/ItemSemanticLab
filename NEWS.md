@@ -55,6 +55,29 @@
   factor was declared). A real failure (a factor model that cannot be fitted, groups too
   small, too few items) still keeps its table with the reason.
 
+## What jamovi asked of the sibling modules
+
+Lessons of jamovi's reviews of EGAnetLab, MokkenLab, AssumptionsLab, PLSsemLab and FiabilityLab,
+applied before ItemSemanticLab's next review. Results do not change and no option is renamed,
+so saved analyses open as before.
+
+* **Guides as native Text:** the introduction, *About your choices* and every *How to read*
+  guide are Text results (Markdown) titled "Guide: ...", without HTML or inline styles. They
+  stay off by default.
+* **Visibility in the results definition:** the tables of the definitions, of the second-order
+  definitions and of the membership judgement follow their options in `semsim.r.yaml`; R only
+  hides them when the definitions make them not applicable.
+* **Shorter option titles** that fit the panel (*Scenario mode (scenarios and options)*,
+  *Check option order against levels*, *Center on the mean item*, *Semantic factors (0 = as
+  defined)*, *Fitted model diagram*, *Similarity vs. residual plot*), and variable boxes in
+  Title Case (*Negatively Worded Items (Reversed)*, *Grouping Variable (Optional)*).
+* **Model size** in a numeric column, *Size (MB)*.
+* **Module description** under 500 characters, ending with the link to the manual.
+* Internal: `lavaan` is no longer checked with `requireNamespace()` (it is in Imports);
+  `.run()` is split into named steps; `tools/add_menu_icons.R` adds the menu icon to a `.jmo`
+  built with jmvtools; one unused catalogue entry removed; `tests/testthat/test-audit.R` has
+  one regression test per finding (the saved state of a 70-item run is 0.4 MB).
+
 # ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 
 ## Scenario mode (situational judgement items)
