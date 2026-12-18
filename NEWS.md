@@ -33,7 +33,7 @@
   general with two factors) is said in a note and the diagram shows the model without it.
 * **Reversed items** keep their marks: items closer to the general are counted apart for each
   direction.
-* **Scenario mode:** the general of each scenario is the general its principal construct is
+* **Situational judgement items:** the general of each scenario is the general its principal construct is
   under. Like the domain anchor, it is a declared comparison and never competes with the
   definitions: the closest definition and the difference with the second do not change.
   *Scenarios* gains *General construct*, *Cosine with the general* and *Own minus general*,
@@ -71,7 +71,7 @@ so saved analyses open as before.
 * **Visibility in the results definition:** the tables of the definitions, of the second-order
   definitions and of the membership judgement follow their options in `semsim.r.yaml`; R only
   hides them when the definitions make them not applicable.
-* **Shorter option titles** that fit the panel (*Scenario mode (scenarios and options)*,
+* **Shorter option titles** that fit the panel (*Situational judgement items*,
   *Check option order against levels*, *Center on the mean item*, *Semantic factors (0 = as
   defined)*, *Fitted model diagram*, *Similarity vs. residual plot*), and variable boxes in
   Title Case (*Negatively Worded Items (Reversed)*, *Grouping Variable (Optional)*).
@@ -81,6 +81,15 @@ so saved analyses open as before.
   `.run()` is split into named steps; `tools/add_menu_icons.R` adds the menu icon to a `.jmo`
   built with jmvtools; one unused catalogue entry removed; `tests/testthat/test-audit.R` has
   one regression test per finding (the saved state of a 70-item run is 0.4 MB).
+
+## Situational judgement items: the name of the option
+
+* **"Scenario mode" is now called *Situational judgement items*** (Spanish: *Ítems de juicio
+  situacional*), the usual name of these items (SJT), in the panel, the notices, the guides,
+  the help, the README and the Spanish translation. The internal option name stays
+  `scenarioMode`, so saved analyses open as before, and the markers `ESCENARIO:` /
+  `SCENARIO:` are read as before. The pre-registered `docs/VALIDATION_PLAN.md` keeps its
+  original wording.
 
 # ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 

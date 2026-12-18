@@ -3061,8 +3061,8 @@ msgid "How to read the scenario tables"
 msgstr "Cómo leer las tablas de escenarios"
 
 #: R/scenarios.R
-msgid "What scenario mode reads: each block of the editor is one scenario, with an identifier, SCENARIO: and the scenario proper, and its response options as \"A [low]: text\". The level of each option is your declaration in the principal construct, the construct of the factor box of the scenario; the module never invents it."
-msgstr "Qué lee el modo escenario: cada bloque del editor es un escenario, con un identificador, ESCENARIO: y el escenario propiamente dicho, y sus opciones de respuesta como \"A [low]: texto\". El nivel de cada opción es su declaración en el constructo principal, el de la caja de factor del escenario; el módulo nunca lo inventa."
+msgid "How situational judgement items are read: each block of the editor is one scenario, with an identifier, SCENARIO: and the scenario proper, and its response options as \"A [low]: text\". The level of each option is your declaration in the principal construct, the construct of the factor box of the scenario; the module never invents it."
+msgstr "Cómo se leen los ítems de juicio situacional: cada bloque del editor es un escenario, con un identificador, ESCENARIO: y el escenario propiamente dicho, y sus opciones de respuesta como \"A [low]: texto\". El nivel de cada opción es su declaración en el constructo principal, el de la caja de factor del escenario; el módulo nunca lo inventa."
 
 #: R/scenarios.R
 msgid "Scenarios: the cosine of the scenario with the definition of its construct, the closest definition and the difference with the second. With a Domain line in the definitions, Domain minus own above zero means that the scenario speaks more of the setting than of the construct (domain saturation)."
@@ -3089,16 +3089,16 @@ msgid "S%d"
 msgstr "E%d"
 
 #: R/scenarios.R
-msgid "Negatively worded items do not apply in scenario mode, so that list is ignored: the level of each option is declared in brackets."
-msgstr "Los ítems redactados en negativo no se aplican en modo escenario, así que esa lista se ignora: el nivel de cada opción se declara entre corchetes."
+msgid "Negatively worded items do not apply to situational judgement items, so that list is ignored: the level of each option is declared in brackets."
+msgstr "Los ítems redactados en negativo no se aplican a los ítems de juicio situacional, así que esa lista se ignora: el nivel de cada opción se declara entre corchetes."
 
 #: R/scenarios.R
-msgid "The membership judgement (NLI) does not apply in scenario mode and is not run."
-msgstr "El juicio de pertenencia (NLI) no se aplica en modo escenario y no se ejecuta."
+msgid "The membership judgement (NLI) does not apply to situational judgement items and is not run."
+msgstr "El juicio de pertenencia (NLI) no se aplica a los ítems de juicio situacional y no se ejecuta."
 
 #: R/scenarios.R
-msgid "The psychometric link and the semantic factor analysis do not apply in scenario mode: without response data the results describe the content of the texts."
-msgstr "El vínculo psicométrico y el análisis factorial semántico no se aplican en modo escenario: sin datos de respuesta, los resultados describen el contenido de los textos."
+msgid "The psychometric link and the semantic factor analysis do not apply to situational judgement items: without response data the results describe the content of the texts."
+msgstr "El vínculo psicométrico y el análisis factorial semántico no se aplican a los ítems de juicio situacional: sin datos de respuesta, los resultados describen el contenido de los textos."
 
 #: R/scenarios.R
 msgid "Write at least one scenario in the editor: an identifier on its first line, SCENARIO: with the scenario, and its response options as \"A [low]: text\"."
@@ -3181,8 +3181,8 @@ msgid "Same text"
 msgstr "Mismo texto"
 
 #: R/scenarios.R
-msgid "Scenario mode (scenarios and options)"
-msgstr "Modo escenario (escenarios y opciones)"
+msgid "Situational judgement items"
+msgstr "Ítems de juicio situacional"
 
 #: R/scenarios.R
 msgid "Check option order against levels"
