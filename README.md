@@ -8,15 +8,20 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/version-1.5.0-E6AC40" alt="Version 1.5.0">
+  <img src="https://img.shields.io/badge/development-1.7.0-lightgrey" alt="In development: 1.7.0">
 </p>
 
 A jamovi module that measures the **semantic similarity of the items of a scale** with a
 sentence-embedding model that runs on your own computer, compares the items with the
 **definitions of the constructs** they should measure, and sets all of it next to the
 psychometrics of the scale: the residual correlations of a confirmatory factor analysis
-(local dependence) and differential item functioning (DIF).
+(local dependence) and differential item functioning (DIF). It also reads **situational
+judgement tests (SJT)**, scenario by scenario and option by option, and **second-order
+definitions** (a general construct above some factors).
 
-> **Version 1.3.1**, the version submitted to the jamovi Library. Two language models are part
+> **Latest release: 1.5.0** (2026-12-17). **In development: 1.7.0**, with situational
+> judgement items (SJT) and second-order definitions. **Version 1.3.1** is the version
+> submitted to the jamovi Library. Two language models are part
 > of the module and run offline, so nothing is downloaded and no text leaves your computer:
 > **multilingual-e5-small** for the embeddings of every analysis and **multilingual MiniLMv2
 > mnli-xnli** for the optional membership judgement by natural language inference (NLI). Every
@@ -48,6 +53,12 @@ the definitions of their constructs, and puts that next to the psychometric numb
 the similarity of every pair of items next to the residual correlations of the CFA,
 and the DIF of every item next to how much it resembles the rest of the scale.
 Comparing two language versions of a scale is a secondary use of the same similarity.
+
+The same questions apply to a **situational judgement test (SJT)**: does each scenario ask for
+the construct it should measure, does each response option sit where its declared level says,
+or does it lean towards another construct? And when a few factors are meant to sit under a
+**general construct**, does its definition really group them, or is it close to everything?
+ItemSemanticLab answers these questions from the texts alone, before any data are collected.
 
 ## What it does
 
@@ -146,10 +157,13 @@ only. Each table below has its own check box and is on by default once there are
 
 ### Second-order definitions (optional, from 1.7.0)
 
-- **General constructs in the editor of the definitions:** a line such as
-  `Stability > Agreeableness, Conscientiousness, Neuroticism: definition` declares a general
-  construct over some factors (or, without factors, over some definitions); several generals
-  are allowed, and factors may stay outside them.
+- **General constructs in a box of their own:** the box *Second-Order Definitions*, right under
+  the construct definitions, takes one general construct per line, such as
+  `Stability > Agreeableness, Conscientiousness, Neuroticism: definition`, over some factors (or,
+  without factors, over some definitions); several generals are allowed, and factors may stay
+  outside them. The general definition is an anchor of its own. A line of the box that does not
+  declare a general construct is named in a notice; lines with `>` written in the box of the
+  definitions (as in the first builds of 1.7.0) are still read.
 - **What it reports:** each general definition against the definitions under it and the others
   (and the centre of its definitions), items closer to the general definition than to their
   own, definitions closer to another general, and the facets of the general definition with
@@ -161,7 +175,12 @@ only. Each table below has its own check box and is on by default once there are
 - **What it cannot say:** the texts cannot show that the answers are hierarchical; a
   second-order model, a bifactor model and correlated factors can fit the same texts.
 
-### Situational judgement items (optional, from 1.6.0)
+### Situational judgement items, SJT (optional, from 1.6.0)
+
+For the items of a **situational judgement test (SJT)**: a scenario followed by response
+options, each with the level of the construct that you declare. The check box was called
+*Scenario mode* in the first builds; the internal option is still `scenarioMode`, so saved
+analyses open as before. See [How to write situational judgement items](#how-to-write-situational-judgement-items-sjt).
 
 - **Situational judgement items in the same editor:** with *Situational judgement items* checked, each block is
   one scenario: an identifier, `SCENARIO:` (or `ESCENARIO:`, `SITUATION:`, `SITUACIÓN:`,
@@ -258,8 +277,8 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
-| 1.7.0 | in development | Second-order definitions: general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, and used as the second-order factors of the diagram of the factor model |
-| 1.6.0 | not released (included in 1.7.0) | Situational judgement items: scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
+| 1.7.0 | in development | Second-order definitions in a box of their own (*Second-Order Definitions*): general constructs declared as `general > factor, factor: definition`, compared with the definitions and the items of their constructs and of the others, coverage of their facets, drawn on the network, used as the second-order factors of the diagram of the factor model, and compared with the scenarios of SJT items; "Scenario mode" renamed *Situational judgement items* (SJT); no empty tables (a result with nothing to show is hidden); the lessons of jamovi's reviews of the sibling modules (guides as native Text, visibility in the results definition, shorter option titles) |
+| 1.6.0 | not released (included in 1.7.0) | Situational judgement items (SJT): scenario, response options and declared levels in the same editor; contamination, closest facet, unbalanced elaboration, domain saturation; optional order check (off by default after a validation fixed in advance) |
 | 1.5.0 | 2026-12-17 | Construct definitions without factors (free anchors): each item against every definition, closest definition and difference with the second, items per definition, also on the network |
 | 1.4.0 | not released (included in 1.5.0) | Negatively worded items (reversed) declared by the user: pairs and groups of opposite direction, counts by direction against the definitions, facets covered only by reversed items, NLI read with the polarity |
 | 1.3.1 | 2026-12-16 | Version for the jamovi Library: the analysis of 1.3.0, with both included models named in the module description, the menu entry under the *Similarity* heading, catalogue sizes in decimal MB, and updated documentation |
@@ -386,6 +405,36 @@ Ho3) I can think of many ways to reach my current goals.
   one text or with none, and the texts that are left over. The *Link between the variables and the
   texts* table shows how each text was linked.
 
+### How to write situational judgement items (SJT)
+
+Tick *Situational judgement items* under the item texts. The same editor is then read as blocks,
+one per scenario, separated by a blank line:
+
+```
+S51
+SCENARIO: You supervise claims intake after a storm. Four hundred claims are
+waiting, inspectors cannot reach the area for three days, and customers are
+calling. What do you do?
+A [low]: Hold every payment until an inspector has verified each claim.
+B [mid]: Pay photograph-only claims up to a fixed limit and review a sample daily.
+C [high]: Pay all photograph-only claims today and accept the losses.
+```
+
+- **First line:** the identifier of the scenario; with variables it links the scenario to its
+  variable, and the factor box of that variable is its **principal construct**.
+- **Marker:** `SCENARIO:` (also `ESCENARIO:`, `SITUATION:`, `SITUACIÓN:` or `STEM:`, in any
+  capitals, with or without the accent); the scenario may span several lines.
+- **Options:** a letter, the declared level in brackets and the text. Levels are `low`, `mid`,
+  `high` (also `bajo`, `medio`, `alto`) or numbers if you work with declared weights
+  (`A [-5]:`, `B [0]:`, `C [+10]:`). The level is always your declaration or the output of
+  judges; the module never invents it.
+- **Domain anchor:** a line `Domain:` (or `Dominio:`) in the construct definitions describes the
+  setting all scenarios share; each scenario is compared with it.
+- Negatively worded items, NLI, the psychometric link and the semantic factor analysis do not
+  apply to situational judgement items: every result describes the content of the texts.
+
+The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`](jamovi/docs/semsim.md)).
+
 ### Try it
 
 1. Open *BFI responses (2800 respondents)* from the Data Library, then choose
@@ -402,6 +451,8 @@ Ho3) I can think of many ways to reach my current goals.
    the item-definition similarity, the confusion matrix, the candidates for misassignment, the
    coverage and the discrimination appear. For the membership judgement, open *Membership
    Judgement (NLI)* and tick it.
+7. To try second-order definitions, write in *Second-Order Definitions* a line such as
+   `Stability > A, C, N: definition` (with the names of your factor boxes).
 
 ## For developers
 
@@ -454,7 +505,11 @@ ItemSemanticLab es un módulo de jamovi que mide la **similitud semántica de lo
 escala** con un modelo de incrustación de oraciones que corre en su propia computadora, compara
 los ítems con las **definiciones de los constructos** que deben medir y lo pone junto a la
 psicometría de la escala: las correlaciones residuales de un análisis factorial confirmatorio
-(dependencia local) y el funcionamiento diferencial de los ítems (DIF). Su único análisis,
+(dependencia local) y el funcionamiento diferencial de los ítems (DIF). También lee **pruebas de
+juicio situacional (SJT, por sus siglas en inglés)**, escenario por escenario y opción por opción,
+y **definiciones de segundo orden** (un constructo general por encima de algunos factores). La
+última versión publicada es la **1.5.0**; la **1.7.0**, en desarrollo, trae los ítems de juicio
+situacional y las definiciones de segundo orden. Su único análisis,
 **Similitud semántica**, está en **Análisis > Item Semantic Lab**, bajo el apartado *Similitud*
 del menú.
 
@@ -495,7 +550,8 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   definiciones se dan por sentido; se marca la faceta cubierta solo por ítems inversos; y en NLI
   la contradicción de un ítem inverso es lo esperado, mientras que un inverso que implica su
   definición es la verdadera alarma; una tabla propia dice en palabras cómo se leyó cada uno.
-- **Definiciones de segundo orden** (opcionales, desde la 1.7.0): una línea como
+- **Definiciones de segundo orden** (opcionales, desde la 1.7.0): en una caja propia,
+  *Definiciones de segundo orden*, justo debajo de las definiciones de los constructos, una línea como
   `Estabilidad > Amabilidad, Responsabilidad, Neuroticismo: definición` declara un constructo
   general sobre algunos factores (o, sin factores, sobre algunas definiciones). Se compara la
   definición general con las definiciones que agrupa y con las demás (y con el centro de sus
@@ -506,7 +562,9 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   de juicio situacional cada escenario y opción se compara con el general de su constructo principal, como
   comparación declarada (igual que el ancla de dominio) que no compite con las definiciones. Los textos no
   pueden mostrar que las respuestas tengan una estructura jerárquica.
-- **Ítems de juicio situacional** (opcional, desde la 1.6.0): con la casilla *Ítems de juicio situacional*, cada bloque del
+- **Ítems de juicio situacional, SJT** (opcional, desde la 1.6.0): para los ítems de una prueba de
+  juicio situacional (un escenario seguido de opciones de respuesta). La casilla se llamó «Modo
+  escenario» en las primeras compilaciones; los análisis guardados se abren igual. Con la casilla *Ítems de juicio situacional*, cada bloque del
   editor es un escenario: identificador, `ESCENARIO:` con el escenario propiamente dicho y opciones
   como `A [low]: texto` con el nivel que usted declara en el constructo principal (la caja de factor
   del escenario). Informa la cercanía de cada escenario a su definición, la faceta más cercana de cada
