@@ -129,6 +129,7 @@ const safely = function(name, handler) {
             console.error('ItemSemanticLab editor (' + name + ')', e);
         }
     };
+};
 
 // -----------------------------------------------------------------------------
 // The list of items for the negatively worded items (Supplier `negSupplier`, target
@@ -220,7 +221,6 @@ const pruneNegItems = function(ui, names) {
         if (kept.length !== chosen.length)
             ui.negItems.setValue(kept);
     }
-};
 };
 
 // Show the text of the analysis `id` in one editor (`state` is that editor's state).
