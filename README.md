@@ -220,8 +220,8 @@ only. Each table below has its own check box and is on by default once there are
 - **Teaching guides, optional and off by default:** *How to read each table* (a short guide
   before each table and plot, plus *What this analysis does* at the top) and *About your choices*
   (each decision as it is set now and when another would fit better). Every guide starts with its
-  own title, *Guide: ...* (*Guía: ...* in Spanish), and has a grey bar on its left, so it is
-  clearly apart from the results.
+  own title, *Guide: ...* (*Guía: ...* in Spanish), as a plain text block without styles, so it
+  is clearly apart from the results.
 - **Reproducibility record** (on by default): the versions, the date and the seed, plus the
   **equivalent R code** of the run, with the item texts, the definitions and the model files
   named as `path/to/<file>` with their SHA-256.
@@ -530,7 +530,7 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
 - **Informe y reproducibilidad:** hallazgos clave, interpretación aplicada y párrafo de Método,
   escritos a partir de los datos y activados por defecto, cada uno con su casilla en *Contenido del
   Informe*; **guías opcionales «Guía: …»**, apagadas por defecto («Cómo leer cada tabla» y «Acerca
-  de sus elecciones»), con una barra gris a la izquierda; y el **registro de reproducibilidad** con
+  de sus elecciones»), como texto nativo de jamovi; y el **registro de reproducibilidad** con
   el código R equivalente, que incluye los textos, las definiciones y el SHA-256 de los modelos.
   Los textos en español tratan al lector de usted.
 

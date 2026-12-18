@@ -478,7 +478,7 @@ of the texts, factors, seed), and **How to read each table** shows, before each
 table or plot, a short guide (what it shows, how it works, what values to
 expect and the most common misreading) and, at the top, *What this analysis
 does*. Each one starts with its own title, *Guide: ...*, that sets it apart
-from the tables and plots, with a grey bar on the left. Whether they go into
+from the tables and plots. Whether they go into
 your report is your choice: tick them or leave them unticked. They say what the
 sections of this help page say.
 
