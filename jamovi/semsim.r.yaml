@@ -68,8 +68,8 @@ items:
           title: Model
           type: text
         - name: size
-          title: Size
-          type: text
+          title: Size (MB)
+          type: number
         - name: state
           title: Status
           type: text

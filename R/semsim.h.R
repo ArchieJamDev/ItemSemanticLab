@@ -770,8 +770,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="size", 
-                        `title`="Size", 
-                        `type`="text"),
+                        `title`="Size (MB)", 
+                        `type`="number"),
                     list(
                         `name`="state", 
                         `title`="Status", 

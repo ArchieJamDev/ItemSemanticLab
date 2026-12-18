@@ -280,15 +280,9 @@
 }
 
 # -----------------------------------------------------------------------------
-# .is_fmt_size() / .is_sha256()
-# ES: Formato de tamaños y hash SHA-256 de un archivo.
+# .is_sha256()
+# ES: Hash SHA-256 de un archivo.
 # -----------------------------------------------------------------------------
-.is_fmt_size <- function(bytes) {
-    if (is.null(bytes) || is.na(bytes))
-        return("")
-    sprintf("%.3f MB", bytes / 1e6)
-}
-
 .is_sha256 <- function(path) {
     digest::digest(file = path, algo = "sha256")
 }

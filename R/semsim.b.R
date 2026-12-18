@@ -86,7 +86,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             size <- if (file.exists(path)) file.size(path) else NA
             self$results$status$addRow(rowKey = key, values = list(
                 model  = model$name,
-                size   = .is_fmt_size(size),
+                size   = if (is.na(size)) NaN else size / 1e6,
                 state  = text))
         },
 
