@@ -9,7 +9,9 @@ Description: A jamovi module that computes the semantic similarity of the items
     analysis (local dependence) and to differential item functioning, with an
     optional semantic factor analysis and an optional membership judgement of the
     items against construct definitions by natural language inference (the GGUF
-    model multilingual MiniLMv2 mnli-xnli, also included).
+    model multilingual MiniLMv2 mnli-xnli, also included). It also compares the
+    items with second-order (general) definitions and reads situational
+    judgement items (SJT): scenarios and response options with declared levels.
 License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)

@@ -29,7 +29,9 @@ abstract: >
   and run locally (multilingual-e5-small), compares the items with the
   definitions of their constructs (anchors, item-definition similarity,
   semantic confusion matrix, candidates for misassignment, coverage of
-  facets and discrimination between definitions), offers an optional
+  facets and discrimination between definitions) and with second-order
+  definitions of general constructs, reads situational judgement test (SJT)
+  items scenario by scenario and option by option, offers an optional
   membership judgement by natural language inference with a second included
   model (multilingual MiniLMv2 mnli-xnli), and relates the similarity to
   residual correlations of a confirmatory factor analysis and to
@@ -42,5 +44,6 @@ keywords:
   - Psychometrics
   - Local Dependence
   - Differential Item Functioning
+  - Situational Judgement Test
   - Open Science
 language: en

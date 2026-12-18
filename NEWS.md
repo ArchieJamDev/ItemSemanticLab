@@ -90,6 +90,10 @@ so saved analyses open as before.
   `scenarioMode`, so saved analyses open as before, and the markers `ESCENARIO:` /
   `SCENARIO:` are read as before. The pre-registered `docs/VALIDATION_PLAN.md` keeps its
   original wording.
+* **Documentation:** the README (English and Spanish summary), the module description, the
+  description of the package and the citation metadata (`CITATION.cff`, `.zenodo.json`) now
+  name situational judgement tests (SJT) and second-order definitions; the README has a section
+  on how to write situational judgement items.
 
 # ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 
