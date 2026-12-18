@@ -1,4 +1,7 @@
-# ItemSemanticLab 1.7.0 (development version)
+# ItemSemanticLab 1.7.0 (released 2026-12-18, DOI 10.5281/zenodo.25397334)
+
+* `CITATION.cff`, `.zenodo.json` and README cite 1.7.0 with its DOI, 10.5281/zenodo.25397334.
+  1.6.0 was not released on its own: its changes are part of 1.7.0.
 
 ## Second-order definitions (general constructs)
 
