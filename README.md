@@ -247,7 +247,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 | Semantic confusion matrix, candidates for misassignment and coverage of the definitions | Heat map of the similarity, ordered by clusters |
 | ![Hierarchical clustering of the items](docs/screenshots/05-dendrogram.png) | ![Network of the items](docs/screenshots/06-item-network.png) |
 | Hierarchical clustering of the items | Network of the items with the definitions as anchors |
-| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Diagram of the factor model with residuals and similarity](docs/screenshots/09-factor-model-diagram.png) |
+| ![Network of each factor](docs/screenshots/07-network-by-factor.png) | ![Fitted model diagram](docs/screenshots/09-factor-model-diagram.png) |
 | Network of each factor, with its legend | Diagram of the factor model (CFA, WLSMV) with the residual correlations and the similarity of the pairs |
 | ![Similarity against the residual correlation](docs/screenshots/10-similarity-vs-residual.png) | ![Differential item functioning by group](docs/screenshots/11-dif-by-group.png) |
 | Similarity of the wording against the residual correlation of every pair | Differential item functioning by gender, next to the mean similarity of each item |

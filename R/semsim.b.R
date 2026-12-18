@@ -1102,7 +1102,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Ítems no declarados inversos que contradicen su definición: la declaración
             # es del usuario, así que el módulo solo la señala.
             tbl$setNote("undeclared", if (show && any(rev) && length(fit$contradict) > 0)
-                sprintf(.("Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor."),
+                sprintf(.("Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively Worded Items; if not, check their wording or their factor."),
                         paste(labels[fit$contradict], collapse = ", ")), init = FALSE)
             tbl$setNote("review", if (show && length(flagged) > 0)
                 sprintf(.("Read the %d marked items before deciding anything about them: this is evidence about their content, not a certification of their validity."),
@@ -1227,7 +1227,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # cómo escribirlos (solo si el vínculo de los textos no tiene un problema propio).
             if (length(pol$ignored) > 0 && !nzchar(problem))
                 .is_insert_notices(self$results, self$options,
-                                   sprintf(.("These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items."),
+                                   sprintf(.("These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively Worded Items."),
                                            paste(pol$ignored, collapse = ", ")), tag = "islRev")
             # Without variables only the lines with a name can be chosen as negatively
             # worded; when some lines have one and others not, the format is probably

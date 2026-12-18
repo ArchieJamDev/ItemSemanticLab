@@ -99,7 +99,7 @@ Extraversion 0.45, Emotional stability −0.45.
 **Decision, as fixed in advance:** the criterion fails on the primary data set (only 60 % of
 the scenarios have a positive correlation, against the 70 % required), so the check of the
 order against the declared levels is **off by default** in 1.6.0. The user can turn it on
-(*Check the order of the options against the declared levels*); the help says that it did
+(*Check option order against levels*); the help says that it did
 not recover the declared level better than chance by the criterion of this test.
 
 What the figures say, briefly: when the level is written in the text itself (Mercalli) the

@@ -128,8 +128,8 @@
             "Diagram of the factor model": [
                 "Diagrama del modelo factorial"
             ],
-            "Diagram of the factor model with residuals and similarity": [
-                "Diagrama del modelo factorial con residuos y similitud"
+            "Fitted model diagram": [
+                "Diagrama del modelo ajustado"
             ],
             "Diamond": [
                 "Rombo"
@@ -197,7 +197,7 @@
             "Grouping variable": [
                 "Variable de agrupación"
             ],
-            "Grouping Variable (optional)": [
+            "Grouping Variable (Optional)": [
                 "Variable de agrupación (opcional)"
             ],
             "Groups of items connected at the cutoff": [
@@ -422,8 +422,8 @@
             "Number of pairs to list": [
                 "Número de pares a listar"
             ],
-            "Number of semantic factors (0 = those you defined)": [
-                "Número de factores semánticos (0 = los que definiste)"
+            "Semantic factors (0 = as defined)": [
+                "Factores semánticos (0 = los definidos)"
             ],
             "One network for each factor": [
                 "Una red para cada factor"
@@ -470,8 +470,8 @@
             "Pairs within factors": [
                 "Pares dentro de los factores"
             ],
-            "Plot of the similarity against the residual correlation": [
-                "Gráfico de la similitud frente a la correlación residual"
+            "Similarity vs. residual plot": [
+                "Gráfico de similitud frente a residuo"
             ],
             "Plot Options": [
                 "Opciones de los gráficos"
@@ -494,8 +494,8 @@
             "Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender, education and age, to try the link with the factor model and DIF - see data/README.md": [
                 "Respuestas reales (1 a 6) de 2800 personas a los 25 ítems del BFI, con género, educación y edad, para probar el vínculo con el modelo factorial y el DIF: véase data/README.md"
             ],
-            "Remove what all the texts share (center on the mean item)": [
-                "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
+            "Center on the mean item": [
+                "Centrar sobre el ítem medio"
             ],
             "Repeated identifiers were made unique.": [
                 "Los identificadores repetidos se hicieron únicos."
@@ -1736,7 +1736,7 @@
             "Declared reversed, implying one part of their definition and contradicting another: %s. Read them: the item may mix two ideas.": [
                 "Declarados inversos, que implican una parte de su definición y contradicen otra: %s. Léalos: el ítem puede mezclar dos ideas."
             ],
-            "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor.": [
+            "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively Worded Items; if not, check their wording or their factor.": [
                 "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
             ],
             "Items declared negatively worded (reversed): %s.": [
@@ -1763,7 +1763,7 @@
             "Groups that join items of opposite direction (%s): they share a topic, but an item and a reversed item are not duplicates, so these groups are not candidates for redundancy.": [
                 "Grupos que unen ítems de sentido opuesto (%s): comparten un tema, pero un ítem y un ítem inverso no son duplicados, así que estos grupos no son candidatos a redundancia."
             ],
-            "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items.": [
+            "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively Worded Items.": [
                 "Ítems con una negación que no están declarados inversos: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo."
             ],
             "If you declared the negatively worded items, Direction says whether the two items go the same way or in opposite ways. A pair of opposite direction is similar in topic, as a reversed item is built to be, so it is never a candidate for redundancy.": [
@@ -1793,10 +1793,10 @@
             "High entailment from": [
                 "Implicación alta desde"
             ],
-            "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
+            "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively Worded Items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected.": [
                 "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, páselos a Ítems redactados en negativo, debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
             ],
-            "Negatively worded items (reversed)": [
+            "Negatively Worded Items (Reversed)": [
                 "Ítems redactados en negativo (inversos)"
             ],
             "Negatively worded items in the judgement (NLI)": [
@@ -1826,7 +1826,7 @@
             "Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded.": [
                 "Implica: implicación desde %.2f (Implicación alta desde). Contradice: contradicción desde %.2f (Contradicción alta desde). Las probabilidades son las del ítem con su propia definición; los puntajes del ítem no se recodifican."
             ],
-            "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items.": [
+            "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively Worded Items.": [
                 "Estos ítems se eligieron como redactados en negativo pero ya no son ítems del análisis, así que se ignoraron: %s. Quítelos de Ítems redactados en negativo."
             ],
             "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\").": [
@@ -2138,11 +2138,11 @@
             "Same text": [
                 "Mismo texto"
             ],
-            "Scenario mode (scenario, response options and declared levels)": [
-                "Modo escenario (escenario, opciones de respuesta y niveles declarados)"
+            "Scenario mode (scenarios and options)": [
+                "Modo escenario (escenarios y opciones)"
             ],
-            "Check the order of the options against the declared levels": [
-                "Comprobar el orden de las opciones contra los niveles declarados"
+            "Check option order against levels": [
+                "Comprobar el orden de las opciones con los niveles"
             ],
             "Scenarios": [
                 "Escenarios"
@@ -2404,6 +2404,9 @@
             ],
             "The semantic factor analysis needs factors in the Factors box, or a number of semantic factors, so its tables are not shown.": [
                 "El análisis factorial semántico necesita factores en la caja Factores, o un número de factores semánticos, así que sus tablas no se muestran."
+            ],
+            "Negatively worded items (reversed)": [
+                "Ítems redactados en negativo (inversos)"
             ]
         }
     }

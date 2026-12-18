@@ -261,7 +261,7 @@
               .("The items you declared are read with their direction: a pair or a group of opposite direction is not a candidate for redundancy, a reversed item is expected to contradict its definition in NLI, and a facet covered only by reversed items is marked. No score is recoded and the similarities do not change; the module never decides by itself which items are reversed."))
         else
             c(sprintf(.("Negatively worded items: %s."), .("none declared")),
-              .("Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."))
+              .("Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively Worded Items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."))
     list(title = .("About your choices"),
          intro = .("Each decision is explained for the option set now, with when another choice would fit better."),
          pairs = out)

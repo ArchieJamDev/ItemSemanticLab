@@ -149,7 +149,7 @@ is read as before. The list **Items** fills itself with the names of the items:
 the variables of the factor boxes, or, without variables, the names that start
 the lines of the item texts (`E1` for `E1: Don't talk a lot.`). Move the items
 that are worded in the negative (for example "Don't talk a lot" in an
-extraversion scale) to **Negatively worded items (reversed)**. The list is
+extraversion scale) to **Negatively Worded Items (Reversed)**. The list is
 updated when you leave the editor; an item that disappears from the texts also
 leaves the box. Without variables, a line without a name is not offered (it would
 be called *Item n*, a name that changes with the language of jamovi): when some
@@ -239,7 +239,7 @@ Negatively worded items, the membership judgement (NLI), the psychometric link
 and the semantic factor analysis do not apply in scenario mode: without response
 data every result describes the content of the texts.
 
-**Check the order of the options against the declared levels** (off by default)
+**Check option order against levels** (off by default)
 adds the contrast of poles, the semantic order and Spearman's correlation (see
 *Results*). In the validation fixed in advance
 ([docs/VALIDATION_PLAN.md](https://github.com/ArchieJamDev/ItemSemanticLab/blob/main/docs/VALIDATION_PLAN.md)),

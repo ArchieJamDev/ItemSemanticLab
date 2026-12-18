@@ -146,7 +146,7 @@ options:
     # cada una en el constructo principal. Las definiciones y sus facetas son las mismas
     # que en modo ítem. Apagado por defecto.
     - name: scenarioMode
-      title: Scenario mode (scenario, response options and declared levels)
+      title: Scenario mode (scenarios and options)
       type: Bool
       default: false
 
@@ -159,7 +159,7 @@ options:
     # nivel declarado mejor que el azar según el criterio acordado con los marcadores
     # públicos del IPIP. El resto del modo escenario no depende de ella.
     - name: scenCheckOrder
-      title: Check the order of the options against the declared levels
+      title: Check option order against levels
       type: Bool
       default: false
 
@@ -348,13 +348,13 @@ options:
 
     # Remove what all the texts share (the mean item) before the semantic factor analysis.
     - name: sfaCenter
-      title: Remove what all the texts share (center on the mean item)
+      title: Center on the mean item
       type: Bool
       default: false
 
     # Number of semantic factors; 0 means as many as the factors defined in the Factors box.
     - name: sfaFactors
-      title: Number of semantic factors (0 = those you defined)
+      title: Semantic factors (0 = as defined)
       type: Integer
       min: 0
       max: 20
@@ -422,7 +422,7 @@ options:
       default: false
 
     - name: showFittedDiagram
-      title: Diagram of the factor model with residuals and similarity
+      title: Fitted model diagram
       type: Bool
       default: false
 
@@ -432,7 +432,7 @@ options:
       default: false
 
     - name: showSimResidual
-      title: Plot of the similarity against the residual correlation
+      title: Similarity vs. residual plot
       type: Bool
       default: false
 

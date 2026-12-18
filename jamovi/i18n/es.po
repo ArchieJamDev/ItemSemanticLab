@@ -201,8 +201,8 @@ msgid "Diagram of the factor model"
 msgstr "Diagrama del modelo factorial"
 
 #: semsim/options/showFittedDiagram.title
-msgid "Diagram of the factor model with residuals and similarity"
-msgstr "Diagrama del modelo factorial con residuos y similitud"
+msgid "Fitted model diagram"
+msgstr "Diagrama del modelo ajustado"
 
 #: semsim/options/nodeShape/diamond.title
 msgid "Diamond"
@@ -307,7 +307,7 @@ msgid "Grouping variable"
 msgstr "Variable de agrupación"
 
 #: semsim/ui[0][1].label
-msgid "Grouping Variable (optional)"
+msgid "Grouping Variable (Optional)"
 msgstr "Variable de agrupación (opcional)"
 
 #: semsim/results/groups.title
@@ -448,23 +448,8 @@ msgid "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; run on %s."
 msgstr "ItemSemanticLab %s, edgemodelr %s, lavaan %s, %s; ejecutado el %s."
 
 #: package.description
-msgid ""
-"ItemSemanticLab computes the semantic similarity of scale items with a "
-"sentence-embedding model included in the module, run locally with no "
-"downloads, and relates it to the scale's psychometrics: residual "
-"correlations of a factor model, differential item functioning and a semantic "
-"factor analysis. It also compares the items with construct definitions, with "
-"an optional natural language inference judgement. Full manual and worked "
-"examples: https://imetric.es/index.php/en/itemsemanticlab"
-msgstr ""
-"ItemSemanticLab calcula la similitud semántica de los ítems de una escala "
-"con un modelo de incrustación de oraciones incluido en el módulo, ejecutado "
-"localmente sin descargas, y la relaciona con la psicometría de la escala: "
-"correlaciones residuales de un modelo factorial, funcionamiento diferencial "
-"de los ítems y un análisis factorial semántico. También compara los ítems "
-"con definiciones de constructo, con un juicio opcional por inferencia de "
-"lenguaje natural. Manual completo y ejemplos: "
-"https://imetric.es/index.php/en/itemsemanticlab"
+msgid "ItemSemanticLab computes the semantic similarity of scale items with a sentence-embedding model included in the module, run locally with no downloads, and relates it to the scale's psychometrics: residual correlations of a factor model, differential item functioning and a semantic factor analysis. It also compares the items with construct definitions, with an optional natural language inference judgement. Full manual and worked examples: https://imetric.es/index.php/en/itemsemanticlab"
+msgstr "ItemSemanticLab calcula la similitud semántica de los ítems de una escala con un modelo de incrustación de oraciones incluido en el módulo, ejecutado localmente sin descargas, y la relaciona con la psicometría de la escala: correlaciones residuales de un modelo factorial, funcionamiento diferencial de los ítems y un análisis factorial semántico. También compara los ítems con definiciones de constructo, con un juicio opcional por inferencia de lenguaje natural. Manual completo y ejemplos: https://imetric.es/index.php/en/itemsemanticlab"
 
 #: semsim/results/sfaFit.columns.title
 msgid "KMO"
@@ -661,8 +646,8 @@ msgid "Number of pairs to list"
 msgstr "Número de pares a listar"
 
 #: semsim/options/sfaFactors.title
-msgid "Number of semantic factors (0 = those you defined)"
-msgstr "Número de factores semánticos (0 = los que definiste)"
+msgid "Semantic factors (0 = as defined)"
+msgstr "Factores semánticos (0 = los definidos)"
 
 #: semsim/options/networkScope/byFactor.title
 msgid "One network for each factor"
@@ -732,8 +717,8 @@ msgid "Pairs within factors"
 msgstr "Pares dentro de los factores"
 
 #: semsim/options/showSimResidual.title
-msgid "Plot of the similarity against the residual correlation"
-msgstr "Gráfico de la similitud frente a la correlación residual"
+msgid "Similarity vs. residual plot"
+msgstr "Gráfico de similitud frente a residuo"
 
 #: semsim/ui[7].label
 msgid "Plot Options"
@@ -770,8 +755,8 @@ msgstr ""
 "el DIF: véase data/README.md"
 
 #: semsim/options/sfaCenter.title
-msgid "Remove what all the texts share (center on the mean item)"
-msgstr "Quitar lo que comparten todos los textos (centrar sobre el ítem medio)"
+msgid "Center on the mean item"
+msgstr "Centrar sobre el ítem medio"
 
 #: R/semsim.b.R
 msgid "Repeated identifiers were made unique."
@@ -2668,7 +2653,7 @@ msgid "Declared reversed, implying one part of their definition and contradictin
 msgstr "Declarados inversos, que implican una parte de su definición y contradicen otra: %s. Léalos: el ítem puede mezclar dos ideas."
 
 #: R/semsim.b.R
-msgid "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively worded items; if not, check their wording or their factor."
+msgid "Items not declared reversed that contradict their own definition: %s. If they are worded in the negative, declare them in Negatively Worded Items; if not, check their wording or their factor."
 msgstr "Ítems no declarados inversos que contradicen su propia definición: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo; si no, revise su redacción o su factor."
 
 #: R/semsim.b.R
@@ -2704,7 +2689,7 @@ msgid "Groups that join items of opposite direction (%s): they share a topic, bu
 msgstr "Grupos que unen ítems de sentido opuesto (%s): comparten un tema, pero un ítem y un ítem inverso no son duplicados, así que estos grupos no son candidatos a redundancia."
 
 #: R/similarity.R
-msgid "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively worded items."
+msgid "Items with a negation that are not declared reversed: %s. If they are worded in the negative, declare them in Negatively Worded Items."
 msgstr "Ítems con una negación que no están declarados inversos: %s. Si están redactados en negativo, declárelos en Ítems redactados en negativo."
 
 #: R/texts.R
@@ -2744,10 +2729,10 @@ msgid "High entailment from"
 msgstr "Implicación alta desde"
 
 #: R/texts.R
-msgid "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively worded items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."
+msgid "Every item is read as positively worded. If the scale has items worded in the negative, move them to Negatively Worded Items, under the item texts: then pairs of opposite direction are not counted as redundant and NLI reads their contradiction as expected."
 msgstr "Cada ítem se lee como redactado en positivo. Si la escala tiene ítems redactados en negativo, páselos a Ítems redactados en negativo, debajo de los textos de los ítems: así los pares de sentido opuesto no se cuentan como redundantes y NLI lee su contradicción como lo esperado."
 
-msgid "Negatively worded items (reversed)"
+msgid "Negatively Worded Items (Reversed)"
 msgstr "Ítems redactados en negativo (inversos)"
 
 msgid "Negatively worded items in the judgement (NLI)"
@@ -2777,7 +2762,7 @@ msgstr "Contradice %s al menos igual, así que la contradicción no señala a su
 msgid "Implies: entailment from %.2f (High entailment from). Contradicts: contradiction from %.2f (High contradiction from). The probabilities are those of the item with its own definition; the item's scores are not recoded."
 msgstr "Implica: implicación desde %.2f (Implicación alta desde). Contradice: contradicción desde %.2f (Contradicción alta desde). Las probabilidades son las del ítem con su propia definición; los puntajes del ítem no se recodifican."
 
-msgid "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively worded items."
+msgid "These items were chosen as negatively worded but are no longer items of the analysis, so they were ignored: %s. Take them out of Negatively Worded Items."
 msgstr "Estos ítems se eligieron como redactados en negativo pero ya no son ítems del análisis, así que se ignoraron: %s. Quítelos de Ítems redactados en negativo."
 
 msgid "Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\")."
@@ -3192,12 +3177,12 @@ msgid "Same text"
 msgstr "Mismo texto"
 
 #: R/scenarios.R
-msgid "Scenario mode (scenario, response options and declared levels)"
-msgstr "Modo escenario (escenario, opciones de respuesta y niveles declarados)"
+msgid "Scenario mode (scenarios and options)"
+msgstr "Modo escenario (escenarios y opciones)"
 
 #: R/scenarios.R
-msgid "Check the order of the options against the declared levels"
-msgstr "Comprobar el orden de las opciones contra los niveles declarados"
+msgid "Check option order against levels"
+msgstr "Comprobar el orden de las opciones con los niveles"
 
 #: R/scenarios.R
 msgid "Scenarios"
@@ -3546,3 +3531,7 @@ msgstr "La comparación dentro y entre factores necesita al menos dos factores, 
 #: R/semsim.b.R
 msgid "The semantic factor analysis needs factors in the Factors box, or a number of semantic factors, so its tables are not shown."
 msgstr "El análisis factorial semántico necesita factores en la caja Factores, o un número de factores semánticos, así que sus tablas no se muestran."
+
+#: semsim/options/negItems.title
+msgid "Negatively worded items (reversed)"
+msgstr "Ítems redactados en negativo (inversos)"
