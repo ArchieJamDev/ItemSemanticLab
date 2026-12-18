@@ -1452,14 +1452,39 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 notes <- c(notes, .("There is more than one Domain line in the definitions: the first one is used."))
             if (isTRUE(dom$empty))
                 notes <- c(notes, .("The Domain line of the definitions has no text, so there is no domain saturation."))
-            if (nrow(.is_split_hierarchy(dom$text)$gens) > 0)
-                notes <- c(notes, .("Second-order definitions (lines with >) do not apply in scenario mode and are ignored."))
             stems <- vapply(active, function(s) s$stem, character(1))
             defs <- private$.definitions(stems, ., x = dom$text, single_free = FALSE)
             facets <- .is_definition_facets(defs)
+            # General constructs (R/hierarchy.R): "general > construct, construct:
+            # definition", over the principal constructs (the factor boxes or the
+            # definitions). Each scenario and option is compared with the general of its
+            # principal construct.
+            # ES: Constructos generales: «general > constructo, constructo: definición»,
+            # sobre los constructos principales. Cada escenario y opción se compara con el
+            # general de su constructo principal.
+            sg <- NULL
+            hg <- .is_split_hierarchy(dom$text)$gens
+            if (nrow(hg) > 0) {
+                chk <- .is_check_hierarchy(hg, unique(c(defs$factor, .is_box_labels(o$factors))))
+                if (length(chk$problems) > 0)
+                    notes <- c(notes, .is_hierarchy_message(chk$problems, FALSE, .))
+                else {
+                    no_text <- chk$gens$general[is.na(chk$gens$text)]
+                    if (length(no_text) > 0)
+                        notes <- c(notes, sprintf(.("These general constructs have no definition, so the scenarios are not compared with them: %s."),
+                                                  paste(no_text, collapse = ", ")))
+                    sg <- chk$gens[!is.na(chk$gens$text), , drop = FALSE]
+                    if (nrow(sg) == 0 || !isTRUE(o$showGenerals))
+                        sg <- NULL
+                }
+            }
             .is_insert_notices(res, o, notes, tag = "islScen")
 
             tx <- .is_scen_texts(active, defs, facets, dom$domain)
+            if (!is.null(sg)) {
+                tx$at$gen <- length(tx$texts) + seq_len(nrow(sg))
+                tx$texts <- c(tx$texts, sg$text)
+            }
             prefix <- if (nzchar(o$prefix)) o$prefix else model$prefix
             key <- .is_sim_key(tx$texts, model, prefix)
             if (!isTRUE(o$run) && is.null(private$.savedMatrices()[[key]])) {
@@ -1476,6 +1501,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             box_labels <- .is_box_labels(o$factors)
             own <- .is_scen_principal(length(active), factor_of, defs, box_labels)
             fit <- .is_scen_fit(active, C, tx$at, defs, facets, own)
+            if (!is.null(sg) && !is.null(fit$stems)) {
+                gfit <- .is_scen_general(C, tx$at, sg, own, fit$stems, fit$options)
+                fit$stems <- gfit$stems
+                fit$options <- gfit$options
+                fit$generals <- sg
+            }
             private$.fillScenarios(fit, defs, own, !is.na(dom$domain), .)
 
             if (isTRUE(o$showKeySummary)) {
@@ -1494,7 +1525,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 res$reproducibility$setContent(.is_repro_text(lang,
                     .is_timing_text(., private$.timing, proc.time()[["elapsed"]] - private$.t0)))
                 res$reproducibilityCode$setContent(paste(.is_scen_repro_code(active, defs, dom$domain,
-                    .is_code_path(ensured$path), prefix, model$sha256, order = isTRUE(o$scenCheckOrder)), collapse = "\n"))
+                    .is_code_path(ensured$path), prefix, model$sha256, order = isTRUE(o$scenCheckOrder),
+                    gens = sg), collapse = "\n"))
             }
         },
 
@@ -1513,7 +1545,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                     id = st$id[i], factor = st$factor[i], words = st$words[i], options = st$options[i],
                     own = st$own[i], nearest = if (is.na(st$nearest[i])) "" else st$nearest[i],
                     nearestSim = st$nearestSim[i], margin = st$margin[i],
-                    domain = st$domain[i], saturation = st$saturation[i]))
+                    domain = st$domain[i], saturation = st$saturation[i],
+                    general = if (is.null(st$general) || is.na(st$general[i])) "" else st$general[i],
+                    genSim = if (is.null(st$genSim)) NA_real_ else st$genSim[i],
+                    genDiff = if (is.null(st$genDiff)) NA_real_ else st$genDiff[i]))
+            has_gen <- !is.null(fit$generals)
+            for (nm in c("general", "genSim", "genDiff"))
+                tb$getColumn(nm)$setVisible(has_gen)
+            res$scenOptions$getColumn("genSim")$setVisible(has_gen)
+            if (has_gen) {
+                cl <- st$id[st$closer %in% TRUE]
+                tb$setNote("general", if (length(cl) > 0)
+                    sprintf(.("Closer to the definition of their general construct than to the definition of their principal construct: %s. The scenario may be written in terms too broad for its construct. This is a reading of content: being closer to the general does not show a hierarchical structure in the answers."),
+                            paste(cl, collapse = ", "))
+                    else if (any(!is.na(st$genDiff)))
+                        .("Every scenario is closer to the definition of its principal construct than to the definition of its general construct.")
+                    else .("No scenario has a principal construct with a definition under a general construct, so none is compared with a general definition."),
+                    init = FALSE)
+            }
             if (nrow(defs) == 0)
                 tb$setNote("defs", .("Without construct definitions the scenarios and options are compared only with each other."), init = FALSE)
             else if (all(is.na(own)))
@@ -1536,7 +1585,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         id = op$id[i], letter = op$letter[i], level = op$level[i], words = op$words[i],
                         own = op$own[i], facet = if (is.na(op$facet[i])) "" else op$facet[i],
                         facetSim = op$facetSim[i], other = if (is.na(op$other[i])) "" else op$other[i],
-                        otherSim = op$otherSim[i], contrast = op$contrast[i], text = op$text[i]))
+                        otherSim = op$otherSim[i], contrast = op$contrast[i], text = op$text[i],
+                        genSim = if (is.null(op$genSim)) NA_real_ else op$genSim[i]))
+                gcl <- if (!is.null(op$closer)) op[op$closer %in% TRUE, , drop = FALSE] else op[0, ]
+                if (nrow(gcl) > 0)
+                    tb$setNote("general", sprintf(.("Options closer to the definition of their general construct than to the definition of their principal construct: %s."),
+                                                  paste0(gcl$id, " ", gcl$letter, collapse = ", ")), init = FALSE)
                 cont <- op[op$contaminated, , drop = FALSE]
                 if (nrow(cont) > 0)
                     tb$setNote("cont", sprintf(.("Closer to another construct than to their own (possible contamination): %s."),

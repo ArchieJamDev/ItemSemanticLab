@@ -246,3 +246,82 @@ test_that("the diagram uses the declared generals, or says why it cannot", {
     notes <- unlist(lapply(res$status$notes, function(n) n$note))
     expect_true(any(grepl("not give an identified second-order model", notes, fixed = TRUE)))
 })
+
+# -----------------------------------------------------------------------------
+# Scenario mode: the general is a declared comparison, like the domain anchor; it never
+# competes with the definitions for the closest definition of a scenario.
+# ES: Modo escenario: el general es una comparación declarada, como el ancla de dominio;
+# nunca compite con las definiciones por la definición más cercana de un escenario.
+# -----------------------------------------------------------------------------
+
+hs_scen <- paste(c(
+    "S51",
+    "SCENARIO: You supervise claims intake after a storm. Four hundred claims are waiting.",
+    "A [low]: Hold every payment until an inspector has verified each claim.",
+    "B [mid]: Pay photograph-only claims up to a fixed limit and review a sample daily.",
+    "C [high]: Pay all photograph-only claims today and accept the losses.",
+    "S52",
+    "SCENARIO: A colleague asks for your password because their access is not ready.",
+    "A [low]: Refuse and tell them to wait for their own access.",
+    "B [mid]: Ask the support team to speed up the access and help meanwhile.",
+    "C [high]: Give them your password so that the customer is served at once."), collapse = "\n")
+hs_defs <- c("Risk taking: willingness to accept uncertain losses in order to act quickly; acting before the information is verified.",
+             "Customer orientation: concern for the needs of customers and for serving them promptly.")
+hs_box <- list(list(label = "Risk taking", vars = character()))
+hs_run <- function(defs, ...) {
+    res <- ItemSemanticLab::semsim(data = data.frame(), factors = hs_box, itemsText = hs_scen,
+                                   definitionsText = paste(defs, collapse = "\n"), scenarioMode = TRUE, run = TRUE, ...)
+    list(res = res, notices = paste(h_notices(res), collapse = " "))
+}
+
+test_that("in scenario mode each scenario and option is compared with its general, apart from the definitions", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = h_embed, .package = "ItemSemanticLab")
+    base <- hs_run(hs_defs)$res
+    gen <- hs_run(c(hs_defs, "Work style > Risk taking, Customer orientation: how a person acts at work, quickly or carefully, for customers."),
+                  showKeySummary = TRUE, showRepro = TRUE)
+    st0 <- as.data.frame(base$scenStems); st <- as.data.frame(gen$res$scenStems)
+    # The closest definition and the margin are the same: the general does not compete.
+    # ES: La definición más cercana y el margen son los mismos: el general no compite.
+    expect_equal(st$nearest, st0$nearest)
+    expect_equal(st$margin, st0$margin)
+    expect_equal(st$own, st0$own)
+    expect_equal(st$general, c("Work style", "Work style"))
+    expect_false(anyNA(st$genSim))
+    expect_equal(st$genDiff, st$own - st$genSim)
+    expect_true(gen$res$scenStems$getColumn("genSim")$visible)
+    expect_false(base$scenStems$getColumn("genSim")$visible)
+    op <- as.data.frame(gen$res$scenOptions)
+    expect_equal(nrow(op), 6L); expect_false(anyNA(op$genSim))
+    expect_equal(as.data.frame(base$scenOptions)$other, op$other)
+    note <- gen$res$scenStems$notes$general$note
+    expect_true(grepl("does not show a hierarchical structure", note, fixed = TRUE) ||
+                grepl("Every scenario is closer", note, fixed = TRUE))
+    expect_match(gen$res$reproducibilityCode$content, "General: Work style", fixed = TRUE)
+    expect_false(grepl("do not apply in scenario mode", gen$notices, fixed = TRUE))
+})
+
+test_that("stress cases of the general in scenario mode end in a notice, never an error", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = h_embed, .package = "ItemSemanticLab")
+    bad <- hs_run(c(hs_defs, "Work style > Risk taking, Speed: text"))
+    expect_match(bad$notices, "not the names of the factors: Speed", fixed = TRUE)
+    expect_false(bad$res$scenStems$getColumn("genSim")$visible)
+    expect_equal(nrow(as.data.frame(bad$res$scenStems)), 2L)
+    few <- hs_run(c(hs_defs, "Work style > Risk taking: text"))
+    expect_match(few$notices, "fewer than two constructs", fixed = TRUE)
+    notext <- hs_run(c(hs_defs, "Work style > Risk taking, Customer orientation"))
+    expect_match(notext$notices, "scenarios are not compared with them: Work style", fixed = TRUE)
+    expect_false(notext$res$scenStems$getColumn("genSim")$visible)
+    # With a Domain line too, both are declared comparisons and neither changes the other.
+    # ES: Con una línea de dominio también, ambas son comparaciones declaradas.
+    dom <- hs_run(c(hs_defs, "Domain: an insurance company and its office.",
+                    "Work style > Risk taking, Customer orientation: how a person acts at work."))
+    st <- as.data.frame(dom$res$scenStems)
+    expect_false(anyNA(st$domain)); expect_false(anyNA(st$genSim))
+    # The option off hides the comparison.
+    # ES: La opción apagada oculta la comparación.
+    off <- hs_run(c(hs_defs, "Work style > Risk taking, Customer orientation: how a person acts at work."),
+                  showGenerals = FALSE)
+    expect_false(off$res$scenStems$getColumn("genSim")$visible)
+})

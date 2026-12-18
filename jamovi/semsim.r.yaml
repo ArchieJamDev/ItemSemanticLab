@@ -177,6 +177,18 @@ items:
           title: Domain minus own
           type: number
           visible: false
+        - name: general
+          title: General construct
+          type: text
+          visible: false
+        - name: genSim
+          title: Cosine with the general
+          type: number
+          visible: false
+        - name: genDiff
+          title: Own minus general
+          type: number
+          visible: false
 
     - name: scenOptions
       title: Response options
@@ -224,6 +236,10 @@ items:
           title: Pole contrast
           type: number
           visible: (scenCheckOrder)
+        - name: genSim
+          title: Cosine with the general
+          type: number
+          visible: false
         - name: text
           title: Text
           type: text

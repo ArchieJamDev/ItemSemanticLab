@@ -2285,9 +2285,6 @@
             "Every facet of the general definitions has an item of its constructs closer to it than any item of the other constructs.": [
                 "Cada faceta de las definiciones generales tiene un ítem de sus constructos más cercano a ella que cualquier ítem de los demás constructos."
             ],
-            "Second-order definitions (lines with >) do not apply in scenario mode and are ignored.": [
-                "Las definiciones de segundo orden (líneas con >) no se aplican en modo escenario y se ignoran."
-            ],
             "The general constructs declared in the definitions do not give an identified second-order model (each needs two factors, and a single general construct needs three), so the diagram shows the model without it.": [
                 "Los constructos generales declarados en las definiciones no dan un modelo de segundo orden identificado (cada uno necesita dos factores, y un único constructo general necesita tres), así que el diagrama muestra el modelo sin él."
             ],
@@ -2383,6 +2380,33 @@
             ],
             "The second-order definitions are left out until this is fixed; the first-order definitions are analysed as usual.": [
                 "Las definiciones de segundo orden se dejan fuera hasta que esto se corrija; las definiciones de primer orden se analizan como de costumbre."
+            ],
+            "Scenarios closer to the definition of their general construct than to the definition of their principal construct: %s.": [
+                "Escenarios más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s."
+            ],
+            "These general constructs have no definition, so the scenarios are not compared with them: %s.": [
+                "Estos constructos generales no tienen definición, así que los escenarios no se comparan con ellos: %s."
+            ],
+            "Closer to the definition of their general construct than to the definition of their principal construct: %s. The scenario may be written in terms too broad for its construct. This is a reading of content: being closer to the general does not show a hierarchical structure in the answers.": [
+                "Más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s. El escenario puede estar escrito en términos demasiado amplios para su constructo. Es una lectura de contenido: estar más cerca del general no muestra una estructura jerárquica en las respuestas."
+            ],
+            "Every scenario is closer to the definition of its principal construct than to the definition of its general construct.": [
+                "Todos los escenarios están más cerca de la definición de su constructo principal que de la definición de su constructo general."
+            ],
+            "No scenario has a principal construct with a definition under a general construct, so none is compared with a general definition.": [
+                "Ningún escenario tiene un constructo principal con definición bajo un constructo general, así que ninguno se compara con una definición general."
+            ],
+            "Options closer to the definition of their general construct than to the definition of their principal construct: %s.": [
+                "Opciones más cercanas a la definición de su constructo general que a la definición de su constructo principal: %s."
+            ],
+            "Cosine with the general": [
+                "Coseno con el general"
+            ],
+            "Own minus general": [
+                "Propia menos general"
+            ],
+            "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers.": [
+                "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."
             ]
         }
     }

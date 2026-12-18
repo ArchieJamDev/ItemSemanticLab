@@ -3394,10 +3394,6 @@ msgid "Every facet of the general definitions has an item of its constructs clos
 msgstr "Cada faceta de las definiciones generales tiene un ítem de sus constructos más cercano a ella que cualquier ítem de los demás constructos."
 
 #: R/semsim.b.R
-msgid "Second-order definitions (lines with >) do not apply in scenario mode and are ignored."
-msgstr "Las definiciones de segundo orden (líneas con >) no se aplican en modo escenario y se ignoran."
-
-#: R/semsim.b.R
 msgid "The general constructs declared in the definitions do not give an identified second-order model (each needs two factors, and a single general construct needs three), so the diagram shows the model without it."
 msgstr "Los constructos generales declarados en las definiciones no dan un modelo de segundo orden identificado (cada uno necesita dos factores, y un único constructo general necesita tres), así que el diagrama muestra el modelo sin él."
 
@@ -3524,3 +3520,39 @@ msgstr "Estos constructos generales agrupan menos de dos constructos: %s. Un con
 #: R/hierarchy.R
 msgid "The second-order definitions are left out until this is fixed; the first-order definitions are analysed as usual."
 msgstr "Las definiciones de segundo orden se dejan fuera hasta que esto se corrija; las definiciones de primer orden se analizan como de costumbre."
+
+#: R/scenarios.R
+msgid "Scenarios closer to the definition of their general construct than to the definition of their principal construct: %s."
+msgstr "Escenarios más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s."
+
+#: R/semsim.b.R
+msgid "These general constructs have no definition, so the scenarios are not compared with them: %s."
+msgstr "Estos constructos generales no tienen definición, así que los escenarios no se comparan con ellos: %s."
+
+#: R/semsim.b.R
+msgid "Closer to the definition of their general construct than to the definition of their principal construct: %s. The scenario may be written in terms too broad for its construct. This is a reading of content: being closer to the general does not show a hierarchical structure in the answers."
+msgstr "Más cercanos a la definición de su constructo general que a la definición de su constructo principal: %s. El escenario puede estar escrito en términos demasiado amplios para su constructo. Es una lectura de contenido: estar más cerca del general no muestra una estructura jerárquica en las respuestas."
+
+#: R/semsim.b.R
+msgid "Every scenario is closer to the definition of its principal construct than to the definition of its general construct."
+msgstr "Todos los escenarios están más cerca de la definición de su constructo principal que de la definición de su constructo general."
+
+#: R/semsim.b.R
+msgid "No scenario has a principal construct with a definition under a general construct, so none is compared with a general definition."
+msgstr "Ningún escenario tiene un constructo principal con definición bajo un constructo general, así que ninguno se compara con una definición general."
+
+#: R/semsim.b.R
+msgid "Options closer to the definition of their general construct than to the definition of their principal construct: %s."
+msgstr "Opciones más cercanas a la definición de su constructo general que a la definición de su constructo principal: %s."
+
+#: semsim/results/scenStems.columns.title
+msgid "Cosine with the general"
+msgstr "Coseno con el general"
+
+#: semsim/results/scenStems.columns.title
+msgid "Own minus general"
+msgstr "Propia menos general"
+
+#: R/texts.R
+msgid "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers."
+msgstr "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."

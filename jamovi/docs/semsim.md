@@ -307,8 +307,19 @@ groups first-order constructs, never other general constructs. Names that are
 not factors (or definitions), a general construct with the name of a factor,
 two generals with the same name, a factor under two generals and a general
 construct with fewer than two constructs are reported in a notice, and the
-second-order definitions are left out until it is fixed. In scenario mode
-these lines are ignored, with a notice.
+second-order definitions are left out until it is fixed.
+
+In scenario mode the names after `>` are the principal constructs (the factor
+boxes or the definitions). The general of each scenario is the general its
+principal construct is under, and, like the domain anchor, it is a declared
+comparison: it never competes with the definitions, so the closest definition
+and the difference with the second one do not change. The table of the
+scenarios adds the general, the cosine with it and *Own minus general* (below
+zero, the scenario is closer to its general than to its principal construct,
+and may be written in terms too broad for it); the table of the options adds
+the cosine of each option with the general. This is a reading of content:
+being closer to the general does not show a hierarchical structure in the
+answers.
 ### Membership Judgement (NLI)
 
 Optional and off by default; it needs construct definitions. A second model,

@@ -155,7 +155,9 @@ only. Each table below has its own check box and is on by default once there are
   own, definitions closer to another general, and the facets of the general definition with
   their closest items inside and outside its constructs. On the network the generals are
   white boxes joined to the anchors of their constructs; with the factor model of your data
-  they become the second-order factors of the diagram.
+  they become the second-order factors of the diagram. In scenario mode each scenario and
+  option is compared with the general of its principal construct, as a declared comparison
+  (like the domain anchor) that never competes with the definitions.
 - **What it cannot say:** the texts cannot show that the answers are hierarchical; a
   second-order model, a bifactor model and correlated factors can fit the same texts.
 
@@ -500,7 +502,9 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   definiciones), se marcan los ítems más cercanos al general que a su propia definición y las
   definiciones más cercanas a otro general, y se revisan las facetas de la definición general. En
   la red los generales son recuadros blancos unidos a las anclas de sus constructos, y con los
-  datos pasan a ser los factores de segundo orden del diagrama del modelo factorial. Los textos no
+  datos pasan a ser los factores de segundo orden del diagrama del modelo factorial. En modo
+  escenario cada escenario y opción se compara con el general de su constructo principal, como
+  comparación declarada (igual que el ancla de dominio) que no compite con las definiciones. Los textos no
   pueden mostrar que las respuestas tengan una estructura jerárquica.
 - **Modo escenario** (opcional, desde la 1.6.0): con la casilla *Modo escenario*, cada bloque del
   editor es un escenario: identificador, `ESCENARIO:` con el escenario propiamente dicho y opciones

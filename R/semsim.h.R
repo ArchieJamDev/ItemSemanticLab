@@ -886,6 +886,21 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="saturation", 
                         `title`="Domain minus own", 
                         `type`="number", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="general", 
+                        `title`="General construct", 
+                        `type`="text", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="genSim", 
+                        `title`="Cosine with the general", 
+                        `type`="number", 
+                        `visible`=FALSE),
+                    list(
+                        `name`="genDiff", 
+                        `title`="Own minus general", 
+                        `type`="number", 
                         `visible`=FALSE))))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -944,6 +959,11 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Pole contrast", 
                         `type`="number", 
                         `visible`="(scenCheckOrder)"),
+                    list(
+                        `name`="genSim", 
+                        `title`="Cosine with the general", 
+                        `type`="number", 
+                        `visible`=FALSE),
                     list(
                         `name`="text", 
                         `title`="Text", 

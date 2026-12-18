@@ -28,7 +28,15 @@
   general factor over every factor, as before. A hierarchy that is not identified (a single
   general with two factors) is said in a note and the diagram shows the model without it.
 * **Reversed items** keep their marks: items closer to the general are counted apart for each
-  direction. **Scenario mode** ignores the second-order lines, with a notice.
+  direction.
+* **Scenario mode:** the general of each scenario is the general its principal construct is
+  under. Like the domain anchor, it is a declared comparison and never competes with the
+  definitions: the closest definition and the difference with the second do not change.
+  *Scenarios* gains *General construct*, *Cosine with the general* and *Own minus general*,
+  with a note for the scenarios closer to the general than to their principal construct;
+  *Response options* gains the cosine of each option with the general, with a note for the
+  options closer to it. The note says that this is a reading of content, which does not show a
+  hierarchical structure in the answers. Key findings and the R code include it.
 * The texts speak of content: the similarity of the texts cannot show that the answers have a
   hierarchical structure (second-order, bifactor or correlated factors).
 
