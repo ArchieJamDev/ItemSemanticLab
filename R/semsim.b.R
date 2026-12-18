@@ -1180,37 +1180,12 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             invisible(NULL)
         },
 
-        .run = function() {
-
-            # Whatever way the run ends (results, a missing item, an error), the results
-            # with nothing to show are hidden at the end (see .hideEmpty()).
-            # ES: Termine como termine la ejecución, los resultados sin nada que mostrar se
-            # ocultan al final.
-            on.exit(private$.hideEmpty(), add = TRUE)
-            lang <- .is_lang(self$options)
-            . <- lang$tr
-            private$.noteN <- 0L
-            private$.dims <- list()
-            private$.timing <- list()
-            private$.t0 <- proc.time()[["elapsed"]]
-            if (isTRUE(self$options$scenarioMode))
-                return(private$.runScenarios(lang, .))
-
-            # Every run rebuilds its tables from scratch: rows that jamovi restored from
-            # an earlier run (options that do not clear a table) must not be added twice.
-            # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
-            # restauró de una ejecución anterior no deben añadirse dos veces.
-            # The rows that .init() built from the options (summary and agreement by item)
-            # stay until the calculation goes ahead, so that the items are shown before it.
-            # ES: Las filas que .init() construyó con las opciones (resumen y acuerdo por
-            # ítem) se quedan hasta que el cálculo sigue, para que los ítems se vean antes.
-            for (nm in c("status", "link", "pairs", "withinBetween", "groups",
-                         "residualFit", "residualLink", "residualPairs", "dif",
-                         "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
-                self$results[[nm]]$deleteRows()
-
-            model <- .is_model(self$options$model)
-
+        # Step 0 of .run(): the link between the variables of the factor boxes and the
+        # texts of the editor, the declared polarity and their notices. Returns
+        # list(vars, linked, problem, pol).
+        # ES: Paso 0 de .run(): el vínculo entre las variables y los textos, la polaridad
+        # declarada y sus avisos.
+        .linkTexts = function(.) {
             # 0. Link between the variables of the "Items" box and the texts of the
             #    editor. It is shown even before the model is ready.
             # ES: Vínculo entre las variables de la caja «Items» y los textos del
@@ -1243,43 +1218,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                        sprintf(.("Lines %s of the item texts have no name, so they are not offered in the list of negatively worded items. Write each line as \"name: text\" (for example \"A1: I am the life of the party.\")."),
                                                paste(utils::head(unnamed, 20), collapse = ", ")), tag = "islNoName")
             }
+            list(vars = vars, linked = linked, problem = problem, pol = pol)
+        },
 
-            # 1. Check the included model (its SHA-256, before its first use).
-            # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).
-            checked <- private$.checkModels(model, .)
-            if (!checked$ok)
-                return()
-            ensured <- checked$ensured
-
-            # 2. The button starts the calculation (see .readyWithoutButton()).
-            # ES: El botón inicia el cálculo (ver .readyWithoutButton()).
-            if (!isTRUE(self$options$run) && !private$.readyWithoutButton(model, linked, problem, .))
-                return()
-
-            self$results$summary$deleteRows()
-
-            # 3. Item texts, linked to the variables (Category A when the link is
-            #    incomplete: the message says exactly what is missing).
-            if (nzchar(problem))
-                jmvcore::reject(problem, code = "link_problem")
-            items <- linked$items
-            if (nrow(items) < 2)
-                jmvcore::reject(.("Write at least two items in the editor, one per line, as \"name: text\"."),
-                                code = "few_texts")
-            texts  <- items$text
-            labels <- make.unique(items$variable, sep = "_")
-            prefix <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
-            if (anyDuplicated(items$variable) > 0)
-                private$.note(.("Repeated identifiers were made unique."))
-            # Texts pasted twice under two names, and factor boxes with the same name or
-            # none: the analysis goes on, but the user is told before reading anything,
-            # because a copy gives a cosine of 1 that looks like a finding.
-            # ES: Textos pegados dos veces con dos nombres, y cajas de factor con el mismo
-            # nombre o sin nombre: el análisis sigue, pero se avisa antes de leer nada,
-            # porque una copia da un coseno de 1 que parece un hallazgo.
-            private$.copies <- .is_copies(texts, labels)
-            private$.textNotices(private$.copies, length(vars) > 0, texts, labels, .)
-
+        # Steps 3b and 4 of .run(): the construct definitions, their facets and the
+        # general definitions are embedded with the items in the same call of the model,
+        # but kept apart. Returns the texts and the matrices: S (items), D (items by
+        # definitions), DD, Fc (facets by items), G, GD and Fg (general definitions).
+        # ES: Pasos 3b y 4 de .run(): las definiciones, sus facetas y las definiciones
+        # generales se incrustan con los ítems en la misma llamada, pero aparte.
+        .embedTexts = function(model, ensured, texts, prefix, .) {
             # 3b. Construct definitions (anchors): embedded with the items in the same call
             #     of the model, but kept apart: S is the matrix of the items only, and D the
             #     cosines of the items with the definitions.
@@ -1321,8 +1269,26 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             G <- if (length(only_gens) > 0) S_all[only_items, only_gens, drop = FALSE]
             GD <- if (length(only_gens) > 0 && nrow(defs) > 0) S_all[only_gens, only_defs, drop = FALSE]
             Fg <- if (nrow(gfacets) > 0) S_all[only_gfacets, only_items, drop = FALSE]
+            list(defs = defs, facets = facets, hier = hier, gens_t = gens_t, gfacets = gfacets, all_texts = all_texts, S_all = S_all, S = S, D = D, DD = DD, Fc = Fc, G = G, GD = GD, Fg = Fg)
+        },
 
-            # 5. Tables and plot.
+        # Step 5 of .run(): every table, plot state and text from the similarity matrix.
+        # ES: Paso 5 de .run(): cada tabla, estado de gráfico y texto a partir de la matriz.
+        .fillResults = function(lang, model, ensured, checked, items, vars, pol, texts, labels, prefix, em, .) {
+            defs <- em$defs
+            facets <- em$facets
+            hier <- em$hier
+            gens_t <- em$gens_t
+            gfacets <- em$gfacets
+            all_texts <- em$all_texts
+            S_all <- em$S_all
+            S <- em$S
+            D <- em$D
+            DD <- em$DD
+            Fc <- em$Fc
+            G <- em$G
+            GD <- em$GD
+            Fg <- em$Fg
             private$.fillSim(S, labels, .)
 
             # What else the matrix says (docs/DESIGN.md, additional results).
@@ -1387,6 +1353,92 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (isTRUE(self$options$showKeySummary) || isTRUE(self$options$showInterpretation))
                 private$.interpret(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors, nli, rev = rev,
                                    generals = generals)
+        },
+
+        .run = function() {
+
+            # Whatever way the run ends (results, a missing item, an error), the results
+            # with nothing to show are hidden at the end (see .hideEmpty()).
+            # ES: Termine como termine la ejecución, los resultados sin nada que mostrar se
+            # ocultan al final.
+            on.exit(private$.hideEmpty(), add = TRUE)
+            lang <- .is_lang(self$options)
+            . <- lang$tr
+            private$.noteN <- 0L
+            private$.dims <- list()
+            private$.timing <- list()
+            private$.t0 <- proc.time()[["elapsed"]]
+            if (isTRUE(self$options$scenarioMode))
+                return(private$.runScenarios(lang, .))
+
+            # Every run rebuilds its tables from scratch: rows that jamovi restored from
+            # an earlier run (options that do not clear a table) must not be added twice.
+            # ES: Cada ejecución reconstruye sus tablas desde cero: las filas que jamovi
+            # restauró de una ejecución anterior no deben añadirse dos veces.
+            # The rows that .init() built from the options (summary and agreement by item)
+            # stay until the calculation goes ahead, so that the items are shown before it.
+            # ES: Las filas que .init() construyó con las opciones (resumen y acuerdo por
+            # ítem) se quedan hasta que el cálculo sigue, para que los ítems se vean antes.
+            for (nm in c("status", "link", "pairs", "withinBetween", "groups",
+                         "residualFit", "residualLink", "residualPairs", "dif",
+                         "sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"))
+                self$results[[nm]]$deleteRows()
+
+            model <- .is_model(self$options$model)
+
+            # 0. Link between the variables and the texts (.linkTexts()).
+            # ES: Vínculo entre las variables y los textos.
+            lk      <- private$.linkTexts(.)
+            vars    <- lk$vars
+            linked  <- lk$linked
+            problem <- lk$problem
+            pol     <- lk$pol
+
+            # 1. Check the included model (its SHA-256, before its first use).
+            # ES: Comprobar el modelo incluido (su SHA-256, antes de su primer uso).
+            checked <- private$.checkModels(model, .)
+            if (!checked$ok)
+                return()
+            ensured <- checked$ensured
+
+            # 2. The button starts the calculation (see .readyWithoutButton()).
+            # ES: El botón inicia el cálculo (ver .readyWithoutButton()).
+            if (!isTRUE(self$options$run) && !private$.readyWithoutButton(model, linked, problem, .))
+                return()
+
+            self$results$summary$deleteRows()
+
+            # 3. Item texts, linked to the variables (Category A when the link is
+            #    incomplete: the message says exactly what is missing).
+            if (nzchar(problem))
+                jmvcore::reject(problem, code = "link_problem")
+            items <- linked$items
+            if (nrow(items) < 2)
+                jmvcore::reject(.("Write at least two items in the editor, one per line, as \"name: text\"."),
+                                code = "few_texts")
+            texts  <- items$text
+            labels <- make.unique(items$variable, sep = "_")
+            prefix <- if (nzchar(self$options$prefix)) self$options$prefix else model$prefix
+            if (anyDuplicated(items$variable) > 0)
+                private$.note(.("Repeated identifiers were made unique."))
+            # Texts pasted twice under two names, and factor boxes with the same name or
+            # none: the analysis goes on, but the user is told before reading anything,
+            # because a copy gives a cosine of 1 that looks like a finding.
+            # ES: Textos pegados dos veces con dos nombres, y cajas de factor con el mismo
+            # nombre o sin nombre: el análisis sigue, pero se avisa antes de leer nada,
+            # porque una copia da un coseno de 1 que parece un hallazgo.
+            private$.copies <- .is_copies(texts, labels)
+            private$.textNotices(private$.copies, length(vars) > 0, texts, labels, .)
+
+            # 3b-4. Definitions, facets and general definitions, embedded with the items
+            #       in one call of the model (.embedTexts()).
+            # ES: Definiciones, facetas y definiciones generales, incrustadas con los ítems
+            #     en una llamada al modelo.
+            em <- private$.embedTexts(model, ensured, texts, prefix, .)
+
+            # 5. Tables, plots and texts (.fillResults()).
+            # ES: Tablas, gráficos y textos.
+            private$.fillResults(lang, model, ensured, checked, items, vars, pol, texts, labels, prefix, em, .)
 
         },
 
@@ -2717,6 +2769,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                         data = ties, ggplot2::aes(x = x, y = y, xend = xend, yend = yend),
                         colour = pal[1], linetype = "13", linewidth = 0.35, alpha = 0.55)
             }
+            # The caption: what nodes, lines, boxes and the cut of the lines mean.
+            # ES: El pie: qué significan nodos, líneas, cajas y el corte de las líneas.
+            caption_parts <- c(
+                .("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."),
+                if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "",
+                if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "",
+                if (!is.null(gpos)) .("White boxes in italics: the general constructs (second-order definitions), joined by solid lines to the anchors of their constructs.") else "",
+                if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else "")
+            caption <- paste(strwrap(paste(caption_parts, collapse = " "), width = 100), collapse = "\n")
             g <- g + ggplot2::geom_point(
                     data = lay$nodes, ggplot2::aes(x = x, y = y, size = strength, fill = group),
                     shape = shape, colour = "grey20", stroke = 0.6) +
@@ -2740,7 +2801,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.12)) +
                 ggplot2::labs(x = NULL, y = NULL, fill = .("Factor"),
                               title = if (nzchar(po$title)) po$title else state$only,
-                              caption = paste(strwrap(paste(.("Nodes: items, placed by closeness in meaning; size = mean cosine with all the other items. Lines: pairs at or above the cutoff, thicker = closer in meaning."), if (mark) .("Highlighted and dashed: pairs of items from different factors.") else "", if (!is.null(anchors) && !is.null(state$nearest)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items that land clearly on them; they are not items.") else if (!is.null(anchors)) .("Boxes: the construct definitions (anchors), placed among the three items closest to them, with dotted lines to the items of their factor; they are not items.") else "", if (!is.null(gpos)) .("White boxes in italics: the general constructs (second-order definitions), joined by solid lines to the anchors of their constructs.") else "", if (nrow(lay$edges) < n_pass) sprintf(.("Only the %d strongest of the %d pairs that pass the cutoff are drawn (see the option for the maximum number of lines)."), nrow(lay$edges), n_pass) else if (n_pass > 25) .("Many pairs pass the cutoff: raise it, or use the option to hide the weaker lines, to see only the strongest.") else ""), width = 100), collapse = "\n")) +
+                              caption = caption) +
                 ggtheme +
                 ggplot2::scale_fill_manual(values = cols, labels = function(v) ifelse(v == "", .("No factor"), v)) +
                 # The keys of the factors: large circles with the outline of the items, so
