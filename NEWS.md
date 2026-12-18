@@ -40,6 +40,21 @@
 * The texts speak of content: the similarity of the texts cannot show that the answers have a
   hierarchical structure (second-order, bifactor or correlated factors).
 
+## No empty tables
+
+* A result with nothing to show is hidden: a table without rows, a plot without its data, a
+  text without content, and the guide of results that are all hidden. Before the items are
+  written, with a problem in the link (only the link table, which explains it, is shown) and
+  before the calculation (the pairs, the groups and the plots wait for the button; the matrix
+  and the item summary still show the items), the results come back as soon as there is
+  something to show.
+* Without factors or without the data of the items, the tables that need them are no longer
+  shown with an empty row: *Similarity within and between factors*, the residual correlations,
+  differential item functioning and the semantic factor analysis are hidden, and a note of the
+  model status says what they need (the comparison within and between factors only when some
+  factor was declared). A real failure (a factor model that cannot be fitted, groups too
+  small, too few items) still keeps its table with the reason.
+
 # ItemSemanticLab 1.6.0 (not released; included in 1.7.0)
 
 ## Scenario mode (situational judgement items)

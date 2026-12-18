@@ -187,6 +187,22 @@
                 guideSfa = "sfa", guideHeat = "heat", guideDendro = "dendro",
                 guideNetwork = "network")
 
+# The results that each guide explains: a guide is hidden when all of them are hidden
+# (semsim.b.R, .hideEmpty()), so that no guide is left above a table that is not there.
+# ES: Los resultados que explica cada guía: una guía se oculta cuando todos ellos están
+# ocultos, para que no quede una guía sobre una tabla que no está.
+.IS_GUIDE_OF <- list(
+    guideLink = "link", guideSim = "sim", guideSummary = "summary", guidePairs = "pairs",
+    guideWithin = "withinBetween", guideAnchors = c("anchors", "defSim", "confusion", "misassigned", "coverage", "defPairs"),
+    guideGenerals = c("genSummary", "genDefs", "genItems", "genCoverage"),
+    guideNli = c("nliTable", "nliReversed"),
+    guideResiduals = c("residualFit", "residualLink", "residualPairs"),
+    guideFitted = "cfaDiagram", guideScatter = "simResidualPlot", guideDif = "dif",
+    guideGroups = "groups", guideSfa = c("sfaFit", "sfaEigen", "sfaLoadings", "sfaCongruence"),
+    guideHeat = "heatmap", guideDendro = "dendrogram",
+    guideNetwork = c("semNetwork", "semNetworkFactors"),
+    guideScenario = c("scenStems", "scenOptions", "scenOrder", "scenPairs"))
+
 # -----------------------------------------------------------------------------
 # .is_choices_text()
 #

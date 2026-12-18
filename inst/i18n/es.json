@@ -122,9 +122,6 @@
             "Decimals of the values": [
                 "Decimales de los valores"
             ],
-            "Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.": [
-                "Define los factores en la caja Factores, o fija el número de factores semánticos, para ejecutar el análisis."
-            ],
             "df": [
                 "gl"
             ],
@@ -473,9 +470,6 @@
             "Pairs within factors": [
                 "Pares dentro de los factores"
             ],
-            "Place a grouping variable in its box to compute this table.": [
-                "Coloca una variable de agrupación en su caja para calcular esta tabla."
-            ],
             "Plot of the similarity against the residual correlation": [
                 "Gráfico de la similitud frente a la correlación residual"
             ],
@@ -730,12 +724,6 @@
             ],
             "These names in the editor are not among the items of the factors: %s.": [
                 "Estos nombres del editor no están entre los ítems de los factores: %s."
-            ],
-            "These tables need the variables of the data set in the factor boxes, linked to the item texts.": [
-                "Estas tablas necesitan las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems."
-            ],
-            "This comparison needs at least two factors, each with items.": [
-                "Esta comparación necesita al menos dos factores, cada uno con ítems."
             ],
             "This diagram uses the model with a second-order factor, so its residuals can differ from those of the tables, which come from the model without it.": [
                 "Este diagrama usa el modelo con un factor de segundo orden, así que sus residuos pueden diferir de los de las tablas, que vienen del modelo sin él."
@@ -2407,6 +2395,18 @@
             ],
             "General constructs: with a line \"general > construct, construct: definition\" in the definitions, each scenario and option is also compared with the general of its principal construct. The general never competes with the definitions for the closest one; it is a declared comparison, like the Domain line. Closer to the general than to the principal construct is a reading of content and does not show a hierarchical structure in the answers.": [
                 "Constructos generales: con una línea «general > constructo, constructo: definición» en las definiciones, cada escenario y opción se compara además con el general de su constructo principal. El general nunca compite con las definiciones por ser la más cercana; es una comparación declarada, como la línea Dominio. Estar más cerca del general que del constructo principal es una lectura de contenido y no muestra una estructura jerárquica en las respuestas."
+            ],
+            "The psychometric link (residual correlations, differential item functioning) needs the variables of the data set in the factor boxes, linked to the item texts, so its tables are not shown.": [
+                "El vínculo psicométrico (correlaciones residuales, funcionamiento diferencial de los ítems) necesita las variables del conjunto de datos en las cajas de factores, vinculadas a los textos de los ítems, así que sus tablas no se muestran."
+            ],
+            "Differential item functioning needs a grouping variable in its box, so its table is not shown.": [
+                "El funcionamiento diferencial de los ítems necesita una variable de agrupación en su caja, así que su tabla no se muestra."
+            ],
+            "The comparison within and between factors needs at least two factors, each with items, so its table is not shown.": [
+                "La comparación dentro y entre factores necesita al menos dos factores, cada uno con ítems, así que su tabla no se muestra."
+            ],
+            "The semantic factor analysis needs factors in the Factors box, or a number of semantic factors, so its tables are not shown.": [
+                "El análisis factorial semántico necesita factores en la caja Factores, o un número de factores semánticos, así que sus tablas no se muestran."
             ]
         }
     }

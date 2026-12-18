@@ -1111,8 +1111,64 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             fit
         },
 
+        # No empty tables (jamovi, EGAnetLab 1.0.x): a table without rows, a plot without
+        # its data, a text without content or an array without visible items is hidden,
+        # and so is the guide of results that are all hidden. It runs at the end of every
+        # run, so the results come back as soon as there is something to show: before
+        # the items are written, with a problem in the link, without factors, without
+        # the data of the items, or before the calculation. It only hides: what the
+        # options hide stays hidden, and nothing hidden here is shown again.
+        # ES: Sin tablas vacías: una tabla sin filas, un gráfico sin sus datos, un texto
+        # sin contenido o una matriz sin elementos visibles se oculta, y también la guía
+        # de resultados que están todos ocultos. Se ejecuta al final de cada ejecución,
+        # así que los resultados vuelven en cuanto hay algo que mostrar. Solo oculta.
+        .hideEmpty = function() {
+            res <- self$results
+            empty <- function(item) {
+                if (inherits(item, "Table"))
+                    return(item$rowCount == 0)
+                if (inherits(item, "Image"))
+                    return(is.null(item$state))
+                if (inherits(item, "Array"))
+                    return(!any(vapply(item$items, function(x) isTRUE(x$visible) && !empty(x), logical(1))))
+                if (inherits(item, "Html") || inherits(item, "Preformatted") || inherits(item, "Text")) {
+                    content <- item$content
+                    return(is.null(content) || !nzchar(paste(content, collapse = "")))
+                }
+                FALSE
+            }
+            hidden <- function(name) {
+                item <- tryCatch(res[[name]], error = function(e) NULL)
+                is.null(item) || !isTRUE(item$visible)
+            }
+            for (item in res$items) {
+                if (inherits(item, "Notice") || identical(item$name, "status") || !isTRUE(item$visible))
+                    next
+                if (item$name %in% names(.IS_GUIDE_OF))
+                    next
+                if (empty(item))
+                    item$setVisible(FALSE)
+            }
+            # The guide of the choices follows the items: without them there are no choices.
+            # ES: La guía de las elecciones sigue a los ítems: sin ellos no hay elecciones.
+            if (hidden("sim") && hidden("scenStems"))
+                res$choicesGuide$setVisible(FALSE)
+            for (g in names(.IS_GUIDE_OF)) {
+                item <- tryCatch(res[[g]], error = function(e) NULL)
+                if (!is.null(item) && isTRUE(item$visible) &&
+                    (empty(item) || all(vapply(.IS_GUIDE_OF[[g]], hidden, logical(1)))))
+                    item$setVisible(FALSE)
+            }
+            invisible(NULL)
+        },
+
         .run = function() {
 
+            # Whatever way the run ends (results, a missing item, an error), the results
+            # with nothing to show are hidden at the end (see .hideEmpty()).
+            # ES: Termine como termine la ejecución, los resultados sin nada que mostrar se
+            # ocultan al final.
+            on.exit(private$.hideEmpty(), add = TRUE)
             lang <- .is_lang(self$options)
             . <- lang$tr
             private$.noteN <- 0L
@@ -1273,7 +1329,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 rev <- rep(FALSE, length(labels))
             private$.fillSummary(S, labels, factor, texts, ., rev = rev, declared = pol$declared)
             private$.fillPairs(S, labels, factor_cmp, texts, cutoff, ., rev = rev)
-            wb <- private$.fillWithinBetween(S, factor_cmp, .)
+            wb <- private$.fillWithinBetween(S, factor_cmp, ., declared = any(!is.na(factor)))
             private$.fillGroups(S, labels, cutoff, ., rev = rev)
             sfa <- if (isTRUE(self$options$showSfa)) private$.fillSfa(S, labels, factor, ., rev = rev)
             psy <- private$.fillPsychometrics(S, labels, items, factor, cutoff, .)
@@ -1953,9 +2009,17 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 tbl$setNote("explain", text, init = FALSE)
             }
             has_vars <- all(!is.na(factor))
-            data <- if (has_vars) private$.itemData(items$variable) else NULL
-            no_data <- if (!has_vars) .("These tables need the variables of the data set in the factor boxes, linked to the item texts.")
-                       else if (is.null(data)) .("The data of the items could not be read.")
+            # Without the variables of the data set there is nothing to compute: the tables
+            # stay hidden (no empty tables) and a note of the model status says why.
+            # ES: Sin las variables del conjunto de datos no hay nada que calcular: las
+            # tablas quedan ocultas (sin tablas vacías) y una nota del estado del modelo
+            # dice por qué.
+            if (!has_vars) {
+                private$.note(.("The psychometric link (residual correlations, differential item functioning) needs the variables of the data set in the factor boxes, linked to the item texts, so its tables are not shown."))
+                return(out)
+            }
+            data <- private$.itemData(items$variable)
+            no_data <- if (is.null(data)) .("The data of the items could not be read.")
             if (want_cfa)
                 out <- private$.fillCfa(out, S, labels, factor, cutoff, data, no_data, say, .)
             if (isTRUE(opt$showDif))
@@ -2082,7 +2146,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (!is.null(no_data))
                 say(tbl, no_data)
             else if (is.null(gv) || !nzchar(gv))
-                say(tbl, .("Place a grouping variable in its box to compute this table."))
+                private$.note(.("Differential item functioning needs a grouping variable in its box, so its table is not shown."))
             else {
                 full <- tryCatch(self$data, error = function(e) NULL)
                 grp <- if (!is.null(full) && gv %in% names(full)) full[[gv]] else NULL
@@ -2183,14 +2247,16 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Mean similarity within and between factors, with a permutation test.
         # ES: Similitud media dentro y entre factores, con una prueba de permutación.
-        .fillWithinBetween = function(S, factor, .) {
+        .fillWithinBetween = function(S, factor, ., declared = any(!is.na(factor))) {
             tbl <- self$results$withinBetween
             wb <- .is_within_between(S, factor, seed = self$options$seed, checkpoint = function() private$.checkpoint())
             if (is.null(wb)) {
-                # The table has no text column, so the explanation goes in a note.
-                # ES: La tabla no tiene columna de texto, así que la explicación va en una nota.
-                tbl$addRow(rowKey = 1, values = list())
-                tbl$setNote("na", .("This comparison needs at least two factors, each with items."), init = FALSE)
+                # No rows, so the table is hidden (no empty tables); when factors were
+                # declared, a note of the model status says why the comparison is missing.
+                # ES: Sin filas, así que la tabla se oculta (sin tablas vacías); si se
+                # declararon factores, una nota del estado del modelo dice por qué falta.
+                if (isTRUE(declared))
+                    private$.note(.("The comparison within and between factors needs at least two factors, each with items, so its table is not shown."))
                 return(invisible(NULL))
             }
             tbl$addRow(rowKey = 1, values = list(
@@ -2214,7 +2280,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             k <- if (self$options$sfaFactors > 0) self$options$sfaFactors else n_user
             reason <- NULL
             if (k < 1) {
-                reason <- .("Define the factors in the Factors box, or set the number of semantic factors, to run the analysis.")
+                # Nothing to compute: the tables stay hidden and the status says why.
+                # ES: Nada que calcular: las tablas quedan ocultas y el estado dice por qué.
+                private$.note(.("The semantic factor analysis needs factors in the Factors box, or a number of semantic factors, so its tables are not shown."))
+                return(invisible(NULL))
             } else {
                 Sn <- S; dimnames(Sn) <- list(labels, labels)
                 sfa <- .is_sfa(Sn, factor, k, center = isTRUE(self$options$sfaCenter))
