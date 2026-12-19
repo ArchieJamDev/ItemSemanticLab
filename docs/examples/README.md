@@ -1,12 +1,14 @@
 # Practice texts / Textos de práctica
 
-Plain text copies of the two practice kits of the Data Library (`data/*_boxes.csv`), one file per
-box of the module. Paste each file into the box of the same name. They are written by
+The texts of the two analyses ready to run in the Data Library (`data/ItemSemanticLab_BFI-25.omv`
+and `data/ItemSemanticLab_AOT-SJT.omv`), one file per box of the module, to paste into the box of
+the same name when you set up the analysis yourself. They are written by
 `data-raw/make_example_boxes.R`; do not edit them by hand. Sources and licences are in
 [`data/README.md`](../../data/README.md).
 
-Copias en texto plano de los dos juegos de práctica de la biblioteca de datos de jamovi, un archivo
-por caja del módulo: pegue cada archivo en la caja del mismo nombre. Los escribe
+Los textos de los dos análisis listos de la biblioteca de datos de jamovi (los `.omv` de `data/`),
+un archivo por caja del módulo, para pegarlos en la caja del mismo nombre si arma el análisis
+usted mismo. Los escribe
 `data-raw/make_example_boxes.R`; no los edite a mano.
 
 | File / Archivo | Box / Caja |

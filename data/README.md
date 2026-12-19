@@ -33,35 +33,34 @@ factor model of 70 ordinal items takes many minutes to fit, so it is meant for t
   `education` (1 to 5) and `age`. Data from the SAPA project (Revelle, Wilt, & Rosenthal, 2010),
   collected in spring 2010 and distributed in the psych package (GPL >= 2).
 
-## Practice kits: texts ready for the boxes
+## Analyses ready to run (.omv)
 
-Each kit is a dataset with **one column per box of the module**. Open it from the Data Library,
-select the filled cells of a column (click the first one, Shift+click the last one), copy them
-(Ctrl+C) and paste them (Ctrl+V) into the box of the same name. The same texts are in
-[`docs/examples/`](../docs/examples/) as plain text files. Both kits are written by
-`data-raw/make_example_boxes.R`, and `tests/testthat/test-examples.R` checks that the module reads
-them without a notice.
+Two jamovi files that open from the Data Library with the data **and a Semantic Similarity
+analysis already set up**. Click the analysis to see its options and press *Activate
+calculations*; the results were saved empty, so nothing is computed until then.
 
-- `itemsemanticlab_bfi_boxes.csv`, for items, with *BFI responses (2800 respondents)* in the
-  data table and five factor boxes named `Agreeableness`, `Conscientiousness`, `Extraversion`,
-  `Neuroticism` and `Openness` (`A1`-`A5`, `C1`-`C5`, `E1`-`E5`, `N1`-`N5`, `O1`-`O5`):
-  - `item_texts`: the 25 items as `A1: text`, for *Item Texts*.
-  - `construct_definitions`: five definitions of the Big Five, written for the module (not taken
-    from any instrument), three facets each separated by semicolons, for *Construct Definitions*.
-  - `negatively_worded_items`: the seven reversed items (`A1`, `C4`, `C5`, `E1`, `E2`, `O2`,
-    `O5`), to move into *Negatively worded items*. The dictionary of psych keys the fifth trait
-    as *Emotional Stability*; with a box named *Neuroticism* its five items go in the direction
-    of the construct, so they are not reversed here.
-- `itemsemanticlab_aot_sjt_boxes.csv`, for situational judgement items (tick *Situational
-  judgement items*; no data needed):
-  - `item_texts`: the 16 scenarios of the AOT-SJT as blocks (`AOT01`, `SCENARIO:`, options
-    `A [low]`, `B [mid]`, `C [high]`), for *Item Texts*.
-  - `construct_definitions`: the three facets of actively open-minded thinking
-    (`SearchQuantity`, `SearchDirection`, `OverconfidenceAvoidance`), written for the module from
-    the description in the article, for *Construct Definitions*.
-  - `semantic_factors`: which scenarios belong to each facet, as a guide to drag them in the panel
-    *Semantic Factors* (`AOT01`-`AOT04` quantity of search, `AOT05`-`AOT11` direction of search,
-    `AOT12`-`AOT16` avoidance of overconfidence).
+- `ItemSemanticLab_BFI-25.omv`: the 2800 BFI respondents (`A1`-`O5` ordinal, `gender`, `education`,
+  `age`) with five factor boxes `Agreeableness`, `Conscientiousness`, `Extraversion`,
+  `Neuroticism` and `Openness` (`A1`-`A5`, `C1`-`C5`, `E1`-`E5`, `N1`-`N5`, `O1`-`O5`), the 25
+  items as `A1: text` in *Item Texts*, five definitions of the Big Five written for the module
+  (not taken from any instrument, three facets each separated by semicolons) in *Construct
+  Definitions*, and the seven reversed items (`A1`, `C4`, `C5`, `E1`, `E2`, `O2`, `O5`) in
+  *Negatively worded items*. The dictionary of psych keys the fifth trait as *Emotional
+  Stability*; with a box named *Neuroticism* its five items go in the direction of the construct,
+  so they are not reversed here.
+- `ItemSemanticLab_AOT-SJT.omv`: the AOT-SJT (`itemsemanticlab_aot_sjt.csv`, below) with
+  *Situational judgement items* ticked, the 16 scenarios as blocks (`AOT01`, `SCENARIO:`, options
+  `A [low]`, `B [mid]`, `C [high]`) in *Item Texts*, the three facets of actively open-minded
+  thinking (`SearchQuantity`, `SearchDirection`, `OverconfidenceAvoidance`, written for the module
+  from the description in the article) in *Construct Definitions*, and in *Semantic Factors*
+  `AOT01`-`AOT04` quantity of search, `AOT05`-`AOT11` direction of search and `AOT12`-`AOT16`
+  avoidance of overconfidence.
+
+The texts of both analyses are the plain text files of [`docs/examples/`](../docs/examples/),
+written by `data-raw/make_example_boxes.R`, to paste into the boxes by hand. The `.omv` files are
+written from them by `data-raw/make_example_omv.py` with jamovi's own importer and `.omv` writer
+(it needs a jamovi installation; see the script). `tests/testthat/test-examples.R` checks that the
+`.omv` files hold the texts and that the module reads every box without a notice.
 
 ## Situational judgement items
 

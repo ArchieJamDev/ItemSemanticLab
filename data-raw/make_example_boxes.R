@@ -13,20 +13,18 @@
 # Practice files with the texts ready for the boxes of the module.
 # ES: Archivos de práctica con los textos listos para las cajas del módulo.
 #
-# Two practice kits, each a dataset of jamovi's Data Library with one column per
-# box of the module. Open the file, select the filled cells of a column, copy them
-# and paste them into the box of the same name:
+# Two practice kits, one plain text file per box of the module, in docs/examples/:
 #
-#   itemsemanticlab_aot_sjt_boxes.csv  situational judgement items: the 16
-#     scenarios of the AOT-SJT (Erceg et al., 2025, CC BY 4.0) as blocks of the
-#     editor, the three definitions of its facets and the scenarios of each
-#     facet for the panel Semantic Factors.
-#   itemsemanticlab_bfi_boxes.csv      items: the 25 BFI items as "A1: text",
-#     five definitions of the Big Five written for the module and the
-#     negatively worded items.
+#   aot-sjt_*  situational judgement items: the 16 scenarios of the AOT-SJT
+#     (Erceg et al., 2025, CC BY 4.0) as blocks of the editor, the three
+#     definitions of its facets and the scenarios of each facet for the panel
+#     Semantic Factors.
+#   bfi-25_*   items: the 25 BFI items as "A1: text", five definitions of the
+#     Big Five written for the module and the negatively worded items.
 #
-# The same texts are written as plain text files in docs/examples/ for those who
-# read the repository. The source of the scenarios is data/itemsemanticlab_aot_sjt.csv
+# The same texts are the options of the analyses saved in data/ItemSemanticLab_AOT-SJT.omv
+# and data/ItemSemanticLab_BFI-25.omv (written by data-raw/make_example_omv.py from these
+# files). The source of the scenarios is data/itemsemanticlab_aot_sjt.csv
 # (transcribed from Table A1 of the article) and the one of the BFI items is
 # data/itemsemanticlab_bfi_items.csv. The definitions are the ones below.
 # tests/testthat/test-examples.R checks that the files are what this script writes
@@ -34,10 +32,9 @@
 #
 # Usage (from the repository root): Rscript data-raw/make_example_boxes.R
 #
-# ES: Dos juegos de práctica, cada uno un conjunto de datos de la biblioteca de
-# jamovi con una columna por caja del módulo: se abren, se seleccionan las celdas
-# llenas de una columna, se copian y se pegan en la caja del mismo nombre. Los
-# mismos textos quedan como texto plano en docs/examples/. Las definiciones son
+# ES: Dos juegos de práctica, un archivo de texto por caja del módulo en
+# docs/examples/; son también las opciones de los análisis guardados en los .omv
+# de data/. Las definiciones son
 # las de abajo; el test comprueba que los archivos son los que escribe este
 # script y que el módulo los lee sin avisos.
 # -----------------------------------------------------------------------------
@@ -86,15 +83,7 @@ bfi_definitions <- c(
         "interest in ideas and intellectual challenge;",
         "reflection and depth of thought."))
 
-# Pads the columns of a list to the same length with empty strings.
-# ES: Rellena las columnas de una lista hasta la misma longitud con cadenas vacías.
-pad_columns <- function(cols) {
-    n <- max(lengths(cols))
-    as.data.frame(lapply(cols, function(x) c(x, rep("", n - length(x)))), stringsAsFactors = FALSE)
-}
-
-write_kit <- function(cols, csv, txt_prefix) {
-    utils::write.csv(pad_columns(cols), csv, row.names = FALSE, fileEncoding = "UTF-8")
+write_kit <- function(cols, txt_prefix) {
     for (nm in names(cols))
         writeLines(cols[[nm]], file.path("docs", "examples", paste0(txt_prefix, "_", nm, ".txt")),
                    useBytes = TRUE)
@@ -117,7 +106,7 @@ aot_factors <- vapply(names(aot_definitions), function(f)
 write_kit(list(item_texts = aot_items,
                construct_definitions = paste0(names(aot_definitions), ": ", aot_definitions),
                semantic_factors = unname(aot_factors)),
-          "data/itemsemanticlab_aot_sjt_boxes.csv", "aot-sjt")
+          "aot-sjt")
 
 # --- BFI-25: one line per item, the reversed items by name ---
 bfi <- utils::read.csv("data/itemsemanticlab_bfi_items.csv", stringsAsFactors = FALSE, encoding = "UTF-8")
@@ -129,4 +118,4 @@ keyed_neg <- ifelse(bfi$factor == "Emotional Stability", -bfi$keying, bfi$keying
 write_kit(list(item_texts = paste0(bfi$id, ": ", bfi$text),
                construct_definitions = paste0(names(bfi_definitions), ": ", bfi_definitions),
                negatively_worded_items = bfi$id[keyed_neg]),
-          "data/itemsemanticlab_bfi_boxes.csv", "bfi-25")
+          "bfi-25")

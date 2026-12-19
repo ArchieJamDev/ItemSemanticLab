@@ -488,12 +488,12 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 7. To try second-order definitions, write in *Second-Order Definitions* a line such as
    `Stability > A, C, N: definition` (with the names of your factor boxes).
 
-**Practice kits.** *BFI practice kit* and *AOT-SJT practice kit* in the Data Library have one
-column per box (item texts, construct definitions, reversed items, scenarios of each semantic
-factor): select the filled cells of a column, copy and paste them into the box of the same name.
-The AOT-SJT kit is a real situational judgement test of 16 scenarios (Erceg et al., 2025,
-CC BY 4.0) for *Situational judgement items*; the steps and sources are in
-[`docs/examples/`](docs/examples/) and [`data/README.md`](data/README.md).
+**Analyses ready to run.** *BFI-25 analysis ready to run* and *AOT-SJT analysis ready to run* in
+the Data Library open with every box already filled (factors, item texts, definitions, reversed
+items or semantic factors): press *Activate calculations*. The AOT-SJT is a real situational
+judgement test of 16 scenarios (Erceg et al., 2025, CC BY 4.0) for *Situational judgement items*.
+The texts, to paste by hand, are in [`docs/examples/`](docs/examples/); sources in
+[`data/README.md`](data/README.md).
 
 ## For developers
 
