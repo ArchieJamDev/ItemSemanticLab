@@ -92,7 +92,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
 
         # Fill the link table, or explain what is wrong with the link.
         # ES: Llenar la tabla de vínculo, o explicar qué falla en el vínculo.
-        .fillLink = function(linked, problem, ., rev = NULL) {
+        # `factor`: the factor of each row when it does not come from the factor boxes
+        # (situational judgement items with Semantic factors); "" for none.
+        # ES: `factor`: el factor de cada fila cuando no sale de las cajas de factores.
+        .fillLink = function(linked, problem, ., rev = NULL, factor = NULL) {
             tbl <- self$results$link
             if (nzchar(problem)) {
                 # The note of a table with no rows is not shown: the explanation
@@ -106,13 +109,28 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             items <- linked$items
             if (is.null(items) || nrow(items) == 0)
                 return(invisible(NULL))
-            factor <- .is_factor_of(items$variable, self$options$factors, .("(none)"))
+            factor <- if (is.null(factor)) .is_factor_of(items$variable, self$options$factors, .("(none)"))
+                      else ifelse(is.na(factor) | !nzchar(factor), .("(none)"), factor)
             how <- c(name = .("By name"), position = .("By position"), id = .("By its own name"))
             for (i in seq_len(nrow(items)))
                 tbl$addRow(rowKey = i, values = list(
                     variable = items$variable[i], factor = factor[i],
                     rev = if (isTRUE(rev[i])) .("Yes") else "",
                     how = unname(how[items$how[i]]), text = items$text[i]))
+        },
+
+        # The factor of each scenario of the link table when it comes from Semantic factors
+        # (no variables in the factor boxes): `sets` gives the definitions of each scenario
+        # (by identifier); the note says where the factors come from.
+        # ES: El factor de cada escenario en la tabla de vínculo cuando sale de Factores
+        # semánticos; la nota dice de dónde salen.
+        .scenLinkFactor = function(ids, sets, .) {
+            f <- vapply(ids, function(id) {
+                k <- match(id, names(sets))
+                if (is.na(k) || length(sets[[k]]) == 0) "" else paste(sets[[k]], collapse = ", ")
+            }, character(1), USE.NAMES = FALSE)
+            self$results$link$setNote("source", .("The factors of the scenarios come from Semantic factors (in Semantic Model), because the factor boxes have no variables."), init = FALSE)
+            f
         },
 
         # The items declared worded in the negative (R/polarity.R), by their names in the
@@ -1600,6 +1618,26 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             out
         },
 
+        # The factors declared in Semantic factors as the boxes name them (before they are
+        # checked against the definitions), and the link table filled with them. NULL
+        # when the factor boxes have variables or nothing is declared.
+        # ES: Los factores declarados tal como los nombran las cajas, y la tabla de vínculo
+        # llenada con ellos.
+        .scenLinkRaw = function(r, .) {
+            decl <- NULL
+            if (is.null(r$factor_of)) {
+                labels <- vapply(self$options$scenFactors, function(b) {
+                    if (is.null(b$label) || length(b$label) == 0) "" else trimws(as.character(b$label[1]))
+                }, character(1))
+                decl <- .is_scen_declared(self$options$scenFactors,
+                                          vapply(r$scen, function(s) s$id, character(1)), labels)
+            }
+            ids_all <- vapply(r$scen, function(s) s$id, character(1))
+            private$.fillLink(r$linked, r$problem, ., factor = if (!is.null(decl) && !is.null(r$linked$items))
+                private$.scenLinkFactor(r$linked$items$variable, stats::setNames(decl$sets, ids_all), .))
+            decl
+        },
+
         .initScenarios = function(.) {
             o <- self$options
             if (isTRUE(o$showGuides)) {
@@ -1612,21 +1650,15 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             r <- tryCatch(private$.scenRead(.), error = function(e) NULL)
             if (is.null(r) || length(r$scen) == 0)
                 return()
-            private$.fillLink(r$linked, r$problem, .)
-            if (nzchar(r$problem))
+            if (nzchar(r$problem)) {
+                private$.fillLink(r$linked, r$problem, .)
                 return()
+            }
             tb <- self$results$scenStems
             # The factors declared in Semantic factors, as the boxes name them (the
             # run checks them against the definitions).
             # ES: Los factores declarados, tal como los nombran las cajas.
-            decl <- NULL
-            if (is.null(r$factor_of)) {
-                labels <- vapply(self$options$scenFactors, function(b) {
-                    if (is.null(b$label) || length(b$label) == 0) "" else trimws(as.character(b$label[1]))
-                }, character(1))
-                decl <- .is_scen_declared(self$options$scenFactors,
-                                          vapply(r$scen, function(s) s$id, character(1)), labels)
-            }
+            decl <- private$.scenLinkRaw(r, .)
             for (j in seq_along(r$scen)) {
                 s <- r$scen[[j]]
                 if (isTRUE(s$stop))
@@ -1648,7 +1680,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             model <- .is_model(o$model)
             r <- private$.scenRead(.)
             scen <- r$scen
-            private$.fillLink(r$linked, r$problem, .)
+            if (nzchar(r$problem)) private$.fillLink(r$linked, r$problem, .) else private$.scenLinkRaw(r, .)
 
             notes <- .is_scen_notes_text(r$notes, .)
             if (length(o$negItems) > 0)
@@ -1729,6 +1761,11 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             } else {
                 decl <- .is_scen_declared(o$scenFactors, ids, defs$factor)
                 notes <- c(notes, .is_scen_declared_message(decl, .))
+                if (!is.null(decl) && !is.null(r$linked$items)) {
+                    lf <- private$.scenLinkFactor(r$linked$items$variable, stats::setNames(decl$sets, ids), .)
+                    for (i in seq_along(lf))
+                        res$link$setRow(rowNo = i, values = list(factor = if (nzchar(lf[i])) lf[i] else .("(none)")))
+                }
             }
             sg <- NULL
             notes <- c(notes, .is_join_message(.is_join_generals(o$definitionsText, o$generalsText)$bad, .))

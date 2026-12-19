@@ -89,6 +89,8 @@ items:
         - itemsText
         - scenarioMode
         - negItems
+        - scenFactors
+        - definitionsText
       columns:
         - name: variable
           title: Variable
