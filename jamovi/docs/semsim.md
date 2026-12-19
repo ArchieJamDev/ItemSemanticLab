@@ -200,7 +200,7 @@ C [high]: Pay all photograph-only claims today and accept the losses.
   a notice says so. With variables in the factor boxes, the identifier links the
   scenario to its variable, as the names of the items do, and the factor box of
   the variable is its **principal construct**. Without variables, the principal
-  construct is the factor you drag it to in **Factors of the Scenarios** (below),
+  construct is the factor you drag it to in **Semantic Factors** (in Semantic Model),
   or else the definition whose name is the name of a factor box, or the only
   definition there is.
 - **Marker of the scenario:** `SCENARIO:`, `ESCENARIO:`, `SITUATION:`,
@@ -218,10 +218,10 @@ C [high]: Pay all photograph-only claims today and accept the losses.
   scenarios share. It is not a construct: each scenario is compared with it
   (domain saturation).
 
-#### Factors of the Scenarios
+#### Semantic Factors
 
-Without response data, the panel **Factors of the Scenarios** (under the
-definitions) says which construct each scenario calls for, in the usual jamovi
+Without response data, **Semantic Factors** (inside the **Semantic Model** box)
+says which construct each scenario calls for, in the usual jamovi
 way: the list on the left has the identifiers of the scenarios of the editor and
 there is one box on the right for each construct definition, named as it. Drag
 each scenario to its factor.

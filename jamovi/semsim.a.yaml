@@ -205,7 +205,7 @@ options:
     # usuario arrastra cada escenario a su factor o factores. Con variables en las cajas
     # de factores estas declaraciones se ignoran. Vacío por defecto.
     - name: scenFactors
-      title: Factors of the scenarios
+      title: Semantic factors
       type: Array
       default: []
       template:

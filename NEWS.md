@@ -1,8 +1,8 @@
 # ItemSemanticLab 1.9.0 (in development)
 
-## Factors of the scenarios, without data
+## Semantic factors, without data
 
-* **New panel *Factors of the Scenarios*** (*Factores de los escenarios*), under the definitions,
+* **New panel *Semantic Factors*** (*Factores semánticos*), inside *Semantic Model*,
   for situational judgement items without response data. The list on the left has the
   identifiers of the scenarios of the item editor and there is one box on the right for each
   construct definition, named as it; the user drags each scenario to its factor, as in the

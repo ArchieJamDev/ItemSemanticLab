@@ -1616,7 +1616,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nzchar(r$problem))
                 return()
             tb <- self$results$scenStems
-            # The factors declared in Factors of the scenarios, as the boxes name them (the
+            # The factors declared in Semantic factors, as the boxes name them (the
             # run checks them against the definitions).
             # ES: Los factores declarados, tal como los nombran las cajas.
             decl <- NULL
@@ -1716,7 +1716,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Constructos generales: «general > constructo, constructo: definición»,
             # sobre los constructos principales. Cada escenario y opción se compara con el
             # general de su constructo principal.
-            # Factors declared without data (Factors of the scenarios): each scenario takes
+            # Factors declared without data (Semantic factors): each scenario takes
             # the definitions of the boxes it is in. With variables in the factor boxes the
             # boxes of the variables say the factor and the declarations are ignored.
             # ES: Factores declarados sin datos: cada escenario toma las definiciones de las
@@ -1725,7 +1725,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             decl <- NULL
             if (!is.null(factor_of)) {
                 if (!is.null(.is_scen_declared(o$scenFactors, ids, defs$factor)))
-                    notes <- c(notes, .("The factors of the scenarios are taken from the variables in the factor boxes, so the boxes of Factors of the scenarios are ignored."))
+                    notes <- c(notes, .("The factors of the scenarios are taken from the variables in the factor boxes, so the boxes of Semantic factors are ignored."))
             } else {
                 decl <- .is_scen_declared(o$scenFactors, ids, defs$factor)
                 notes <- c(notes, .is_scen_declared_message(decl, .))
@@ -1837,7 +1837,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nrow(defs) == 0)
                 tb$setNote("defs", .("Without construct definitions the scenarios and options are compared only with each other."), init = FALSE)
             else if (all(is.na(own)))
-                tb$setNote("own", .("No scenario has a principal construct with a definition: drag each scenario to its factor in Factors of the scenarios (or, with data, name each factor box as a definition), so that the own definition and the contamination of the options can be computed."), init = FALSE)
+                tb$setNote("own", .("No scenario has a principal construct with a definition: drag each scenario to its factor in Semantic factors (or, with data, name each factor box as a definition), so that the own definition and the contamination of the options can be computed."), init = FALSE)
             away <- st$id[.is_scen_away(st)]
             if (length(away) > 0)
                 tb$setNote("away", sprintf(.("Closer to another definition than to their principal construct: %s."), paste(away, collapse = ", ")), init = FALSE)

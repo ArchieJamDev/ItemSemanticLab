@@ -415,7 +415,7 @@ test_that("without data the scenarios take the factors dragged to their boxes", 
     expect_equal(st$factor[1], "Risk taking")
     expect_true(all(is.na(st$factor[2:3]) | st$factor[2:3] == ""))
     expect_true(is.na(st$own[2]))
-    expect_match(out$notices, "in no box of Factors of the scenarios, so they have no own definition: S52, S60", fixed = TRUE)
+    expect_match(out$notices, "in no box of Semantic factors, so they have no own definition: S52, S60", fixed = TRUE)
     expect_match(out$notices, "Gone", fixed = TRUE)
 })
 
@@ -431,5 +431,5 @@ test_that("nothing declared works as before, and with data the boxes are ignored
                   scenFactors = list(list(label = "Customer orientation", vars = list("S51"))))
     expect_null(out$error)
     expect_equal(as.data.frame(out$res$scenStems)$factor, c("Risk taking", "Risk taking"))
-    expect_match(out$notices, "boxes of Factors of the scenarios are ignored", fixed = TRUE)
+    expect_match(out$notices, "boxes of Semantic factors are ignored", fixed = TRUE)
 })

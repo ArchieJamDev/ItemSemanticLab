@@ -478,7 +478,7 @@
 # -----------------------------------------------------------------------------
 # .is_scen_declared()
 # The factors of the scenarios declared without response data, in the boxes of
-# "Factors of the scenarios" (option scenFactors): one box per construct definition,
+# "Semantic factors" (option scenFactors): one box per construct definition,
 # named as it, with the identifiers of its scenarios. A scenario can be in more than one
 # box.
 #
@@ -492,7 +492,7 @@
 #   identifiers in the boxes that are not scenarios of the editor (left out);
 #   `unassigned` the scenarios that are in no box.
 # ES: Los factores de los escenarios declarados sin datos de respuesta, en las cajas de
-# «Factores de los escenarios»: una caja por definición de constructo, con su nombre y los
+# «Factores semánticos»: una caja por definición de constructo, con su nombre y los
 # identificadores de sus escenarios. Un escenario puede estar en más de una caja. NULL si
 # ninguna caja tiene escenarios (no hay nada declarado). Si no, los conjuntos de
 # definiciones de cada escenario, las cajas cuyo nombre no es una definición, los
@@ -532,13 +532,13 @@
         return(character())
     out <- character()
     if (length(decl$unknown) > 0)
-        out <- c(out, sprintf(.("These boxes of Factors of the scenarios have scenarios but no construct definition with their name, so they are left out: %s. Each box takes the name of a definition."),
+        out <- c(out, sprintf(.("These boxes of Semantic factors have scenarios but no construct definition with their name, so they are left out: %s. Each box takes the name of a definition."),
                               paste(ifelse(nzchar(decl$unknown), decl$unknown, "\"\""), collapse = ", ")))
     if (length(decl$missing) > 0)
-        out <- c(out, sprintf(.("These scenarios of Factors of the scenarios are not in the item editor, so they are left out: %s."),
+        out <- c(out, sprintf(.("These scenarios of Semantic factors are not in the item editor, so they are left out: %s."),
                               paste(decl$missing, collapse = ", ")))
     if (length(decl$unassigned) > 0)
-        out <- c(out, sprintf(.("These scenarios are in no box of Factors of the scenarios, so they have no own definition: %s."),
+        out <- c(out, sprintf(.("These scenarios are in no box of Semantic factors, so they have no own definition: %s."),
                               paste(decl$unassigned, collapse = ", ")))
     out
 }
@@ -696,7 +696,7 @@
 .is_scen_fit <- function(scen, C, at, defs, facets, own) {
     nd <- if (is.null(defs)) 0L else nrow(defs)
     # `own` is one name per scenario (NA without one) or, with the factors declared in
-    # Factors of the scenarios, a list with the names of each scenario (several or none).
+    # Semantic factors, a list with the names of each scenario (several or none).
     # With several, the own definition of a text is the closest of them, and only the
     # others are candidates for contamination.
     # ES: `own` es un nombre por escenario o, con los factores declarados, una lista con
