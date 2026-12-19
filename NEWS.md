@@ -1,4 +1,7 @@
-# ItemSemanticLab 1.9.0 (in development)
+# ItemSemanticLab 1.9.0 (released 2026-12-19, DOI 10.5281/zenodo.25425891)
+
+* `CITATION.cff`, `.zenodo.json` and README cite 1.9.0 with its DOI, 10.5281/zenodo.25425891.
+  1.8.0 keeps its own DOI, 10.5281/zenodo.25400753.
 
 ## Semantic factors, without data
 
