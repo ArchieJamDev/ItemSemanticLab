@@ -491,6 +491,13 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 7. To try second-order definitions, write in *Second-Order Definitions* a line such as
    `Stability > A, C, N: definition` (with the names of your factor boxes).
 
+**Analyses ready to run.** *BFI-25 analysis ready to run* and *AOT-SJT analysis ready to run* in
+the Data Library open with every box already filled (factors, item texts, definitions, reversed
+items or semantic factors): press *Activate calculations*. The AOT-SJT is a real situational
+judgement test of 16 scenarios (Erceg et al., 2025, CC BY 4.0) for *Situational judgement items*.
+The texts, to paste by hand, are in [`docs/examples/`](docs/examples/); sources in
+[`data/README.md`](data/README.md).
+
 ## For developers
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md)
@@ -504,6 +511,8 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 
 ## Sources
 
+- AOT-SJT: Erceg, N., Vrhovnik, A., Galić, Z., & Ružojčić, M. (2025). *Judgment and Decision
+  Making, 20*, e32. https://doi.org/10.1017/jdm.2025.10008 (CC BY 4.0).
 - CPC-12R: Dudasova, L., Prochazka, J., Vaculik, M., & Lorenz, T. (2021). *PLoS ONE,
   16*(3), e0247114. Lorenz, T., Hagitte, L., & Prasath, P. R. (2022). *Frontiers in
   Psychology, 13*, 1075031.

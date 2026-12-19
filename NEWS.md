@@ -1,3 +1,21 @@
+# ItemSemanticLab (development version)
+
+## Practice data in the Data Library
+
+* **AOT-SJT, a real situational judgement test to practise with:** the 16 scenarios of the
+  Actively Open-minded Thinking SJT (Erceg, Vrhovnik, Galić & Ružojčić, 2025, *Judgment and
+  Decision Making*, CC BY 4.0), three options each with the authors' points as levels
+  `low`/`mid`/`high` and the facet of each scenario (`data/itemsemanticlab_aot_sjt.csv`).
+* **Analyses ready to run in the Data Library:** `ItemSemanticLab_BFI-25.omv` (the BFI responses
+  with factor boxes, item texts, definitions and reversed items) and `ItemSemanticLab_AOT-SJT.omv`
+  (situational judgement items with scenarios, facet definitions and Semantic Factors already
+  declared). Open them and press *Activate calculations*. Written with jamovi's own `.omv` writer
+  by `data-raw/make_example_omv.py`.
+* **The same texts as plain files** in `docs/examples/`, one per box, written by
+  `data-raw/make_example_boxes.R`; the definitions were written for the module.
+* Test `tests/testthat/test-examples.R`: every dataset of `0000.yaml` exists and is described, the
+  `.omv` files hold the texts, and the module reads every box without a notice.
+
 # ItemSemanticLab 1.9.1 (released 2026-12-19, DOI 10.5281/zenodo.25428684)
 
 * `CITATION.cff` and README cite 1.9.1 with its DOI, 10.5281/zenodo.25428684 (`.zenodo.json`

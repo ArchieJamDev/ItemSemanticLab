@@ -63,5 +63,25 @@ datasets:
       Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender,
       education and age, to try the link with the factor model and DIF - see
       data/README.md
+  - name: BFI-25 analysis ready to run (2800 respondents)
+    path: ItemSemanticLab_BFI-25.omv
+    description: >-
+      The BFI responses with a Semantic Similarity analysis already set up -
+      five factor boxes, the 25 item texts, five construct definitions and
+      the seven negatively worded items; press Activate calculations; see
+      data/README.md
+  - name: AOT-SJT situational judgement items (16 scenarios)
+    path: itemsemanticlab_aot_sjt.csv
+    description: >-
+      The 16 scenarios of the actively open-minded thinking SJT of Erceg et
+      al. (2025, CC BY 4.0), three options each with their level and points
+      and the facet of each scenario; see data/README.md
+  - name: AOT-SJT analysis ready to run (16 scenarios)
+    path: ItemSemanticLab_AOT-SJT.omv
+    description: >-
+      The AOT-SJT with a Semantic Similarity analysis already set up for
+      situational judgement items - the 16 scenarios in the editor, the
+      definitions of the three facets and the scenarios of each facet in
+      Semantic Factors; press Activate calculations; see data/README.md
 
 ...
