@@ -193,6 +193,29 @@ options:
       type: String
       default: ""
 
+    # Situational judgement items: the factors (construct definitions) of each scenario,
+    # declared without response data. jamovi/js/items-editor.js lists the identifiers of
+    # the scenarios on the left and makes one box per construct definition on the right
+    # (named as the definition); the user drags each scenario to its factor or factors.
+    # With variables in the factor boxes these declarations are ignored (the boxes say
+    # the factor of each scenario). Empty by default: nothing changes without them.
+    # ES: Ítems de juicio situacional: los factores (definiciones de constructo) de cada
+    # escenario, declarados sin datos de respuesta. La lista de la izquierda tiene los
+    # identificadores de los escenarios y a la derecha hay una caja por definición; el
+    # usuario arrastra cada escenario a su factor o factores. Con variables en las cajas
+    # de factores estas declaraciones se ignoran. Vacío por defecto.
+    - name: scenFactors
+      title: Semantic factors
+      type: Array
+      default: []
+      template:
+        type: Group
+        elements:
+          - name: label
+            type: String
+          - name: vars
+            type: Terms
+
     # Results of the definitions: the similarity of every item with every definition,
     # and the semantic confusion matrix with the candidates for misassignment.
     # ES: Resultados de las definiciones: la similitud de cada ítem con cada definición,

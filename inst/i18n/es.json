@@ -2102,8 +2102,8 @@
             "Without construct definitions the scenarios and options are compared only with each other.": [
                 "Sin definiciones de constructo, los escenarios y las opciones solo se comparan entre sí."
             ],
-            "No scenario has a principal construct with a definition: write a definition whose name is the name of the factor box, so that the own definition and the contamination of the options can be computed.": [
-                "Ningún escenario tiene un constructo principal con definición: escriba una definición cuyo nombre sea el de la caja de factor, para poder calcular la definición propia y la contaminación de las opciones."
+            "No scenario has a principal construct with a definition: drag each scenario to its factor in Semantic factors (or, with data, name each factor box as a definition), so that the own definition and the contamination of the options can be computed.": [
+                "Ningún escenario tiene un constructo principal con definición: arrastre cada escenario a su factor en Factores semánticos (o, con datos, dé a cada caja de factor el nombre de una definición), para poder calcular la definición propia y la contaminación de las opciones."
             ],
             "Closer to another definition than to their principal construct: %s.": [
                 "Más cercanos a otra definición que a su constructo principal: %s."
@@ -2536,6 +2536,27 @@
             ],
             "The omega of each semantic factor is descriptive, as in semanticfa: it is computed from the loadings of its items, rises with the number of items and is not a reliability.": [
                 "El omega de cada factor semántico es descriptivo, como en semanticfa: se calcula con las cargas de sus ítems, sube con el número de ítems y no es una fiabilidad."
+            ],
+            "Semantic Factors": [
+                "Factores semánticos"
+            ],
+            "Factors (Construct Definitions)": [
+                "Factores (definiciones de constructo)"
+            ],
+            "drag scenarios here": [
+                "arrastre los escenarios aquí"
+            ],
+            "These boxes of Semantic factors have scenarios but no construct definition with their name, so they are left out: %s. Each box takes the name of a definition.": [
+                "Estas cajas de Factores semánticos tienen escenarios pero ninguna definición de constructo con su nombre, así que se dejan fuera: %s. Cada caja lleva el nombre de una definición."
+            ],
+            "These scenarios of Semantic factors are not in the item editor, so they are left out: %s.": [
+                "Estos escenarios de Factores semánticos no están en el editor de los ítems, así que se dejan fuera: %s."
+            ],
+            "These scenarios are in no box of Semantic factors, so they have no own definition: %s.": [
+                "Estos escenarios no están en ninguna caja de Factores semánticos, así que no tienen definición propia: %s."
+            ],
+            "The factors of the scenarios are taken from the variables in the factor boxes, so the boxes of Semantic factors are ignored.": [
+                "Los factores de los escenarios se toman de las variables de las cajas de factores, así que las cajas de Factores semánticos se ignoran."
             ]
         }
     }

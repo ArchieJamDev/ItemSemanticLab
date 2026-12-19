@@ -1,3 +1,26 @@
+# ItemSemanticLab 1.9.0 (in development)
+
+## Semantic factors, without data
+
+* **New panel *Semantic Factors*** (*Factores semánticos*), inside *Semantic Model*,
+  for situational judgement items without response data. The list on the left has the
+  identifiers of the scenarios of the item editor and there is one box on the right for each
+  construct definition, named as it; the user drags each scenario to its factor, as in the
+  blocks of the model builder of jamovi's linear regression (option `scenFactors`).
+* The list and the boxes follow the editors (jamovi/js/items-editor.js): a new definition adds
+  its box, a deleted one takes it away, a renamed definition keeps its scenarios when the
+  number of definitions does not change, identifiers no longer in the editor are taken out.
+  The domain anchor and second-order lines get no box; scenarios without an identifier are not
+  listed (their automatic number depends on the language of jamovi).
+* **A scenario can be in more than one factor.** Its own definition is then, for each text, the
+  closest of its factors, and only the other definitions count as contamination of its options.
+* Notices name the scenarios in no box, identifiers that are not scenarios of the editor and
+  boxes whose name is no definition. **With data**, the variables of the factor boxes say the
+  factor of each scenario and the panel is ignored with a notice. With nothing declared the
+  results are those of 1.8.0.
+* Help page, es.po/es.json, tests (R and a Node test of the panel script that mimics the
+  context jamovi gives to jus 3.0 modules: `node tests/js/scen-factors.js`).
+
 # ItemSemanticLab 1.8.0 (released 2026-12-18, DOI 10.5281/zenodo.25400753)
 
 * `CITATION.cff`, `.zenodo.json` and README cite 1.8.0 with its DOI, 10.5281/zenodo.25400753.

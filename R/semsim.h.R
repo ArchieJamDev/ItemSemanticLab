@@ -16,6 +16,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             scenCheckOrder = FALSE,
             definitionsText = "",
             generalsText = "",
+            scenFactors = list(),
             showDefSim = TRUE,
             showConfusion = TRUE,
             showCoverage = TRUE,
@@ -145,6 +146,20 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 generalsText,
                 hidden=TRUE,
                 default="")
+            private$..scenFactors <- jmvcore::OptionArray$new(
+                "scenFactors",
+                scenFactors,
+                default=list(),
+                template=jmvcore::OptionGroup$new(
+                    "scenFactors",
+                    NULL,
+                    elements=list(
+                        jmvcore::OptionString$new(
+                            "label",
+                            NULL),
+                        jmvcore::OptionTerms$new(
+                            "vars",
+                            NULL))))
             private$..showDefSim <- jmvcore::OptionBool$new(
                 "showDefSim",
                 showDefSim,
@@ -478,6 +493,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..scenCheckOrder)
             self$.addOption(private$..definitionsText)
             self$.addOption(private$..generalsText)
+            self$.addOption(private$..scenFactors)
             self$.addOption(private$..showDefSim)
             self$.addOption(private$..showConfusion)
             self$.addOption(private$..showCoverage)
@@ -552,6 +568,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scenCheckOrder = function() private$..scenCheckOrder$value,
         definitionsText = function() private$..definitionsText$value,
         generalsText = function() private$..generalsText$value,
+        scenFactors = function() private$..scenFactors$value,
         showDefSim = function() private$..showDefSim$value,
         showConfusion = function() private$..showConfusion$value,
         showCoverage = function() private$..showCoverage$value,
@@ -625,6 +642,7 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..scenCheckOrder = NA,
         ..definitionsText = NA,
         ..generalsText = NA,
+        ..scenFactors = NA,
         ..showDefSim = NA,
         ..showConfusion = NA,
         ..showCoverage = NA,
@@ -865,7 +883,8 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "itemsText",
                     "definitionsText",
                     "generalsText",
-                    "scenarioMode"),
+                    "scenarioMode",
+                    "scenFactors"),
                 columns=list(
                     list(
                         `name`="id", 
@@ -938,6 +957,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "definitionsText",
                     "generalsText",
                     "scenarioMode",
+                    "scenFactors",
                     "scenCheckOrder"),
                 columns=list(
                     list(
@@ -1005,6 +1025,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "definitionsText",
                     "generalsText",
                     "scenarioMode",
+                    "scenFactors",
                     "scenCheckOrder"),
                 columns=list(
                     list(
@@ -2678,6 +2699,7 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param scenCheckOrder .
 #' @param definitionsText .
 #' @param generalsText .
+#' @param scenFactors .
 #' @param showDefSim .
 #' @param showConfusion .
 #' @param showCoverage .
@@ -2831,6 +2853,7 @@ semsim <- function(
     scenCheckOrder = FALSE,
     definitionsText = "",
     generalsText = "",
+    scenFactors = list(),
     showDefSim = TRUE,
     showConfusion = TRUE,
     showCoverage = TRUE,
@@ -2917,6 +2940,7 @@ semsim <- function(
         scenCheckOrder = scenCheckOrder,
         definitionsText = definitionsText,
         generalsText = generalsText,
+        scenFactors = scenFactors,
         showDefSim = showDefSim,
         showConfusion = showConfusion,
         showCoverage = showCoverage,
