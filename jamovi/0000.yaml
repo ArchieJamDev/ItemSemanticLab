@@ -63,5 +63,23 @@ datasets:
       Real answers (1 to 6) of 2800 people to the 25 BFI items, with gender,
       education and age, to try the link with the factor model and DIF - see
       data/README.md
+  - name: BFI practice kit (texts for the boxes)
+    path: itemsemanticlab_bfi_boxes.csv
+    description: >-
+      One column per box of the module for the 25 BFI items - item texts as
+      "A1: text", five construct definitions and the seven negatively worded
+      items - to copy and paste with BFI responses; see data/README.md
+  - name: AOT-SJT situational judgement items (16 scenarios)
+    path: itemsemanticlab_aot_sjt.csv
+    description: >-
+      The 16 scenarios of the actively open-minded thinking SJT of Erceg et
+      al. (2025, CC BY 4.0), three options each with their level and points
+      and the facet of each scenario; see data/README.md
+  - name: AOT-SJT practice kit (texts for the boxes)
+    path: itemsemanticlab_aot_sjt_boxes.csv
+    description: >-
+      One column per box for situational judgement items - the 16 scenarios as
+      blocks of the editor, the definitions of the three facets and the
+      scenarios of each facet for Semantic Factors; see data/README.md
 
 ...

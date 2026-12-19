@@ -82,3 +82,15 @@ content of `node_modules/brace`).
 jamovi has no multi-line text control. The idea of a custom control that holds a
 code editor follows the modules that offer syntax editors (SEMLj, by M. Gallucci,
 S. Jentschke and J. Marôco, and jamovi's Rj). No code of those modules is copied.
+
+## Example data with a licence of their own
+
+The datasets of the Data Library (`data/`) are described in `data/README.md`. One of them
+carries a licence that asks for attribution:
+
+- `data/itemsemanticlab_aot_sjt.csv`, `data/itemsemanticlab_aot_sjt_boxes.csv` and
+  `docs/examples/aot-sjt_*.txt`: the scenarios and options of the AOT-SJT, from Table A1 of
+  Erceg, N., Vrhovnik, A., Galić, Z., & Ružojčić, M. (2025), *Judgment and Decision Making, 20*,
+  e32, https://doi.org/10.1017/jdm.2025.10008. © The Author(s), 2025, Creative Commons
+  Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes are listed in
+  `data/README.md`.

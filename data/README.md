@@ -1,6 +1,6 @@
 # Example datasets
 
-Five files, all registered as datasets of the module and available in jamovi's Data Library
+Eight files, all registered as datasets of the module and available in jamovi's Data Library
 (**⋮ > Open > Data Library > Item Semantic Lab**). The files of **item texts** go in the editor of the
 module; the files of **responses** go in the data table, where the variables of the factor boxes are
 taken from. Only `itemsemanticlab_cpc12r_synthetic.csv` is simulated; the others hold real texts and,
@@ -33,6 +33,53 @@ factor model of 70 ordinal items takes many minutes to fit, so it is meant for t
   `education` (1 to 5) and `age`. Data from the SAPA project (Revelle, Wilt, & Rosenthal, 2010),
   collected in spring 2010 and distributed in the psych package (GPL >= 2).
 
+## Practice kits: texts ready for the boxes
+
+Each kit is a dataset with **one column per box of the module**. Open it from the Data Library,
+select the filled cells of a column (click the first one, Shift+click the last one), copy them
+(Ctrl+C) and paste them (Ctrl+V) into the box of the same name. The same texts are in
+[`docs/examples/`](../docs/examples/) as plain text files. Both kits are written by
+`data-raw/make_example_boxes.R`, and `tests/testthat/test-examples.R` checks that the module reads
+them without a notice.
+
+- `itemsemanticlab_bfi_boxes.csv`, for items, with *BFI responses (2800 respondents)* in the
+  data table and five factor boxes named `Agreeableness`, `Conscientiousness`, `Extraversion`,
+  `Neuroticism` and `Openness` (`A1`-`A5`, `C1`-`C5`, `E1`-`E5`, `N1`-`N5`, `O1`-`O5`):
+  - `item_texts`: the 25 items as `A1: text`, for *Item Texts*.
+  - `construct_definitions`: five definitions of the Big Five, written for the module (not taken
+    from any instrument), three facets each separated by semicolons, for *Construct Definitions*.
+  - `negatively_worded_items`: the seven reversed items (`A1`, `C4`, `C5`, `E1`, `E2`, `O2`,
+    `O5`), to move into *Negatively worded items*. The dictionary of psych keys the fifth trait
+    as *Emotional Stability*; with a box named *Neuroticism* its five items go in the direction
+    of the construct, so they are not reversed here.
+- `itemsemanticlab_aot_sjt_boxes.csv`, for situational judgement items (tick *Situational
+  judgement items*; no data needed):
+  - `item_texts`: the 16 scenarios of the AOT-SJT as blocks (`AOT01`, `SCENARIO:`, options
+    `A [low]`, `B [mid]`, `C [high]`), for *Item Texts*.
+  - `construct_definitions`: the three facets of actively open-minded thinking
+    (`SearchQuantity`, `SearchDirection`, `OverconfidenceAvoidance`), written for the module from
+    the description in the article, for *Construct Definitions*.
+  - `semantic_factors`: which scenarios belong to each facet, as a guide to drag them in the panel
+    *Semantic Factors* (`AOT01`-`AOT04` quantity of search, `AOT05`-`AOT11` direction of search,
+    `AOT12`-`AOT16` avoidance of overconfidence).
+
+## Situational judgement items
+
+- `itemsemanticlab_aot_sjt.csv`: the 16 items of the final version of the Actively Open-minded
+  Thinking Situational Judgment Test (AOT-SJT; Erceg, Vrhovnik, Galić, & Ružojčić, 2025), one row
+  per scenario and per option: `id` (`AOT01` ... `AOT16`), `number` (the number in Table A1 of the
+  article), `facet`, `part` (`scenario` or `option`), `option` (`A`, `B`, `C` = the options a, b, c
+  of the article), `level` (`low`, `mid`, `high`), `points` (1, 2, 3, as scored by the authors) and
+  `text`. Texts transcribed from Table A1 (the English version used in Study 4) of the article,
+  published under the Creative Commons Attribution 4.0 licence
+  (https://creativecommons.org/licenses/by/4.0/), which permits re-use and distribution with
+  attribution. Changes: typographic quotes and dashes written as plain ones, line breaks of the
+  PDF removed, identifiers and the columns `facet` and `level` added. The article gives the facet
+  of the sample items (AOT03, AOT08, AOT13) and how many items each facet has (4, 7, 5); the facet
+  of the other items is assigned from their content and from those counts, in the order of the
+  table. The response data of the authors are on OSF (linked in the article) and are not
+  included here. The authors, not the module, are the source of the levels.
+
 ## References of the data
 
 - Goldberg, L. R. (1999). A broad-bandwidth, public domain, personality inventory measuring the
@@ -42,5 +89,8 @@ factor model of 70 ordinal items takes many minutes to fit, so it is meant for t
   for examining the personality-cognition link. In A. Gruszka, G. Matthews, & B. Szymura (Eds.),
   *Handbook of individual differences in cognition: Attention, memory and executive control*.
   Springer.
+- Erceg, N., Vrhovnik, A., Galić, Z., & Ružojčić, M. (2025). Development and initial validation
+  of a situational judgment test for the measurement of actively open-minded thinking. *Judgment
+  and Decision Making, 20*, e32. https://doi.org/10.1017/jdm.2025.10008
 - Condon, D. M. (2017). *The SAPA Personality Inventory: An empirically-derived, hierarchically-organized
   self-report personality assessment model*. PsyArXiv. https://psyarxiv.com/sc4p9/

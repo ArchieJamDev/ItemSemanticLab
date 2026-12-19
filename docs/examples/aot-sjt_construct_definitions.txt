@@ -1,0 +1,3 @@
+SearchQuantity: thinking and gathering evidence in proportion to how important the decision is; taking the time to look at several options before choosing; not settling for the first or the most convenient answer.
+SearchDirection: actively looking for evidence and arguments against one's initial or preferred view; asking the people who disagree and the sources that could prove one wrong; giving the other side a fair hearing instead of looking only for confirmation.
+OverconfidenceAvoidance: holding beliefs with a confidence that matches the evidence behind them; revising one's view when new evidence or a good counterargument appears; admitting openly that one may be wrong.

@@ -488,6 +488,13 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 7. To try second-order definitions, write in *Second-Order Definitions* a line such as
    `Stability > A, C, N: definition` (with the names of your factor boxes).
 
+**Practice kits.** *BFI practice kit* and *AOT-SJT practice kit* in the Data Library have one
+column per box (item texts, construct definitions, reversed items, scenarios of each semantic
+factor): select the filled cells of a column, copy and paste them into the box of the same name.
+The AOT-SJT kit is a real situational judgement test of 16 scenarios (Erceg et al., 2025,
+CC BY 4.0) for *Situational judgement items*; the steps and sources are in
+[`docs/examples/`](docs/examples/) and [`data/README.md`](data/README.md).
+
 ## For developers
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md)
@@ -501,6 +508,8 @@ The full rules and every notice are in the help panel ([`jamovi/docs/semsim.md`]
 
 ## Sources
 
+- AOT-SJT: Erceg, N., Vrhovnik, A., Galić, Z., & Ružojčić, M. (2025). *Judgment and Decision
+  Making, 20*, e32. https://doi.org/10.1017/jdm.2025.10008 (CC BY 4.0).
 - CPC-12R: Dudasova, L., Prochazka, J., Vaculik, M., & Lorenz, T. (2021). *PLoS ONE,
   16*(3), e0247114. Lorenz, T., Hagitte, L., & Prasath, P. R. (2022). *Frontiers in
   Psychology, 13*, 1075031.
