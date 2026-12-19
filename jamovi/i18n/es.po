@@ -3736,3 +3736,7 @@ msgstr "Estos escenarios no están en ninguna caja de Factores semánticos, así
 #: R/semsim.b.R
 msgid "The factors of the scenarios are taken from the variables in the factor boxes, so the boxes of Semantic factors are ignored."
 msgstr "Los factores de los escenarios se toman de las variables de las cajas de factores, así que las cajas de Factores semánticos se ignoran."
+
+#: R/semsim.b.R
+msgid "The factors of the scenarios come from Semantic factors (in Semantic Model), because the factor boxes have no variables."
+msgstr "Los factores de los escenarios salen de Factores semánticos (en Modelo semántico), porque las cajas de factores no tienen variables."
