@@ -76,25 +76,6 @@ jobs:
           JC=$(dirname "$UIC")
           echo "Compiler: $JC"
           grep '"version"' "$JC/package.json" || true
-          # jmvtools installs the compiler's npm dependencies with its own old Node; since
-          # 2026-12-19 a new lru-cache (through path-scurry) needs node:diagnostics_channel's
-          # tracingChannel, that install stops and browserify is missing (red on main too).
-          # The compiler itself is unchanged (0.3.5): its dependencies are installed again
-          # with the runner's Node, so the header is still the one the compiler writes.
-          # ES: jmvtools instala las dependencias npm del compilador con su Node antiguo; un
-          # lru-cache nuevo lo rompe y falta browserify. Se reinstalan con el Node del runner.
-          # The copy goes outside the R library (npm inside jmvtools' node_modules tree left
-          # browserify out again); the compiler's own files are copied as they are.
-          # ES: La copia va fuera de la biblioteca de R; los archivos del compilador no cambian.
-          if ! (cd "$JC" && node -e "require.resolve('browserify')") > /dev/null 2>&1; then
-            echo "::warning title=Compiler dependencies::browserify missing in $JC, installing the compiler's dependencies with $(node --version)"
-            ls "$JC" "$JC/node_modules" 2>/dev/null | head -n 60 || true
-            mkdir -p "$RUNNER_TEMP/jc"
-            (cd "$JC" && tar --exclude=./node_modules --exclude=./package-lock.json -cf - .) | (cd "$RUNNER_TEMP/jc" && tar -xf -)
-            (cd "$RUNNER_TEMP/jc" && npm install --no-audit --no-fund --omit=dev --no-package-lock)
-            JC="$RUNNER_TEMP/jc"
-            (cd "$JC" && node -e "console.log('browserify at', require.resolve('browserify'))")
-          fi
           node .github/scripts/compile-ui.js "$JC" "$PWD" "$RUNNER_TEMP/isl-build"
           if ! diff "$RUNNER_TEMP/isl-build/R/semsim.h.R" R/semsim.h.R; then
             echo "::error title=R/semsim.h.R is not what the compiler writes::Run jmvtools::prepare() and commit R/semsim.h.R without editing it."
