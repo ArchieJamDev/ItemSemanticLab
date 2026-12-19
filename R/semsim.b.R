@@ -1616,11 +1616,24 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nzchar(r$problem))
                 return()
             tb <- self$results$scenStems
+            # The factors declared in Semantic factors, as the boxes name them (the
+            # run checks them against the definitions).
+            # ES: Los factores declarados, tal como los nombran las cajas.
+            decl <- NULL
+            if (is.null(r$factor_of)) {
+                labels <- vapply(self$options$scenFactors, function(b) {
+                    if (is.null(b$label) || length(b$label) == 0) "" else trimws(as.character(b$label[1]))
+                }, character(1))
+                decl <- .is_scen_declared(self$options$scenFactors,
+                                          vapply(r$scen, function(s) s$id, character(1)), labels)
+            }
             for (j in seq_along(r$scen)) {
                 s <- r$scen[[j]]
                 if (isTRUE(s$stop))
                     next
-                f <- if (!is.null(r$factor_of)) r$factor_of[j] else NA_character_
+                f <- if (!is.null(r$factor_of)) r$factor_of[j]
+                     else if (!is.null(decl) && length(decl$sets[[j]]) > 0) paste(decl$sets[[j]], collapse = ", ")
+                     else NA_character_
                 tb$addRow(rowKey = s$id, values = list(id = s$id, factor = if (is.na(f)) "" else f,
                                                        words = .is_word_count(s$stem),
                                                        options = nrow(s$options)))
@@ -1703,6 +1716,20 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             # ES: Constructos generales: «general > constructo, constructo: definición»,
             # sobre los constructos principales. Cada escenario y opción se compara con el
             # general de su constructo principal.
+            # Factors declared without data (Semantic factors): each scenario takes
+            # the definitions of the boxes it is in. With variables in the factor boxes the
+            # boxes of the variables say the factor and the declarations are ignored.
+            # ES: Factores declarados sin datos: cada escenario toma las definiciones de las
+            # cajas en que está. Con variables en las cajas de factores, mandan esas cajas.
+            ids <- vapply(active, function(s) s$id, character(1))
+            decl <- NULL
+            if (!is.null(factor_of)) {
+                if (!is.null(.is_scen_declared(o$scenFactors, ids, defs$factor)))
+                    notes <- c(notes, .("The factors of the scenarios are taken from the variables in the factor boxes, so the boxes of Semantic factors are ignored."))
+            } else {
+                decl <- .is_scen_declared(o$scenFactors, ids, defs$factor)
+                notes <- c(notes, .is_scen_declared_message(decl, .))
+            }
             sg <- NULL
             notes <- c(notes, .is_join_message(.is_join_generals(o$definitionsText, o$generalsText)$bad, .))
             hg <- .is_split_hierarchy(dom$text)$gens
@@ -1741,8 +1768,10 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                      dims = private$.dims[intersect(key, names(private$.dims))]))
 
             box_labels <- .is_box_labels(o$factors)
-            own <- .is_scen_principal(length(active), factor_of, defs, box_labels)
+            own <- if (!is.null(decl)) decl$sets
+                   else .is_scen_principal(length(active), factor_of, defs, box_labels)
             fit <- .is_scen_fit(active, C, tx$at, defs, facets, own)
+            own <- fit$principal
             if (!is.null(sg) && !is.null(fit$stems)) {
                 gfit <- .is_scen_general(C, tx$at, sg, own, fit$stems, fit$options)
                 fit$stems <- gfit$stems
@@ -1808,8 +1837,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             if (nrow(defs) == 0)
                 tb$setNote("defs", .("Without construct definitions the scenarios and options are compared only with each other."), init = FALSE)
             else if (all(is.na(own)))
-                tb$setNote("own", .("No scenario has a principal construct with a definition: write a definition whose name is the name of the factor box, so that the own definition and the contamination of the options can be computed."), init = FALSE)
-            away <- st$id[nzchar(st$factor) & !is.na(st$own) & !is.na(st$nearest) & st$nearest != st$factor]
+                tb$setNote("own", .("No scenario has a principal construct with a definition: drag each scenario to its factor in Semantic factors (or, with data, name each factor box as a definition), so that the own definition and the contamination of the options can be computed."), init = FALSE)
+            away <- st$id[.is_scen_away(st)]
             if (length(away) > 0)
                 tb$setNote("away", sprintf(.("Closer to another definition than to their principal construct: %s."), paste(away, collapse = ", ")), init = FALSE)
             if (has_domain) {

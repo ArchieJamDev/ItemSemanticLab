@@ -10,7 +10,16 @@ const fs = require('fs');
 const [jc, src, out] = process.argv.slice(2);
 const req = (m) => require(require.resolve(m, { paths: [jc] }));
 const fse = req('fs-extra');
-const browserify = req('browserify');
+// jamovi-compiler bundled the panel with browserify until jmvtools 28; the compiler shipped
+// with jmvtools 29.0 bundles with esbuild-wasm and no longer carries browserify. Use the
+// bundler that the compiler has.
+// ES: jamovi-compiler empaquetaba el panel con browserify hasta jmvtools 28; el de jmvtools
+// 29.0 usa esbuild-wasm y ya no trae browserify. Se usa el empaquetador que tenga.
+const has = (m) => { try { require.resolve(m, { paths: [jc] }); return true; } catch (e) { return false; } };
+const browserify = has('browserify') ? req('browserify') : null;
+const esbuild = browserify === null && has('esbuild-wasm') ? req('esbuild-wasm') : null;
+if (browserify === null && esbuild === null)
+    throw new Error('the compiler has neither browserify nor esbuild-wasm');
 const yaml = req('js-yaml');
 const { pathToFileURL } = require('url');
 // Older compilers are CommonJS, newer ones are ES modules (export default).
@@ -47,12 +56,17 @@ if (fs.existsSync(refsPath))
         uicompiler(a, path.join(defDir, b + '.u.yaml'), path.join(jsSrc, b + '.js'), b,
                    path.join(jc, 'src.template'), s);
         const u = path.join(out, 'ui', b + '.js');
-        await new Promise((resolve, reject) =>
-            browserify(s, { standalone: 'module' }).bundle((e, buf) => {
-                if (e) return reject(e);
-                fs.writeFileSync(u, buf);
-                resolve();
-            }));
+        if (browserify !== null)
+            await new Promise((resolve, reject) =>
+                browserify(s, { standalone: 'module' }).bundle((e, buf) => {
+                    if (e) return reject(e);
+                    fs.writeFileSync(u, buf);
+                    resolve();
+                }));
+        else
+            await esbuild.build({ entryPoints: [s], bundle: true, format: 'iife',
+                                  globalName: 'module', platform: 'browser',
+                                  outfile: u, logLevel: 'warning' });
         console.log('compiled ' + b + ': ' + fs.statSync(u).size + ' bytes');
     }
 })().catch((e) => { console.error('FAILED: ' + (e && e.stack ? e.stack : e)); process.exit(1); });

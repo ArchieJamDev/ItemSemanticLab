@@ -250,6 +250,209 @@ const pruneNegItems = function(ui, names) {
     }
 };
 
+// -----------------------------------------------------------------------------
+// The factors of the scenarios (situational judgement items, without response data):
+// the list `scenSupplier` offers the identifiers of the scenarios of the item editor,
+// and the option `scenFactors` has one box per construct definition, named as it, where
+// the user drags the scenarios of that factor. The identifiers are read with the rules
+// of R (.is_scen_blocks() and .is_scen_block() in R/scenarios.R); a scenario without an
+// identifier is not offered, because R numbers it with a template that changes with the
+// language of jamovi. The names of the definitions are read as R reads free definitions
+// (.is_free_definitions() in R/anchors.R): the text before the colon, at most 60
+// characters and 5 words; the domain anchor (Domain:, Dominio:) and the second-order
+// lines ("general > factor, factor: text") are not factors.
+// ES: Los factores de los escenarios (ítems de juicio situacional, sin datos): la lista
+// ofrece los identificadores de los escenarios del editor, y la opción `scenFactors` tiene
+// una caja por definición de constructo, con su nombre, donde el usuario arrastra los
+// escenarios de ese factor. Los identificadores se leen con las reglas de R; un escenario
+// sin identificador no se ofrece. Los nombres de las definiciones se leen como R lee las
+// definiciones libres; el ancla de dominio y las líneas de segundo orden no son factores.
+const RX_STEM = /^(stem|scenario|situation|escenario|situaci[oó]n)\s*:/i;
+const RX_OPT_LEVEL = /^([A-Za-z])\s*\[([^\]]*)\]\s*[:.)-]?\s*(.*)$/;
+const RX_OPT_PLAIN = /^([A-Z])\s*:\s*(\S.*)$|^([A-Za-z])\)\s*(\S.*)$/;
+const DOMAIN_NAMES = ['domain', 'dominio'];
+
+const lineType = function(line) {
+    if (RX_STEM.test(line))
+        return 'stem';
+    if (RX_OPT_LEVEL.test(line) || RX_OPT_PLAIN.test(line))
+        return 'option';
+    if (line.length === 0)
+        return 'blank';
+    if (/^\S+$/.test(line) && Array.from(line).length <= 40)
+        return 'token';
+    return 'text';
+};
+
+const scenarioBlocks = function(lines) {
+    let type = lines.map(lineType);
+    let nonblank = [];
+    type.forEach((t, i) => { if (t !== 'blank') nonblank.push(i); });
+    let nextOf = {};
+    for (let k = 0; k < nonblank.length - 1; k++)
+        nextOf[nonblank[k]] = nonblank[k + 1];
+    let blocks = [];
+    let cur = [];
+    let hasBody = () => cur.some((i) => type[i] === 'stem' || type[i] === 'option');
+    let onlyId = () => cur.length === 1 && type[cur[0]] === 'token';
+    let afterBlank = false;
+    for (let i = 0; i < lines.length; i++) {
+        if (type[i] === 'blank') {
+            afterBlank = cur.length > 0;
+            continue;
+        }
+        let nx = nextOf[i];
+        let nextType = nx === undefined ? 'blank' : type[nx];
+        let start = cur.length === 0 ||
+            (afterBlank && type[i] !== 'option' && !onlyId()) ||
+            (type[i] === 'stem' && hasBody()) ||
+            (type[i] === 'token' && hasBody() &&
+                (nextType === 'stem' || (nextType === 'option' && RX_OPT_LEVEL.test(lines[nx]))));
+        if (start && cur.length > 0) {
+            blocks.push(cur.map((k) => lines[k]));
+            cur = [];
+        }
+        cur.push(i);
+        afterBlank = false;
+    }
+    if (cur.length > 0)
+        blocks.push(cur.map((k) => lines[k]));
+    return blocks;
+};
+
+// The identifiers of the scenarios, made unique as R does (make.unique(sep = "_")).
+// ES: Los identificadores de los escenarios, hechos únicos como en R.
+const scenarioIds = function(text) {
+    let lines = String(text || '').replace(/\r\n?/g, '\n').replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .split(/\n|\u2028|\u2029|\u0085/).map((l) => l.trim());
+    let ids = [];
+    for (let block of scenarioBlocks(lines)) {
+        let t1 = lineType(block[0]);
+        let t2 = block.length > 1 ? lineType(block[1]) : 'blank';
+        if ((t1 === 'token' || t1 === 'text') && (t1 === 'token' || t2 === 'stem' || t2 === 'option')) {
+            let id = block[0].replace(/\s*[:.]$/, '').trim();
+            if (id.length > 0)
+                ids.push(id);
+        }
+    }
+    let seen = {};
+    let out = [];
+    for (let id of ids) {
+        if (seen[id] === undefined) {
+            seen[id] = 0;
+            out.push(id);
+        }
+        else {
+            let k = seen[id];
+            let name;
+            do { k += 1; name = id + '_' + k; } while (out.indexOf(name) !== -1 || ids.indexOf(name) !== -1);
+            seen[id] = k;
+            out.push(name);
+        }
+    }
+    return out;
+};
+
+const definitionNames = function(text) {
+    let names = [];
+    for (let raw of String(text || '').replace(/\r/g, '').split('\n')) {
+        let line = raw.trim();
+        let m = /^([^:]{1,60}):/.exec(line);
+        if (m === null)
+            continue;
+        let name = m[1].trim();
+        if (name.length === 0 || name.indexOf('>') !== -1 || name.split(/\s+/).length > 5)
+            continue;
+        if (DOMAIN_NAMES.indexOf(name.toLowerCase()) !== -1)
+            continue;
+        if (names.every((n) => n.toLowerCase() !== name.toLowerCase()))
+            names.push(name);
+    }
+    return names;
+};
+
+const termNames = function(vars) {
+    let out = [];
+    if (!Array.isArray(vars))
+        return out;
+    for (let t of vars) {
+        let v = Array.isArray(t) ? t[0] : t;
+        if (v !== null && v !== undefined && out.indexOf(String(v)) === -1)
+            out.push(String(v));
+    }
+    return out;
+};
+
+// The boxes of the factors for the current definitions: the boxes whose name is still a
+// definition keep their scenarios; when the number of definitions did not change, a box
+// whose definition was renamed passes to the new name, in order; the scenarios that are
+// no longer in the editor are taken out. With no definitions, or no scenarios, nothing
+// is touched (texts not read yet), so that a saved choice is never lost while loading.
+// ES: Las cajas de los factores para las definiciones actuales: las cajas cuyo nombre
+// sigue siendo una definición conservan sus escenarios; si el número de definiciones no
+// cambió, una caja cuya definición se renombró pasa al nombre nuevo, en orden; se sacan
+// los escenarios que ya no están en el editor. Sin definiciones o sin escenarios no se
+// toca nada.
+const syncFactorBoxes = function(old, defs, ids) {
+    old = Array.isArray(old) ? old : [];
+    let used = old.map(() => false);
+    let boxes = defs.map((d) => {
+        let k = old.findIndex((b, i) => !used[i] && b && typeof b.label === 'string' &&
+                                        b.label.trim().toLowerCase() === d.toLowerCase());
+        if (k !== -1) {
+            used[k] = true;
+            return { label: d, vars: termNames(old[k].vars) };
+        }
+        return null;
+    });
+    if (old.length === defs.length) {
+        let left = old.map((b, i) => i).filter((i) => !used[i]);
+        boxes = boxes.map((b) => {
+            if (b !== null || left.length === 0)
+                return b;
+            let i = left.shift();
+            return { vars: termNames(old[i] && old[i].vars) };
+        });
+    }
+    return boxes.map((b, j) => ({
+        label: defs[j],
+        vars: (b === null ? [] : b.vars).filter((v) => ids.indexOf(v) !== -1).map((v) => [v])
+    }));
+};
+
+const sameValue = function(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+};
+
+// Fill the list of scenarios and make the boxes of the factors match the definitions.
+// ES: Llenar la lista de escenarios y hacer que las cajas coincidan con las definiciones.
+const refreshScenFactors = function(ui, context) {
+    if (ui.scenSupplier === undefined || ui.scenFactors === undefined)
+        return;
+    let on = scenarioMode(ui);
+    let ids = on ? scenarioIds(readOption(ui, 'itemsText')) : [];
+    ui.scenSupplier.setValue(toItems(ids.map((n) => [n]), context));
+    syncScenFactors(ui, ids);
+};
+
+// Only the boxes (after the user drags a scenario): the list is not written again.
+// ES: Solo las cajas (después de que el usuario arrastra un escenario).
+const syncScenFactors = function(ui, ids) {
+    if (ui.scenFactors === undefined || !scenarioMode(ui))
+        return;
+    if (ids === undefined)
+        ids = scenarioIds(readOption(ui, 'itemsText'));
+    if (ids.length === 0)
+        return;
+    let defs = definitionNames(readOption(ui, 'definitionsText'));
+    if (defs.length === 0)
+        return;
+    let old = ui.scenFactors.value();
+    let boxes = syncFactorBoxes(old, defs, ids);
+    if (!sameValue(old, boxes))
+        ui.scenFactors.setValue(boxes);
+};
+
 // Show the text of the analysis `id` in one editor (`state` is that editor's state).
 // ES: Mostrar en un editor el texto del análisis `id`.
 const showSession = function(state, ui, id) {
@@ -343,6 +546,8 @@ const start = function(ui, spec) {
             writeOption(state.ui, spec.option, state.editor.getValue());
             if (spec.option === 'itemsText')
                 safely('refresh negItems', refreshNegItems)(state.ui, state.context);
+            if (spec.option === 'itemsText' || spec.option === 'definitionsText')
+                safely('refresh scenFactors', refreshScenFactors)(state.ui, state.context);
         }
     });
     return state;
@@ -390,6 +595,19 @@ const events = {
         refreshNegItems(ui, this);
     }),
 
+    onUpdateScenSupplier: safely('onUpdateScenSupplier', function(ui) {
+        refreshScenFactors(ui, this);
+    }),
+
+    onChangeScenSupplier: safely('onChangeScenSupplier', function(ui) {
+        syncScenFactors(ui);
+    }),
+
+    onScenarioModeChanged: safely('onScenarioModeChanged', function(ui) {
+        refreshNegItems(ui, this);
+        refreshScenFactors(ui, this);
+    }),
+
     update: safely('update', function(ui, event) {
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
         if (this.states === undefined)
@@ -398,6 +616,7 @@ const events = {
             for (let key of Object.keys(this.states))
                 safely('update ' + key, showSession)(this.states[key], ui, id);
         safely('update negItems', refreshNegItems)(ui, this);
+        safely('update scenFactors', refreshScenFactors)(ui, this);
     })
 };
 

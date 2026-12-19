@@ -475,6 +475,85 @@
     rep(own, n)
 }
 
+# -----------------------------------------------------------------------------
+# .is_scen_declared()
+# The factors of the scenarios declared without response data, in the boxes of
+# "Semantic factors" (option scenFactors): one box per construct definition,
+# named as it, with the identifiers of its scenarios. A scenario can be in more than one
+# box.
+#
+# Input: boxes - the value of the option (a list of list(label, vars), each var a term);
+#   ids - the identifiers of the scenarios analysed; def_names - the names of the
+#   construct definitions.
+# Output: NULL when no box holds a scenario (nothing declared: everything works as
+#   without the boxes); otherwise list(sets, unknown, missing, unassigned): `sets` has,
+#   for each scenario, the names of its definitions (empty without any); `unknown` the
+#   boxes with scenarios whose name is no definition (left out); `missing` the
+#   identifiers in the boxes that are not scenarios of the editor (left out);
+#   `unassigned` the scenarios that are in no box.
+# ES: Los factores de los escenarios declarados sin datos de respuesta, en las cajas de
+# «Factores semánticos»: una caja por definición de constructo, con su nombre y los
+# identificadores de sus escenarios. Un escenario puede estar en más de una caja. NULL si
+# ninguna caja tiene escenarios (no hay nada declarado). Si no, los conjuntos de
+# definiciones de cada escenario, las cajas cuyo nombre no es una definición, los
+# identificadores que no son escenarios del editor y los escenarios sin caja.
+# -----------------------------------------------------------------------------
+.is_scen_declared <- function(boxes, ids, def_names) {
+    if (is.null(boxes) || length(boxes) == 0)
+        return(NULL)
+    def_names <- if (is.null(def_names)) character() else as.character(def_names)
+    labels <- character(); members <- list()
+    for (b in boxes) {
+        lab <- if (is.null(b$label) || length(b$label) == 0) "" else trimws(as.character(b$label[1]))
+        v <- unique(trimws(as.character(unlist(b$vars))))
+        v <- v[!is.na(v) & nzchar(v)]
+        if (length(v) == 0)
+            next
+        labels <- c(labels, lab); members[[length(members) + 1]] <- v
+    }
+    if (length(members) == 0)
+        return(NULL)
+    hit <- match(tolower(labels), tolower(def_names))
+    unknown <- unique(labels[is.na(hit)])
+    missing <- setdiff(unique(unlist(members[!is.na(hit)])), ids)
+    sets <- lapply(ids, function(id) {
+        k <- which(!is.na(hit) & vapply(members, function(m) id %in% m, logical(1)))
+        unique(def_names[hit[k]])
+    })
+    names(sets) <- NULL
+    list(sets = sets, unknown = unknown, missing = missing,
+         unassigned = ids[lengths(sets) == 0])
+}
+
+# The messages about the declared factors of the scenarios (.is_scen_declared()).
+# ES: Los mensajes sobre los factores declarados de los escenarios.
+.is_scen_declared_message <- function(decl, .) {
+    if (is.null(decl))
+        return(character())
+    out <- character()
+    if (length(decl$unknown) > 0)
+        out <- c(out, sprintf(.("These boxes of Semantic factors have scenarios but no construct definition with their name, so they are left out: %s. Each box takes the name of a definition."),
+                              paste(ifelse(nzchar(decl$unknown), decl$unknown, "\"\""), collapse = ", ")))
+    if (length(decl$missing) > 0)
+        out <- c(out, sprintf(.("These scenarios of Semantic factors are not in the item editor, so they are left out: %s."),
+                              paste(decl$missing, collapse = ", ")))
+    if (length(decl$unassigned) > 0)
+        out <- c(out, sprintf(.("These scenarios are in no box of Semantic factors, so they have no own definition: %s."),
+                              paste(decl$unassigned, collapse = ", ")))
+    out
+}
+
+# Whether the closest definition of each scenario is none of its own (its own
+# definitions are written in `factor`, separated by commas when there are several).
+# ES: Si la definición más cercana de cada escenario no es ninguna de las suyas.
+.is_scen_away <- function(st) {
+    if (is.null(st) || nrow(st) == 0)
+        return(logical())
+    mine <- strsplit(st$factor, ", ", fixed = TRUE)
+    out <- nzchar(st$factor) & !is.na(st$own) & !is.na(st$nearest)
+    out & !mapply(function(n, m) n %in% m, st$nearest, mine, USE.NAMES = FALSE)
+}
+
 # The cosine from which two options of different declared level are told almost the
 # same text: the model sees no difference of content between them, so it cannot tell
 # their levels apart and the order is not checked in that scenario. Paraphrases of one
@@ -616,14 +695,28 @@
 # -----------------------------------------------------------------------------
 .is_scen_fit <- function(scen, C, at, defs, facets, own) {
     nd <- if (is.null(defs)) 0L else nrow(defs)
+    # `own` is one name per scenario (NA without one) or, with the factors declared in
+    # Semantic factors, a list with the names of each scenario (several or none).
+    # With several, the own definition of a text is the closest of them, and only the
+    # others are candidates for contamination.
+    # ES: `own` es un nombre por escenario o, con los factores declarados, una lista con
+    # los nombres de cada uno. Con varios, la definición propia de un texto es la más
+    # cercana de ellas y solo las demás son candidatas a contaminación.
+    sets <- lapply(if (is.list(own)) own else as.list(own), function(x) {
+        x <- as.character(x); x[!is.na(x) & nzchar(x)] })
+    principal <- rep(NA_character_, length(scen))
     stems <- vector("list", length(scen)); options <- list(); order <- list(); pairs <- list()
     for (j in seq_along(scen)) {
         s <- scen[[j]]
-        o <- own[j]
-        o_k <- if (!is.na(o) && nd > 0) match(o, defs$factor) else NA_integer_
+        mine <- if (j <= length(sets)) sets[[j]] else character()
+        o_k <- if (nd > 0) match(mine, defs$factor) else integer()
+        o_k <- o_k[!is.na(o_k)]
         st <- at$stem[j]
         dsim <- if (nd > 0) C[st, at$def] else numeric()
-        own_sim <- if (!is.na(o_k)) dsim[o_k] else NA_real_
+        own_sim <- if (length(o_k) > 0) max(dsim[o_k]) else NA_real_
+        o <- if (length(o_k) > 0) defs$factor[o_k[which.max(dsim[o_k])]]
+             else if (length(mine) > 0) mine[1] else NA_character_
+        principal[j] <- o
         near <- NA_character_; near_sim <- NA_real_; gap <- NA_real_
         if (nd > 0) {
             ord <- order(dsim, decreasing = TRUE)
@@ -632,7 +725,7 @@
         }
         dom <- if (!is.na(at$domain)) C[st, at$domain] else NA_real_
         ref <- if (!is.na(own_sim)) own_sim else near_sim
-        stems[[j]] <- data.frame(id = s$id, factor = if (is.na(o)) "" else o,
+        stems[[j]] <- data.frame(id = s$id, factor = paste(mine, collapse = ", "),
                                  words = .is_word_count(s$stem), own = own_sim,
                                  nearest = near, nearestSim = near_sim, margin = gap,
                                  domain = dom, saturation = dom - ref,
@@ -645,19 +738,20 @@
         # Facets of the own definition (of all the definitions without one).
         # ES: Facetas de la definición propia (de todas, sin definición propia).
         f_rows <- if (nrow(facets) == 0) integer()
-                  else if (!is.na(o_k)) which(facets$factor == o) else seq_len(nrow(facets))
+                  else if (length(o_k) > 0) which(facets$factor %in% defs$factor[o_k]) else seq_len(nrow(facets))
         best_f <- rep(NA_character_, n_op); best_fs <- rep(NA_real_, n_op)
         if (length(f_rows) > 0) {
             Fo <- matrix(C[oi, at$facet[f_rows]], nrow = n_op)
             w <- apply(Fo, 1, which.max)
             best_fs <- Fo[cbind(seq_len(n_op), w)]
-            lab <- if (!is.na(o_k)) as.character(facets$facet[f_rows])
+            lab <- if (length(o_k) == 1) as.character(facets$facet[f_rows])
                    else paste0(facets$factor[f_rows], " ", facets$facet[f_rows])
             best_f <- lab[w]
         }
-        own_op <- if (!is.na(o_k)) C[oi, at$def[o_k]] else rep(NA_real_, n_op)
+        own_op <- if (length(o_k) > 0) apply(matrix(C[oi, at$def[o_k]], nrow = n_op), 1, max)
+                  else rep(NA_real_, n_op)
         oth <- rep(NA_character_, n_op); oth_s <- rep(NA_real_, n_op)
-        others <- if (!is.na(o_k)) setdiff(seq_len(nd), o_k) else integer()
+        others <- if (length(o_k) > 0) setdiff(seq_len(nd), o_k) else integer()
         if (length(others) > 0) {
             Mo <- matrix(C[oi, at$def[others]], nrow = n_op)
             w <- apply(Mo, 1, which.max)
@@ -698,7 +792,8 @@
         }
     }
     bind <- function(x) if (length(x) == 0) NULL else do.call(rbind, x[!vapply(x, is.null, logical(1))])
-    list(stems = bind(stems), options = bind(options), order = bind(order), pairs = bind(pairs))
+    list(stems = bind(stems), options = bind(options), order = bind(order), pairs = bind(pairs),
+         principal = principal)
 }
 
 # The reading of the order of one scenario, in words.
@@ -769,7 +864,7 @@
     st <- fit$stems; op <- fit$options; or <- fit$order
     if (!is.null(st) && nrow(st) > 0) {
         out <- c(out, sprintf(.("%d scenarios analysed."), nrow(st)))
-        away <- st$id[nzchar(st$factor) & !is.na(st$own) & !is.na(st$nearest) & st$nearest != st$factor]
+        away <- st$id[.is_scen_away(st)]
         if (length(away) > 0)
             out <- c(out, sprintf(.("Scenarios closer to another definition than to their own construct: %s."),
                                   paste(away, collapse = ", ")))

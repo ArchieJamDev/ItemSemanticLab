@@ -200,7 +200,8 @@ C [high]: Pay all photograph-only claims today and accept the losses.
   a notice says so. With variables in the factor boxes, the identifier links the
   scenario to its variable, as the names of the items do, and the factor box of
   the variable is its **principal construct**. Without variables, the principal
-  construct is the definition whose name is the name of a factor box, or the only
+  construct is the factor you drag it to in **Semantic Factors** (in Semantic Model),
+  or else the definition whose name is the name of a factor box, or the only
   definition there is.
 - **Marker of the scenario:** `SCENARIO:`, `ESCENARIO:`, `SITUATION:`,
   `SITUACIÓN:` or `STEM:`, in any capitals and with or without the accent.
@@ -216,6 +217,29 @@ C [high]: Pay all photograph-only claims today and accept the losses.
   `Dominio:` (a reserved name, in any capitals) describes the setting that the
   scenarios share. It is not a construct: each scenario is compared with it
   (domain saturation).
+
+#### Semantic Factors
+
+Without response data, **Semantic Factors** (inside the **Semantic Model** box)
+says which construct each scenario calls for, in the usual jamovi
+way: the list on the left has the identifiers of the scenarios of the editor and
+there is one box on the right for each construct definition, named as it. Drag
+each scenario to its factor.
+
+- The list and the boxes follow the editors: a new definition adds its box, a
+  deleted one takes its box away, and a renamed definition keeps its scenarios
+  when the number of definitions stays the same. The domain anchor and the
+  second-order lines have no box. A scenario without an identifier is not listed:
+  give it one to declare its factor.
+- A scenario can go to **more than one factor**. Its own definition is then, for
+  each text, the closest of its factors, and only the other definitions count as
+  contamination of its options.
+- A notice lists the scenarios that are in no box (they have no own definition),
+  the identifiers that are no longer in the editor and the boxes whose name is no
+  longer a definition.
+- **With data**, the variables in the factor boxes say the factor of each
+  scenario and this panel is ignored, with a notice. Without any declaration
+  everything works as before.
 
 Nothing stops except a result that would mislead; every other problem is a
 notice that names the scenario and the option:

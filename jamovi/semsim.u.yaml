@@ -87,6 +87,8 @@ children:
           creating: ./items-editor::creating
       - type: CheckBox
         name: scenarioMode
+        events:
+          change: ./items-editor::onScenarioModeChanged
         children:
           - type: CheckBox
             name: scenCheckOrder
@@ -196,6 +198,62 @@ children:
           - type: TextBox
             name: prefix
             format: string
+      # Situational judgement items: the factor of each scenario, without response data. The
+      # list on the left is filled with the identifiers of the scenarios of the item editor and
+      # the boxes on the right are made from the construct definitions, one per definition and
+      # named as it (jamovi/js/items-editor.js); the user drags each scenario to its factor,
+      # as in the blocks of the model builder of jmv's linear regression. A scenario can go to
+      # more than one factor, so the boxes do not take the scenarios out of the list.
+      # ES: Ítems de juicio situacional: el factor de cada escenario, sin datos de respuesta.
+      # La lista de la izquierda se llena con los identificadores de los escenarios y las
+      # cajas de la derecha salen de las definiciones de constructo, una por definición y con
+      # su nombre; el usuario arrastra cada escenario a su factor, como en los bloques del
+      # constructor de modelos de la regresión lineal de jmv. Un escenario puede ir a más de
+      # un factor, así que las cajas no sacan los escenarios de la lista.
+      - type: Label
+        label: Semantic Factors
+        stretchFactor: 1
+        children:
+          - type: Supplier
+            name: scenSupplier
+            label: Scenarios
+            persistentItems: true
+            stretchFactor: 1
+            format: term
+            events:
+              update: ./items-editor::onUpdateScenSupplier
+              change: ./items-editor::onChangeScenSupplier
+            children:
+              - type: TargetLayoutBox
+                label: Factors (Construct Definitions)
+                children:
+                  - type: ListBox
+                    name: scenFactors
+                    height: large
+                    enable: (scenarioMode)
+                    templateName: isl-scen-factor-template
+                    template:
+                      type: LayoutBox
+                      margin: normal
+                      targetArea: true
+                      children:
+                        - type: TextBox
+                          valueKey:
+                            - label
+                          borderless: true
+                          name: scenFactorName
+                          stretchFactor: 1
+                          margin: normal
+                        - type: ListBox
+                          valueKey:
+                            - vars
+                          name: scenFactorList
+                          isTarget: true
+                          valueFilter: unique
+                          height: auto
+                          ghostText: drag scenarios here
+                          template:
+                            type: TermLabel
   # The button runs the model, so it comes after everything the calculation uses: the
   # factors, the item texts and the model settings.
   # ES: El botón ejecuta el modelo, así que va después de todo lo que usa el cálculo: los

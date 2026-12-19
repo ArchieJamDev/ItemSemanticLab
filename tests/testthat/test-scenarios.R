@@ -352,3 +352,84 @@ test_that("the domain line is reserved in both languages and never a construct",
     expect_true(d$repeated)
     expect_equal(d$text, "A: def")
 })
+
+# -----------------------------------------------------------------------------
+# 5. Factors of the scenarios declared without data (option scenFactors, 1.9.0).
+# ES: 5. Factores de los escenarios declarados sin datos.
+# -----------------------------------------------------------------------------
+
+test_that("the declared factors give each scenario its definitions and report the rest", {
+    decl <- ItemSemanticLab:::.is_scen_declared
+    defs <- c("Risk taking", "Customer orientation")
+    expect_null(decl(NULL, "S1", defs))
+    expect_null(decl(list(list(label = "Risk taking", vars = list())), "S1", defs))
+    boxes <- list(list(label = "risk taking", vars = list("S1", "S2")),
+                  list(label = "Customer orientation", vars = list("S2", "S9")),
+                  list(label = "Empathy", vars = list("S3")))
+    d <- decl(boxes, c("S1", "S2", "S3", "S4"), defs)
+    expect_equal(d$sets, list("Risk taking", c("Risk taking", "Customer orientation"),
+                              character(), character()))
+    expect_equal(d$unknown, "Empathy")
+    expect_equal(d$missing, "S9")
+    expect_equal(d$unassigned, c("S3", "S4"))
+    msg <- ItemSemanticLab:::.is_scen_declared_message(d, function(x) x)
+    expect_length(msg, 3)
+    expect_match(msg[1], "Empathy", fixed = TRUE)
+    expect_match(msg[2], "S9", fixed = TRUE)
+    expect_match(msg[3], "S3, S4", fixed = TRUE)
+})
+
+test_that("a scenario is away only when the closest definition is none of its own", {
+    st <- data.frame(factor = c("A", "A, B", "", "A"), own = c(.5, .5, NA, NA),
+                     nearest = c("B", "B", "B", "B"), stringsAsFactors = FALSE)
+    expect_equal(ItemSemanticLab:::.is_scen_away(st), c(TRUE, FALSE, FALSE, FALSE))
+})
+
+test_that("without data the scenarios take the factors dragged to their boxes", {
+    local_scen()
+    s60 <- J("S60", "SCENARIO: A customer calls angry about a delay.", "A [low]: Read the policy aloud.",
+             "B [high]: Listen, apologise and solve the problem today.")
+    boxes <- list(list(label = "Risk taking", vars = list("S51", "S52")),
+                  list(label = "Customer orientation", vars = list("S52", "S60")))
+    none <- list(list(label = "Factor 1", vars = character()))
+    out <- sc_run(J(s51, "", s52, "", s60), factors = none, scenFactors = boxes)
+    expect_null(out$error)
+    st <- as.data.frame(out$res$scenStems)
+    expect_equal(st$factor, c("Risk taking", "Risk taking, Customer orientation", "Customer orientation"))
+    expect_true(all(is.finite(st$own)))
+    # With two factors the own definition is the closer of the two, and neither is
+    # contamination for its options.
+    # ES: Con dos factores la definición propia es la más cercana de las dos, y ninguna
+    # es contaminación para sus opciones.
+    op <- as.data.frame(out$res$scenOptions)
+    s52op <- op[op$id == "S52", ]
+    expect_true(all(is.na(s52op$other) | s52op$other == ""))
+    expect_false(grepl("in no box", out$notices, fixed = TRUE))
+    # A scenario left out of every box has no own definition, and the notice names it.
+    # ES: Un escenario sin caja no tiene definición propia, y el aviso lo nombra.
+    out <- sc_run(J(s51, "", s52, "", s60), factors = none,
+                  scenFactors = list(list(label = "Risk taking", vars = list("S51")),
+                                     list(label = "Gone", vars = list("S52", "S77"))))
+    expect_null(out$error)
+    st <- as.data.frame(out$res$scenStems)
+    expect_equal(st$factor[1], "Risk taking")
+    expect_true(all(is.na(st$factor[2:3]) | st$factor[2:3] == ""))
+    expect_true(is.na(st$own[2]))
+    expect_match(out$notices, "in no box of Semantic factors, so they have no own definition: S52, S60", fixed = TRUE)
+    expect_match(out$notices, "Gone", fixed = TRUE)
+})
+
+test_that("nothing declared works as before, and with data the boxes are ignored", {
+    local_scen()
+    none <- list(list(label = "Factor 1", vars = character()))
+    out <- sc_run(J(s51, "", s52), factors = none, scenFactors = list())
+    expect_null(out$error)
+    f <- as.data.frame(out$res$scenStems)$factor
+    expect_true(all(is.na(f) | f == ""))
+    factors <- list(list(label = "Risk taking", vars = c("S51", "S52")))
+    out <- sc_run(J(s51, "", s52), factors = factors, data = data.frame(S51 = 1:3, S52 = 1:3),
+                  scenFactors = list(list(label = "Customer orientation", vars = list("S51"))))
+    expect_null(out$error)
+    expect_equal(as.data.frame(out$res$scenStems)$factor, c("Risk taking", "Risk taking"))
+    expect_match(out$notices, "boxes of Semantic factors are ignored", fixed = TRUE)
+})
