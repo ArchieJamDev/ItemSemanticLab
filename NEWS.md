@@ -1,3 +1,9 @@
+# ItemSemanticLab 1.9.1 (development version)
+
+* The link table of situational judgement items shows the factors declared in *Semantic
+  Factors* (it said "(none)" for every scenario) and a note says where they come from; boxes
+  whose name is no definition are left out there too, as in the scenario table.
+
 # ItemSemanticLab 1.9.0 (released 2026-12-19, DOI 10.5281/zenodo.25425891)
 
 * `CITATION.cff`, `.zenodo.json` and README cite 1.9.0 with its DOI, 10.5281/zenodo.25425891.

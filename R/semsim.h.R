@@ -830,7 +830,9 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factors",
                     "itemsText",
                     "scenarioMode",
-                    "negItems"),
+                    "negItems",
+                    "scenFactors",
+                    "definitionsText"),
                 columns=list(
                     list(
                         `name`="variable", 

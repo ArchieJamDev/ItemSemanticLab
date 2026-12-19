@@ -405,6 +405,12 @@ test_that("without data the scenarios take the factors dragged to their boxes", 
     s52op <- op[op$id == "S52", ]
     expect_true(all(is.na(s52op$other) | s52op$other == ""))
     expect_false(grepl("in no box", out$notices, fixed = TRUE))
+    # The link table shows the same factors and says where they come from (Archie's
+    # AOT-SJT report showed "(none)" for every scenario).
+    # ES: La tabla de vínculo muestra los mismos factores y dice de dónde salen.
+    lk <- as.data.frame(out$res$link)
+    expect_equal(lk$factor, st$factor)
+    expect_match(out$res$link$notes$source$note, "Semantic factors", fixed = TRUE)
     # A scenario left out of every box has no own definition, and the notice names it.
     # ES: Un escenario sin caja no tiene definición propia, y el aviso lo nombra.
     out <- sc_run(J(s51, "", s52, "", s60), factors = none,
@@ -417,6 +423,8 @@ test_that("without data the scenarios take the factors dragged to their boxes", 
     expect_true(is.na(st$own[2]))
     expect_match(out$notices, "in no box of Semantic factors, so they have no own definition: S52, S60", fixed = TRUE)
     expect_match(out$notices, "Gone", fixed = TRUE)
+    lk <- as.data.frame(out$res$link)
+    expect_equal(lk$factor, c("Risk taking", "(none)", "(none)"))
 })
 
 test_that("nothing declared works as before, and with data the boxes are ignored", {
@@ -432,4 +440,6 @@ test_that("nothing declared works as before, and with data the boxes are ignored
     expect_null(out$error)
     expect_equal(as.data.frame(out$res$scenStems)$factor, c("Risk taking", "Risk taking"))
     expect_match(out$notices, "boxes of Semantic factors are ignored", fixed = TRUE)
+    expect_equal(as.data.frame(out$res$link)$factor, c("Risk taking", "Risk taking"))
+    expect_null(out$res$link$notes$source)
 })
