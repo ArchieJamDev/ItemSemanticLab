@@ -1,8 +1,10 @@
-# ItemSemanticLab 1.10.0
+# ItemSemanticLab 1.10.0 (released 2026-12-20, DOI 10.5281/zenodo.25456032)
 
 * Version 1.10.0 (`DESCRIPTION`, `jamovi/0000.yaml`, `.zenodo.json`), so that the practice data
   and the analyses ready to run come inside the module. The analyses of the module give the
-  same results as in 1.9.1. `CITATION.cff` and README will cite 1.10.0 once it has its DOI.
+  same results as in 1.9.1.
+* `CITATION.cff` and README cite 1.10.0 with its DOI, 10.5281/zenodo.25456032. 1.9.1 keeps its own DOI,
+  10.5281/zenodo.25428684.
 
 ## Practice data in the Data Library
 
