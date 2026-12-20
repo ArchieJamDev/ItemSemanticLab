@@ -23,7 +23,7 @@ judgement tests (SJT)**, scenario by scenario and option by option, and **second
 definitions** (a general construct above some factors).
 
 > **Latest release: 1.9.1** (2026-12-19, [DOI 10.5281/zenodo.25428684](https://doi.org/10.5281/zenodo.25428684)),
-> with *Semantic Factors* (from 1.9.0): the scenarios of situational judgement items dragged to the factors of their definitions, without response data; 1.9.1 shows those factors in the variable-text link table too. New on the main branch (next release): two **analyses ready to run** in jamovi's Data Library, BFI-25 and AOT-SJT, a real situational judgement test of 16 scenarios. **Version 1.3.1** is the version
+> with *Semantic Factors* (from 1.9.0): the scenarios of situational judgement items dragged to the factors of their definitions, without response data; 1.9.1 shows those factors in the variable-text link table too. Coming in 1.10.0: two **analyses ready to run** in jamovi's Data Library, BFI-25 and AOT-SJT, a real situational judgement test of 16 scenarios. **Version 1.3.1** is the version
 > submitted to the jamovi Library. Two language models are part
 > of the module and run offline, so nothing is downloaded and no text leaves your computer:
 > **multilingual-e5-small** for the embeddings of every analysis and **multilingual MiniLMv2
@@ -306,6 +306,7 @@ IPIP items, with the 2800 answers of the same file for the factor model and the 
 
 | Version | Released | Main changes |
 |---|---|---|
+| 1.10.0 | 2026-12-20 | Practice data in jamovi's Data Library: AOT-SJT, a real situational judgement test of 16 scenarios (CC BY 4.0), and two analyses ready to run (`ItemSemanticLab_BFI-25.omv`, `ItemSemanticLab_AOT-SJT.omv`) with the texts, definitions and factors already filled in; the same texts as plain files in `docs/examples/` |
 | 1.9.1 | 2026-12-19 | The variable-text link table of situational judgement items shows the factors declared in *Semantic Factors* (it said "(none)") and a note says where they come from |
 | 1.9.0 | 2026-12-19 | *Semantic Factors* inside *Semantic Model*: without response data, the scenarios of situational judgement items are dragged from a list to one box per construct definition (a scenario can be in several factors); notices for scenarios without factor, unknown identifiers and boxes without definition; the check of the panel works with jmvtools 29.0 |
 | 1.8.0 | 2026-12-18 | Semantic consistency: the logic of `psych::alpha()` on the cosines centered on the mean item (consistency of each factor, similarity of each item with the rest, consistency without it), crossed with the coverage of the facets of the definitions; descriptive omega of the semantic factors (as in semanticfa) |
@@ -331,6 +332,7 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
 
 | ItemSemanticLab | jamovi | How to install |
 |---|---|---|
+| 1.10.0 | 28.14 or later | Build from source |
 | 1.9.1 (latest release) | 28.14 or later | Build from source |
 | 1.9.0 | 28.14 or later | Build from source |
 | 1.8.0 | 28.14 or later | Build from source |
@@ -356,7 +358,7 @@ edgemodelr and the embedding model come with the module, and the analysis runs o
   open it from **Modules (+) > Sideload**. 1.0.3 downloads its models from the internet the
   first time and still shows the interpretation texts in the results.
 
-The releases of 1.0.4 to 1.9.1 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
+The releases of 1.0.4 to 1.10.0 have no `.jmo` of their own, because the `.jmo` for jamovi 28 is
 the one built by the jamovi Library. Only Windows `.jmo` files have been built by hand; on macOS
 and Linux the module installs as an R package and passes its tests, and the jamovi Library
 builds it for those systems.
@@ -413,7 +415,7 @@ calculations".
   (AOT-SJT; Erceg, Vrhovnik, Galić, & Ružojčić, 2025, *Judgment and Decision Making*, CC BY 4.0),
   three options each with the authors' points as the levels `low`/`mid`/`high`, and the facet of
   each scenario. A real situational judgement test to practise *Situational judgement items*.
-- **Analyses ready to run** (new, not yet in a release): `data/ItemSemanticLab_BFI-25.omv` (the BFI
+- **Analyses ready to run** (new in 1.10.0): `data/ItemSemanticLab_BFI-25.omv` (the BFI
   answers with the factor boxes, item texts, definitions and reversed items already filled) and
   `data/ItemSemanticLab_AOT-SJT.omv` (situational judgement items with the scenarios, the facet
   definitions and *Semantic Factors* already declared). Open them from the Data Library and press
@@ -635,7 +637,7 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   similitud entre opciones y, con una línea `Dominio:`, la saturación de dominio. La comprobación del
   orden contra los niveles declarados es opcional y está apagada por defecto: en una validación
   fijada de antemano no cumplió el criterio acordado con los marcadores públicos del IPIP.
-- **Datos de práctica** (nuevos en la rama principal, aún sin versión publicada): en la biblioteca
+- **Datos de práctica** (nuevos en la 1.10.0): en la biblioteca
   de datos de jamovi hay dos **análisis listos para ejecutar**, *BFI-25* y *AOT-SJT*, con todas las
   cajas ya llenas (factores, textos, definiciones, ítems invertidos o factores semánticos): basta con
   abrirlos y pulsar *Activar cálculos*. El AOT-SJT es una prueba de juicio situacional real de 16
