@@ -1,4 +1,8 @@
-# ItemSemanticLab (development version)
+# ItemSemanticLab 1.10.0
+
+* Version 1.10.0 (`DESCRIPTION`, `jamovi/0000.yaml`, `.zenodo.json`), so that the practice data
+  and the analyses ready to run come inside the module. The analyses of the module give the
+  same results as in 1.9.1. `CITATION.cff` and README will cite 1.10.0 once it has its DOI.
 
 ## Practice data in the Data Library
 
