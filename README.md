@@ -265,9 +265,10 @@ analyses open as before. See [How to write situational judgement items](#how-to-
 
 - Under *Report Content*, each with its own check box and on by default: **key findings**,
   **applied interpretation** and the **Method paragraph**, all written from the data of the run.
-- **Teaching guides, optional and off by default:** *How to read each table* (a short guide
-  before each table and plot, plus *What this analysis does* at the top) and *About your choices*
-  (each decision as it is set now and when another would fit better). Every guide starts with its
+- **Help, one option, off by default:** all the texts that do not change with the data, namely a
+  short guide before each table and plot, *What this analysis does* at the top, *About your
+  choices* (each decision as it is set now and when another would fit better) and the fixed notes
+  under some tables. They will move to jamovi's help panel. Every guide starts with its
   own title, *Guide: ...* (*Guía: ...* in Spanish), as a plain text block without styles, so it
   is clearly apart from the results.
 - **Reproducibility record** (on by default): the versions, the date and the seed, plus the
@@ -660,8 +661,9 @@ comparación entre dos modelos de incrustación: se quitaron a petición de la b
   ayuda.
 - **Informe y reproducibilidad:** hallazgos clave, interpretación aplicada y párrafo de Método,
   escritos a partir de los datos y activados por defecto, cada uno con su casilla en *Contenido del
-  Informe*; **guías opcionales «Guía: …»**, apagadas por defecto («Cómo leer cada tabla» y «Acerca
-  de sus elecciones»), como texto nativo de jamovi; y el **registro de reproducibilidad** con
+  reporte*; la opción **Ayudas**, apagada por defecto, que activa o desactiva juntos los textos que
+  no cambian con los datos (las guías «Guía: …», «Acerca de sus elecciones» y las notas fijas), como
+  texto nativo de jamovi; y el **registro de reproducibilidad** con
   el código R equivalente, que incluye los textos, las definiciones y el SHA-256 de los modelos.
   Los textos en español tratan al lector de usted.
 

@@ -17,8 +17,8 @@ contradicts them.
 
 See [Semantic Similarity](semsim.md) for what it does, its options and how to
 read every table and plot. Short teaching guides, each headed *Guide: ...*, can
-also be shown in the results with *How to read each table* and *About your
-choices* under Report Content; both are off by default.
+also be shown in the results with the option *Help* under Report Content, which
+is off by default.
 
 The language models run on your own computer and are part of the module: an
 embedding model (multilingual-e5-small) and, for the membership judgement, a

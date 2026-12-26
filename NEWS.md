@@ -1,3 +1,19 @@
+# ItemSemanticLab (development version)
+
+## Report Content: one option, Help, for the fixed texts
+
+* **Help** (*Ayudas* in Spanish; `showGuides`, off by default) turns on or off, all together, the
+  texts that do not change with the data, which will move to jamovi's help panel: *What this
+  analysis does*, *About your choices*, the "How to read ..." guides and four fixed notes under the
+  tables (what the semantic consistency, the omega of the semantic factors and the pole contrast
+  are, and how small the differences between definitions usually are), which were always shown.
+* **Removed: the separate option "About your choices"** (`showChoicesGuide`); Help includes it. An
+  analysis saved with it opens without it; an R call that passes `showChoicesGuide` to `semsim()`
+  must use `showGuides`.
+* The box is called *Contenido del reporte* in Spanish (it was *Contenido del Informe*).
+* **Unchanged:** the notes with numbers or names of items and factors, the warnings that appear
+  only when the run calls for them, and the keys of codes in tables and captions.
+
 # ItemSemanticLab 1.10.0 (released 2026-12-20, DOI 10.5281/zenodo.25456032)
 
 * Version 1.10.0 (`DESCRIPTION`, `jamovi/0000.yaml`, `.zenodo.json`), so that the practice data

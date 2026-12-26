@@ -31,16 +31,16 @@ items:
     # introduction, "About your choices" and one "How to read ..." before each table.
     # They depend only on the options, carry their heading inside (jamovi does not
     # print the title of an Html result) and share the grey style of the suite, so
-    # they are clearly apart from the reportable results; "Report Content" turns
-    # them off. The guides of the definitions and of NLI are shown from R, with
-    # their tables.
+    # they are clearly apart from the reportable results; the option Help of
+    # "Report Content" turns them on or off together. The guides of the
+    # definitions and of NLI are shown from R, with their tables.
     # ES: Bloques didácticos (R/texts.R): la introducción, «Acerca de sus
     # elecciones» y un «Cómo leer ...» antes de cada tabla. Solo dependen de las
     # opciones, llevan su encabezado dentro (jamovi no muestra el título de un
     # resultado Html) y comparten el estilo gris de la suite, así que quedan
-    # claramente aparte de los resultados reportables; «Contenido del informe» los
-    # apaga. Las guías de las definiciones y de NLI se muestran desde R, con sus
-    # tablas.
+    # claramente aparte de los resultados reportables; la opción Ayudas
+    # de «Contenido del reporte» los activa o desactiva juntos. Las guías
+    # de las definiciones y de NLI se muestran desde R, con sus tablas.
     - name: intro
       title: What this analysis does
       type: Text
@@ -119,7 +119,7 @@ items:
     - name: choicesGuide
       title: About your choices
       type: Text
-      visible: (showChoicesGuide && !scenarioMode)
+      visible: (showGuides && !scenarioMode)
 
     # Scenario mode (R/scenarios.R): the scenario proper, the response options, the
     # order and balance of the options, and the similarity between them. Shown only in

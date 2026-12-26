@@ -452,12 +452,10 @@ children:
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox
-            name: showChoicesGuide
-          - type: CheckBox
-            name: showGuides
-          - type: CheckBox
             name: showInterpretation
           - type: CheckBox
             name: showMethod
           - type: CheckBox
             name: showRepro
+          - type: CheckBox
+            name: showGuides

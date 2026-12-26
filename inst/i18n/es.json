@@ -501,7 +501,7 @@
                 "Los identificadores repetidos se hicieron únicos."
             ],
             "Report Content": [
-                "Contenido del Informe"
+                "Contenido del reporte"
             ],
             "Reproducibility": [
                 "Reproducibilidad"
@@ -1640,8 +1640,8 @@
             "Each decision is explained for the option set now, with when another choice would fit better.": [
                 "Cada decisión se explica para la opción fijada ahora, con cuándo convendría otra."
             ],
-            "How to read each table": [
-                "Cómo leer cada tabla"
+            "Help": [
+                "Ayudas"
             ],
             "Guide: %s": [
                 "Guía: %s"

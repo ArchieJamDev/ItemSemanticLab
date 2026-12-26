@@ -607,9 +607,9 @@ de jamovi mediante `.is_global_palette()`; no hay opción de paleta propia.
 # 11. Methodological Library
 
 Teaching lives inside every analysis rather than in a separate library
-analysis: each table is preceded by a "How to read" block (option "How to
-read each table" in the Report Content box, off by default so the output
-stays compact) that says what the statistic measures, how it works, what
+analysis: each table is preceded by a "How to read" block (option
+"Help" in the Report Content box, off by default so the output stays compact;
+it turns on or off every text that does not change with the data) that says what the statistic measures, how it works, what
 values to expect and the most common misreading; an "About your choices"
 block explains every decision currently selected (the model above all: its
 languages, size, licence and when another model fits better); and the

@@ -155,6 +155,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 self$results[[t]]$getColumn(cols[[t]])$setVisible(isTRUE(show))
         },
 
+        # A note under a table with a text that does not change with the data: only with the
+        # option Help. NULL also takes out the note that jamovi restored from the last run.
+        # ES: Una nota bajo una tabla con un texto que no cambia con los datos: solo con la
+        # opción Ayudas. NULL también quita la nota que jamovi restauró de la última ejecución.
+        .helpNote = function(tbl, key, text) {
+            tbl$setNote(key, if (isTRUE(self$options$showGuides)) text, init = FALSE)
+        },
+
         # The teaching blocks, which only depend on the options: the introduction, the
         # "How to read ..." before each table and "About your choices" (R/texts.R). Their
         # visibility is in jamovi/semsim.r.yaml, except for the guides of the definitions
@@ -167,16 +175,14 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             res <- self$results
             o <- self$options
             label <- .("Guide: %s")
-            if (isTRUE(o$showGuides)) {
-                g <- .is_guide_text("intro", .)
-                .is_set_guide(res$intro, g$title, g$items, label = label)
-                for (name in names(.IS_GUIDES)) {
-                    g <- .is_guide_text(.IS_GUIDES[[name]], .)
-                    .is_set_guide(res[[name]], g$title, g$items, label = label)
-                }
-            }
-            if (!isTRUE(o$showChoicesGuide))
+            if (!isTRUE(o$showGuides))
                 return(invisible(NULL))
+            g <- .is_guide_text("intro", .)
+            .is_set_guide(res$intro, g$title, g$items, label = label)
+            for (name in names(.IS_GUIDES)) {
+                g <- .is_guide_text(.IS_GUIDES[[name]], .)
+                .is_set_guide(res[[name]], g$title, g$items, label = label)
+            }
             how <- if (is.null(linked) || is.null(linked$items)) character() else linked$items$how
             model <- tryCatch(.is_model(o$model), error = function(e) NULL)
             if (is.null(model))
@@ -589,8 +595,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ds$setNote("unclear", sprintf(.("Items without a clear closest definition (difference with the second under %.2f), not counted in any definition: %s."),
                                               .is_coverage_narrow, paste(labels[unclear], collapse = ", ")), init = FALSE)
             if (k >= 2)
-                ds$setNote("free", .("The differences between definitions are usually small (a few hundredths): read the closest definition as a description of the wording, not as evidence that an item belongs to a construct."),
-                           init = FALSE)
+                private$.helpNote(ds, "free", .("The differences between definitions are usually small (a few hundredths): read the closest definition as a description of the wording, not as evidence that an item belongs to a construct."))
             fit
         },
 
@@ -738,8 +743,8 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                                      if (length(narrowed) > 0) .("Leaves facets covered narrowly if removed")),
                                    collapse = "; ")))
             }
-            ct$setNote("basis", sprintf(.("Same formula as the standardized alpha, applied to the similarities of the texts centered on the mean of the %d items of the analysis: it describes the wording and does not estimate the reliability of the answers. Compare the factors of this analysis with each other, not with a fixed value."),
-                                        as.integer(cons$n_center)), init = FALSE)
+            private$.helpNote(ct, "basis", sprintf(.("Same formula as the standardized alpha, applied to the similarities of the texts centered on the mean of the %d items of the analysis: it describes the wording and does not estimate the reliability of the answers. Compare the factors of this analysis with each other, not with a fixed value."),
+                                        as.integer(cons$n_center)))
             neg <- which(fa$consistency < 0)
             if (length(neg) > 0)
                 ct$setNote("negative", sprintf(.("Consistency below zero (%s): on average its items are less similar to each other than to the mean item of the analysis, so their wording does not gather around a common content."),
@@ -1906,7 +1911,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 if (any(!is.na(op$facet)))
                     tb$setNote("facet", .("Closest facet: the number of the facet inside the definition of the principal construct (sentences, and parts separated by semicolons)."), init = FALSE)
                 if (check)
-                    tb$setNote("contrast", .("Pole contrast: mean cosine with the other options of the highest declared level minus mean cosine with the other options of the lowest. An option alone at an extreme level defines that pole and has no contrast."), init = FALSE)
+                    private$.helpNote(tb, "contrast", .("Pole contrast: mean cosine with the other options of the highest declared level minus mean cosine with the other options of the lowest. An option alone at an extreme level defines that pole and has no contrast."))
             }
 
             or <- fit$order
@@ -2178,7 +2183,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         # The interpretation that depends on the data (R/interpretation.R): the key findings
         # and the applied interpretation, each with its own check box in Report content.
         # ES: La interpretación que depende de los datos (R/interpretation.R): los hallazgos
-        # clave y la interpretación aplicada, cada uno con su casilla en Contenido del informe.
+        # clave y la interpretación aplicada, cada uno con su casilla en Contenido del reporte.
         .interpret = function(lang, model, S, labels, factor, texts, cutoff, wb, psy, sfa, anchors = NULL, nli = NULL, rev = NULL,
                               generals = NULL, cons = NULL) {
             if (is.null(rev))
@@ -2644,8 +2649,7 @@ semsimClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             for (j in seq_len(nrow(om)))
                 ot$addRow(rowKey = j, values = list(factor = om$factor[j], k = as.integer(om$k[j]),
                                                     members = om$members[j], omega = om$omega[j], matched = matched[j]))
-            ot$setNote("basis", .("Descriptive, as in semanticfa: a one-factor omega from the loadings (absolute values) of the items whose highest loading is on each semantic factor. It rises with the number of items, describes the wording and does not estimate the reliability of the answers; it is not the hierarchical omega."),
-                       init = FALSE)
+            private$.helpNote(ot, "basis", .("Descriptive, as in semanticfa: a one-factor omega from the loadings (absolute values) of the items whose highest loading is on each semantic factor. It rises with the number of items, describes the wording and does not estimate the reliability of the answers; it is not the hierarchical omega."))
             if (!isTRUE(sfa$centered))
                 ot$setNote("center", .("The matrix was not centered on the mean item, so the loadings, and the omega, also hold what all the texts share; with the option to remove it the omega describes what sets each group of items apart."),
                            init = FALSE)
