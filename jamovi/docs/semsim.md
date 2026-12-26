@@ -306,7 +306,9 @@ compared with every definition. The table of the items gives the cosine with
 each definition, the closest definition and its difference with the second one;
 the table of the definitions counts the items that land on each one. An item
 whose difference is under 0.01 has no clear closest definition and is not
-counted. Without the factor of each item there is no own definition, so the
+counted. The differences between definitions are usually small (a few
+hundredths): read the closest definition as a description of the wording, not as
+evidence that an item belongs to a construct. Without the factor of each item there is no own definition, so the
 confusion matrix, the candidates for misassignment, the coverage and the
 membership judgement (NLI) are not computed; the discrimination between the
 definitions and the checks of length and language are. On the network, each
@@ -505,17 +507,18 @@ paragraph** (all on by default; untick any of them to leave it out). The
 **Reproducibility record** gives the versions, the seed, the times of the run
 and the equivalent R code.
 
-Two teaching texts are off by default and can be turned on here: **About your
-choices** explains each decision as it is set now (model, prefix, cutoff, link
-of the texts, factors, seed), and **How to read each table** shows, before each
-table or plot, a short guide (what it shows, how it works, what values to
-expect and the most common misreading) and, at the top, *What this analysis
-does*. Each one starts with its own title, *Guide: ...*, that sets it apart
-from the tables and plots. Whether they go into
-your report is your choice: tick them or leave them unticked. They say what the
-sections of this help page say.
+**Help** (off by default) turns on or off, all together, the texts that do not
+change with the data: *What this analysis does* at the top; *About your
+choices*, which explains each decision as it is set now (model, prefix, cutoff,
+link of the texts, factors, seed); a short guide before each table or plot (what
+it shows, how it works, what values to expect and the most common misreading);
+and the fixed notes under some tables (what the semantic consistency, the omega
+of the semantic factors and the pole contrast are, and how small the differences
+between definitions usually are). Each guide starts with its own title,
+*Guide: ...*, that sets it apart from the tables and plots. Whether they go into
+your report is your choice. They say what the sections of this help page say.
 
-The notes under the tables and the captions of the plots are only those written
+With Help off, the notes under the tables and the captions of the plots are only those written
 from your results (numbers, names of items and factors, warnings about this
 run) and the keys of codes (what a colour, a line or a size marks).
 

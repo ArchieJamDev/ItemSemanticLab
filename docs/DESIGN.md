@@ -44,7 +44,8 @@ jamovi and cannot run in jamovi cloud; the interface says so before a model is c
 - **Semantic Factor Analysis:** optional, with the number of factors chosen by the user.
 - **Plot Options:** title, layout, nodes, points, labels, lines and legend, shared by the
   graphics that use them.
-- **Report Content:** which guides, key findings, interpretation and record to show.
+- **Report Content:** which key findings, interpretation and record to show, and Help (the texts
+  that do not change with the data).
 
 ## Decisions
 

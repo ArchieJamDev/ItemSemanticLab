@@ -72,13 +72,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             legendPosition = "right",
             legendTitle = "",
             showKeySummary = TRUE,
-            showChoicesGuide = FALSE,
-            showGuides = FALSE,
             showInterpretation = TRUE,
             showMethod = TRUE,
             showNetwork = FALSE,
             networkScope = "general",
             showRepro = TRUE,
+            showGuides = FALSE,
             run = FALSE, ...) {
 
             super$initialize(
@@ -448,14 +447,6 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
-            private$..showChoicesGuide <- jmvcore::OptionBool$new(
-                "showChoicesGuide",
-                showChoicesGuide,
-                default=FALSE)
-            private$..showGuides <- jmvcore::OptionBool$new(
-                "showGuides",
-                showGuides,
-                default=FALSE)
             private$..showInterpretation <- jmvcore::OptionBool$new(
                 "showInterpretation",
                 showInterpretation,
@@ -480,6 +471,10 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showRepro",
                 showRepro,
                 default=TRUE)
+            private$..showGuides <- jmvcore::OptionBool$new(
+                "showGuides",
+                showGuides,
+                default=FALSE)
             private$..run <- jmvcore::OptionAction$new(
                 "run",
                 run)
@@ -549,13 +544,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..legendPosition)
             self$.addOption(private$..legendTitle)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showChoicesGuide)
-            self$.addOption(private$..showGuides)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showMethod)
             self$.addOption(private$..showNetwork)
             self$.addOption(private$..networkScope)
             self$.addOption(private$..showRepro)
+            self$.addOption(private$..showGuides)
             self$.addOption(private$..run)
         }),
     active = list(
@@ -624,13 +618,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         legendPosition = function() private$..legendPosition$value,
         legendTitle = function() private$..legendTitle$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showChoicesGuide = function() private$..showChoicesGuide$value,
-        showGuides = function() private$..showGuides$value,
         showInterpretation = function() private$..showInterpretation$value,
         showMethod = function() private$..showMethod$value,
         showNetwork = function() private$..showNetwork$value,
         networkScope = function() private$..networkScope$value,
         showRepro = function() private$..showRepro$value,
+        showGuides = function() private$..showGuides$value,
         run = function() private$..run$value),
     private = list(
         ..model = NA,
@@ -698,13 +691,12 @@ semsimOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..legendPosition = NA,
         ..legendTitle = NA,
         ..showKeySummary = NA,
-        ..showChoicesGuide = NA,
-        ..showGuides = NA,
         ..showInterpretation = NA,
         ..showMethod = NA,
         ..showNetwork = NA,
         ..networkScope = NA,
         ..showRepro = NA,
+        ..showGuides = NA,
         ..run = NA)
 )
 
@@ -864,7 +856,7 @@ semsimResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="choicesGuide",
                 title="About your choices",
-                visible="(showChoicesGuide && !scenarioMode)"))
+                visible="(showGuides && !scenarioMode)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="guideScenario",
@@ -2757,13 +2749,12 @@ semsimBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param legendPosition .
 #' @param legendTitle .
 #' @param showKeySummary .
-#' @param showChoicesGuide .
-#' @param showGuides .
 #' @param showInterpretation .
 #' @param showMethod .
 #' @param showNetwork .
 #' @param networkScope .
 #' @param showRepro .
+#' @param showGuides .
 #' @param run .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -2911,13 +2902,12 @@ semsim <- function(
     legendPosition = "right",
     legendTitle = "",
     showKeySummary = TRUE,
-    showChoicesGuide = FALSE,
-    showGuides = FALSE,
     showInterpretation = TRUE,
     showMethod = TRUE,
     showNetwork = FALSE,
     networkScope = "general",
     showRepro = TRUE,
+    showGuides = FALSE,
     run = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -2998,13 +2988,12 @@ semsim <- function(
         legendPosition = legendPosition,
         legendTitle = legendTitle,
         showKeySummary = showKeySummary,
-        showChoicesGuide = showChoicesGuide,
-        showGuides = showGuides,
         showInterpretation = showInterpretation,
         showMethod = showMethod,
         showNetwork = showNetwork,
         networkScope = networkScope,
         showRepro = showRepro,
+        showGuides = showGuides,
         run = run)
 
     analysis <- semsimClass$new(

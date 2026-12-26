@@ -55,13 +55,13 @@
 #   groups, residuals, fitted, scatter, dif, sfa, heat, dendro, network); . - the
 #   translator.
 # Output: list(title, items): the heading and the points of the teaching block shown
-#   before its table when "How to read each table" is ticked. Each guide answers, in
+#   before its table when the option Help is ticked. Each guide answers, in
 #   3 to 5 points, what the table shows, how it works, what values to expect and the
 #   most common misreading, as in the other modules of the suite. The same content is
 #   in jamovi/docs/semsim.md, for jamovi's help panel when it is available.
 #
 # ES: Salida: list(title, items): el encabezado y los puntos del bloque didáctico que
-# se muestra antes de su tabla cuando se marca «Cómo leer cada tabla». Cada guía
+# se muestra antes de su tabla cuando se marca la opción Ayudas. Cada guía
 # responde, en 3 a 5 puntos, qué muestra la tabla, cómo funciona, qué valores esperar
 # y la lectura errónea más común, como en los otros módulos de la suite. El mismo
 # contenido está en jamovi/docs/semsim.md, para el panel de ayuda de jamovi cuando

@@ -86,14 +86,13 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
     for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
         expect_false(is.null(tryCatch(res[[name]], error = function(e) NULL)), info = name)
     expect_false(opts$showGuides)
-    expect_false(opts$showChoicesGuide)
     # Turned on, the introduction, the guides and "About your choices" are filled
     # in as native Text results (Markdown, no HTML), each titled "Guide: ...".
     # ES: Activadas, se llenan la introducción, las guías y «Acerca de sus
     # elecciones» como resultados Text nativos (Markdown, sin HTML), cada una con el
     # título «Guía: ...».
     r <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE,
-                                 showGuides = TRUE, showChoicesGuide = TRUE)
+                                 showGuides = TRUE)
     intro <- r$intro$content
     expect_equal(r$intro$title, "Guide: What this analysis does")
     expect_true(inherits(r$intro, "Text"))
@@ -121,7 +120,7 @@ test_that("the teaching guides are off by default, headed as guides, and can be 
     expect_false(r$guideResiduals$visible)
     expect_false(r$guideAnchors$visible)
     expect_false(r$guideNli$visible)
-    # With the defaults (off), nothing of them is shown.
+    # With the default (Help off), nothing of them is shown.
     # ES: Con los valores por defecto (apagadas), no se muestra nada de ellas.
     r0 <- ItemSemanticLab::semsim(data = data.frame(), itemsText = items, model = "e5small", run = FALSE)
     for (name in c("intro", "choicesGuide", names(ns$.IS_GUIDES)))
@@ -263,7 +262,7 @@ visible_empty <- function(group) {
 test_that("no empty tables: without items only the model status is shown", {
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     res <- ItemSemanticLab::semsim(data = data.frame(), itemsText = "", model = "e5small", run = FALSE,
-                                   showKeySummary = TRUE, showGuides = TRUE, showChoicesGuide = TRUE)
+                                   showKeySummary = TRUE, showGuides = TRUE)
     expect_equal(visible_empty(res), character())
     for (nm in c("link", "sim", "summary", "pairs", "withinBetween", "groups", "heatmap",
                  "dendrogram", "keySummary", "guideSim", "guideSummary", "choicesGuide", "reproducibilityCode"))

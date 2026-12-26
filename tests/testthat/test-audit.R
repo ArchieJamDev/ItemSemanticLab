@@ -106,7 +106,6 @@ test_that("guides are native Text results, off by default, with no HTML or inlin
     a <- read_yaml("jamovi", "semsim.a.yaml")
     defaults <- stats::setNames(lapply(a$options, `[[`, "default"), vapply(a$options, `[[`, "", "name"))
     expect_false(defaults$showGuides)
-    expect_false(defaults$showChoicesGuide)
     flat <- results_flat(read_yaml("jamovi", "semsim.r.yaml")$items)
     types <- stats::setNames(vapply(flat, function(it) it$type %||% "", ""), vapply(flat, `[[`, "", "name"))
     expect_equal(names(types)[types == "Html"], "nliProgress")

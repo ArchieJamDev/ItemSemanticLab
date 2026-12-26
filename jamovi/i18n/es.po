@@ -764,7 +764,7 @@ msgstr "Los identificadores repetidos se hicieron únicos."
 
 #: semsim/ui[8].label
 msgid "Report Content"
-msgstr "Contenido del Informe"
+msgstr "Contenido del reporte"
 
 #: semsim/results/reproducibility.title
 msgid "Reproducibility"
@@ -2516,7 +2516,6 @@ msgstr "Con un solo factor no hay comparación dentro y entre factores. Si la es
 
 #: R/texts.R
 #: semsim/results/choicesGuide.title
-#: semsim/options/showChoicesGuide.title
 msgid "About your choices"
 msgstr "Acerca de sus elecciones"
 
@@ -2525,8 +2524,8 @@ msgid "Each decision is explained for the option set now, with when another choi
 msgstr "Cada decisión se explica para la opción fijada ahora, con cuándo convendría otra."
 
 #: semsim/options/showGuides.title
-msgid "How to read each table"
-msgstr "Cómo leer cada tabla"
+msgid "Help"
+msgstr "Ayudas"
 
 #: R/semsim.b.R
 msgid "Guide: %s"

@@ -679,34 +679,24 @@ options:
 
     # Report content. The interpretation that depends on the data (key findings,
     # applied interpretation, Method paragraph) is in the report, short, and each
-    # block can be turned off, as in MokkenLab and PLSsemLab. The teaching texts that
-    # do not change with the data ("About your choices", "How to read each table")
-    # can be shown in the results too, off by default, each one headed "Guide: ..."
-    # (jamovi accepted on 2026-12-16 that guidance stays in the results, clearly
-    # separated, until its help panel is available); the user decides whether they go
-    # into the report. jamovi/docs/semsim.md holds the same content.
-    # ES: Contenido del informe. La interpretación que depende de los datos (hallazgos
+    # block can be turned off, as in MokkenLab and PLSsemLab. All the texts that do not
+    # change with the data (what the analysis does, "About your choices", "How to read
+    # ..." and the fixed notes under the tables) are turned on or off together with
+    # one option, Help (showGuides), off by default, because they will move to
+    # jamovi's help panel when it is available; until then the user decides whether
+    # they go into the report. jamovi/docs/semsim.md holds the same content.
+    # ES: Contenido del reporte. La interpretación que depende de los datos (hallazgos
     # clave, interpretación aplicada, párrafo de Método) está en el informe, breve, y
-    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. Los textos
-    # didácticos que no cambian con los datos («Acerca de sus elecciones», «Cómo leer
-    # cada tabla») también pueden mostrarse en los resultados, apagados por defecto,
-    # cada uno con el título «Guía: ...» (jamovi lo aceptó el 2026-12-16 hasta que
-    # exista su panel de ayuda); el usuario decide si van a su informe.
+    # cada bloque se puede apagar, como en MokkenLab y PLSsemLab. Todos los textos que
+    # no cambian con los datos (qué hace el análisis, «Acerca de sus elecciones», «Cómo
+    # leer ...» y las notas fijas bajo las tablas) se activan o desactivan juntos con una
+    # sola opción, Ayudas (showGuides), apagada por defecto, porque pasarán al panel de
+    # ayuda de jamovi cuando exista; hasta entonces el usuario decide si van a su informe.
     # jamovi/docs/semsim.md tiene el mismo contenido.
     - name: showKeySummary
       title: Key findings
       type: Bool
       default: true
-
-    - name: showChoicesGuide
-      title: About your choices
-      type: Bool
-      default: false
-
-    - name: showGuides
-      title: How to read each table
-      type: Bool
-      default: false
 
     - name: showInterpretation
       title: Applied interpretation
@@ -743,6 +733,13 @@ options:
       title: Reproducibility record
       type: Bool
       default: true
+
+    # The texts that do not change with the data, all together.
+    # ES: Los textos que no cambian con los datos, todos juntos.
+    - name: showGuides
+      title: Help
+      type: Bool
+      default: false
 
     # Fires one calculation; available again when it ends.
     - name: run

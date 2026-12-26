@@ -134,7 +134,7 @@ test_that("with the button the consistency and its balance with the coverage are
     local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
     res <- ItemSemanticLab::semsim(data = six_data, factors = six, itemsText = six_items, negItems = "a3",
                                    definitionsText = six_defs, model = "e5small", run = TRUE,
-                                   showKeySummary = TRUE, showRepro = TRUE, showMethod = TRUE)
+                                   showKeySummary = TRUE, showRepro = TRUE, showMethod = TRUE, showGuides = TRUE)
     ct <- as.data.frame(res$consistency)
     ci <- as.data.frame(res$consistencyItems)
     expect_true(res$consistency$visible)
@@ -153,6 +153,25 @@ test_that("with the button the consistency and its balance with the coverage are
     code <- res$reproducibilityCode$content
     expect_match(code, "psych::alpha(Sc[item_factor == f, item_factor == f]", fixed = TRUE)
     expect_false(inherits(try(parse(text = code), silent = TRUE), "try-error"))
+})
+
+test_that("without Help the fixed notes are not shown and the notes from the data are", {
+    withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
+    local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
+    res <- ItemSemanticLab::semsim(data = six_data, factors = six, itemsText = six_items, negItems = "a3",
+                                   model = "e5small", run = TRUE, showSfa = TRUE)
+    expect_false("basis" %in% names(res$consistency$notes))
+    expect_false("basis" %in% names(res$sfaOmega$notes))
+    expect_true("rev" %in% names(res$consistency$notes))
+    # Definitions without factors: the note of what is not computed stays.
+    # ES: Definiciones sin factores: se mantiene la nota de lo que no se calcula.
+    free <- function(help)
+        ItemSemanticLab::semsim(data = data.frame(), itemsText = six_items, definitionsText = six_defs,
+                                model = "e5small", run = TRUE, showDefSim = TRUE, showGuides = help)
+    off <- free(FALSE)
+    expect_false("free" %in% names(off$defSim$notes))
+    expect_true("free" %in% names(off$anchors$notes))
+    expect_true("free" %in% names(free(TRUE)$defSim$notes))
 })
 
 test_that("the consistency is hidden without factors, when it is off and for situational judgement items", {
@@ -191,7 +210,7 @@ test_that("with the semantic factor analysis the descriptive omega is filled, wi
     withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir(), LOCALAPPDATA = "")
     local_mocked_bindings(.is_embed = fake_embed, .package = "ItemSemanticLab")
     res <- ItemSemanticLab::semsim(data = six_data, factors = six, itemsText = six_items, model = "e5small",
-                                   run = TRUE, showSfa = TRUE, sfaCenter = TRUE)
+                                   run = TRUE, showSfa = TRUE, sfaCenter = TRUE, showGuides = TRUE)
     om <- as.data.frame(res$sfaOmega)
     expect_true(res$sfaOmega$visible)
     expect_equal(om$factor, c("S1", "S2"))

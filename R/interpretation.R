@@ -38,7 +38,7 @@
 # ejecución (nombra ítems, valores o pruebas); el texto que no cambia con los
 # datos («Cómo leer», los fundamentos) está en el panel de ayuda de jamovi,
 # jamovi/docs/semsim.md. El informe lo mantiene breve y el usuario puede apagar
-# cada bloque (Contenido del informe), como en MokkenLab y PLSsemLab.
+# cada bloque (Contenido del reporte), como en MokkenLab y PLSsemLab.
 # -----------------------------------------------------------------------------
 
 # A markdown list for jamovi's Text result; an empty list says so, so that the
